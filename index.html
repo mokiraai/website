@@ -30,6 +30,7 @@
   h1{font-size:clamp(52px,6vw,92px);line-height:1.01;letter-spacing:-.062em}
   h2{font-size:clamp(36px,4.2vw,60px);line-height:1.15;letter-spacing:-.055em}
   h3{font-size:22px;line-height:1.25}
+  h1,h2{text-wrap:balance}
   p{margin:0 0 1em}
   .lede{font-size:15px;line-height:1.85;color:#76727c;max-width:640px}
   .label{font:780 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6f6aae}
@@ -435,8 +436,8 @@
 <section id="stack">
   <div class="wrap">
     <div class="label">The stack</div>
-    <h2 style="margin-top:14px">Five layers. The lower a layer sits, the slower it changes.</h2>
-    <p class="lede" style="margin-top:20px">Lower layers keep more state and change carefully, so the layers above can move fast. Mokira Mesh and Mokira Conductor are the platform every Mokira app shares.</p>
+    <h2 style="margin-top:14px">Five layers. Swap any one without rewriting the rest.</h2>
+    <p class="lede" style="margin-top:20px">Start with one layer or take all five. Each works on its own and connects through a published interface, so you can replace a model, the harness or an app without touching what sits above it. Mokira Mesh and Mokira Conductor are the platform every Mokira app shares.</p>
     <div class="stack-grid">
       <div class="layers" role="tablist" aria-label="Stack layers">
         <button class="layer" role="tab" data-l="4"><span class="lv">L4</span><span class="nm">Apps</span><span class="kd">Code · Assistant · Desktop</span></button>
