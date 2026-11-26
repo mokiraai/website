@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#34397f">
 <title>Mokira — a platform for AI you can take apart</title>
-<meta name="description" content="Mokira is an AI platform built from small parts that each do one job well. Mokira Connect and Mokira Flow run models and agents on hardware you already own; Mokira Code, Mokira Assistant and Mokira Desktop are apps built on top.">
+<meta name="description" content="Mokira is an AI platform built from small parts that each do one job well. Mokira Mesh and Mokira Control run models and agents on hardware you already own; Mokira Code, Mokira Assistant and Mokira Desktop are apps built on top.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
@@ -19,7 +19,8 @@
     --wrap: 1240px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{overflow-x:clip}
   body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:var(--indigo)}
   a:focus-visible,button:focus-visible{outline:3px solid #9398ea;outline-offset:4px}
@@ -115,11 +116,18 @@
 
   /* product sections */
   .product-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:48px}
-  .badge{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;font-family:Comfortaa,var(--sans);font-weight:700;font-size:34px;color:#fff}
-  .badge.connect{background:var(--indigo)}
-  .badge.flow{background:var(--violet)}
+  .badge{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(39,34,92,.55)}
+  .badge .origami{width:58px;height:58px}
+  .origami{display:block;overflow:visible}
+  .origami.sm{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:9px}
+  .layer .origami.sm{background:var(--indigo);border-radius:5px;padding:2px}
+  .base .bn{display:inline-flex;align-items:center}
+  .badge:hover .origami{animation:origami-bob .9s ease-in-out}
+  @keyframes origami-bob{30%{transform:translateY(-5px) rotate(-6deg)}60%{transform:translateY(1px) rotate(3deg)}}
+  .badge.mesh{background:var(--indigo)}
+  .badge.control{background:var(--violet)}
   .product-head .label{display:block;margin-bottom:10px}
-  @media (max-width:640px){.product-head{grid-template-columns:1fr;gap:18px}.badge{width:64px;height:64px;font-size:26px;border-radius:16px}}
+  @media (max-width:640px){.product-head{grid-template-columns:1fr;gap:18px}.badge{width:64px;height:64px;border-radius:16px}.badge .origami{width:42px;height:42px}}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   @media (max-width:900px){.two{grid-template-columns:1fr;gap:40px}}
   .facts{list-style:none;margin:0;padding:0}
@@ -202,8 +210,8 @@
   .mod{padding:14px;border-radius:10px;border:1px dashed var(--line);color:#b0aeb6;font-size:14px;transition:all .25s}
   .mod.on{border:1px solid #d8d6f2;background:var(--lavender);color:var(--indigo);font-weight:600}
   .base{grid-column:1/-1;padding:14px;border-radius:10px;color:#fff;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
-  .base.flow{background:var(--violet)}
-  .base.connect{background:var(--indigo)}
+  .base.control{background:var(--violet)}
+  .base.mesh{background:var(--indigo)}
   .base small{font:12px var(--mono);opacity:.8;font-weight:400}
   .composer .cap{font-size:13px;color:var(--muted);margin-top:12px}
   @media (max-width:900px){.composer{grid-template-columns:1fr}.modgrid{grid-template-columns:1fr 1fr}.mod[data-m=a2a]{grid-column:1/-1}}
@@ -351,13 +359,31 @@
 </head>
 <body>
 
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <!-- Mokira Mesh: a folded masu box, the thing that holds the models. -->
+  <symbol id="icon-mesh" viewBox="0 0 100 100">
+    <polygon class="fold f1" points="12,30 50,10 50,50" fill="#ffffff"/>
+    <polygon class="fold f2" points="50,10 88,30 50,50" fill="#f4f4fb"/>
+    <polygon class="fold f3" points="12,30 50,50 12,72" fill="#e9e9f6"/>
+    <polygon class="fold f4" points="50,50 50,92 12,72" fill="#d3d3f3"/>
+    <polygon class="fold f5" points="50,50 88,30 88,72" fill="#b3b4f7"/>
+    <polygon class="fold f6" points="50,50 88,72 50,92" fill="#9c9ef0"/>
+  </symbol>
+  <!-- Mokira Control: a paper plane, the thing that steers each turn. -->
+  <symbol id="icon-control" viewBox="0 0 100 100">
+    <polygon class="fold f1" points="6,46 94,14 38,58" fill="#ffffff"/>
+    <polygon class="fold f2" points="38,58 94,14 46,72" fill="#e9e9f6"/>
+    <polygon class="fold f3" points="46,72 94,14 58,90" fill="#b3b4f7"/>
+    <polygon class="fold f4" points="38,58 46,72 28,66" fill="#f4f4fb"/>
+  </symbol>
+</defs></svg>
 <div class="topline">Small parts. One stack. Your machines.</div>
 <header class="nav site-nav">
   <a class="brand" href="#top" aria-label="Mokira platform home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira<span class="tag">PLATFORM</span></a>
   <nav class="nav-menu" id="site-menu" aria-label="Sections">
     <a href="#stack">The stack</a>
-    <a href="#connect">Connect</a>
-    <a href="#flow">Flow</a>
+    <a href="#mesh">Mesh</a>
+    <a href="#control">Control</a>
     <a href="#apps">Apps</a>
     <a href="#compose">Composability</a>
   </nav>
@@ -374,7 +400,7 @@
     <div>
       <div class="label eyebrow">The Mokira platform</div>
       <h1 style="margin-top:18px">A stack you can <em>take apart</em>.</h1>
-      <p class="lede">Mokira is built from small parts that each do one job well. Two platform layers, <strong>Mokira Connect</strong> and <strong>Mokira Flow</strong>, run models and agents on hardware you already own. Every Mokira app is a selection of those parts, with as little logic of its own as possible.</p>
+      <p class="lede">Mokira is built from small parts that each do one job well. Two platform layers, <strong>Mokira Mesh</strong> and <strong>Mokira Control</strong>, run models and agents on hardware you already own. Every Mokira app is a selection of those parts, with as little logic of its own as possible.</p>
       <div class="hero-actions">
         <span class="mk-btn-wrap"><a class="btn primary" href="#stack">See the stack <span aria-hidden="true">↓</span></a><span class="mk-btn-say" id="mk-btn-say" aria-hidden="true"></span><span class="mk-btn-window" aria-hidden="true"><span class="mk-btn-peek" id="mk-btn-peek"><svg class="mk-svg" viewBox="0 0 120 120"><defs><radialGradient id="mk-fur4" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#9d98d2"/><stop offset="1" stop-color="#6a64a8"/></radialGradient><radialGradient id="mk-head4" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#a6a1d8"/><stop offset="1" stop-color="#716bb0"/></radialGradient></defs><g class="mk-breathe"><path class="mk-tail" d="M80 104 C 100 106, 112 96, 108 82 C 105 72, 96 74, 98 82" fill="none" stroke="#6a64a8" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="30" ry="26" fill="url(#mk-fur4)"/><ellipse cx="60" cy="94" rx="17" ry="16" fill="#eeedfb"/><ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="48" cy="92" rx="5" ry="6.5" fill="#a796dc"/><ellipse class="mk-paw" cx="72" cy="92" rx="5" ry="6.5" fill="#a796dc"/><g><circle cx="34" cy="34" r="17" fill="url(#mk-head4)"/><circle cx="34" cy="35" r="11" fill="#f3c3d6"/><circle cx="86" cy="34" r="17" fill="url(#mk-head4)"/><circle cx="86" cy="35" r="11" fill="#f3c3d6"/><ellipse cx="60" cy="58" rx="28" ry="25" fill="url(#mk-head4)"/><ellipse cx="60" cy="66" rx="15" ry="11" fill="#eeedfb" opacity=".85"/><g class="mk-eyes"><ellipse cx="49" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><ellipse cx="71" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><circle cx="50.4" cy="53.2" r="1.5" fill="#fff"/><circle cx="72.4" cy="53.2" r="1.5" fill="#fff"/></g><ellipse cx="42" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="78" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="60" cy="63" rx="3" ry="2.2" fill="#e98aa8"/><path d="M56.5 67 Q 60 70, 63.5 67" fill="none" stroke="#4a4680" stroke-width="1.3" stroke-linecap="round"/><g class="mk-wl" stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M50 64 L 30 60"/><path d="M50 66 L 29 67"/><path d="M50 68 L 31 74"/></g><g class="mk-wr" stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M70 64 L 90 60"/><path d="M70 66 L 91 67"/><path d="M70 68 L 89 74"/></g></g></g></svg></span></span></span>
         <a class="btn ghost" href="#apps">Meet the apps <span aria-hidden="true">→</span></a>
@@ -383,8 +409,8 @@
     <div class="exploded reveal device-zone" aria-hidden="true">
       <div class="slab s4"><span>Apps</span></div>
       <div class="slab s3"><span>App modules</span></div>
-      <div class="slab s2"><span>Mokira Flow</span></div>
-      <div class="slab s1"><span>Mokira Connect</span></div>
+      <div class="slab s2"><span>Mokira Control</span></div>
+      <div class="slab s1"><span>Mokira Mesh</span></div>
       <div class="slab s0"><span>Your hardware</span></div>
       <div class="mk-side" id="mk-side" aria-hidden="true"><svg class="mk-svg" viewBox="0 0 120 120"><defs><radialGradient id="mk-fur3" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#9d98d2"/><stop offset="1" stop-color="#6a64a8"/></radialGradient><radialGradient id="mk-head3" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#a6a1d8"/><stop offset="1" stop-color="#716bb0"/></radialGradient></defs><g class="mk-breathe"><path class="mk-tail" d="M80 104 C 100 106, 112 96, 108 82 C 105 72, 96 74, 98 82" fill="none" stroke="#6a64a8" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="30" ry="26" fill="url(#mk-fur3)"/><ellipse cx="60" cy="94" rx="17" ry="16" fill="#eeedfb"/><ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="48" cy="92" rx="5" ry="6.5" fill="#a796dc"/><ellipse class="mk-paw" cx="72" cy="92" rx="5" ry="6.5" fill="#a796dc"/><g><circle cx="34" cy="34" r="17" fill="url(#mk-head3)"/><circle cx="34" cy="35" r="11" fill="#f3c3d6"/><circle cx="86" cy="34" r="17" fill="url(#mk-head3)"/><circle cx="86" cy="35" r="11" fill="#f3c3d6"/><ellipse cx="60" cy="58" rx="28" ry="25" fill="url(#mk-head3)"/><ellipse cx="60" cy="66" rx="15" ry="11" fill="#eeedfb" opacity=".85"/><g class="mk-eyes"><ellipse cx="49" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><ellipse cx="71" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><circle cx="50.4" cy="53.2" r="1.5" fill="#fff"/><circle cx="72.4" cy="53.2" r="1.5" fill="#fff"/></g><ellipse cx="42" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="78" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="60" cy="63" rx="3" ry="2.2" fill="#e98aa8"/><path d="M56.5 67 Q 60 70, 63.5 67" fill="none" stroke="#4a4680" stroke-width="1.3" stroke-linecap="round"/><g class="mk-wl" stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M50 64 L 30 60"/><path d="M50 66 L 29 67"/><path d="M50 68 L 31 74"/></g><g class="mk-wr" stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M70 64 L 90 60"/><path d="M70 66 L 91 67"/><path d="M70 68 L 89 74"/></g></g></g></svg></div>
     </div>
@@ -410,14 +436,14 @@
   <div class="wrap">
     <div class="label">The stack</div>
     <h2 style="margin-top:14px">Five layers. The lower a layer sits, the slower it changes.</h2>
-    <p class="lede" style="margin-top:20px">Lower layers keep more state and change carefully, so the layers above can move fast. Connect and Flow are the platform every Mokira app shares.</p>
+    <p class="lede" style="margin-top:20px">Lower layers keep more state and change carefully, so the layers above can move fast. Mokira Mesh and Mokira Control are the platform every Mokira app shares.</p>
     <div class="stack-grid">
       <div class="layers" role="tablist" aria-label="Stack layers">
         <button class="layer" role="tab" data-l="4"><span class="lv">L4</span><span class="nm">Apps</span><span class="kd">Code · Assistant · Desktop</span></button>
         <button class="layer" role="tab" data-l="3"><span class="lv">L3</span><span class="nm">App modules</span><span class="kd">memory · scheduling · …</span></button>
         <div class="platform-brace">┌ the platform</div>
-        <button class="layer" role="tab" data-l="2"><span class="lv">L2</span><span class="nm">Mokira Flow</span><span class="kd">agent harness</span></button>
-        <button class="layer" role="tab" data-l="1"><span class="lv">L1</span><span class="nm">Mokira Connect</span><span class="kd">models + mesh</span></button>
+        <button class="layer" role="tab" data-l="2"><span class="lv">L2</span><span class="nm"><svg class="origami sm" aria-hidden="true"><use href="#icon-control"/></svg>Mokira Control</span><span class="kd">agent harness</span></button>
+        <button class="layer" role="tab" data-l="1"><span class="lv">L1</span><span class="nm"><svg class="origami sm" aria-hidden="true"><use href="#icon-mesh"/></svg>Mokira Mesh</span><span class="kd">models + mesh</span></button>
         <div class="platform-brace">└</div>
         <button class="layer" role="tab" data-l="0"><span class="lv">L0</span><span class="nm">Hardware you own</span><span class="kd">Apple silicon · AMD · NVIDIA</span></button>
       </div>
@@ -427,24 +453,24 @@
 </section>
 
 <!-- CONNECT -->
-<section id="connect">
+<section id="mesh">
   <div class="wrap">
     <div class="product-head">
-      <div class="badge connect" aria-hidden="true">C</div>
+      <div class="badge mesh" aria-hidden="true"><svg class="origami"><use href="#icon-mesh"/></svg></div>
       <div>
         <span class="label">Platform layer · L1</span>
-        <h2>Mokira Connect</h2>
-        <p class="lede" style="margin:12px 0 0">The model mesh. Connect serves local and shared models, and connects machines into hubs so people, and their agents, can work together.</p>
+        <h2>Mokira Mesh</h2>
+        <p class="lede" style="margin:12px 0 0">The model mesh. It serves local and shared models, and connects machines into hubs so people, and their agents, can work together.</p>
       </div>
     </div>
     <div class="two">
       <ul class="facts">
-        <li><b>A runtime that stays running</b><span>Connect keeps models loaded and exposes them through a standard model endpoint, so anything above it calls a model the way it would call any other provider.</span></li>
+        <li><b>A runtime that stays running</b><span>Mokira Mesh keeps models loaded and exposes them through a standard model endpoint, so anything above it calls a model the way it would call any other provider.</span></li>
         <li><b>Local and shared models</b><span>Run a model on your own machine, or reach a shared one on a hub. An app can send its hardest step to a stronger model without changing the app.</span></li>
-        <li><b>Hubs, and more than one</b><span>Connect joins machines into hubs, and you can belong to several at once, one for each team you work with.</span></li>
+        <li><b>Hubs, and more than one</b><span>Mokira Mesh joins machines into hubs, and you can belong to several at once, one for each team you work with.</span></li>
         <li><b>An agent registry</b><span>A hub keeps a registry where each agent records its role and current work, so an agent on one laptop can find an agent on another and ask it a question.</span></li>
-        <li><b>Every node is the same</b><span>A Connect node on a laptop and one on a company server are identical, so an app built on a laptop can move to the company's hub and run with the company's models.</span></li>
-        <li><b>Useful on its own</b><span>If all you want is to run your own models, you can install Connect and stop there.</span></li>
+        <li><b>Every node is the same</b><span>A Mokira Mesh node on a laptop and one on a company server are identical, so an app built on a laptop can move to the company's hub and run with the company's models.</span></li>
+        <li><b>Useful on its own</b><span>If all you want is to run your own models, you can install Mokira Mesh and stop there.</span></li>
       </ul>
       <div class="panel hub reveal">
         <svg viewBox="0 0 460 250" role="img" aria-label="Two laptops and a server joined in a hub, with an agent registry in the middle">
@@ -480,20 +506,20 @@
 </section>
 
 <!-- FLOW -->
-<section id="flow">
+<section id="control">
   <div class="wrap">
     <div class="product-head">
-      <div class="badge flow" aria-hidden="true">F</div>
+      <div class="badge control" aria-hidden="true"><svg class="origami"><use href="#icon-control"/></svg></div>
       <div>
         <span class="label">Platform layer · L2</span>
-        <h2>Mokira Flow</h2>
-        <p class="lede" style="margin:12px 0 0">The agent harness. Flow wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as a library, so any app can embed it without inheriting a command-line interface.</p>
+        <h2>Mokira Control</h2>
+        <p class="lede" style="margin:12px 0 0">The agent harness. It wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as a library, so any app can embed it without inheriting a command-line interface.</p>
       </div>
     </div>
     <div class="two">
       <div>
         <div class="panel reveal">
-          <div class="label" style="margin-bottom:12px">What Flow handles on a turn</div>
+          <div class="label" style="margin-bottom:12px">What Mokira Control handles on a turn</div>
           <div class="turn">
             <div class="step"><span class="dot">1</span><div><b>Session</b><span>Keeps the conversation going across many prompts.</span></div></div>
             <div class="step"><span class="dot">2</span><div><b>Compaction</b><span>Condenses earlier history when a conversation outgrows the model's context window.</span></div></div>
@@ -505,14 +531,14 @@
       </div>
       <div>
         <ul class="facts">
-          <li><b>Stateless by design</b><span>Connect holds the loaded models and long-lived state. Flow holds none, which keeps the harness simple to embed and easy to replace.</span></li>
-          <li><b>A clean contract</b><span>Flow ships as an SDK. If you want something, you call a function.</span></li>
-          <li><b>No hard dependency</b><span>Flow reaches Connect through the same standard model endpoint it would use for any provider. Neither package depends on the other, and Mokira's own apps always pair them.</span></li>
+          <li><b>Stateless by design</b><span>Mokira Mesh holds the loaded models and long-lived state. Mokira Control holds none, which keeps the harness simple to embed and easy to replace.</span></li>
+          <li><b>A clean contract</b><span>Mokira Control ships as an SDK. If you want something, you call a function.</span></li>
+          <li><b>No hard dependency</b><span>Mokira Control reaches Mokira Mesh through the same standard model endpoint it would use for any provider. Neither package depends on the other, and Mokira's own apps always pair them.</span></li>
         </ul>
         <div class="rule reveal">
           <div class="label">The rule for app builders</div>
-          <div class="rule-row"><div>A simple, discrete request your app understands well, such as sorting one email</div><span class="arr">→</span><div>call Connect</div></div>
-          <div class="rule-row"><div>A task that needs reasoning, a plan, or tools</div><span class="arr">→</span><div>call Flow</div></div>
+          <div class="rule-row"><div>A simple, discrete request your app understands well, such as sorting one email</div><span class="arr">→</span><div>call Mesh</div></div>
+          <div class="rule-row"><div>A task that needs reasoning, a plan, or tools</div><span class="arr">→</span><div>call Control</div></div>
         </div>
       </div>
     </div>
@@ -531,8 +557,8 @@
         <h3>Mokira Code</h3>
         <div class="one">One coding thread, in your terminal.</div>
         <div class="term" aria-hidden="true"><span class="p">~/project ›</span> mokira-code<br><span class="p">›</span> fix the login bug<br><span style="opacity:.6">planning · reading files · running tools…</span></div>
-        <p>A command-line coding agent that works in one linear thread. It was the first app on the stack, and it's the most direct way to use Flow and Connect together.</p>
-        <div class="uses"><span class="chip">Flow</span><span class="chip">Connect</span></div>
+        <p>A command-line coding agent that works in one linear thread. It was the first app on the stack, and it's the most direct way to use Mokira Control and Mokira Mesh together.</p>
+        <div class="uses"><span class="chip">Control</span><span class="chip">Mesh</span></div>
       </article>
       <article class="app reveal">
         <span class="label">Mokira Assistant</span>
@@ -546,7 +572,7 @@
           </div>
         </div>
         <p>A native Mac app that reads Gmail and Google Calendar and lays out the day: what needs you, your schedule, and your to-dos. You choose the model behind it, from Claude to one running on your own Mac or hub. There's no Mokira server; your mail stays in a database on your Mac.</p>
-        <div class="uses"><span class="chip">Connect</span><span class="chip">Connectors</span><span class="chip dim">your choice of model</span></div>
+        <div class="uses"><span class="chip">Mesh</span><span class="chip">Connectors</span><span class="chip dim">your choice of model</span></div>
       </article>
       <article class="app reveal">
         <span class="label">Mokira Desktop</span>
@@ -560,7 +586,7 @@
           </div>
         </div>
         <p>A familiar chat window with a list of agents down the side. Each thread is an agent with its own memory and history, registered on a hub so other agents can ask it what it knows. Desktop uses every module in the stack.</p>
-        <div class="uses"><span class="chip">Flow</span><span class="chip">Connect</span><span class="chip">every module</span></div>
+        <div class="uses"><span class="chip">Control</span><span class="chip">Mesh</span><span class="chip">every module</span></div>
       </article>
     </div>
     <aside class="mk-meet"><svg class="mk-still" viewBox="0 0 120 120" role="img" aria-label="Apeko, a small lavender mouse, waving hello"><g><path d="M80 104 C 100 106, 112 96, 108 82 C 105 72, 96 74, 98 82" fill="none" stroke="#6a64a8" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="30" ry="26" fill="url(#mk-fur2)"/><ellipse cx="60" cy="94" rx="17" ry="16" fill="#eeedfb"/><ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#9a88d4"/><ellipse cx="48" cy="92" rx="5" ry="6.5" fill="#a796dc"/><ellipse cx="72" cy="92" rx="5" ry="6.5" fill="#a796dc" style="transform:translate(22px,-25px) rotate(22deg)"/><g><circle cx="34" cy="34" r="17" fill="url(#mk-head2)"/><circle cx="34" cy="35" r="11" fill="#f3c3d6"/><circle cx="86" cy="34" r="17" fill="url(#mk-head2)"/><circle cx="86" cy="35" r="11" fill="#f3c3d6"/><ellipse cx="60" cy="58" rx="28" ry="25" fill="url(#mk-head2)"/><ellipse cx="60" cy="66" rx="15" ry="11" fill="#eeedfb" opacity=".85"/><g><ellipse cx="49" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><ellipse cx="71" cy="55" rx="4.2" ry="5" fill="#1b1d47"/><circle cx="50.4" cy="53.2" r="1.5" fill="#fff"/><circle cx="72.4" cy="53.2" r="1.5" fill="#fff"/></g><ellipse cx="42" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="78" cy="64" rx="4" ry="2.4" fill="#f3c3d6" opacity=".7"/><ellipse cx="60" cy="63" rx="3" ry="2.2" fill="#e98aa8"/><path d="M56.5 67 Q 60 70, 63.5 67" fill="none" stroke="#4a4680" stroke-width="1.3" stroke-linecap="round"/><g stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M50 64 L 30 60"/><path d="M50 66 L 29 67"/><path d="M50 68 L 31 74"/></g><g stroke="#4a4680" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M70 64 L 90 60"/><path d="M70 66 L 91 67"/><path d="M70 68 L 89 74"/></g></g></g></svg><div><div class="label">Meet Apeko</div><p>Mokira's small, curious guide. He is somewhere on this page right now, climbing the stack one layer at a time.</p></div></aside>
@@ -583,7 +609,7 @@
     <div class="composer">
       <div>
         <h3>Same core, different apps.</h3>
-        <p class="muted" style="margin-top:10px">Pick an app to see which modules it uses. Flow and Connect stay the same underneath all of them.</p>
+        <p class="muted" style="margin-top:10px">Pick an app to see which modules it uses. Mokira Control and Mokira Mesh stay the same underneath all of them.</p>
         <div class="picker" role="tablist" aria-label="Apps">
           <button class="pick" role="tab" data-app="desktop"><b>Mokira Desktop</b><small>uses everything</small></button>
           <button class="pick" role="tab" data-app="code"><b>Mokira Code</b><small>one linear thread</small></button>
@@ -598,8 +624,8 @@
           <div class="mod" data-m="scheduling">Scheduling</div>
           <div class="mod" data-m="registry">Agent registry</div>
           <div class="mod" data-m="a2a">Agent-to-agent</div>
-          <div class="base flow">Mokira Flow <small>harness</small></div>
-          <div class="base connect">Mokira Connect <small>models + mesh</small></div>
+          <div class="base control"><span class="bn"><svg class="origami sm" aria-hidden="true"><use href="#icon-control"/></svg>Mokira Control</span> <small>harness</small></div>
+          <div class="base mesh"><span class="bn"><svg class="origami sm" aria-hidden="true"><use href="#icon-mesh"/></svg>Mokira Mesh</span> <small>models + mesh</small></div>
         </div>
         <p class="cap" id="composerCap"></p>
       </div>
@@ -628,7 +654,7 @@
     <div class="closing-mark"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#30357f"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#3b3f8f"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#474ca6"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#474ca6"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#8d8fe8"/></g></svg></div>
     <div class="label" style="color:#bfbeee">The bet</div>
     <h2 style="margin-top:14px">Models keep improving. Your stack shouldn't be <em>tied to one of them</em>.</h2>
-    <p class="lede" style="margin-top:20px">Connect makes the model one replaceable part of the stack. The day a better model ships, or a local one can handle the job on its own, every app built on Mokira can switch to it.</p>
+    <p class="lede" style="margin-top:20px">Mokira Mesh makes the model one replaceable part of the stack. The day a better model ships, or a local one can handle the job on its own, every app built on Mokira can switch to it.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
       <a class="btn ghost" href="https://mtrifiro.github.io/mokira-website/">Mokira for everyday use →</a>
@@ -640,7 +666,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><a class="footer-brand" href="#top"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#30357f"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#3b3f8f"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#474ca6"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#474ca6"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#8d8fe8"/></g></svg>Mokira</a><span>CONNECT · FLOW · CODE · ASSISTANT · DESKTOP</span><nav class="footer-nav" aria-label="Footer"><a href="#stack">Stack</a><a href="#apps">Apps</a><a href="#compose">Composability</a></nav></div>
+  <div class="wrap"><a class="footer-brand" href="#top"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#30357f"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#3b3f8f"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#474ca6"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#474ca6"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#8d8fe8"/></g></svg>Mokira</a><span>MESH · CONTROL · CODE · ASSISTANT · DESKTOP</span><nav class="footer-nav" aria-label="Footer"><a href="#stack">Stack</a><a href="#apps">Apps</a><a href="#compose">Composability</a></nav></div>
 </footer>
 
 <script>
@@ -652,8 +678,8 @@
   var L = {
     4:{k:"L4 · Apps",t:"Apps",d:"Thin interfaces over the layers below. Each app picks the modules it needs and keeps as little logic of its own as possible.",li:["Mokira Code: one linear coding thread in the terminal","Mokira Assistant: Gmail and Calendar as a morning paper","Mokira Desktop: many agents, organized into projects"]},
     3:{k:"L3 · App modules",t:"App modules",d:"Shared building blocks that plug into named interfaces. An app takes only the ones it needs.",li:["Memory and conversation history","Scheduling, so work runs when you're not watching","Agent registry and agent-to-agent messaging","Model selection","Connectors: Gmail and Google Calendar today; Microsoft 365, Linear and Slack fit the same slot"]},
-    2:{k:"L2 · Platform",t:"Mokira Flow",d:"The agent harness. It wraps a model, sends it each turn, and runs the tool calls it asks for. Apps program against its SDK.",li:["Sessions, compaction and planning","Tool use through MCP","End conditions that stop a looping model","Embeddable: no command-line interface attached"]},
-    1:{k:"L1 · Platform",t:"Mokira Connect",d:"The model mesh. A runtime that keeps models loaded, serves local and shared models, and connects machines into hubs.",li:["A standard model endpoint for everything above it","Join several hubs at once, one per team","An agent registry on each hub","The same node on a laptop or a server"]},
+    2:{k:"L2 · Platform",t:"Mokira Control",d:"The agent harness. It wraps a model, sends it each turn, and runs the tool calls it asks for. Apps program against its SDK.",li:["Sessions, compaction and planning","Tool use through MCP","End conditions that stop a looping model","Embeddable: no command-line interface attached"]},
+    1:{k:"L1 · Platform",t:"Mokira Mesh",d:"The model mesh. A runtime that keeps models loaded, serves local and shared models, and connects machines into hubs.",li:["A standard model endpoint for everything above it","Join several hubs at once, one per team","An agent registry on each hub","The same node on a laptop or a server"]},
     0:{k:"L0 · Hardware",t:"The hardware you already own",d:"Apple silicon Macs, AMD GPUs and NVIDIA GPUs. Apple's chips share one pool of memory between CPU and GPU, which makes them weak machines for training and strong ones for inference.",li:["On a Mac, models run through MLX, Apple's machine-learning framework","An inference engine over MLX is in progress, to make local models fast","A team that needs more can buy or lease GPU servers and run models there"]}
   };
   var detail=document.getElementById('layerDetail'), layers=[].slice.call(document.querySelectorAll('.layer'));
@@ -668,7 +694,7 @@
   // Composer
   var A={
     desktop:{m:["interaction","memory","scheduling","registry","a2a"],c:"Mokira Desktop uses every module."},
-    code:{m:["interaction"],c:"Mokira Code runs one linear thread on Flow and Connect."},
+    code:{m:["interaction"],c:"Mokira Code runs one linear thread on Mokira Control and Mokira Mesh."},
     support:{m:["interaction","scheduling"],c:"Example: a support desk could drop memory and agent coordination and keep scheduling."},
     research:{m:["interaction","memory","registry","a2a"],c:"Example: a research workspace could keep memory and agent coordination and drop scheduling."}
   };
