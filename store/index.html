@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#34397f">
+<meta name="theme-color" content="#272a64">
+<script>
+/* Theme: follows the system until the visitor picks one; the choice is shared by every page. */
+(function(){
+  var k='mokira-theme',d=document.documentElement,m=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function saved(){try{var s=localStorage.getItem(k);return s==='dark'||s==='light'?s:null}catch(e){return null}}
+  function pick(){return saved()||(m&&m.matches?'dark':'light')}
+  function sync(){var b=document.getElementById('theme-toggle');if(!b)return;var dk=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',dk?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',String(dk));b.title=dk?'Light mode':'Dark mode'}
+  d.setAttribute('data-theme',pick());
+  if(m&&m.addEventListener)m.addEventListener('change',function(){if(!saved()){d.setAttribute('data-theme',pick());sync()}});
+  document.addEventListener('DOMContentLoaded',function(){
+    sync();var b=document.getElementById('theme-toggle');
+    if(b)b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem(k,n)}catch(e){}sync()});
+  });
+})();
+</script>
 <title>Mokira App Store</title>
 <meta name="description" content="A preview of the Mokira App Store: apps that run on Mokira Mesh and Mokira Conductor on your own machines and work on agents you own.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,218 +26,336 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#25232d; --muted:#777580; --indigo:#34397f; --violet:#6262b2;
-    --lavender:#ebeafa; --paper:#faf9f7; --line:#e6e3e9; --white:#fff;
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: Inter, "Avenir Next", Avenir, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --wrap: 1240px;
+    --ink:#25232d; --muted:#86838f; --indigo:#34397f; --violet:#6262b2; --accent:#4b50b0;
+    --lavender:#ebeafa; --line:#e7e5ec; --hair:rgba(60,55,90,.12);
+    --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,"Segoe UI",sans-serif;
+    --sans:var(--sys);
+    --serif:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;overflow-x:clip}
-  body{overflow-x:clip}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:var(--indigo)}
-  a:focus-visible,button:focus-visible{outline:3px solid #9398ea;outline-offset:4px}
-  ::selection{background:#c9cafa;color:#25234c}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(24px,5.6vw,86px)}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;margin:0}
-  h1{font-size:clamp(52px,6vw,92px);line-height:1.01;letter-spacing:-.062em}
-  h2{font-size:clamp(36px,4.2vw,60px);line-height:1.15;letter-spacing:-.055em}
-  h3{font-size:22px;line-height:1.25}
-  h1,h2{text-wrap:balance}
-  p{margin:0 0 1em}
-  .lede{font-size:15px;line-height:1.85;color:#76727c;max-width:640px}
-  .label{font:780 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6f6aae}
-  .eyebrow:before{content:"";display:inline-block;width:22px;height:1px;background:#706dc0;vertical-align:middle;margin-right:12px}
-  .muted{color:var(--muted)}
-  code,.mono{font-family:var(--mono);font-size:.88em}
+  html,body{margin:0;height:100%}
+  body{font:14px/1.5 var(--sys);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;
+    background:radial-gradient(1200px 700px at 85% -10%,#6a6fd0 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#8d8fe8 0,transparent 55%),linear-gradient(150deg,#2b2f72,#34397f 45%,#272a64)}
+  a{color:var(--accent);text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid #9398ea;outline-offset:2px}
 
-  /* nav */
-  .topline{background:#272a64;color:#cecffa;min-height:29px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.19em;font-weight:650;text-transform:uppercase;text-align:center;padding:0 14px}
-  header.nav{position:sticky;top:0;z-index:20;height:79px;background:var(--indigo);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:36px;padding:0 clamp(24px,5.6vw,86px)}
-  .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;font-family:Comfortaa,var(--sans);font-weight:700;font-size:27px;white-space:nowrap}
-  .brand svg{width:40px;height:30px;flex-shrink:0}
-  .brand .tag{font:600 8px/1 var(--sans);letter-spacing:.05em;background:#5155a7;color:#fff;padding:5px 9px;border-radius:20px;margin-left:-2px}
-  .nav-menu{display:flex;gap:33px;align-items:center}
-  .nav-menu a{color:#e0e0fa;text-decoration:none;font-size:12px;font-weight:550}
-  .nav-menu a:hover{color:#fff}
-  .nav-cta{font-size:12px;padding:13px 19px;background:#fff;color:#32377c;border-radius:6px;font-weight:740;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
-  .nav-cta:hover{background:#e9e8ff;transform:translateY(-2px)}
-  .mobile-toggle{display:none;background:none;border:1px solid #ffffff55;border-radius:6px;padding:8px 10px;color:#fff;font:inherit;cursor:pointer}
-  @media (max-width:760px){header.nav{height:68px;gap:10px}.brand{font-size:22px}.brand svg{width:32px;height:24px}.nav-menu{position:absolute;display:none;left:0;right:0;top:68px;background:#303579;padding:20px 24px;flex-direction:column;align-items:start;gap:20px;box-shadow:0 12px 25px #22234428}.nav-menu.open{display:flex}.mobile-toggle{display:block;margin-left:auto}.nav-cta{display:none}}
-  @media (max-width:470px){.topline{font-size:8px;padding:7px 14px}}
+  /* the desktop around the window */
+  .menubar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;color:#fff}
+  .menubar .brand{display:flex;align-items:center;gap:9px;color:#fff;font:700 17px Comfortaa,var(--sys);white-space:nowrap}
+  .menubar .brand svg{width:28px;height:21px;flex-shrink:0}
+  .menubar .note{font-size:12px;color:#d4d4f7;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .menubar .note b{color:#fff}
+  .menubar .plat{color:#e0e0fa;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .menubar .plat:hover{color:#fff}
 
-  section{padding:105px 0;border-bottom:1px solid #ebe9ef;scroll-margin-top:80px}
-  @media (max-width:760px){section{padding:73px 0}}
+  /* the window */
+  .win{position:relative;margin:4px auto 0;width:min(1240px,calc(100vw - 48px));height:calc(100vh - 68px);min-height:560px;
+    display:grid;grid-template-columns:232px 1fr;border-radius:12px;overflow:hidden;background:#fff;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 30px 80px -20px rgba(10,8,40,.65),0 8px 24px -8px rgba(10,8,40,.4)}
+  .side{background:rgba(238,236,246,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-right:1px solid var(--hair);display:flex;flex-direction:column;min-height:0;min-width:0}
+  .lights{display:flex;gap:8px;padding:16px 16px 14px}
+  .lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+  .lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+  .search{position:relative;margin:0 12px 12px;display:block}
+  .search input{width:100%;font:13px var(--sys);padding:6px 10px 6px 28px;border:0;border-radius:7px;background:rgba(60,55,90,.08);color:var(--ink)}
+  .search input::placeholder{color:#8a8794}
+  .search input:focus{outline:3px solid #b9bbf3;background:#fff}
+  .search svg{position:absolute;left:9px;top:50%;width:13px;height:13px;margin-top:-6.5px;color:#8a8794}
+  .navlist{display:flex;flex-direction:column;gap:1px;padding:0 10px;overflow:auto;flex:1}
+  .navlist a{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:6px;color:#2d2b36;font-size:13px;font-weight:500;white-space:nowrap}
+  .navlist a:hover{background:rgba(60,55,90,.06)}
+  .navlist a.on{background:rgba(75,80,176,.16)}
+  .navlist a .g{width:18px;text-align:center;color:var(--accent);font:600 13px/1 var(--sys)}
+  .navlist .hd{font-size:11px;font-weight:600;color:#8a8794;margin:14px 8px 4px}
+  .navlist .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--accent);color:#fff;border-radius:9px;padding:1px 6px}
+  .acct{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--hair);color:var(--ink);font-size:12.5px}
+  .acct .av{width:28px;height:28px;border-radius:50%;background:var(--indigo);display:grid;place-items:center}
+  .acct .av svg{width:18px;height:14px}
+  .acct small{display:block;color:var(--muted);font-size:11px}
+  .main{overflow:auto;min-width:0;min-height:0;padding:30px 36px 60px;scroll-behavior:auto}
 
-  /* hero */
-  .hero{padding:90px 0 110px;background:linear-gradient(130deg,#fcfbf9 3%,#fbfafc 50%,#f1effa);position:relative;overflow:hidden;border-bottom:1px solid #eae6ee}
-  .hero:before{content:"";position:absolute;right:-135px;top:-320px;border:1px solid rgba(85,80,151,.075);width:900px;height:900px;border-radius:50%;box-shadow:0 0 0 125px rgba(85,80,151,.025),0 0 0 250px rgba(85,80,151,.018);pointer-events:none}
-  .hero .wrap{position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .hero h1 em{font-style:italic;color:#5754a5}
-  .hero .lede{margin-top:24px;font-size:16px;color:#676674;max-width:505px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:17px 21px;border-radius:6px;text-decoration:none;font-weight:750;font-size:12px;white-space:nowrap;transition:background .2s,transform .2s}
-  .btn.primary{background:var(--indigo);color:#fff;border:1px solid var(--indigo)}
-  .btn.primary:hover{background:#4c50a6;transform:translateY(-2px)}
-  .btn.ghost{border:1px solid #ccc9d8;color:#35334a;background:#fff}
-  .btn.ghost:hover{background:#f0effa;transform:translateY(-2px)}
-  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px}}
-  /* closing */
-  .closing{background:var(--indigo);color:#fff;border-bottom:none;position:relative;overflow:hidden}
-  .closing:after{content:"";position:absolute;right:-100px;bottom:-245px;width:640px;height:640px;border:1px solid rgba(255,255,255,.15);transform:rotate(30deg);border-radius:50%;box-shadow:0 0 0 78px rgba(255,255,255,.023),0 0 0 155px rgba(255,255,255,.02);pointer-events:none}
-  .closing .wrap{position:relative;z-index:1}
-  .closing h2 em{color:#c8c7ff}
-  .closing h2{max-width:20ch}
-  .closing .lede{color:#cecee7;font-size:14px}
-  .closing .btn.primary{background:#fff;color:var(--indigo);border-color:#fff}
-  .closing .btn.ghost{color:#fff;background:transparent;border-color:rgba(255,255,255,.35)}
-  .closing .btn.ghost:hover{background:rgba(255,255,255,.08)}
-  .status{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#c9c8ee;max-width:70ch}
-  footer{background:#eeedf3;border-top:1px solid #dedce7;padding:32px 0 34px;font-size:11px;color:#86838d}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  .footer-brand{font-family:Comfortaa,var(--sans);font-weight:700;font-size:23px;color:#3a3c85;display:flex;align-items:center;gap:8px;text-decoration:none}
-  .footer-brand svg{width:34px;height:26px}
-  .footer-nav{display:flex;gap:24px;flex-wrap:wrap}.footer-nav a{color:inherit;text-decoration:none}.footer-nav a:hover{color:#4b4aa7}
-  @media (max-width:760px){footer .wrap{flex-direction:column;align-items:start}}
-  /* The crane, as on mokira-website: folds itself together on arrival and flaps now and then. */
-  .crane{overflow:visible}.crane-part{transform-box:view-box}
-  .crane-body{transform-origin:390px 600px;animation:crane-fold .5s ease-out both}
-  .crane-wing{transform-origin:330px 520px;animation:crane-fold .5s ease-out .12s both}
-  .crane-facet{transform-origin:420px 520px;animation:crane-fold .5s ease-out .24s both}
-  .crane-neck{transform-origin:520px 600px;animation:crane-fold .5s ease-out .36s both}
-  .crane-head{transform-origin:615px 450px;animation:crane-fold .5s ease-out .48s both}
-  .crane-flap-wing{transform-origin:330px 520px;animation:crane-flap-wing 14s ease-in-out 3s infinite}
-  .crane-flap-facet{transform-origin:420px 520px;animation:crane-flap-facet 14s ease-in-out 3s infinite}
-  .crane-flap-head{transform-origin:615px 450px;animation:crane-nod 14s ease-in-out 3s infinite}
-  @keyframes crane-fold{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
-  @keyframes crane-flap-wing{0%,8%,100%{transform:none}2%{transform:rotate(-14deg)}4%{transform:rotate(4deg)}6%{transform:rotate(-9deg)}}
-  @keyframes crane-flap-facet{0%,8%,100%{transform:none}2%{transform:rotate(12deg)}4%{transform:rotate(-3deg)}6%{transform:rotate(8deg)}}
-  @keyframes crane-nod{0%,8%,100%{transform:none}3%{transform:rotate(10deg)}6%{transform:rotate(-4deg)}}
-  .brand:hover .crane-flap-wing,.footer-brand:hover .crane-flap-wing,.closing-mark:hover .crane-flap-wing{animation:crane-flap-now-wing .9s ease-in-out}
-  .brand:hover .crane-flap-facet,.footer-brand:hover .crane-flap-facet,.closing-mark:hover .crane-flap-facet{animation:crane-flap-now-facet .9s ease-in-out}
-  @keyframes crane-flap-now-wing{25%{transform:rotate(-14deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-9deg)}}
-  @keyframes crane-flap-now-facet{25%{transform:rotate(12deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(8deg)}}
-  .closing-mark{background:#eceafa;width:65px;height:65px;display:grid;place-items:center;border-radius:50%;margin-bottom:28px}
-  .closing-mark svg{width:40px;height:30px}
-
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.crane *{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.exploded .slab,.msg{transition:none}html{scroll-behavior:auto}}
-
-  /* ---- Store app shell ---- */
-  body{background:#f6f5f9}
-  .preview-bar{background:#fff6e6;color:#7a5413;border-bottom:1px solid #f0dfbd;font-size:12.5px;text-align:center;padding:8px 16px}
-  .preview-bar b{font-weight:700}
-  header.nav{gap:20px}
-  .nav-right{display:flex;gap:22px;align-items:center}
-  .nav-right a.plain{color:#e0e0fa;text-decoration:none;font-size:12px;font-weight:550}
-  .nav-right a.plain:hover{color:#fff}
-  @media (max-width:760px){.nav-right .plain{display:none}.nav-cta{display:inline-flex}}
-  .shell{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:0;min-height:calc(100vh - 140px)}
-  .shell>*{min-width:0}
-  .side{position:sticky;top:79px;align-self:start;height:calc(100vh - 79px);overflow:auto;padding:24px 18px 24px 24px;border-right:1px solid #e6e3ec}
-  .search{position:relative;margin-bottom:20px}
-  .search input{width:100%;font:14px var(--sans);padding:11px 12px 11px 36px;border:1px solid #dcd9e6;border-radius:8px;background:#fff;color:var(--ink)}
-  .search input:focus{outline:2px solid #9398ea;outline-offset:1px;border-color:transparent}
-  .search svg{position:absolute;left:11px;top:50%;width:16px;height:16px;margin-top:-8px;color:#99969f}
-  .navlist{display:flex;flex-direction:column;gap:2px}
-  .navlist .hd{font:780 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8f8ab8;margin:18px 10px 6px}
-  .navlist a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;color:#3d3b47;text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap}
-  .navlist a:hover{background:#ecebf5}
-  .navlist a.on{background:var(--indigo);color:#fff}
-  .navlist a .g{width:20px;text-align:center;font-family:var(--mono);font-size:13px;opacity:.75}
-  .main{padding:28px clamp(18px,3.4vw,44px) 72px;min-width:0}
-  @media (max-width:860px){
-    .shell{grid-template-columns:1fr}
-    .side{position:static;height:auto;border-right:0;border-bottom:1px solid #e6e3ec;padding:16px 18px 10px;overflow:visible}
-    .search{margin-bottom:12px}
-    .navlist{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}
-    .navlist::-webkit-scrollbar{display:none}
-    .navlist .hd{display:none}
-    .navlist a{border:1px solid #dcd9e6;background:#fff;border-radius:20px;padding:7px 13px;font-size:13px}
-    .navlist a .g{display:none}
-  }
-
-  .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 19px/1 var(--mono);flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
-  .ico.i1{background:linear-gradient(145deg,#4a4fa3,#2f3477)}.ico.i2{background:linear-gradient(145deg,#7b7bc8,#5757a6)}
-  .ico.i3{background:linear-gradient(145deg,#f4f3fd,#dedcf6);color:var(--indigo)}.ico.i4{background:linear-gradient(145deg,#3a3845,#1f1e26)}
-  .ico.i5{background:linear-gradient(145deg,#a5a7f2,#7c7fe0)}.ico.i6{background:linear-gradient(145deg,#f3c3d6,#d996b2);color:#5a2d42}
-  .chip{display:inline-block;font:600 11px var(--mono);padding:5px 8px;border-radius:6px;background:var(--lavender);color:var(--indigo)}
-  .chip.dim{background:#efedf3;color:var(--muted)}
-  .st{display:inline-block;font:700 9.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;padding:5px 7px;border-radius:4px}
-  .st.dev{background:#e3f0e8;color:#2c6649}
-  .st.idea{background:#efedf3;color:#77737f}
-  .get{all:unset;cursor:pointer;font:750 12px/1 var(--sans);padding:9px 18px;border-radius:20px;background:#ebeafa;color:var(--indigo);transition:background .2s;white-space:nowrap}
-  .get:hover{background:#dcdaf7}
-  .get:focus-visible{outline:3px solid #9398ea;outline-offset:2px}
-  .get.big{padding:13px 30px;font-size:14px;background:var(--indigo);color:#fff}
-  .get.big:hover{background:#4c50a6}
+  /* shared bits */
+  .ico{width:56px;height:56px;border-radius:13px;display:grid;place-items:center;color:#fff;font:700 20px/1 var(--sys);flex-shrink:0;
+    box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12)}
+  .ico.i1{background:linear-gradient(160deg,#575cb8,#2f3477)}.ico.i2{background:linear-gradient(160deg,#8b8bd6,#5555a4)}
+  .ico.i3{background:linear-gradient(160deg,#ffffff,#dedcf6);color:var(--indigo)}.ico.i4{background:linear-gradient(160deg,#4a4858,#1f1e26)}
+  .ico.i5{background:linear-gradient(160deg,#b4b6f6,#7a7de0)}.ico.i6{background:linear-gradient(160deg,#f7d0df,#d58fae);color:#5a2d42}
+  .get{all:unset;cursor:pointer;font:700 13px/1 var(--sys);padding:6px 16px;border-radius:14px;background:rgba(75,80,176,.1);color:var(--accent);white-space:nowrap;text-align:center;min-width:34px}
+  .get:hover{background:rgba(75,80,176,.18)}
+  .get:focus-visible{outline:3px solid #9398ea}
+  .get.solid{background:var(--accent);color:#fff;padding:7px 20px}
+  .get.solid:hover{background:#3d42a0}
+  .st{font-size:11px;color:var(--muted)}
+  .h1{font:700 28px/1.15 var(--sys);letter-spacing:-.02em;margin:0}
+  .h2{font:700 20px/1.2 var(--sys);letter-spacing:-.015em;margin:0}
+  .kicker{font:600 11px/1.3 var(--sys);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+  .rule-top{border-top:1px solid var(--line);padding-top:16px}
+  .chip{display:inline-block;font:600 11px var(--mono);padding:4px 7px;border-radius:5px;background:var(--lavender);color:var(--indigo)}
 
   /* discover */
-  .page-h{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.05em;line-height:1.1;margin:0 0 6px}
-  .page-sub{color:var(--muted);font-size:14px;margin:0 0 26px}
-  .features{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:40px}
-  .feature{position:relative;overflow:hidden;border-radius:14px;padding:30px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;background:var(--indigo)}
-  .feature:before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.02)}
-  .feature.alt{background:linear-gradient(140deg,#efedfb,#e2e0f7);color:var(--ink)}
-  .feature.alt:before{border-color:rgba(52,57,127,.12)}
-  .feature .label{color:#c8c7ff;position:relative}
-  .feature.alt .label{color:#6f6aae}
-  .feature h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12;margin:10px 0 8px;position:relative}
-  .feature h2 em{color:#c8c7ff}
-  .feature.alt h2 em{color:#5754a5}
-  .feature p{margin:0;font-size:13.5px;line-height:1.65;opacity:.85;max-width:46ch;position:relative}
-  .feature .go{position:relative;margin-top:16px;font:750 12px var(--sans)}
-  .feature .art{position:absolute;right:28px;top:26px;display:flex;gap:10px}
-  .feature .art .ico{width:46px;height:46px;font-size:16px;border-radius:12px;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
-  @media (max-width:980px){.features{grid-template-columns:1fr}}
-  .row{margin-bottom:38px}
-  .row-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;border-bottom:1px solid #e6e3ec;padding-bottom:10px}
-  .row-h h3{font:650 19px/1.3 var(--sans);letter-spacing:-.03em}
-  .row-h a{font-size:12.5px;font-weight:650;text-decoration:none}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px 22px}
-  .tile{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #ecebf1;min-width:0}
-  .tile a.t{display:contents;color:inherit;text-decoration:none}
-  .tile b{display:block;font-size:14.5px;font-weight:650;line-height:1.3;color:var(--ink)}
-  .tile small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tile .st{margin-top:6px}
-  .tile .meta{min-width:0;cursor:pointer}
-  .empty{color:var(--muted);padding:30px 0}
+  .dhd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+  .dhd .date{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .hero-card{position:relative;display:block;border-radius:14px;overflow:hidden;min-height:330px;color:#fff;margin-bottom:22px;
+    background:radial-gradient(500px 300px at 85% 20%,#8d8fe8 0,transparent 70%),linear-gradient(135deg,#2b2f72,#4b50b0)}
+  .hero-card:before{content:"";position:absolute;right:-90px;top:-150px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 70px rgba(255,255,255,.035),0 0 0 140px rgba(255,255,255,.025)}
+  .hero-card .art{position:absolute;right:56px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,76px);gap:16px}
+  .hero-card .art .ico{width:76px;height:76px;border-radius:18px;font-size:26px;box-shadow:0 16px 30px -12px rgba(0,0,0,.55)}
+  .hero-card .art .ico:nth-child(2){transform:translateY(-26px)}.hero-card .art .ico:nth-child(5){transform:translateY(-26px)}
+  .hero-card .txt{position:absolute;left:30px;bottom:28px;right:45%}
+  .hero-card .kicker{color:#c8c7ff}
+  .hero-card h2{font:400 clamp(30px,3.2vw,44px)/1.06 var(--serif);letter-spacing:-.05em;margin:8px 0 10px}
+  .hero-card h2 em{color:#c8c7ff}
+  .hero-card p{margin:0;font-size:13.5px;line-height:1.55;color:#dcdcf7}
+  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+  .story{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 18px -10px rgba(39,34,92,.25);color:var(--ink);transition:transform .2s,box-shadow .2s}
+  .story:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 14px 28px -12px rgba(39,34,92,.35)}
+  .story .pic{height:150px;display:grid;place-items:center;background:linear-gradient(150deg,#efedfb,#e0def6);position:relative;overflow:hidden}
+  .story .pic.dark{background:linear-gradient(150deg,#33313f,#1f1e26)}
+  .story .pic .ico{width:64px;height:64px;border-radius:15px;font-size:22px}
+  .story .pic .row3{display:flex;gap:12px}
+  .story .body{padding:14px 16px 16px}
+  .story .body b{display:block;font-size:16px;line-height:1.3;margin:3px 0 4px}
+  .story .body span{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .shelf{margin-bottom:30px}
+  .shelf-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .shelf-h a{font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
+  .tile{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);min-width:0}
+  .tile:nth-child(-n+3){border-top:0}
+  .tile .meta{min-width:0;color:var(--ink)}
+  .tile b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tile small{display:block;font-size:12px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tile .gwrap{text-align:center}
+  .tile .gwrap .st{display:block;margin-top:3px;font-size:9.5px}
+  .empty{color:var(--muted);padding:24px 0}
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(3){border-top:1px solid var(--line)}.stories{grid-template-columns:1fr 1fr}.stories .story:nth-child(3){display:none}.hero-card .txt{right:40%}}
 
-  /* detail */
-  .back{display:inline-block;font-size:13px;font-weight:650;text-decoration:none;margin-bottom:22px}
-  .dhead{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-bottom:28px}
-  .dhead .ico{width:118px;height:118px;border-radius:28px;font-size:38px;box-shadow:0 18px 34px -18px rgba(39,34,92,.6)}
-  .dhead h1{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.05em;line-height:1.05}
-  .dhead .sub{color:#5e5b68;margin:6px 0 4px;font-size:15px}
-  .dhead .pub{font:12px var(--mono);color:var(--muted);margin-bottom:14px}
-  .dhead .acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  @media (max-width:560px){.dhead{grid-template-columns:1fr;gap:16px}.dhead .ico{width:84px;height:84px;border-radius:20px;font-size:28px}}
-  .facts-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e6e3ec;border-bottom:1px solid #e6e3ec;margin-bottom:30px}
-  .facts-row div{padding:14px 16px;border-left:1px solid #e6e3ec;min-width:0}
-  .facts-row div:first-child{border-left:0;padding-left:0}
-  .facts-row small{display:block;font:780 9.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9a96a8;margin-bottom:4px}
-  .facts-row span{font-size:13.5px;font-weight:600;color:var(--ink)}
-  @media (max-width:760px){.facts-row{grid-template-columns:1fr 1fr}.facts-row div:nth-child(3){border-left:0;padding-left:0}.facts-row div:nth-child(n+3){border-top:1px solid #e6e3ec}}
-  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:32px}
-  @media (max-width:760px){.shots{grid-template-columns:1fr}}
-  .shot{background:#fff;border:1px solid #e3e1ea;border-radius:12px;padding:18px;min-height:200px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-  .shot .cap{font:11.5px var(--mono);color:var(--muted);margin-top:12px}
-  .dcols{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:start}
-  @media (max-width:980px){.dcols{grid-template-columns:1fr;gap:28px}}
-  .dcols h3{font:650 17px/1.3 var(--sans);letter-spacing:-.02em;margin-bottom:10px}
-  .dcols p{color:#56535f;font-size:15px;line-height:1.75}
-  .uses{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-  .plist{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e3e1ea;border-radius:12px;overflow:hidden}
-  .plist li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:#6f6c78}
-  .plist li:first-child{border-top:0}
-  .plist li b{display:block;color:var(--ink);font-size:13px}
-  .plist .n{font:600 11px/1.9 var(--mono);color:var(--violet)}
-  .plist li.none{display:block;color:var(--muted)}
-  .ext{font:600 10px var(--mono);color:#9a6214;background:#fff1d9;padding:2px 6px;border-radius:4px;margin-left:4px;white-space:nowrap}
+  /* product page */
+  .crumb{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;margin-bottom:18px}
+  .phead{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding-bottom:22px}
+  .phead .ico{width:128px;height:128px;border-radius:29px;font-size:42px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 10px 24px -10px rgba(39,34,92,.5)}
+  .phead h1{font:700 26px/1.2 var(--sys);letter-spacing:-.02em;margin:0}
+  .phead .sub{color:var(--muted);font-size:15px;margin:2px 0 14px}
+  .phead .acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .phead .acts .st{font-size:12px}
+  .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px}
+  .strip div{text-align:center;padding:12px 8px;position:relative;min-width:0}
+  .strip div+div:before{content:"";position:absolute;left:0;top:22%;bottom:22%;border-left:1px solid var(--line)}
+  .strip small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9a96a6}
+  .strip b{display:block;font-size:19px;font-weight:700;color:#5c5a66;margin:3px 0 1px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .strip span{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .shots{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:12px;scroll-snap-type:x mandatory}
+  .shot{flex:0 0 min(560px,86%);scroll-snap-align:start;border-radius:10px;background:linear-gradient(160deg,#f4f3fb,#e8e6f6);padding:22px;box-shadow:0 0 0 1px var(--line)}
+  .shot .frame{background:#fff;border-radius:8px;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 14px 30px -14px rgba(39,34,92,.45);overflow:hidden}
+  .shot .frame .tb{display:flex;gap:5px;padding:8px 10px;background:#f4f3f7;border-bottom:1px solid var(--line)}
+  .shot .frame .tb i{width:8px;height:8px;border-radius:50%;background:#dcd9e2}
+  .shot .frame .in{padding:16px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+  .shot.mods .frame .in{gap:10px}
+  .shot-cap{font-size:11.5px;color:var(--muted);margin:0 0 26px}
+  .desc{display:grid;grid-template-columns:1fr 200px;gap:40px;margin-bottom:30px}
+  .desc p{margin:0 0 10px;font-size:14px;line-height:1.6;color:#3b3945}
+  .desc .dev a{display:block;font-size:13.5px;font-weight:500}
+  .desc .dev small{display:block;color:var(--muted);font-size:12px}
+  .sec{border-top:1px solid var(--line);padding-top:18px;margin-bottom:30px}
+  .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .sec .lead{font-size:13px;color:#5e5b68;margin:0 0 14px;max-width:72ch}
+  .news{display:flex;justify-content:space-between;gap:20px;font-size:13.5px;color:#3b3945}
+  .news .v{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .pcard{background:#f6f5f9;border-radius:10px;padding:16px;text-align:center}
+  .pcard .pi{width:36px;height:36px;margin:0 auto 8px;border-radius:50%;background:rgba(75,80,176,.12);color:var(--accent);display:grid;place-items:center;font:700 15px var(--sys)}
+  .pcard b{display:block;font-size:13.5px;margin-bottom:4px}
+  .pcard span{font-size:12.5px;color:#5e5b68;line-height:1.45}
+  .pcard.none{grid-column:1/-1;text-align:left;color:var(--muted);font-size:13px}
+  .ext{display:inline-block;font:600 10px var(--mono);color:#9a6214;background:#fff1d9;padding:2px 6px;border-radius:4px;margin-top:4px}
+  .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}
+  .info div{padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+  .info small{display:block;font-size:12px;color:var(--muted)}
+  .info span{font-size:13.5px}
+  @media (max-width:1100px){.info{grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip div:nth-child(n+4){display:none}}
+
+  /* updates */
+  .uprow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+  .uprow b{display:block;font-size:14px}
+  .uprow small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .uprow p{margin:0;font-size:13px;color:#3b3945;line-height:1.55}
+  .uprow .warnline{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#9a6214;background:#fff1d9;border-radius:5px;padding:3px 8px}
+
+  /* about + developers */
+  .prose{max-width:720px}
+  .prose .h2{margin:30px 0 8px}
+  .prose p{font-size:14px;line-height:1.7;color:#3b3945;margin:0 0 10px}
+  .tree,.code{background:var(--ink);color:#e9e8f3;border-radius:10px;padding:16px 18px;font:12px/1.8 var(--mono);overflow-x:auto;white-space:pre;margin:14px 0}
+  .tree .c,.code .cm{color:#9d9cd6}.code .k{color:#b3b4f7}.code .s{color:#f3c3d6}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+  .steps div{background:#f6f5f9;border-radius:10px;padding:14px}
+  .steps b{display:block;font-size:13.5px;margin-bottom:4px}
+  .steps span{font-size:12.5px;color:#5e5b68;line-height:1.5}
+
+  /* the install sheet drops from the top of the window, as on a Mac */
+  .scrim{position:absolute;inset:0;background:rgba(30,28,48,.18);display:none;justify-content:center;align-items:flex-start;z-index:50}
+  .scrim.open{display:flex}
+  .sheet{width:min(470px,calc(100% - 32px));max-height:calc(100% - 20px);overflow:auto;background:#f8f7fb;border-radius:0 0 12px 12px;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 24px 60px -18px rgba(20,18,40,.55);animation:drop .22s ease-out}
+  @keyframes drop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+  .sheet .top{display:flex;gap:14px;align-items:center;padding:22px 22px 12px}
+  .sheet .top .ico{width:56px;height:56px}
+  .sheet .top b{display:block;font-size:15px}
+  .sheet .top small{display:block;font-size:12px;color:var(--muted)}
+  .sheet .warn{margin:0 22px 12px;background:#fff6e6;color:#7a5413;border-radius:7px;font-size:12px;padding:8px 10px}
+  .sheet .tabs{display:flex;margin:0 22px 12px;background:rgba(60,55,90,.08);border-radius:7px;padding:2px}
+  .sheet .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:5px;border-radius:6px;font-size:12px;font-weight:600;color:#5e5b68}
+  .sheet .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .sheet .plist{list-style:none;margin:0 22px;padding:0;background:#fff;border-radius:9px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+  .sheet .plist li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:#5e5b68}
+  .sheet .plist li:first-child{border-top:0}
+  .sheet .plist li b{display:block;color:var(--ink);font-size:12.5px}
+  .sheet .plist .pi{width:22px;height:22px;border-radius:50%;background:rgba(75,80,176,.12);color:var(--accent);display:grid;place-items:center;font:700 11px var(--sys)}
+  .sheet .plist li.none{display:block;color:var(--muted)}
+  .sheet .plist li.new{background:#fff8ea}
+  .sheet .plist li.dim{opacity:.4}
+  .sheet .plist li.declined q{text-decoration:line-through}
+  .sheet .tagnew{font:700 9px var(--sys);letter-spacing:.08em;background:#d99a3a;color:#fff;padding:2px 5px;border-radius:4px;margin-left:6px}
+  .sheet .foot{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px 18px}
+  .sheet .mb{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:5px 14px;border-radius:6px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.06)}
+  .sheet .mb.pri{background:var(--accent);color:#fff;box-shadow:none}
+  .sheet .mb[hidden]{display:none}
+  .sheet .mb:focus-visible{outline:3px solid #9398ea}
+  .sheet .result{margin:0 22px 18px;font-size:12.5px;line-height:1.55;color:#3b3945;background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+  .sheet .result:empty{display:none}
+
+  /* phones: drop the window, keep the store */
+  @media (max-width:860px){
+    body{overflow:auto;background:#f5f4f9}
+    .menubar{background:#272a64;height:auto;min-height:48px;flex-wrap:wrap;padding:8px 16px}
+    .menubar .note{order:3;flex-basis:100%;white-space:normal;text-align:left;font-size:11.5px;padding-bottom:4px}
+    .win{width:100%;height:auto;min-height:0;margin:0;border-radius:0;box-shadow:none;grid-template-columns:1fr;overflow:visible}
+    .side{position:sticky;top:0;z-index:30;background:rgba(245,244,250,.92)}
+    .lights,.acct,.navlist .hd{display:none}
+    .search{margin:12px 16px 8px}
+    .navlist{flex-direction:row;overflow-x:auto;padding:0 16px 10px;gap:6px;scrollbar-width:none;flex:none}
+    .navlist::-webkit-scrollbar{display:none}
+    .navlist a{background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:16px;padding:6px 12px}
+    .navlist a.on{background:var(--accent);color:#fff;box-shadow:none}
+    .navlist a.on .g,.navlist a.on .badge{color:#fff}
+    .navlist a .g{display:none}
+    .main{overflow:visible;padding:20px 16px 50px}
+    .grid{grid-template-columns:1fr}.tile:nth-child(2),.tile:nth-child(3){border-top:1px solid var(--line)}
+    .stories{grid-template-columns:1fr}.stories .story:nth-child(3){display:flex}
+    .hero-card{min-height:380px}.hero-card .art{top:34px;right:24px;transform:none;grid-template-columns:repeat(3,54px);gap:10px}
+    .hero-card .art .ico{width:54px;height:54px;border-radius:13px;font-size:19px}
+    .hero-card .txt{left:20px;right:20px;bottom:22px}
+    .phead{grid-template-columns:96px 1fr;gap:16px}.phead .ico{width:96px;height:96px;border-radius:22px;font-size:32px}
+    .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .desc{grid-template-columns:1fr;gap:14px}
+    .info{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .scrim{position:fixed;align-items:flex-end}
+    .sheet{width:100%;max-height:88vh;border-radius:14px 14px 0 0;animation:rise .22s ease-out}
+    @keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  }
+
+  /* ---- closer to the Mac App Store ---- */
+  .win{grid-template-columns:270px 1fr;background:#fff}
+  .side{margin:8px 0 8px 8px;border-radius:14px;background:rgba(246,246,249,.94);border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 6px 20px -8px rgba(30,28,60,.18)}
+  .lights{padding:18px 18px 20px}
+  .search{margin:0 14px 18px}
+  .search input{padding:8px 12px 8px 32px;border-radius:9px;font-size:14px;background:rgba(60,55,90,.07)}
+  .search svg{left:12px;width:14px;height:14px;margin-top:-7px}
+  .navlist{padding:0 10px;gap:4px}
+  .navlist a{padding:8px 12px;border-radius:9px;font-size:14px;font-weight:400;gap:12px;color:#1d1c22}
+  .navlist a .g{width:20px;height:20px;color:#3a3946;display:grid;place-items:center}
+  .navlist a .g svg{width:19px;height:19px}
+  .navlist a.on{background:rgba(60,55,90,.07);color:var(--accent)}
+  .navlist a.on .g{color:var(--accent)}
+  .navlist .hd{display:none}
+  .acct{border-top:0;padding:16px 18px}
+  .acct .av{width:34px;height:34px;background:#9b98a6;color:#fff;font-weight:600;font-size:13px}
+  .acct b{font-size:13.5px;font-weight:600}
+  .main{padding:34px 40px 60px}
+  .h1{font-size:34px;letter-spacing:-.025em;margin-bottom:16px}
+
+  .hero-card{display:grid;grid-template-columns:minmax(260px,25%) 1fr;min-height:0;height:clamp(300px,31vw,420px);border-radius:12px;background:#1f1e2a;margin-bottom:46px}
+  .hero-card:before{display:none}
+  .hero-card .txt{position:relative;inset:auto;padding:30px 30px 26px;display:flex;flex-direction:column;background:linear-gradient(180deg,#2c2a40,#1f1e2a)}
+  .hero-card .kicker{color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .hero-card h2{font:500 clamp(24px,2.3vw,32px)/1.2 var(--sys);letter-spacing:-.015em;margin:10px 0 0;color:#fff}
+  .hero-card h2 em{font-style:normal;color:#fff}
+  .hero-card p{margin-top:auto;font-size:13.5px;color:#fff}
+  .hero-art{position:relative;overflow:hidden;background:radial-gradient(420px 300px at 70% 30%,#8d8fe8 0,transparent 70%),linear-gradient(135deg,#2b2f72,#4b50b0)}
+  .hero-art .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.18);left:50%;top:50%;transform:translate(-50%,-50%)}
+  .hero-art .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;background:#fff;color:var(--indigo);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 14px rgba(255,255,255,.14),0 24px 40px -16px rgba(0,0,0,.5)}
+  .hero-art .core b{display:block;font-size:15px}.hero-art .core small{display:block;font-size:11px;color:var(--muted)}
+  .hero-art .orb{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:12px;font-weight:600}
+  .hero-art .orb .ico{width:74px;height:74px;border-radius:17px;font-size:26px;margin:0 auto 7px;box-shadow:0 16px 30px -12px rgba(0,0,0,.6)}
+
+  .stories{gap:24px;margin-bottom:40px}
+  .story{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;background:#f5f5f7;box-shadow:none;border-radius:12px;padding:30px 24px 30px 34px;min-height:250px}
+  .story:hover{box-shadow:none;transform:none;background:#efeff3}
+  .story .kicker{color:#77757f;font-size:12px;font-weight:600}
+  .story b{display:block;font:500 clamp(21px,1.9vw,27px)/1.2 var(--sys);letter-spacing:-.015em;margin:4px 0 12px;color:#1d1c22}
+  .story span{font-size:14px;color:#77757f;line-height:1.45}
+  .circ{width:clamp(130px,12vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden}
+  .circ.c1{background:#dcdaf6}.circ.c2{background:#2c2a40}.circ.c3{background:#f7d0df}
+  .circ .ico{position:absolute;width:30%;height:30%;border-radius:22%;font-size:clamp(14px,1.3vw,20px)}
+  @media (max-width:1100px){.story{grid-template-columns:1fr}.circ{width:110px;justify-self:end;margin-top:-6px}}
+
+  .shelf{border-top:1px solid #e3e2e8;padding-top:20px;margin-bottom:34px}
+  .shelf-h{margin-bottom:22px}
+  .shelf-h .h2{font-size:24px;font-weight:600}
+  .shelf-h a{font-size:15px}
+  .big{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px;row-gap:4px}
+  .btile{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:8px 0 20px;min-width:0;color:var(--ink)}
+  .btile .ico{width:104px;height:104px;border-radius:23px;font-size:36px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 8px 18px -8px rgba(30,28,60,.4)}
+  .btile .tx{min-width:0;border-bottom:1px solid #e3e2e8;padding-bottom:14px;align-self:stretch}
+  .btile b{display:block;font-size:16.5px;font-weight:500;line-height:1.25;color:#1d1c22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .btile small{display:block;font-size:13.5px;color:#86838f;line-height:1.35;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btile .gr{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .get{padding:8px 22px;border-radius:16px;background:#eeeef2;color:var(--accent);font-size:15px;font-weight:600}
+  .get:hover{background:#e3e3ea}
+  .fine{font-size:8.5px;line-height:1.2;color:#86838f}
+  .compact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px}
+  .ctile{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;min-width:0;color:var(--ink)}
+  .ctile .ico{width:64px;height:64px;border-radius:15px;font-size:22px}
+  .ctile .tx{min-width:0}
+  .ctile b{display:block;font-size:15px;font-weight:500;line-height:1.25;color:#1d1c22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ctile small{display:block;font-size:13px;color:#86838f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ctile .gwrap{text-align:center}
+  .ctile .get{padding:7px 18px;font-size:14px}
+  .ctile .fine{display:block;margin-top:3px}
+  @media (max-width:1240px){.big,.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:1100px){.btile .ico{width:84px;height:84px;border-radius:19px;font-size:30px}}
+
+  @media (max-width:860px){
+    .side{margin:0;border-radius:0;box-shadow:0 1px 0 var(--line)}
+    .navlist a{padding:6px 12px;font-size:13px}
+    .navlist a .g{display:none}
+    .main{padding:20px 16px 50px}
+    .h1{font-size:30px}
+    .hero-card{grid-template-columns:1fr;grid-template-rows:auto 220px;height:auto}
+    .hero-card .txt{padding:22px}
+    .hero-card p{margin-top:14px}
+    .stories{grid-template-columns:1fr;gap:14px}
+    .story{grid-template-columns:1fr auto;min-height:0;padding:22px}
+    .circ{width:96px;margin:0}
+    .big,.compact{grid-template-columns:1fr}
+    .btile .ico{width:84px;height:84px}
+  }
+  /* fit columns to the room available */
+  .win{width:min(1600px,calc(100vw - 48px))}
+  .big{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .compact{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .stories{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .stories .story:nth-child(3){display:grid}
+  .story{padding:26px 22px 26px 28px;min-height:220px}
+  .story b{font-size:clamp(19px,1.55vw,26px)}
+  .circ{width:clamp(96px,9vw,160px)}
+  @media (max-width:1240px){.big{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.compact{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+  @media (max-width:1100px){.story{grid-template-columns:1fr auto}.circ{width:96px;margin:0}}
+  @media (max-width:860px){.big,.compact{grid-template-columns:1fr}.stories{grid-template-columns:1fr}}
 
   /* mock screens */
   .m-term{background:var(--ink);color:#e9e8f3;border-radius:10px;padding:16px;font:12.5px/1.7 var(--mono);white-space:pre-wrap}
@@ -282,87 +415,159 @@
   .m-toggle .sw:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
   .m-toggle .note{font:11.5px var(--mono);color:var(--muted)}
 
-  /* install sheet */
-  .scrim{position:fixed;inset:0;background:rgba(30,28,48,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .scrim.open{display:flex}
-  .sheet{width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 40px 80px -30px rgba(20,18,40,.6)}
-  .sheet .warn{background:#fff6e6;color:#7a5413;font-size:12.5px;padding:10px 20px;border-bottom:1px solid #f0dfbd}
-  .sheet .tabs{display:flex;border-bottom:1px solid var(--line);background:#f6f5f8}
-  .sheet .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:11px 10px;font:600 12px var(--sans);color:var(--muted);border-bottom:2px solid transparent}
-  .sheet .tab.on{color:var(--indigo);border-bottom-color:var(--indigo);background:#fff}
-  .sheet-head{display:flex;gap:14px;align-items:center;padding:20px 20px 16px}
-  .sheet-head .ico{width:48px;height:48px;border-radius:12px;font-size:16px}
-  .sheet-head b{display:block;font-size:17px}
-  .sheet-head small{display:block;font-size:12.5px;color:var(--muted)}
-  .sheet-head .x{all:unset;cursor:pointer;margin-left:auto;font-size:22px;line-height:1;color:#9a96a8;padding:4px 8px;border-radius:6px}
-  .sheet-head .x:hover{background:#f0eef4}
-  .sheet .intro{font-size:13px;color:#5e5b68;padding:0 20px 12px;margin:0}
-  .sheet .plist{border-radius:0;border-left:0;border-right:0}
-  .sheet .plist li.new{background:#fff8ea}
-  .sheet .plist li.new .tagnew{font:700 9px var(--sans);letter-spacing:.12em;background:#d99a3a;color:#fff;padding:3px 6px;border-radius:4px;margin-left:8px}
-  .sheet .plist li.dim{opacity:.4}
-  .sheet .plist li.declined q{text-decoration:line-through}
-  .sheet-foot{display:flex;gap:10px;padding:16px 20px;flex-wrap:wrap}
-  .sheet-foot .btn{cursor:pointer;font-family:inherit;padding:13px 18px}
-  .sheet-foot .btn[hidden]{display:none}
-  .sheet .result{font-size:13px;line-height:1.65;color:#4a4852;padding:0 20px 20px;margin:0}
-  .sheet .result:empty{display:none}
+  /* The crane, as on mokira-website: folds itself together on arrival and flaps now and then. */
+  .crane{overflow:visible}.crane-part{transform-box:view-box}
+  .crane-body{transform-origin:390px 600px;animation:crane-fold .5s ease-out both}
+  .crane-wing{transform-origin:330px 520px;animation:crane-fold .5s ease-out .12s both}
+  .crane-facet{transform-origin:420px 520px;animation:crane-fold .5s ease-out .24s both}
+  .crane-neck{transform-origin:520px 600px;animation:crane-fold .5s ease-out .36s both}
+  .crane-head{transform-origin:615px 450px;animation:crane-fold .5s ease-out .48s both}
+  .crane-flap-wing{transform-origin:330px 520px;animation:crane-flap-wing 14s ease-in-out 3s infinite}
+  .crane-flap-facet{transform-origin:420px 520px;animation:crane-flap-facet 14s ease-in-out 3s infinite}
+  .crane-flap-head{transform-origin:615px 450px;animation:crane-nod 14s ease-in-out 3s infinite}
+  @keyframes crane-fold{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
+  @keyframes crane-flap-wing{0%,8%,100%{transform:none}2%{transform:rotate(-14deg)}4%{transform:rotate(4deg)}6%{transform:rotate(-9deg)}}
+  @keyframes crane-flap-facet{0%,8%,100%{transform:none}2%{transform:rotate(12deg)}4%{transform:rotate(-3deg)}6%{transform:rotate(8deg)}}
+  @keyframes crane-nod{0%,8%,100%{transform:none}3%{transform:rotate(10deg)}6%{transform:rotate(-4deg)}}
+  .brand:hover .crane-flap-wing,.footer-brand:hover .crane-flap-wing,.closing-mark:hover .crane-flap-wing{animation:crane-flap-now-wing .9s ease-in-out}
+  .brand:hover .crane-flap-facet,.footer-brand:hover .crane-flap-facet,.closing-mark:hover .crane-flap-facet{animation:crane-flap-now-facet .9s ease-in-out}
+  @keyframes crane-flap-now-wing{25%{transform:rotate(-14deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-9deg)}}
+  @keyframes crane-flap-now-facet{25%{transform:rotate(12deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){.crane *{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.exploded .slab,.msg{transition:none}html{scroll-behavior:auto}}
 
-  /* about + developers */
-  .prose{max-width:760px}
-  .prose h2{font-size:clamp(28px,3vw,40px);margin:46px 0 12px}
-  .prose h2:first-of-type{margin-top:8px}
-  .prose p{color:#56535f;font-size:15px;line-height:1.8}
-  .tree,.code{background:var(--ink);color:#e9e8f3;border-radius:14px;padding:20px 22px;font:12.5px/1.85 var(--mono);overflow-x:auto;white-space:pre;margin:18px 0}
-  .tree .c,.code .cm{color:#9d9cd6}.code .k{color:#b3b4f7}.code .s{color:#f3c3d6}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}
-  .steps div{border-top:2px solid var(--ink);padding-top:12px}
-  .steps .num{font:600 12px var(--mono);color:var(--violet)}
-  .steps b{display:block;margin:4px 0}
-  .steps span{font-size:13.5px;color:#56535f;line-height:1.65}
-  @media (max-width:760px){.steps{grid-template-columns:1fr}}
-  footer{margin-top:0}
+  /* theme toggle */
+  .theme-toggle{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.35);flex-shrink:0;transition:background .2s}
+  .theme-toggle:hover{background:rgba(255,255,255,.12)}
+  .theme-toggle:focus-visible{outline:3px solid #9398ea;outline-offset:2px}
+  .theme-toggle svg{width:17px;height:17px}
+  .theme-toggle .sun{display:none}
+  [data-theme=dark] .theme-toggle .sun{display:block}
+  [data-theme=dark] .theme-toggle .moon{display:none}
+
+  /* ---- dark mode ---- */
+  [data-theme=dark]{color-scheme:dark;--line:#33313d;--hair:rgba(255,255,255,.09);--lavender:#2a2950;--muted:#9a97a8}
+  [data-theme=dark] body{color:#ebeaf3;background:radial-gradient(1200px 700px at 85% -10%,#3b3f8f 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#3c3e7a 0,transparent 55%),linear-gradient(150deg,#14152e,#1b1d45 45%,#111226)}
+  [data-theme=dark] a{color:#a9abf5}
+  [data-theme=dark] .win{background:#1c1b22;box-shadow:0 0 0 .5px rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.8)}
+  [data-theme=dark] .side{background:rgba(42,41,52,.9);box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 20px -8px rgba(0,0,0,.5)}
+  [data-theme=dark] .search input{background:rgba(255,255,255,.08);color:#ebeaf3}
+  [data-theme=dark] .search input:focus{background:#2c2b36}
+  [data-theme=dark] .navlist a{color:#e6e5ee}
+  [data-theme=dark] .navlist a .g{color:#c9c8d4}
+  [data-theme=dark] .navlist a:hover{background:rgba(255,255,255,.05)}
+  [data-theme=dark] .navlist a.on{background:rgba(255,255,255,.09);color:#b3b4f7}
+  [data-theme=dark] .navlist a.on .g{color:#b3b4f7}
+  [data-theme=dark] .acct{color:#ebeaf3}
+  [data-theme=dark] .acct .av{background:#55536a}
+  [data-theme=dark] .kicker{color:#a9abf5}
+  [data-theme=dark] .hero-card .kicker{color:#fff}
+  [data-theme=dark] .hero-card .txt{background:linear-gradient(180deg,#24233a,#16151f)}
+  [data-theme=dark] .story{background:#26252e}
+  [data-theme=dark] .story:hover{background:#2d2c37}
+  [data-theme=dark] .story b,[data-theme=dark] .btile b,[data-theme=dark] .ctile b,[data-theme=dark] .tile b{color:#f1f0f6}
+  [data-theme=dark] .story .kicker,[data-theme=dark] .story span{color:#9d9aa8}
+  [data-theme=dark] .circ.c1{background:#34336a}[data-theme=dark] .circ.c2{background:#121118}[data-theme=dark] .circ.c3{background:#5e3448}
+  [data-theme=dark] .shelf{border-top-color:#33313d}
+  [data-theme=dark] .btile .tx{border-bottom-color:#33313d}
+  [data-theme=dark] .get{background:#34333e;color:#b8b9f8}
+  [data-theme=dark] .get:hover{background:#3e3d4a}
+  [data-theme=dark] .ico.i3{background:linear-gradient(160deg,#4a4990,#2d2c5c);color:#e6e5ff}
+  [data-theme=dark] .chip{background:#2a2950;color:#c8c7ff}
+  [data-theme=dark] .strip b{color:#cfcdd8}
+  [data-theme=dark] .shot{background:linear-gradient(160deg,#26253c,#1f1e2d);box-shadow:0 0 0 1px #33313d}
+  [data-theme=dark] .shot .frame{background:#24232c;box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 14px 30px -14px rgba(0,0,0,.7)}
+  [data-theme=dark] .shot .frame .tb{background:#2c2b35}
+  [data-theme=dark] .shot .frame .tb i{background:#4a4856}
+  [data-theme=dark] .shot.mods p{color:#b3b0c0!important}
+  [data-theme=dark] .desc p,[data-theme=dark] .prose p,[data-theme=dark] .uprow p,[data-theme=dark] .news{color:#cfcdd8}
+  [data-theme=dark] .sec .lead,[data-theme=dark] .pcard span,[data-theme=dark] .steps span{color:#a9a6b5}
+  [data-theme=dark] .pcard,[data-theme=dark] .steps div{background:#26252e}
+  [data-theme=dark] .pcard .pi,[data-theme=dark] .sheet .plist .pi{background:rgba(169,171,245,.14);color:#b3b4f7}
+  [data-theme=dark] .tree,[data-theme=dark] .code,[data-theme=dark] .m-term,[data-theme=dark] .m-kitchen{background:#0f0e14;box-shadow:0 0 0 1px #33313d}
+  [data-theme=dark] .ext,[data-theme=dark] .uprow .warnline{background:#3d3220;color:#f0c27a}
+  [data-theme=dark] .m-paper{background:#1f1e27}
+  [data-theme=dark] .m-paper .mast{border-bottom-color:#ebeaf3}
+  [data-theme=dark] .ln{background:#3a3846}
+  [data-theme=dark] .m-win .bar{background:#2c2b35}
+  [data-theme=dark] .m-win .sd .a{color:#b3b4f7}
+  [data-theme=dark] .bub.ag{color:#d4d3ff}
+  [data-theme=dark] .bub.wa{background:#24452c;color:#d6f0d4}
+  [data-theme=dark] .m-slack .av{background:#3a3858}
+  [data-theme=dark] .m-tix div,[data-theme=dark] .m-doc .pg,[data-theme=dark] .m-dash div,[data-theme=dark] .m-launch div,[data-theme=dark] .m-toggle .tg{background:#24232c}
+  [data-theme=dark] .m-launch .on{background:#2a2950;border-color:#45437a}
+  [data-theme=dark] .m-doc .ags span{color:#c8c7ff}
+  [data-theme=dark] .m-dash .k{color:#b3b4f7}
+  [data-theme=dark] .m-kitchen .day{background:#24232c}
+  [data-theme=dark] .scrim{background:rgba(0,0,0,.35)}
+  [data-theme=dark] .sheet{background:#25242d;box-shadow:0 0 0 .5px rgba(255,255,255,.14),0 24px 60px -18px rgba(0,0,0,.8)}
+  [data-theme=dark] .sheet .warn{background:#3d3220;color:#f0d6a6}
+  [data-theme=dark] .sheet .tabs{background:rgba(255,255,255,.08)}
+  [data-theme=dark] .sheet .tab{color:#b3b0c0}
+  [data-theme=dark] .sheet .tab.on{background:#4a4956;color:#fff}
+  [data-theme=dark] .sheet .plist{background:#2d2c36;box-shadow:0 0 0 .5px rgba(255,255,255,.1)}
+  [data-theme=dark] .sheet .plist li{color:#b3b0c0}
+  [data-theme=dark] .sheet .plist li b{color:#f1f0f6}
+  [data-theme=dark] .sheet .plist li.new{background:#3d3220}
+  [data-theme=dark] .sheet .mb{background:#3a3945;color:#ebeaf3;box-shadow:none}
+  [data-theme=dark] .sheet .mb.pri{background:#5156b8;color:#fff}
+  [data-theme=dark] .sheet .result{background:#2d2c36;color:#dcdae4;box-shadow:none}
+  .menubar .right{display:flex;align-items:center;gap:14px}
+  .menubar .theme-toggle{width:28px;height:28px}
+  .menubar .theme-toggle svg{width:15px;height:15px}
+  @media (max-width:860px){
+    [data-theme=dark] body{background:#17161d}
+    [data-theme=dark] .win{background:#17161d;box-shadow:none}
+    [data-theme=dark] .side{background:rgba(30,29,38,.94);box-shadow:0 1px 0 #33313d}
+    [data-theme=dark] .navlist a{background:#26252e;box-shadow:0 0 0 1px #33313d}
+    [data-theme=dark] .navlist a.on{background:var(--accent);color:#fff;box-shadow:none}
+    [data-theme=dark] .menubar{background:#1b1d45}
+  }
+
+  /* phones, last so it wins over the window layout above */
+  @media (max-width:860px){
+    .win{grid-template-columns:1fr;width:100%}
+    .side{margin:0}
+    .menubar .brand{flex:1 1 auto}
+    .menubar .right{margin-left:auto}
+    .menubar .brand{font-size:15px}
+    .menubar .brand svg{width:24px;height:18px;flex-shrink:0}
+    .hero-card{grid-template-rows:auto 250px}
+    .hero-art .core{width:92px;height:92px;box-shadow:0 0 0 10px rgba(255,255,255,.14)}
+    .hero-art .core b{font-size:13px}
+    .hero-art .orb{font-size:11px}
+    .hero-art .orb .ico{width:50px;height:50px;border-radius:12px;font-size:18px;margin-bottom:5px}
+    .hero-art .orb:first-of-type{top:20%!important}
+  }
 </style>
 </head>
 <body>
+<div class="menubar">
+  <a class="brand" href="../" aria-label="Mokira platform home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira App Store</a>
+  <span class="note"><b>Preview.</b> The store isn't open yet. Three apps are in development and the rest are ideas, so nothing installs.</span>
+  <span class="right"><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><a class="plat" href="../">The platform →</a></span>
+</div>
 
-<div class="topline">The Mokira App Store</div>
-<header class="nav site-nav">
-  <a class="brand" href="#/" aria-label="Mokira App Store home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira<span class="tag">APP STORE</span></a>
-  <div class="nav-right">
-    <a class="plain" href="#/about">How it works</a>
-    <a class="plain" href="#/developers">For developers</a>
-    <a class="nav-cta" href="../">The platform</a>
-  </div>
-</header>
-<div class="preview-bar"><b>Preview.</b> The store isn't open yet. Three of these apps are in development and the rest are ideas, so nothing installs.</div>
-
-<div class="shell">
+<div class="win" id="win">
   <aside class="side">
-    <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></label>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search apps" autocomplete="off"></label>
     <nav class="navlist" id="navlist" aria-label="Store">
-      <a href="#/" data-r="discover"><span class="g">✦</span>Discover</a>
-      <span class="hd">Categories</span>
-      <a href="#/c/everyday" data-r="c/everyday"><span class="g">☼</span>Everyday</a>
-      <a href="#/c/home" data-r="c/home"><span class="g">⌂</span>Home &amp; family</a>
-      <a href="#/c/work" data-r="c/work"><span class="g">#</span>Work &amp; teams</a>
-      <a href="#/c/dev" data-r="c/dev"><span class="g">›_</span>Developer tools</a>
-      <a href="#/c/agents" data-r="c/agents"><span class="g">◔</span>Built by your agents</a>
-      <span class="hd">About</span>
-      <a href="#/about" data-r="about"><span class="g">?</span>How it works</a>
-      <a href="#/developers" data-r="developers"><span class="g">{}</span>For developers</a>
+      <a href="#/" data-r="discover"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Discover</a>
+      <a href="#/c/everyday" data-r="c/everyday"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span>Everyday</a>
+      <a href="#/c/home" data-r="c/home"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home &amp; family</a>
+      <a href="#/c/work" data-r="c/work"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></span>Work</a>
+      <a href="#/c/dev" data-r="c/dev"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-2 2-6-6z"/><path d="M13 7L4 16l4 4 9-9"/></svg></span>Develop</a>
+      <a href="#/c/agents" data-r="c/agents"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></svg></span>Built by your agents</a>
+      <a href="#/all" data-r="all"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>Categories</a>
+      <a href="#/updates" data-r="updates"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 13v6h14v-6"/></svg></span>Updates<span class="badge">1</span></a>
+      <a href="#/about" data-r="about"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></span>How it works</a>
+      <a href="#/developers" data-r="developers"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>For developers</a>
     </nav>
+    <div class="acct"><span class="av" aria-hidden="true">H</span><div><b>Household</b><small>Example agent · 3 apps</small></div></div>
   </aside>
   <main class="main" id="view" tabindex="-1"></main>
+  <div class="scrim" id="scrim" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div></div>
 </div>
-
-<div class="scrim" id="scrim" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
-</div>
-
-<footer>
-  <div class="wrap"><a class="footer-brand" href="../"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#30357f"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#3b3f8f"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#474ca6"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#474ca6"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#8d8fe8"/></g></svg>Mokira</a><span>Every app runs on Mokira Mesh and Mokira Conductor</span><nav class="footer-nav" aria-label="Footer"><a href="../">Platform</a><a href="#/about">How it works</a><a href="#/developers">For developers</a></nav></div>
-</footer>
 
 <script>
 (function(){
@@ -400,14 +605,6 @@
   var BY={};APPS.forEach(function(a){BY[a.id]=a});
   var STL={dev:'In development',idea:'Idea'};
   var view=document.getElementById('view'),q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#navlist a'));
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function ico(a){return '<span class="ico '+a.c+'" aria-hidden="true">'+a.ic+'</span>'}
-  function st(a){return '<span class="st '+a.st+'">'+STL[a.st]+'</span>'}
-  function tile(a){return '<div class="tile"><a class="t" href="#/app/'+a.id+'">'+ico(a)+'<span class="meta"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small>'+st(a)+'</span></a><button class="get" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button></div>'}
-  function tiles(list){return list.length?'<div class="tiles">'+list.map(tile).join('')+'</div>':'<p class="empty">No apps match that yet.</p>'}
-  function row(title,list,href){return '<section class="row"><div class="row-h"><h3>'+title+'</h3>'+(href?'<a href="'+href+'">See all</a>':'')+'</div>'+tiles(list)+'</section>'}
-  function inCat(c){return APPS.filter(function(a){return a.cat===c})}
-
   function shot(k){
     switch(k){
     case 'term':return '<div class="m-term"><span class="p">~/project ›</span> mokira-code\n<span class="p">›</span> fix the login bug\n<span class="d">planning · reading 6 files · running tests…</span>\n<span class="p">✓</span> tests pass</div>';
@@ -424,108 +621,156 @@
     }
     return '';
   }
-  function permRows(a,extra){
-    var rows=(a.perms||[]).concat(CORE);
-    var h=rows.map(function(p,i){return '<li><span class="n">'+('0'+(i+1)).slice(-2)+'</span><div><b>'+p[0]+'</b>'+p[1]+'</div></li>'}).join('');
-    if(!a.perms) h='<li class="none">The full list arrives with the app’s manifest, before anything installs.</li>'+h;
-    return h;
+  CATS.dev='Develop';
+  var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-code':'Terminal','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ico(a){return '<span class="ico '+a.c+'" aria-hidden="true">'+a.ic+'</span>'}
+  function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
+  function fine(a){return '<span class="fine">'+(a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
+  function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
+  function ctile(a){return '<div class="ctile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><a class="tx" href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+CATS[a.cat]+'</small></a><span class="gwrap">'+getBtn(a)+'<span class="fine">'+STL[a.st]+'</span></span></div>'}
+  function shelf(title,list,href,kind){
+    var body=list.length?'<div class="'+(kind==='compact'?'compact':'big')+'">'+list.map(kind==='compact'?ctile:btile).join('')+'</div>':'<p class="empty">No apps match that yet.</p>';
+    return '<section class="shelf"><div class="shelf-h"><h2 class="h2">'+title+'</h2>'+(href?'<a href="'+href+'">See All</a>':'')+'</div>'+body+'</section>';
   }
+  function inCat(c){return APPS.filter(function(a){return a.cat===c})}
+  function ordered(){return APPS.filter(function(a){return a.st==='dev'}).concat(APPS.filter(function(a){return a.st!=='dev'}))}
+  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico '+BY[id].c+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+BY[id].ic+'</span>'}).join('')+'</div>'}
+  function permIcon(name){return {'Agents':'◉','Connections':'⇄','Models':'◆','Where it runs':'⌂','Network':'◎','What changes on disk':'▤','Runs on':'✦'}[name]||'•'}
 
   function discover(){
-    var dev=APPS.filter(function(a){return a.st==='dev'});
-    return '<h1 class="page-h">Discover</h1><p class="page-sub">Apps that run on your own machines and work on agents you own.</p>'+
-    '<div class="features">'+
-      '<a class="feature" href="#/about"><div class="art">'+ico(BY['mokira-desktop'])+ico(BY['group-chat'])+ico(BY['kitchen-dashboard'])+'</div><span class="label">How the store works</span><h2>Apps come and go. <em>Your agents stay.</em></h2><p>Install an app and your agent shows up there with its memory intact. Uninstall it and the agent keeps everything it knows.</p><span class="go">Read how →</span></a>'+
-      '<a class="feature alt" href="#/c/home"><span class="label">Collection</span><h2>One agent, <em>three apps.</em></h2><p>A family’s Household agent, used from Mokira Desktop, a WhatsApp group and a screen in the kitchen.</p><span class="go">See Home &amp; family →</span></a>'+
+    return '<h1 class="h1">Discover</h1>'+
+    '<a class="hero-card" href="#/about"><div class="txt"><span class="kicker">HOW THE STORE WORKS</span><h2>Apps come and go. <em>Your agents stay.</em></h2><p>Install an app and your agent shows up with its memory intact.</p></div>'+
+      '<div class="hero-art" aria-hidden="true"><span class="ring" style="width:330px;height:330px"></span><span class="ring" style="width:520px;height:520px"></span>'+
+      '<div class="core"><div><b>Household</b><small>one agent</small></div></div>'+
+      '<div class="orb" style="left:50%;top:14%">'+ico(BY['mokira-desktop'])+'Mokira Desktop</div>'+
+      '<div class="orb" style="left:24%;top:74%">'+ico(BY['group-chat'])+'Group Chat</div>'+
+      '<div class="orb" style="left:76%;top:74%">'+ico(BY['kitchen-dashboard'])+'Kitchen Dashboard</div></div></a>'+
+    '<div class="stories">'+
+      '<a class="story" href="#/c/home"><div><span class="kicker">ONE AGENT, THREE APPS</span><b>A household that shares one agent</b><span>Desktop, a WhatsApp group and a screen in the kitchen, all working from the same memory.</span></div>'+circ('c1',['group-chat','kitchen-dashboard','mokira-desktop'],[[35,30],[65,45],[38,68]])+'</a>'+
+      '<a class="story" href="#/c/work"><div><span class="kicker">GET PRODUCTIVE</span><b>Agents for the queue and the question</b><span>A support desk that runs on a schedule, and a workspace where agents research together.</span></div>'+circ('c2',['support-desk','research-workspace','pr-reviewer'],[[33,33],[66,40],[45,70]])+'</a>'+
+      '<a class="story" href="#/c/agents"><div><span class="kicker">BUILT BY YOUR AGENTS</span><b>Your dashboard, as an app</b><span>Package what your agent made and install it on your other machines.</span></div>'+circ('c3',['personal-dashboard'],[[50,50]])+'</a>'+
     '</div>'+
-    row('In development',dev)+row('Home &amp; family',inCat('home'),'#/c/home')+row('Work &amp; teams',inCat('work'),'#/c/work')+row('Developer tools',inCat('dev'),'#/c/dev')+row('Built by your agents',inCat('agents'),'#/c/agents');
+    shelf('New to Mokira? Try these apps.',ordered().slice(0,10),'#/all')+
+    shelf('Home &amp; family',inCat('home').concat(inCat('everyday')),'#/c/home','compact')+
+    shelf('Built for work',inCat('work').concat(inCat('dev')),'#/c/work','compact');
   }
   function category(c){
     var subs={everyday:'Apps for the day-to-day: your inbox, your agents, your privacy.',home:'Apps for a household that shares one agent.',work:'Apps for teams with a queue or a question.',dev:'Tools for people who build software, and for running models.',agents:'Dashboards and small apps your own agents made, packaged to install.'};
-    return '<h1 class="page-h">'+CATS[c]+'</h1><p class="page-sub">'+subs[c]+'</p>'+tiles(inCat(c));
+    return '<h1 class="h1">'+CATS[c]+'</h1><p style="color:var(--muted);margin:-8px 0 22px">'+subs[c]+'</p>'+shelf('All '+CATS[c]+' apps',inCat(c));
+  }
+  function all(){
+    var h='<h1 class="h1">Categories</h1>';
+    Object.keys(CATS).forEach(function(c){h+=shelf(CATS[c],inCat(c),'#/c/'+c,'compact')});
+    return h;
   }
   function detail(a){
     var rel=APPS.filter(function(x){return x.cat===a.cat&&x.id!==a.id});
-    return '<a class="back" href="#/">← Discover</a>'+
-    '<div class="dhead">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><div class="sub">'+esc(a.sub)+'</div><div class="pub">'+(a.st==='dev'?'Mokira':'An idea from Mokira’s product notes')+'</div><div class="acts"><button class="get big" type="button" data-get="'+a.id+'">Get</button>'+st(a)+'</div></div></div>'+
-    '<div class="facts-row"><div><small>Category</small><span>'+CATS[a.cat]+'</span></div><div><small>Where you use it</small><span>'+esc(a.fe)+'</span></div><div><small>Status</small><span>'+STL[a.st]+'</span></div><div><small>Runs on</small><span>Mesh + Conductor</span></div></div>'+
-    '<div class="shots"><div class="shot">'+shot(a.kind)+'<div class="cap">Illustration, not a screenshot</div></div><div class="shot" style="background:#fbfafc"><div class="label" style="margin-bottom:12px">Modules it uses</div><div class="uses">'+a.mods.map(function(m){return '<span class="chip">'+m+'</span>'}).join('')+'</div><p style="font-size:13px;color:#6f6c78;margin:0">Every app shares the same platform and picks only the modules it needs. Mokira Mesh and Mokira Conductor come with every app.</p></div></div>'+
-    '<div class="dcols"><div><h3>About this app</h3>'+a.desc.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div><div><h3>What it will ask for</h3><ul class="plist">'+permRows(a)+'</ul></div></div>'+
-    (rel.length?'<div style="margin-top:44px">'+row('More in '+CATS[a.cat],rel,'#/c/'+a.cat)+'</div>':'');
+    var rows=(a.perms||[]).concat(CORE);
+    var cards=(a.perms?'':'<div class="pcard none">The full list arrives with the app’s manifest, before anything installs.</div>')+rows.map(function(p){return '<div class="pcard"><div class="pi">'+permIcon(p[0])+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('');
+    return '<a class="crumb" href="#/c/'+a.cat+'">‹ '+CATS[a.cat]+'</a>'+
+    '<div class="phead">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><div class="sub">'+esc(a.sub)+'</div><div class="acts">'+getBtn(a)+'<span class="st">'+STL[a.st]+'</span></div></div></div>'+
+    '<div class="strip">'+
+      '<div><small>Status</small><b>'+(a.st==='dev'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
+      '<div><small>Category</small><b>'+CATS[a.cat].split(' ')[0]+'</b><span>'+CATS[a.cat]+'</span></div>'+
+      '<div><small>Works in</small><b>'+SHORT[a.id]+'</b><span>'+esc(a.fe)+'</span></div>'+
+      '<div><small>Modules</small><b>'+(/\d|Every|Whatever|only/.test(a.mods[0])?'—':a.mods.length)+'</b><span>'+a.mods.join(' · ')+'</span></div>'+
+      '<div><small>Developer</small><b>Mokira</b><span>'+(a.st==='dev'?'First-party':'From product notes')+'</span></div>'+
+    '</div>'+
+    '<div class="shots"><div class="shot"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in">'+shot(a.kind)+'</div></div></div>'+
+      '<div class="shot mods"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in"><span class="kicker">Modules it uses</span><div>'+a.mods.map(function(m){return '<span class="chip">'+m+'</span> '}).join('')+'</div><p style="font-size:13px;color:#5e5b68;margin:0">Every app shares one platform and picks only the modules it needs. Mokira Mesh and Mokira Conductor come with every app.</p></div></div></div></div>'+
+    '<p class="shot-cap">Illustrations, not screenshots</p>'+
+    '<div class="desc"><div>'+a.desc.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div><div class="dev"><a href="../">Mokira</a><small>Developer</small></div></div>'+
+    (a.update?'<div class="sec"><div class="sec-h"><h2 class="h2">What’s New</h2><a href="#/updates">Version History</a></div><div class="news"><span>Version 1.3 finds booking confirmations in your email. It asks for one new permission: Gmail.</span><span class="v">Example update</span></div></div>':'')+
+    '<div class="sec"><div class="sec-h"><h2 class="h2">What It Can Touch</h2></div><p class="lead">This comes from the app’s manifest, and Mokira Conductor checks every call against it. You see the same list before you install.</p><div class="pcards">'+cards+'</div></div>'+
+    '<div class="sec"><h2 class="h2" style="margin-bottom:8px">Information</h2><div class="info">'+
+      '<div><small>Developer</small><span>Mokira</span></div><div><small>Category</small><span>'+CATS[a.cat]+'</span></div><div><small>Works in</small><span>'+esc(a.fe)+'</span></div>'+
+      '<div><small>Status</small><span>'+STL[a.st]+'</span></div><div><small>Requires</small><span>Mokira Mesh and Mokira Conductor</span></div><div><small>Price</small><span>Not set</span></div></div></div>'+
+    (rel.length?shelf('More in '+CATS[a.cat],rel,'#/c/'+a.cat,'compact'):'');
+  }
+  function updates(){
+    var a=BY['group-chat'];
+    return '<h1 class="h1">Updates</h1><div class="sec-h" style="margin-bottom:6px"><h2 class="h2">Pending</h2><span class="st">Example</span></div>'+
+      '<div class="uprow">'+ico(a)+'<div><b>Group Chat</b><small>Version 1.3 · Household agent</small><p>Finds booking confirmations in your email and adds them to the family calendar.</p><span class="warnline">Asks for a new permission: Gmail</span></div><button class="get" type="button" data-get="group-chat" data-mode="update">Update</button></div>'+
+      '<p style="color:var(--muted);font-size:13px;margin-top:22px">An update that asks for more shows only what’s new, and you can turn it down. The app keeps working with what you already allowed.</p>';
   }
   function search(s){
     var t=s.toLowerCase(),r=APPS.filter(function(a){return [a.name,a.sub,a.fe,CATS[a.cat]].concat(a.mods).join(' ').toLowerCase().indexOf(t)>-1});
-    return '<h1 class="page-h">Results for “'+esc(s)+'”</h1><p class="page-sub">'+r.length+' app'+(r.length===1?'':'s')+'</p>'+tiles(r);
+    return '<h1 class="h1">Results for “'+esc(s)+'”</h1>'+shelf(r.length+' app'+(r.length===1?'':'s'),r);
   }
   function about(){
-    return '<div class="prose"><h1 class="page-h">How the store works</h1><p class="page-sub">Three rules make it different from the app stores the AI labs run.</p>'+
-    '<h2>Apps own code. <em style="color:#5754a5">Agents own knowledge.</em></h2><p>Anything an app learns about you goes into your agent’s memory, where you can open it, and never into the app’s own folder. That’s what lets you delete an app without losing anything, and what makes a new app safe to try.</p>'+
+    return '<div class="prose"><h1 class="h1">How It Works</h1><p>Three rules make this store different from the ones the AI labs run.</p>'+
+    '<h2 class="h2">Apps own code. Agents own knowledge.</h2><p>Anything an app learns about you goes into your agent’s memory, where you can open it, and never into the app’s own folder. You can delete an app without losing anything, which makes a new app safe to try.</p>'+
     '<div class="tree"><span class="c">Agents/household/</span>\n  agent.json       <span class="c">identity and settings</span>\n  apps.json        <span class="c">which apps it uses, and what each may do</span>\n  memory/          <span class="c">what it knows</span>\n<span class="c">Apps/group-chat/</span>\n  app.json         <span class="c">the manifest</span>\n  settings.json    <span class="c">preferences, no knowledge of you</span>\n  activity.sqlite  <span class="c">every call, including blocked ones</span></div>'+
-    '<h2>You see what an app can touch before it installs.</h2><p>The Get button opens one screen that lists the agents, connections, models, network addresses and files an app will use. It’s built from the app’s manifest, so a developer can’t describe the app one way and ship it another. An update that asks for more shows only the new requests, and you can turn them down. Try it on <a href="#/app/group-chat">Group Chat</a>.</p>'+
-    '<h2>Mokira Conductor enforces it on every call.</h2><p>Every model call and tool call runs through Conductor, so it checks each one against the app’s permissions and refuses anything the manifest didn’t declare. App screens run in a sandbox whose only route to the network goes through Conductor.</p>'+
-    '<h2>Where the apps come from</h2><div class="steps"><div><span class="num">01</span><b>Mokira</b><span>Our apps use the same public contract as everyone else, with no private shortcuts.</span></div><div><span class="num">02</span><b>Your agents</b><span>Dashboards your agents build become apps for your other machines and your household.</span></div><div><span class="num">03</span><b>Outside developers</b><span>They get local models, memory, scheduling and enforced permissions without writing any of it.</span></div></div></div>';
+    '<h2 class="h2">You see what an app can touch before it installs.</h2><p>The Get button opens a sheet that lists the agents, connections, models, network addresses and files an app will use. It’s built from the app’s manifest, so a developer can’t describe the app one way and ship it another. Try it on <a href="#/app/group-chat">Group Chat</a>.</p>'+
+    '<h2 class="h2">Mokira Conductor enforces it on every call.</h2><p>Every model call and tool call runs through Conductor, so it checks each one against the app’s permissions and refuses anything the manifest didn’t declare. App screens run in a sandbox whose only route to the network goes through Conductor.</p>'+
+    '<h2 class="h2">Where the apps come from</h2><div class="steps"><div><b>Mokira</b><span>Our apps use the same public contract as everyone else, with no private shortcuts.</span></div><div><b>Your agents</b><span>Dashboards your agents build become apps for your other machines and your household.</span></div><div><b>Outside developers</b><span>They get local models, memory, scheduling and enforced permissions without writing any of it.</span></div></div></div>';
   }
   function developers(){
-    return '<div class="prose"><h1 class="page-h">Build for the Mokira App Store</h1><p class="page-sub">The store isn’t taking submissions yet. Here’s what an app will be.</p>'+
-    '<h2>No API keys. <em style="color:#5754a5">No model backend.</em></h2><p>Your app uses the models already running on your user’s machine through Mokira Mesh. Nobody pastes a key into your app, no key expires halfway through a session, and you never end up reselling someone else’s model.</p>'+
-    '<h2>An app is a frontend plus a manifest.</h2><p>The manifest declares three things: the frontend, the modules the app uses, and what it’s allowed to touch. An app without a permission list can’t be installed, because Conductor would have nothing to enforce.</p>'+
+    return '<div class="prose"><h1 class="h1">For Developers</h1><p>The store isn’t taking submissions yet. Here’s what an app will be.</p>'+
+    '<h2 class="h2">No API keys. No model backend.</h2><p>Your app uses the models already running on your user’s machine through Mokira Mesh. Nobody pastes a key into your app, no key expires halfway through a session, and you never end up reselling someone else’s model.</p>'+
+    '<h2 class="h2">An app is a frontend plus a manifest.</h2><p>The manifest declares the frontend, the modules the app uses, and what it’s allowed to touch. An app without a permission list can’t be installed, because Conductor would have nothing to enforce.</p>'+
     '<div class="code">{\n  <span class="k">"id"</span>: <span class="s">"group-chat"</span>,\n  <span class="k">"version"</span>: <span class="s">"1.2.0"</span>,\n  <span class="k">"frontend"</span>: { <span class="k">"kind"</span>: <span class="s">"channel"</span>, <span class="k">"channel"</span>: <span class="s">"whatsapp"</span> },\n  <span class="k">"modules"</span>: { <span class="k">"interaction"</span>: <span class="s">"1"</span>, <span class="k">"memory"</span>: <span class="s">"1"</span>, <span class="k">"scheduling"</span>: <span class="s">"1"</span>, <span class="k">"connectors"</span>: <span class="s">"1"</span> },\n  <span class="k">"models"</span>: { <span class="k">"minimum"</span>: <span class="s">"small"</span>, <span class="k">"needs"</span>: [<span class="s">"audio-transcription"</span>] },\n  <span class="k">"runs_on"</span>: [<span class="s">"this-mac"</span>, <span class="s">"server-mode"</span>],\n  <span class="k">"permissions"</span>: {\n    <span class="k">"agents"</span>: { <span class="k">"mode"</span>: <span class="s">"user-picks"</span>, <span class="k">"access"</span>: <span class="s">"read-write"</span> },\n    <span class="k">"connectors"</span>: [<span class="s">"google-calendar"</span>],\n    <span class="k">"network"</span>: [<span class="s">"web.whatsapp.com"</span>]\n  }\n}</div>'+
-    '<h2>Listings say what an app needs.</h2><p>Each listing will name the version of the Mokira stack it requires and the models it works best with. Users can still pick another model; if it doesn’t work, they’ll know why. Module interfaces carry version numbers, so an update to the memory module can’t break an app that worked yesterday. A planned <code>mokira app check</code> command will run your app against a test agent and print the install screen your users will see.</p></div>';
+    '<h2 class="h2">Listings say what an app needs.</h2><p>Each listing will name the version of the Mokira stack it requires and the models it works best with. Users can still pick another model; if it doesn’t work, they’ll know why. Module interfaces carry version numbers, so an update to the memory module can’t break an app that worked yesterday. A planned <code>mokira app check</code> command will run your app against a test agent and print the sheet your users will see.</p></div>';
   }
 
   function route(){
-    var h=location.hash.replace(/^#\/?/,''),html,key='discover';
-    if(h.indexOf('app/')===0&&BY[h.slice(4)]){var a=BY[h.slice(4)];html=detail(a);key='c/'+a.cat;document.title=a.name+' — Mokira App Store'}
-    else if(h.indexOf('c/')===0&&CATS[h.slice(2)]){html=category(h.slice(2));key=h;document.title=CATS[h.slice(2)]+' — Mokira App Store'}
-    else if(h.indexOf('search/')===0){var s=decodeURIComponent(h.slice(7));html=search(s);key='';if(q.value!==s)q.value=s;document.title='Search — Mokira App Store'}
-    else if(h==='about'){html=about();key='about';document.title='How it works — Mokira App Store'}
-    else if(h==='developers'){html=developers();key='developers';document.title='For developers — Mokira App Store'}
-    else{html=discover();document.title='Mokira App Store'}
+    var h=location.hash.replace(/^#\/?/,''),html,key='discover',t='Mokira App Store';
+    if(h.indexOf('app/')===0&&BY[h.slice(4)]){var a=BY[h.slice(4)];html=detail(a);key='c/'+a.cat;t=a.name+' — '+t}
+    else if(h.indexOf('c/')===0&&CATS[h.slice(2)]){html=category(h.slice(2));key=h;t=CATS[h.slice(2)]+' — '+t}
+    else if(h.indexOf('search/')===0){var s=decodeURIComponent(h.slice(7));html=search(s);key='';if(q.value!==s)q.value=s;t='Search — '+t}
+    else if(h==='all'){html=all();key='all';t='Categories — '+t}
+    else if(h==='updates'){html=updates();key='updates';t='Updates — '+t}
+    else if(h==='about'){html=about();key='about';t='How it works — '+t}
+    else if(h==='developers'){html=developers();key='developers';t='For developers — '+t}
+    else html=discover();
+    document.title=t;
     if(h.indexOf('search/')!==0)q.value='';
     view.innerHTML=html;
     links.forEach(function(l){var on=l.dataset.r===key;l.classList.toggle('on',on);if(on)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});
-    if(h.indexOf('search/')!==0){window.scrollTo(0,0)}
+    if(h.indexOf('search/')!==0){view.scrollTop=0;window.scrollTo(0,0)}
   }
   window.addEventListener('hashchange',route);
-  var qt;q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){var v=q.value.trim();if(v)history.replaceState(null,'','#/search/'+encodeURIComponent(v));else history.replaceState(null,'','#/');route()},120)});
+  var qt;q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){var v=q.value.trim();history.replaceState(null,'',v?'#/search/'+encodeURIComponent(v):'#/');route()},120)});
 
-  // Install sheet
+  // The install sheet
   var scrim=document.getElementById('scrim'),sheet=document.getElementById('sheet'),lastFocus;
-  function openSheet(a){
+  function openSheet(a,startMode){
     lastFocus=document.activeElement;
     var tabs=a.update?'<div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-v="install">Install 1.2</button><button class="tab" type="button" role="tab" aria-selected="false" data-v="update">Update to 1.3</button></div>':'';
-    sheet.innerHTML='<div class="warn">Preview: nothing installs yet. This is the screen you’ll see before an app touches anything.</div>'+tabs+
-      '<div class="sheet-head">'+ico(a)+'<div><b id="sheetTitle">Get '+esc(a.name)+'</b><small>'+esc(a.fe)+' · '+STL[a.st]+'</small></div><button class="x" type="button" aria-label="Close">×</button></div>'+
-      '<p class="intro">'+esc(a.name)+' will be able to:</p><ul class="plist" id="plist">'+permRows(a)+'</ul>'+
-      '<div class="sheet-foot"><button class="btn primary" type="button" id="okBtn">Install</button><button class="btn ghost" type="button" id="noBtn" hidden>Decline Gmail</button><button class="btn ghost" type="button" id="cancelBtn">Cancel</button></div><p class="result" id="result" aria-live="polite"></p>';
+    var rows=(a.perms||[]).concat(CORE);
+    sheet.innerHTML='<div class="top">'+ico(a)+'<div><b id="sheetTitle">Get “'+esc(a.name)+'”?</b><small>'+esc(a.fe)+' · '+STL[a.st]+'</small></div></div>'+
+      '<div class="warn">Preview: nothing installs yet. This is the sheet you’ll see before an app touches anything.</div>'+tabs+
+      '<ul class="plist" id="plist">'+(a.perms?'':'<li class="none">The full list arrives with the app’s manifest.</li>')+rows.map(function(p){return '<li><span class="pi">'+permIcon(p[0])+'</span><div><b>'+p[0]+'</b>'+p[1]+'</div></li>'}).join('')+'</ul>'+
+      '<div class="foot"><button class="mb" type="button" id="cancelBtn">Cancel</button><button class="mb" type="button" id="noBtn" hidden>Decline Gmail</button><button class="mb pri" type="button" id="okBtn">Install</button></div><p class="result" id="result" aria-live="polite"></p>';
     scrim.classList.add('open');scrim.setAttribute('aria-hidden','false');
-    var ok=sheet.querySelector('#okBtn'),no=sheet.querySelector('#noBtn'),res=sheet.querySelector('#result'),pl=sheet.querySelector('#plist'),mode='install';
+    var ok=sheet.querySelector('#okBtn'),no=sheet.querySelector('#noBtn'),res=sheet.querySelector('#result'),pl=sheet.querySelector('#plist');
     function setMode(m){
-      mode=m;res.textContent='';
+      res.textContent='';
       sheet.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.v===m;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
       var old=pl.querySelector('li.new');if(old)old.remove();
       [].forEach.call(pl.children,function(li){li.classList.toggle('dim',m==='update')});
-      if(m==='update'){var li=document.createElement('li');li.className='new';li.innerHTML='<span class="n">+</span><div><b>Connections <span class="tagnew">NEW</span></b><q>Gmail, to find booking confirmations.</q></div>';pl.insertBefore(li,pl.children[2]||null)}
-      ok.hidden=false;ok.textContent=m==='update'?'Allow and update':'Install';no.hidden=m!=='update';
+      if(m==='update'){var li=document.createElement('li');li.className='new';li.innerHTML='<span class="pi">⇄</span><div><b>Connections<span class="tagnew">NEW</span></b><q>Gmail, to find booking confirmations.</q></div>';pl.insertBefore(li,pl.children[2]||null)}
+      ok.hidden=false;ok.textContent=m==='update'?'Allow and Update':'Install';no.hidden=m!=='update';
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
       res.textContent=a.st==='dev'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'
-        :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the screen it would show.';
+        :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the sheet it would show.';
     });
     no.addEventListener('click',function(){
       var li=pl.querySelector('li.new');if(li)li.classList.add('declined');ok.hidden=true;no.hidden=true;
       res.textContent='Declined. Group Chat keeps working with the calendar. If it reaches for Gmail anyway, Mokira Conductor blocks the call and the app’s activity log records the attempt.';
     });
-    sheet.querySelector('.x').addEventListener('click',closeSheet);
     sheet.querySelector('#cancelBtn').addEventListener('click',closeSheet);
+    if(a.update)setMode(startMode||'install');
     ok.focus();
   }
   function closeSheet(){scrim.classList.remove('open');scrim.setAttribute('aria-hidden','true');if(lastFocus)lastFocus.focus()}
   scrim.addEventListener('click',function(e){if(e.target===scrim)closeSheet()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&scrim.classList.contains('open'))closeSheet()});
-  document.addEventListener('click',function(e){var g=e.target.closest('[data-get]');if(g)openSheet(BY[g.dataset.get])});
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-get]');if(g)openSheet(BY[g.dataset.get],g.dataset.mode)});
 
   route();
 })();
