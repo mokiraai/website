@@ -93,7 +93,7 @@
   .orbit-card[hidden]{display:none}
   .orbit-card .oc-top{display:flex;gap:12px;align-items:center}
   .orbit-card .orb-ico{width:52px;height:52px;border-radius:12px;flex-shrink:0;position:relative;overflow:hidden}
-  .orbit-card .orb-ico img{position:absolute;left:12%;top:12%;width:76%;height:76%}
+  .orbit-card .orb-ico img{position:absolute;left:12%;top:12%;width:76%;height:76%;margin:0}
   .orbit-card .orb-ico.c-everyday{background:linear-gradient(160deg,#3a9a9c,#1d5f68)}.orbit-card .orb-ico.c-home{background:linear-gradient(160deg,#c96489,#7f3157)}.orbit-card .orb-ico.c-dev{background:linear-gradient(160deg,#4da474,#24613f)}
   .orbit-card b{display:block;font-size:15px;letter-spacing:-.01em}
   .orbit-card small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#b3b7d2}
