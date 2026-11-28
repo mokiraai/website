@@ -2,12 +2,22 @@
 import Platform from '../layouts/Platform.astro';
 import Hero from '../components/platform/Hero.astro';
 import Bundle from '../components/platform/Bundle.astro';
+import Stack from '../components/platform/Stack.astro';
+import Mesh from '../components/platform/Mesh.astro';
+import Conductor from '../components/platform/Conductor.astro';
+import Apps from '../components/platform/Apps.astro';
 import StorePreview from '../components/platform/StorePreview.astro';
+import Compose from '../components/platform/Compose.astro';
 import Closing from '../components/platform/Closing.astro';
 ---
-<Platform title="Mokira — your models, your agents, your machines" description="Mokira is an AI platform built from small parts that each do one job well. Mokira Mesh and Mokira Conductor run models and agents on hardware you already own; Mokira Code, Mokira Assistant and Mokira Desktop are apps built on top." next={{ href: '/stack/', label: 'The stack' }}>
+<Platform title="Mokira — your models, your agents, your machines" description="Mokira is an AI platform built from small parts that each do one job well. Mokira Mesh and Mokira Conductor run models and agents on hardware you already own; Mokira Code, Mokira Assistant and Mokira Desktop are apps built on top.">
   <Hero />
   <Bundle />
+  <Stack />
+  <Mesh />
+  <Conductor />
+  <Apps />
   <StorePreview />
+  <Compose />
   <Closing />
 </Platform>
