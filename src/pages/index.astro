@@ -1,18 +1,16 @@
 ---
-// The homepage, in the FML pages' brand: near-black, grain, lime and violet.
-// The previous homepage lives on at /classic/. Copy comes from the site's
-// vault-sourced pages and mokira.ai's own wording.
+// The stealth homepage: nothing is announced yet, so it names no products.
+// It says who Mokira is in mokira.ai's words, hints at what we're building,
+// and points to FML, the first open-source release. The full homepage for
+// after the announcement waits at /next/; the previous site is at /classic/.
 import '../styles/fml.css';
 import '../styles/home.css';
 
-const NAV: [string, string][] = [
-  ['/stack/', 'Stack'], ['/apps/', 'Apps'], ['/store/', 'Store'], ['/blog/', 'Blog'], ['/pricing/', 'Pricing'], ['/about/', 'About'],
-];
-const LAYERS: [string, string, string, string][] = [
-  ['L4', 'Apps', 'Mokira Code · Assistant · Desktop', '/apps/'],
-  ['L2', 'Mokira Conductor', 'The agent harness', '/conductor/'],
-  ['L1', 'Mokira Mesh', 'The model runtime', '/mesh/'],
-  ['L0', 'Your hardware', 'Apple silicon · AMD · NVIDIA', '/stack/'],
+const LOG: [string, string, string, string | null][] = [
+  ['001', 'FML', 'Fast Model Loader · 12.01', '/fml/'],
+  ['002', '████████', 'Classified', null],
+  ['003', '██████████', 'Classified', null],
+  ['004', '█████', 'Classified', null],
 ];
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
@@ -23,130 +21,77 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
 <title>Mokira — Private Frontier Intelligence</title>
-<meta name="description" content="Mokira runs models and agents on hardware you already own, built from small parts that each do one job well. Intelligence should set you free.">
+<meta name="description" content="Intelligence should set you free.">
 <meta property="og:title" content="Mokira — Private Frontier Intelligence">
-<meta property="og:description" content="Your models. Your agents. Your machines.">
+<meta property="og:description" content="Intelligence should set you free.">
 <link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<body class="home">
+<body class="home stealth">
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="hnav">
     <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
-    <nav class="hlinks" id="hlinks" aria-label="Site">
-      {NAV.map(([href, label]) => <a href={href}>{label}</a>)}
-      <a class="hgh" href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <nav class="hlinks open" aria-label="Site">
+      <a href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub" class="hgh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </nav>
-    <a class="hdl" href="/download/">Download <span aria-hidden="true">↓</span></a>
-    <button class="hmenu" type="button" aria-label="Menu" aria-controls="hlinks" aria-expanded="false">Menu</button>
+    <a class="hdl" href="/fml/">FML <span aria-hidden="true">→</span></a>
   </header>
 
   <main>
-    <section class="hhero">
-      <div>
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
-        <h1 class="hh1">Your models.<br>Your agents.<br><em>Your machines.</em></h1>
-        <p class="free">Intelligence should set you free.</p>
-        <p class="hlede">Mokira is built from small parts that each do one job well. Mokira Mesh and Mokira Conductor run models and agents on hardware you already own, so your data stays on your machines. Use one part on its own, or the apps built from all of them.</p>
-        <div class="cta">
-          <a class="btn-dl" href="/download/">Download for Mac <span aria-hidden="true">↓</span></a>
-          <a class="btn-gh" href="/stack/">See the stack <span aria-hidden="true">→</span></a>
-        </div>
+    <section class="shero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
+      <h1 class="hh1">Your models.<br>Your agents.<br><em>Your machines.</em></h1>
+      <p class="free">Intelligence should set you free.</p>
+      <p class="hlede">We're building AI that runs on hardware you already own, from small parts that each do one job well, so what you know stays on your machines. We're letting the parts out one at a time. Here's the first.</p>
+    </section>
+
+    <a class="sfml" href="/fml/">
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Transmission 001 · 12.01</span>
+      <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
+      <span class="sfml-name">Fast Model Loader.</span>
+      <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
+      <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
+    </a>
+
+    <section class="hsec in">
+      <p class="kicker">What we believe</p>
+      <div class="tease">
+        <div><span>01</span><h2>Start with what you own.</h2><p>The Mac on your desk is more capable than anyone lets it be.</p></div>
+        <div><span>02</span><h2>Your data stays put.</h2><p>When the model runs on your machine, nothing has to leave it.</p></div>
+        <div><span>03</span><h2>No one model, no one lab.</h2><p>Models keep improving. Nothing you build should be tied to one of them.</p></div>
       </div>
-      <ol class="layers" aria-label="The Mokira stack">
-        {LAYERS.map(([n, name, line, href]) => (
-          <li><a href={href}><span class="ln">{n}</span><b>{name}</b><small>{line}</small></a></li>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">Transmission log</p>
+      <ol class="slog">
+        {LOG.map(([n, name, line, href]) => (
+          <li class={href ? 'live' : ''}>
+            {href
+              ? <a href={href}><span class="n">{n}</span><b>{name}</b><small>{line}</small><i>→</i></a>
+              : <div><span class="n">{n}</span><b class="rd">{name}</b><small>{line}</small><i aria-hidden="true">·</i></div>}
+          </li>
         ))}
       </ol>
     </section>
 
-    <a class="transmit" href="/fml/">
-      <span class="t-k"><span class="dot" aria-hidden="true"></span>Transmission 001</span>
-      <span class="t-m">FML</span>
-      <span class="t-l">Fast Model Loader. Open source, 12.01.</span>
-      <span class="t-go">Get on the list <span aria-hidden="true">→</span></span>
-    </a>
-
-    <section class="hsec">
-      <p class="kicker">Why take it apart</p>
-      <h2 class="h2x">Most teams rent AI as <em>one bundle</em> from one lab.</h2>
-      <p class="hsub">The model, the harness that runs it, the memory and the interface ship together, and your data goes to the lab's servers to be processed. That works for one person chatting with a model. It strains as soon as the work gets serious.</p>
-      <div class="tease">
-        <div><span>01 · Data</span><h2>Your best data sits behind your firewall.</h2><p>Getting a hosted tool your company's numbers is where the project stalls, because the data sits in internal systems and the tool runs in someone else's cloud.</p></div>
-        <div><span>02 · Cost</span><h2>Every token is billed by someone else.</h2><p>So teams ration experiments, skip the second review, and stop an agent before it finishes, while the GPUs in their own Macs sit idle.</p></div>
-        <div><span>03 · Teams</span><h2>The software assumes one org chart.</h2><p>People work with several teams at once, across companies. Tools built around one workspace and one admin can't follow them.</p></div>
-      </div>
-    </section>
-
-    <section class="hsec">
-      <p class="kicker">The stack</p>
-      <h2 class="h2x">Small parts. <em>Each does one job.</em></h2>
-      <div class="parts">
-        <a href="/mesh/"><span class="ln">L1 · Runtime</span><h3>Mokira Mesh</h3><p>A process that stays running, keeps models loaded and answers at one standard endpoint. If all you want is to run your own models, install it and stop there.</p><i>→</i></a>
-        <a href="/conductor/"><span class="ln">L2 · Harness</span><h3>Mokira Conductor</h3><p>Wraps a model, sends it each turn, compacts long histories, reaches tools through MCP, and stops a model that has started going in circles. A library with a plain contract.</p><i>→</i></a>
-        <a href="/apps/"><span class="ln">L4 · Apps</span><h3>Code, Assistant, Desktop</h3><p>Each app is a choice of shared pieces plus the thinnest interface that gets one job done, and evidence that the parts underneath fit together.</p><i>→</i></a>
-      </div>
-    </section>
-
-    <section class="hsec out">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Out now</p>
-      <h2 class="h2x">Run it on your own machine <em>today.</em></h2>
-      <div class="outs">
-        <a href="/download/#mesh"><span class="ln">Mac app</span><h3>Mokira Mesh</h3><p>The model runtime for Apple silicon Macs, signed and notarized.</p><b>Download ↓</b></a>
-        <a href="/download/#code"><span class="ln">Terminal</span><h3>Mokira Code</h3><p>A coding agent in one linear thread, for macOS and Linux.</p><b>Install →</b></a>
-      </div>
-    </section>
-
-    <section class="hsec">
-      <p class="kicker">Composability</p>
-      <h2 class="h2x">Every part is held to <em>four conditions.</em></h2>
-      <ol class="conds">
-        <li><span>01</span><b>It works alone.</b><small>Adopt it without taking anything else.</small></li>
-        <li><span>02</span><b>It has a published interface.</b><small>Other pieces reach it through that and nothing else.</small></li>
-        <li><span>03</span><b>It can be replaced.</b><small>Swap it without rewriting what sits above it.</small></li>
-        <li><span>04</span><b>It declares its dependencies.</b><small>Installing one app can't quietly break another.</small></li>
-      </ol>
-      <a class="hlink" href="/composability/">How the parts compose →</a>
-    </section>
-
-    <section class="hsec own">
-      <p class="kicker">Ownership</p>
-      <h2 class="h2x">An agent is <em>a folder on your machine.</em></h2>
-      <div class="own-grid">
-        <p class="hsub">Everything an agent is lives in one self-contained directory: its settings, its history, its saved prompts and schedules, and its memory, kept as plain Markdown you can open and read. Any compatible Mokira instance can load that folder and pick up where it left off.</p>
-        <div class="term">
-          <div class="term-top"><i></i><i></i><i></i><span>~/agents/designer</span></div>
-          <pre><span class="p">$</span> ls
-<span class="dim">settings.json</span>   <span class="dim">history/</span>
-<span class="dim">prompts/</span>        <span class="dim">schedules/</span>
-<span class="ok">memory/</span>         <span class="cl"># plain Markdown</span><span class="cur" aria-hidden="true">▍</span></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="hsec bet">
-      <p class="kicker">The bet</p>
-      <h2 class="h2x big">Models keep improving. Your stack shouldn't be tied to <em>one of them.</em></h2>
-      <p class="hsub">Mokira Mesh makes the model one replaceable part of the stack. The day a better model ships, or a local one can handle the job on its own, every app built on Mokira can switch to it.</p>
-      <div class="cta">
-        <a class="btn-dl" href="/download/">Download for Mac <span aria-hidden="true">↓</span></a>
-        <a class="btn-gh" href="/store/">Browse the App Store <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="join" id="join">
+      <h2>Hear the next transmission <em>first.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when something ships.</p>
     </section>
   </main>
 
   <footer class="hfoot">
-    <div class="hfoot-top">
-      <a class="hbrand" href="/"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
-      <nav aria-label="Footer">
-        {NAV.map(([href, label]) => <a href={href}>{label}</a>)}
-        <a href="/download/">Download</a><a href="/classic/">Classic site</a>
-      </nav>
-    </div>
     <div class="hfoot-legal">
       <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
       <span>© 2026 DYI AI Systems Inc.</span>
@@ -160,16 +105,32 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
   }, { passive: true });
 
-  const btn = document.querySelector<HTMLButtonElement>('.hmenu');
-  btn?.addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
-    btn.setAttribute('aria-expanded', String(open));
-  });
+  const card = document.querySelector('.sfml');
+  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { card.classList.add('glitch'); setTimeout(() => card.classList.remove('glitch'), 800); }, 5200);
+  }
 
-  // Sections rise in as they scroll into view.
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('.hsec, .transmit').forEach((el) => reduce ? el.classList.add('in') : io.observe(el));
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = 'You’re on the list. Transmission 002 comes to you first.';
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
 </script>
 </body>
 </html>
