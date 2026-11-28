@@ -1,0 +1,118 @@
+---
+import Platform from '../../layouts/Platform.astro';
+import PageHead from '../../components/platform/PageHead.astro';
+
+// The latest builds, read from the public release channels when the site builds,
+// so a new release reaches this page on the next deploy. The fallbacks are the
+// builds that were current when this page was written.
+const CHANNEL = 'https://s3.us-east-005.backblazeb2.com/alexandria2026';
+const CODE_INSTALL = `curl -fsSL ${CHANNEL}/flocode/releases/latest/install.sh | bash`;
+
+let mesh = {
+  version: '2026.11.27.9',
+  url: `${CHANNEL}/amesh/releases/macos-runtime/Amesh-2026.11.27.9-arm64.dmg`,
+  size: 109346648,
+};
+try {
+  const feed = await (await fetch(`${CHANNEL}/amesh/releases/macos-runtime/appcast.xml`)).text();
+  const item = feed.match(/<item>[\s\S]*?<\/item>/)?.[0] ?? '';
+  const version = item.match(/<sparkle:shortVersionString>([^<]+)</)?.[1];
+  const enclosure = item.match(/<enclosure[^>]*url="([^"]+\.dmg)"[^>]*length="(\d+)"/);
+  if (version && enclosure) mesh = { version, url: enclosure[1], size: Number(enclosure[2]) };
+} catch { /* keep the fallback */ }
+
+let codeVersion = '1.0.414';
+try {
+  const manifest = await (await fetch(`${CHANNEL}/flocode/releases/latest/release-manifest.json`)).json();
+  if (typeof manifest.version === 'string') codeVersion = manifest.version;
+} catch { /* keep the fallback */ }
+
+const meshMB = Math.round(mesh.size / 1048576);
+const meshFile = mesh.url.split('/').pop();
+---
+<Platform title="Download — Mokira" description="Download early builds of Mokira Mesh for Mac and Mokira Code for your terminal." current="/download/" next={{ href: '/stack/', label: 'How the stack fits together' }}>
+  <PageHead label="Download">
+    <Fragment slot="title">Run it on your own machine today.</Fragment>
+    <Fragment slot="lede">Two parts of the stack are out as early builds: Mokira Mesh, which runs models on your Mac, and Mokira Code, a coding agent for your terminal. Mokira Assistant and Mokira Desktop are still in development.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap">
+      <div class="dl-grid">
+        <article class="dl-card" id="mesh">
+          <span class="dl-ico origami c-everyday" aria-hidden="true"><img src="/brand/origami-objects/white/mokira-mesh-10.svg" alt="" width="64" height="64"></span>
+          <span class="num">Platform layer · Mac app</span>
+          <h2>Mokira Mesh</h2>
+          <p>The model runtime as a Mac app. It keeps models loaded and answers at one standard endpoint for anything above it. If all you want is to run your own models, install it and stop there.</p>
+          <a class="btn primary dl-btn" href={mesh.url}>Download for Mac <span aria-hidden="true">↓</span></a>
+          <ul class="dl-meta">
+            <li><b>Version</b><span>{mesh.version}</span></li>
+            <li><b>Needs</b><span>An Apple silicon Mac with macOS 14 or later</span></li>
+            <li><b>File</b><span>{meshMB} MB disk image, signed and notarized by Apple. It's still named {meshFile}; the app inside is Mokira Mesh.</span></li>
+            <li><b>Updates</b><span>The app checks for new builds itself.</span></li>
+          </ul>
+        </article>
+
+        <article class="dl-card" id="code">
+          <span class="dl-ico origami c-dev" aria-hidden="true"><img src="/brand/origami-objects/white/mokira-mesh-07.svg" alt="" width="64" height="64"></span>
+          <span class="num">App · Terminal</span>
+          <h2>Mokira Code</h2>
+          <p>A command-line coding agent that works in one linear thread. On an Apple silicon Mac it brings Mokira Mesh with it, so there's nothing else to download.</p>
+          <div class="cmd"><code id="code-install">{CODE_INSTALL}</code><button class="cmd-copy" type="button" data-copy="code-install">Copy</button></div>
+          <ul class="dl-meta">
+            <li><b>Version</b><span>{codeVersion}</span></li>
+            <li><b>Runs on</b><span>macOS 14 or later and Linux, on arm64 or amd64</span></li>
+            <li><b>What it does</b><span>The installer checks the download's SHA-256 checksum and puts the <code>flocode</code> command in <code>~/.flocode/bin</code>.</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="dl-note">These are early builds and they change often, sometimes more than once a day.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Not out yet</div>
+        <h2>The rest of the apps are on their way.</h2>
+        <p class="lede">Mokira Assistant and Mokira Desktop are in development, and the other apps in the store are ideas. The store shows what each one will be able to touch before it installs.</p>
+      </div>
+      <a class="section-link" href="/store/">Browse the App Store →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">How it works</div>
+        <h2>There's no manual yet. The stack pages explain the parts.</h2>
+      </div>
+      <div class="bundle-grid short">
+        <a class="dl-doc" href="/stack/"><span class="num">Overview</span><h3>The stack</h3><p>How the layers fit together, from the model runtime to the apps.</p></a>
+        <a class="dl-doc" href="/mesh/"><span class="num">L1 · Runtime</span><h3>Mokira Mesh</h3><p>What the runtime does, the hardware it runs on, and how machines join a hub.</p></a>
+        <a class="dl-doc" href="/apps/"><span class="num">Apps</span><h3>Code, Assistant and Desktop</h3><p>What each app is for and which shared pieces it uses.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Get in touch</div>
+        <h2>Stuck, curious, or running a team?</h2>
+        <p class="lede">Write to <a href="mailto:support@mokira.ai?subject=Mokira%20early%20builds">support@mokira.ai</a> if a build gives you trouble, or if your team wants to run Mokira on its own hardware.</p>
+      </div>
+    </div>
+  </section>
+</Platform>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cmd-copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.copy || '')?.textContent || '';
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  });
+</script>

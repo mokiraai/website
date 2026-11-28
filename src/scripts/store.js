@@ -8,7 +8,7 @@
     {id:'mokira-assistant',name:'Mokira Assistant',sub:'Your inbox and calendar as a morning paper',cat:'everyday',st:'dev',fe:'Mac app',ic:'☼',img:'mokira-conductor-10',c:'i3',kind:'paper',mods:['Connectors'],
      desc:['A native Mac app that reads Gmail and Google Calendar and lays out the day: what needs you, your schedule and your to-dos.','You choose the model behind it, from Claude to one running on your own Mac or hub. There’s no Mokira server.'],
      perms:[['Connections','Gmail and Google Calendar.'],['Models','Your choice: Claude, or a model on your own Mac or hub.'],['Where it runs','On this Mac. There’s no Mokira server.'],['What changes on disk','A database on your Mac that holds your mail.']]},
-    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'dev',fe:'Terminal',ic:'›_',img:'mokira-mesh-07',c:'i1',kind:'term',mods:['Interaction'],
+    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'early',fe:'Terminal',ic:'›_',img:'mokira-mesh-07',c:'i1',kind:'term',mods:['Interaction'],
      desc:['A command-line coding agent that works in one linear thread.','It was the first app on the stack, and it’s the most direct way to use Mokira Conductor and Mokira Mesh together.']},
     {id:'group-chat',name:'Group Chat',sub:'An agent in the family WhatsApp group',cat:'home',st:'idea',fe:'WhatsApp group',ic:'✉',img:'mokira-conductor-07',c:'i2',kind:'chat',mods:['Memory','Scheduling','Connectors'],update:true,
      desc:['Add an agent to the family group chat. Send it a voice note with the holiday dates and it adds every one to the shared calendar.','It works on the same Household agent you use in Mokira Desktop, so it already knows the family’s week.'],
@@ -31,7 +31,7 @@
      desc:['Your agents already build dashboards. This is where one becomes an app.','Mokira drafts a manifest from what the agent used, you review the install screen, and the dashboard installs on your other machines or your household’s.']}
   ];
   var BY={};APPS.forEach(function(a){BY[a.id]=a});
-  var STL={dev:'In development',idea:'Idea'};
+  var STL={early:'Early build',dev:'In development',idea:'Idea'};
   var view=document.getElementById('view'),q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#navlist a'));
   function shot(k){
     switch(k){
@@ -56,7 +56,7 @@
   function art(a){return '<img src="/brand/origami-objects/white/'+a.img+'.svg" alt="" width="64" height="64">'}
   function ico(a){return '<span class="ico origami c-'+a.cat+'" aria-hidden="true">'+art(a)+'</span>'}
   function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
-  function fine(a){return '<span class="fine">'+(a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
+  function fine(a){return '<span class="fine">'+(a.st==='early'?'Early<br>build':a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
   function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
   function ctile(a){return '<div class="ctile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><a class="tx" href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+CATS[a.cat]+'</small></a><span class="gwrap">'+getBtn(a)+'<span class="fine">'+STL[a.st]+'</span></span></div>'}
   function shelf(title,list,href,kind){
@@ -64,7 +64,7 @@
     return '<section class="shelf"><div class="shelf-h"><h2 class="h2">'+title+'</h2>'+(href?'<a href="'+href+'">See All</a>':'')+'</div>'+body+'</section>';
   }
   function inCat(c){return APPS.filter(function(a){return a.cat===c})}
-  function ordered(){return APPS.filter(function(a){return a.st==='dev'}).concat(APPS.filter(function(a){return a.st!=='dev'}))}
+  function ordered(){var built=function(a){return a.st!=='idea'};return APPS.filter(built).concat(APPS.filter(function(a){return !built(a)}))}
   function permIcon(name){return {'Agents':'◉','Connections':'⇄','Models':'◆','Where it runs':'⌂','Network':'◎','What changes on disk':'▤','Runs on':'✦'}[name]||'•'}
 
   function discover(){
@@ -95,11 +95,11 @@
     return '<a class="crumb" href="#/c/'+a.cat+'">‹ '+CATS[a.cat]+'</a>'+
     '<div class="phead">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><div class="sub">'+esc(a.sub)+'</div><div class="acts">'+getBtn(a)+'<span class="st">'+STL[a.st]+'</span></div></div></div>'+
     '<div class="strip">'+
-      '<div><small>Status</small><b>'+(a.st==='dev'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
+      '<div><small>Status</small><b>'+(a.st==='early'?'Out now':a.st==='dev'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
       '<div><small>Category</small><b>'+CATS[a.cat].split(' ')[0]+'</b><span>'+CATS[a.cat]+'</span></div>'+
       '<div><small>Works in</small><b>'+SHORT[a.id]+'</b><span>'+esc(a.fe)+'</span></div>'+
       '<div><small>Modules</small><b>'+(/\d|Every|Whatever|only/.test(a.mods[0])?'—':a.mods.length)+'</b><span>'+a.mods.join(' · ')+'</span></div>'+
-      '<div><small>Developer</small><b>Mokira</b><span>'+(a.st==='dev'?'First-party':'From product notes')+'</span></div>'+
+      '<div><small>Developer</small><b>Mokira</b><span>'+(a.st!=='idea'?'First-party':'From product notes')+'</span></div>'+
     '</div>'+
     '<div class="shots"><div class="shot"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in">'+shot(a.kind)+'</div></div></div>'+
       '<div class="shot mods"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in"><span class="kicker">Modules it uses</span><div>'+a.mods.map(function(m){return '<span class="chip">'+m+'</span> '}).join('')+'</div><p style="font-size:13px;color:#5e5b68;margin:0">Every app shares one platform and picks only the modules it needs. Mokira Mesh and Mokira Conductor come with every app.</p></div></div></div></div>'+
@@ -164,7 +164,7 @@
     var tabs=a.update?'<div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-v="install">Install 1.2</button><button class="tab" type="button" role="tab" aria-selected="false" data-v="update">Update to 1.3</button></div>':'';
     var rows=(a.perms||[]).concat(CORE);
     sheet.innerHTML='<div class="top">'+ico(a)+'<div><b id="sheetTitle">Get “'+esc(a.name)+'”?</b><small>'+esc(a.fe)+' · '+STL[a.st]+'</small></div></div>'+
-      '<div class="warn">Preview: nothing installs yet. This is the sheet you’ll see before an app touches anything.</div>'+tabs+
+      '<div class="warn">Preview: the store doesn’t install anything yet. This is the sheet you’ll see before an app touches anything.</div>'+tabs+
       '<ul class="plist" id="plist">'+(a.perms?'':'<li class="none">The full list arrives with the app’s manifest.</li>')+rows.map(function(p){return '<li><span class="pi">'+permIcon(p[0])+'</span><div><b>'+p[0]+'</b>'+p[1]+'</div></li>'}).join('')+'</ul>'+
       '<div class="foot"><button class="mb" type="button" id="cancelBtn">Cancel</button><button class="mb" type="button" id="noBtn" hidden>Decline Gmail</button><button class="mb pri" type="button" id="okBtn">Install</button></div><p class="result" id="result" aria-live="polite"></p>';
     scrim.classList.add('open');scrim.setAttribute('aria-hidden','false');
@@ -179,6 +179,7 @@
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
+      if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Install it from the <a href="/download/#code">Download page</a>; the store itself isn’t open yet.';return}
       res.textContent=a.st==='dev'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'
         :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the sheet it would show.';
