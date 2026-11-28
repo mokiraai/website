@@ -3,7 +3,7 @@ title: "Your models, your agents, your machines"
 summary: "Most teams rent AI as one bundle from one lab. Mokira is betting the other way, on small parts that each do one job and run on hardware you already own."
 order: 1
 kind: "perspective"
-owner: "Mokira team"
+owner: "Matt Trifiro"
 authorship: "ai"
 human_edited: false
 published_at: "2026-11-28T09:00:00-06:00"
