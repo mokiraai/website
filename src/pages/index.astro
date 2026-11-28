@@ -5,15 +5,8 @@
 // after the announcement waits at /next/; the previous site is at /classic/.
 import '../styles/fml.css';
 import '../styles/home.css';
+import IsoStack from '../components/stealth/IsoStack.astro';
 
-// The stack, redacted: only FML, the bottom layer, is out. The layers above
-// are described by what they do, never by name, until they're announced.
-const STACK: [string, string, string | null][] = [
-  ['████████', 'The apps you use every day', null],
-  ['██████████', 'Runs your agents', null],
-  ['███████', 'Keeps models running across your machines', null],
-  ['FML', 'Loads and runs the models', '/fml/'],
-];
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
 <!doctype html>
@@ -71,16 +64,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     <section class="hsec in">
       <p class="kicker">What we're building</p>
       <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
-      <ol class="sstack" aria-label="The Mokira stack, mostly redacted">
-        {STACK.map(([name, job, href]) => (
-          <li class={href ? 'live' : ''}>
-            {href
-              ? <a href={href}><b>{name}</b><small>{job}</small><span class="st">Out 12.01 →</span></a>
-              : <div><b class="rd">{name}</b><small>{job}</small><span class="st">Classified</span></div>}
-          </li>
-        ))}
-        <li class="base"><div><b>Your Mac</b><small>Hardware you already own</small><span class="st">Already on your desk</span></div></li>
-      </ol>
+      <IsoStack />
     </section>
 
     <section class="join" id="join">

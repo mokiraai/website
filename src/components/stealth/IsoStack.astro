@@ -1,0 +1,125 @@
+---
+// The stack as an exploded isometric diagram: the Mac at the base, FML as
+// the one solid, lit slab, and three wireframe slabs above it named only by
+// what they do. Hovering the diagram pulls the slabs further apart.
+// On narrow screens the SVG labels hide and a plain list carries them.
+interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret'; href?: string; status: string }
+const LAYERS: Layer[] = [
+  { name: 'Your Mac', job: 'Hardware you already own', kind: 'base', status: 'Already on your desk' },
+  { name: 'FML', job: 'Loads and runs the models', kind: 'live', href: '/fml/', status: 'Out 12.01 →' },
+  { name: '', job: 'Keeps models running across your machines', kind: 'secret', status: 'Classified' },
+  { name: '', job: 'Runs your agents', kind: 'secret', status: 'Classified' },
+  { name: '', job: 'The apps you use every day', kind: 'secret', status: 'Classified' },
+];
+const CX = 210, W = 170, H = W / 2, T = 14, GAP = 122, BASE = 560, LX = 470;
+const slabs = LAYERS.map((l, k) => {
+  const y = BASE - k * GAP; // top corner of the slab's upper face
+  const top = `${CX},${y} ${CX + W},${y + H} ${CX},${y + 2 * H} ${CX - W},${y + H}`;
+  const right = `${CX + W},${y + H} ${CX},${y + 2 * H} ${CX},${y + 2 * H + T} ${CX + W},${y + H + T}`;
+  const left = `${CX - W},${y + H} ${CX},${y + 2 * H} ${CX},${y + 2 * H + T} ${CX - W},${y + H + T}`;
+  return { ...l, k, y, top, right, left, ly: y + H };
+});
+const ORDER = [...slabs].reverse(); // the list reads top layer first
+---
+<div class="iso">
+  <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
+    <title id="iso-title">The Mokira stack: your Mac, then FML, then three layers still classified</title>
+    <defs>
+      <linearGradient id="iso-live" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#8b7bff"/></linearGradient>
+      <linearGradient id="iso-live-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa82a"/><stop offset="1" stop-color="#3d3a78"/></linearGradient>
+      <pattern id="iso-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="9" stroke="#8b7bff" stroke-opacity=".22" stroke-width="2"/></pattern>
+      <filter id="iso-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+
+    {slabs.map((s) => {
+      const body = (
+        <g class={`slab ${s.kind}`} style={`--k:${s.k}`}>
+          {s.kind === 'live' && <polygon class="halo" points={s.top} filter="url(#iso-glow)" />}
+          <polygon class="side l" points={s.left} />
+          <polygon class="side r" points={s.right} />
+          <polygon class="face" points={s.top} />
+          {s.kind === 'secret' && <polygon class="hatch" points={s.top} />}
+          {s.kind === 'live' && <text class="on-face" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${CX} ${s.y + H}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>FML</text>}
+          <g class="iso-lab">
+            <line class="lead" x1={CX + W + 10} y1={s.ly} x2={LX - 14} y2={s.ly} />
+            <circle class="lead-dot" cx={CX + W + 10} cy={s.ly} r="3" />
+            {s.kind === 'secret'
+              ? <rect class="redact" x={LX} y={s.ly - 34} width={170 + (s.k % 2) * 56} height="26" rx="4" />
+              : <text class="nm" x={LX} y={s.ly - 12}>{s.name}</text>}
+            <text class="jb" x={LX} y={s.ly + 22}>{s.job}</text>
+            <text class="stt" x={LX} y={s.ly + 52}>{s.status}</text>
+          </g>
+        </g>
+      );
+      return s.href ? <a href={s.href} aria-label={`${s.name}: ${s.job}`}>{body}</a> : body;
+    })}
+  </svg>
+
+  <ol class="iso-legend">
+    {ORDER.map((s) => (
+      <li class={s.kind}>
+        {s.href
+          ? <a href={s.href}><b>{s.name}</b><span>{s.job}</span><small>{s.status}</small></a>
+          : <div>{s.kind === 'secret' ? <b class="rd">████████</b> : <b>{s.name}</b>}<span>{s.job}</span><small>{s.status}</small></div>}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .iso{margin:30px 0 0}
+  .iso-svg{display:block;width:100%;max-width:1040px;height:auto;overflow:visible}
+  .slab{transform:translateY(calc(var(--k) * -4px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .iso:hover .slab{transform:translateY(calc(var(--k) * -16px))}
+  .slab.secret{animation:bob 7s ease-in-out infinite;animation-delay:calc(var(--k) * -1.3s)}
+  @keyframes bob{50%{translate:0 -5px}}
+
+  .face{fill:rgba(14,14,17,.9);stroke:#34343c;stroke-width:1.2}
+  .side{fill:#0b0b0d;stroke:#26262c;stroke-width:1}
+  .side.r{fill:#08080a}
+  .hatch{fill:url(#iso-hatch)}
+  .secret .face{fill:rgba(16,15,24,.28);stroke:#5a5480;stroke-dasharray:6 6;animation:march 3s linear infinite}
+  .secret .side{fill:rgba(10,10,14,.35);stroke:#34324a}
+  @keyframes march{to{stroke-dashoffset:-24}}
+  .base .face{fill:rgba(236,235,230,.03);stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:4 6}
+  .base .side{fill:transparent;stroke:#4a4945;stroke-dasharray:4 6}
+  .lead{stroke:#3a3a40}
+
+  .live .face{fill:url(#iso-live);stroke:#e7ffad;stroke-width:1.4}
+  .live .side{fill:url(#iso-live-side);stroke:none}
+  .live .side.r{opacity:.75}
+  .halo{fill:#c6ff3d;opacity:.32;animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  .on-face{font:700 58px var(--sans);letter-spacing:-.07em;fill:#050505;fill-opacity:.82}
+  a:hover .live .halo,a:focus-visible .live .halo{opacity:.7}
+
+  .lead{stroke:#2e2e33;stroke-width:1;stroke-dasharray:2 4}
+  .lead-dot{fill:#3a3a40}
+  .live .lead{stroke:#c6ff3d;stroke-opacity:.6;stroke-dasharray:none}
+  .live .lead-dot{fill:#c6ff3d}
+  .nm{font:700 34px var(--sans);letter-spacing:-.03em;fill:var(--ink)}
+  .live .nm{font-size:46px;letter-spacing:-.07em;fill:#c6ff3d}
+  .base .nm{fill:var(--dim)}
+  .redact{fill:#1d1d1b;stroke:#2a2a27}
+  .jb{font:21px var(--sans);fill:#a9a8a2}
+  .live .jb{fill:var(--ink)}
+  .stt{font:600 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;fill:#55544f}
+  .live .stt{fill:#c6ff3d}
+
+  .iso-legend{display:none;list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #1f1f1d}
+  .iso-legend li > *{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid #1f1f1d;color:var(--ink);text-decoration:none}
+  .iso-legend b{font:700 20px var(--sans);letter-spacing:-.03em}
+  .iso-legend b.rd{width:max-content;color:#1d1d1b;background:#1d1d1b;border-radius:3px;box-shadow:0 0 0 1px #2a2a27;font:16px var(--mono)}
+  .iso-legend span{color:var(--dim);font-size:14px}
+  .iso-legend small{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .iso-legend li.live b,.iso-legend li.live small{color:var(--lime)}
+  .iso-legend li.base b{color:var(--dim)}
+
+  @media (max-width:700px){
+    .iso-svg{width:200%;margin-left:4%;max-width:none}
+    .iso-svg .iso-lab{display:none}
+    .iso-legend{display:block}
+    .iso{overflow:hidden}
+  }
+  @media (prefers-reduced-motion:reduce){.slab,.secret .face,.halo{animation:none!important;transition:none!important}}
+</style>
