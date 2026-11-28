@@ -6,11 +6,13 @@
 import '../styles/fml.css';
 import '../styles/home.css';
 
-const LOG: [string, string, string, string | null][] = [
-  ['001', 'FML', 'Fast Model Loader · 12.01', '/fml/'],
-  ['002', '████████', 'Classified', null],
-  ['003', '██████████', 'Classified', null],
-  ['004', '█████', 'Classified', null],
+// The stack, redacted: only FML, the bottom layer, is out. The layers above
+// are described by what they do, never by name, until they're announced.
+const STACK: [string, string, string | null][] = [
+  ['████████', 'The apps you use every day', null],
+  ['██████████', 'Runs your agents', null],
+  ['███████', 'Keeps models running across your machines', null],
+  ['FML', 'Loads and runs the models', '/fml/'],
 ];
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
@@ -50,7 +52,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     </section>
 
     <a class="sfml" href="/fml/">
-      <span class="t-k"><span class="dot" aria-hidden="true"></span>Transmission 001 · 12.01</span>
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Out 12.01</span>
       <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
       <span class="sfml-name">Fast Model Loader.</span>
       <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
@@ -67,20 +69,22 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     </section>
 
     <section class="hsec in">
-      <p class="kicker">Transmission log</p>
-      <ol class="slog">
-        {LOG.map(([n, name, line, href]) => (
+      <p class="kicker">What we're building</p>
+      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
+      <ol class="sstack" aria-label="The Mokira stack, mostly redacted">
+        {STACK.map(([name, job, href]) => (
           <li class={href ? 'live' : ''}>
             {href
-              ? <a href={href}><span class="n">{n}</span><b>{name}</b><small>{line}</small><i>→</i></a>
-              : <div><span class="n">{n}</span><b class="rd">{name}</b><small>{line}</small><i aria-hidden="true">·</i></div>}
+              ? <a href={href}><b>{name}</b><small>{job}</small><span class="st">Out 12.01 →</span></a>
+              : <div><b class="rd">{name}</b><small>{job}</small><span class="st">Classified</span></div>}
           </li>
         ))}
+        <li class="base"><div><b>Your Mac</b><small>Hardware you already own</small><span class="st">Already on your desk</span></div></li>
       </ol>
     </section>
 
     <section class="join" id="join">
-      <h2>Hear the next transmission <em>first.</em></h2>
+      <h2>Be first to see <em>what goes on top.</em></h2>
       <form id="join-form" novalidate>
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
@@ -126,7 +130,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re on the list. Transmission 002 comes to you first.';
+      note.className = 'note ok'; note.textContent = 'You’re on the list. You’ll hear about the next layer first.';
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
