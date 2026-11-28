@@ -1,0 +1,39 @@
+---
+import Platform from '../../layouts/Platform.astro';
+import PageHead from '../../components/platform/PageHead.astro';
+---
+<Platform title="About us — Mokira" description="Mokira is a product of DYI AI Systems Inc. We're building it so people can put AI to work on their own terms. These are the principles we work by." current="/about/">
+  <PageHead label="About us">
+    <Fragment slot="title">AI on your own terms.</Fragment>
+    <Fragment slot="lede">We're building Mokira so people can put AI to work on their own terms. You should be able to choose a better model, use your own data, and build something we never thought to build. Our decisions should give you more freedom as your needs grow.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">How we work</div>
+        <h2>The principles we hold ourselves to.</h2>
+        <p class="lede">We want people to keep choosing Mokira because it helps them. When a business decision would make leaving harder without making their work better, we reject it.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Put customers in control</b><span>You decide where your data goes and which models do your work. We design for local use and let you choose when to use a shared machine or an outside provider.</span></li>
+        <li><b>Make every piece worth choosing</b><span>If you need one part of Mokira, you should be able to use that part and stop there.</span></li>
+        <li><b>Make improvements useful beyond one app</b><span>When we solve a problem several apps share, we put the solution where all of them can use it.</span></li>
+        <li><b>Protect the work people build on us</b><span>An upgrade should let you keep working. The more a component remembers between requests, the more carefully we change it.</span></li>
+        <li><b>Make the right path easy to take</b><span>People and coding agents should find it easier to use Mokira's components than to recreate them. We build our own apps against the same interfaces we publish.</span></li>
+        <li><b>Respect the resources you already have</b><span>We start with hardware people already own and make it useful before asking them to buy more.</span></li>
+        <li><b>Prove our choices through useful apps</b><span>We judge our architecture by the work people can complete with it. We choose a specific job, build enough to do it well, and learn from people using it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">The company</div>
+        <h2>DYI AI Systems Inc.</h2>
+        <p class="lede">Mokira is a product of DYI AI Systems Inc., a Delaware corporation. To reach us, write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+      </div>
+    </div>
+  </section>
+</Platform>

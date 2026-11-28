@@ -1,0 +1,26 @@
+---
+import Platform from '../../layouts/Platform.astro';
+import PageHead from '../../components/platform/PageHead.astro';
+---
+<Platform title="Pricing — Mokira" description="Mokira isn't on sale yet. What it's designed to save you: tokens billed by someone else, and hardware you already own sitting idle." current="/pricing/">
+  <PageHead label="Pricing">
+    <Fragment slot="title">No prices yet.</Fragment>
+    <Fragment slot="lede">Mokira isn't on sale yet. Three apps are in development and the rest are ideas, so nothing installs today. When pricing is set, it will be on this page.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">What it's designed to change</div>
+        <h2>Today, every token is billed by someone else.</h2>
+        <p class="lede">So teams ration experiments, skip the second review, and stop an agent before it finishes. Mokira is built so that doesn't have to be the trade.</p>
+      </div>
+      <div class="bundle-grid">
+        <div><span class="num">01 · Your hardware</span><h3>Start with what you own.</h3><p>Mokira starts with hardware people already own and makes it useful before asking them to buy more. Our first focus is the Mac.</p></div>
+        <div><span class="num">02 · Your attempts</span><h3>Cost that doesn't climb with every try.</h3><p>When the model runs on your own machine, you can run the second review and the extra experiment.</p></div>
+        <div><span class="num">03 · Your choice</span><h3>More compute only when it helps.</h3><p>A simple task can go straight to a small model. We spend additional compute when the task benefits from it, and make that choice understandable to you.</p></div>
+      </div>
+      <p class="lede" style="margin-top:36px">Questions about pricing? Write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+    </div>
+  </section>
+</Platform>

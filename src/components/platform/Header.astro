@@ -23,7 +23,9 @@ const inStack = STACK.some(([href]) => href === current);
         {STACK.map(([href, label, line]) => <a href={href} aria-current={current === href ? "page" : undefined}><b>{label}</b><small>{line}</small></a>)}
       </div>
     </div>
+    <a href="/pricing/" aria-current={current === "/pricing/" ? "page" : undefined}>Pricing</a>
     <a href="/blog/">Blog</a>
+    <a href="/about/" aria-current={current === "/about/" ? "page" : undefined}>About us</a>
   </nav>
   <a class="store-btn" href="/store/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>App Store</a>
   <a class="nav-cta" href="/stack/">See the stack <span aria-hidden="true">→</span></a>
