@@ -65,7 +65,6 @@
   }
   function inCat(c){return APPS.filter(function(a){return a.cat===c})}
   function ordered(){return APPS.filter(function(a){return a.st==='dev'}).concat(APPS.filter(function(a){return a.st!=='dev'}))}
-  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico origami c-'+BY[id].cat+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+art(BY[id])+'</span>'}).join('')+'</div>'}
   function permIcon(name){return {'Agents':'◉','Connections':'⇄','Models':'◆','Where it runs':'⌂','Network':'◎','What changes on disk':'▤','Runs on':'✦'}[name]||'•'}
 
   function discover(){
@@ -76,11 +75,6 @@
       '<div class="orb" style="left:50%;top:14%">'+ico(BY['mokira-desktop'])+'Mokira Desktop</div>'+
       '<div class="orb" style="left:24%;top:74%">'+ico(BY['group-chat'])+'Group Chat</div>'+
       '<div class="orb" style="left:76%;top:74%">'+ico(BY['kitchen-dashboard'])+'Kitchen Dashboard</div></div></a>'+
-    '<div class="stories">'+
-      '<a class="story" href="#/c/home"><div><span class="kicker">ONE AGENT, THREE APPS</span><b>A household that shares one agent</b><span>Desktop, a WhatsApp group and a screen in the kitchen, all working from the same memory.</span></div>'+circ('c1',['group-chat','kitchen-dashboard','mokira-desktop'],[[35,30],[65,45],[38,68]])+'</a>'+
-      '<a class="story" href="#/c/work"><div><span class="kicker">GET PRODUCTIVE</span><b>Agents for the queue and the question</b><span>A support desk that runs on a schedule, and a workspace where agents research together.</span></div>'+circ('c2',['support-desk','research-workspace','pr-reviewer'],[[33,33],[66,40],[45,70]])+'</a>'+
-      '<a class="story" href="#/c/agents"><div><span class="kicker">BUILT BY YOUR AGENTS</span><b>Your dashboard, as an app</b><span>Package what your agent made and install it on your other machines.</span></div>'+circ('c3',['personal-dashboard'],[[50,50]])+'</a>'+
-    '</div>'+
     shelf('New to Mokira? Try these apps.',ordered().slice(0,10),'#/all')+
     shelf('Home &amp; family',inCat('home').concat(inCat('everyday')),'#/c/home','compact')+
     shelf('Built for work',inCat('work').concat(inCat('dev')),'#/c/work','compact');
