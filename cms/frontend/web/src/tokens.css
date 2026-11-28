@@ -1,0 +1,72 @@
+/* Mokira CMS's design tokens: every page uses only these. Mokira's
+   indigo for the one action colour; light and dark follow the system. */
+:root {
+  color-scheme: light dark;
+
+  --color-canvas: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-sunken: #efeef7;
+  --color-ink: #1f1d2b;
+  --color-ink-soft: #625f75;
+  --color-line: #e2e0ec;
+  --color-action: #4b50b0;
+  --color-action-soft: #ebebfa;
+  --color-on-action: #ffffff;
+  --color-brand: #34397f;
+  --color-on-brand: #ffffff;
+  --color-danger: #b4232f;
+  --color-danger-soft: #fbe9ea;
+
+  /* A post's status, in its words: a draft, changes not yet on the
+     website, and live. */
+  --color-status-draft: #8a5a00;
+  --color-status-draft-soft: #fbefd6;
+  --color-status-changes: #6338b8;
+  --color-status-changes-soft: #efe7fd;
+  --color-status-live: #1e7a4c;
+  --color-status-live-soft: #def4e8;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 20px;
+  --text-xl: 34px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #13121a;
+    --color-surface: #1c1b26;
+    --color-sunken: #17161f;
+    --color-ink: #ecebf3;
+    --color-ink-soft: #a6a3b8;
+    --color-line: #2e2c3c;
+    --color-action: #8d90f0;
+    --color-action-soft: #26254a;
+    --color-on-action: #13121a;
+    --color-brand: #23255a;
+    --color-on-brand: #ecebf3;
+    --color-danger: #ff8a92;
+    --color-danger-soft: #3a1a1f;
+
+    --color-status-draft: #f0c466;
+    --color-status-draft-soft: #3a2e14;
+    --color-status-changes: #c4a8ff;
+    --color-status-changes-soft: #2d2147;
+    --color-status-live: #7fdcaa;
+    --color-status-live-soft: #173326;
+  }
+}

@@ -1,0 +1,227 @@
+import { useActivity, useBlog, usePost, useSite } from "@api/mokira/v1/cms_rbt_react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { History } from "../components/History";
+import { Markdown } from "../components/Markdown";
+import { friendlyError } from "../errors";
+import { AUTHORSHIP, formatDay, KINDS, statusOf, STATUS_WORDS } from "../format";
+import { ACTIVITY_ID, BLOG_ID, SITE_ID } from "../ids";
+
+type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean };
+
+const EMPTY: Text = { title: "", summary: "", body: "", authorship: "", humanEdited: false };
+
+// A post's own page: found by its address first, so an address no post
+// has says so rather than failing.
+export function PostPage() {
+  const { slug = "" } = useParams();
+  const blog = useBlog({ id: BLOG_ID });
+  const found = blog.usePostDraft({ slug });
+  if (found.response === undefined) return <p className="calm">Loading the post…</p>;
+  if (!found.response.found) {
+    return (
+      <main className="page">
+        <h1>No post here</h1>
+        <p style={{ marginTop: "var(--space-md)" }}>
+          No post has the address "{slug}". <Link to="/">Back to the posts</Link>
+        </p>
+      </main>
+    );
+  }
+  return <Editor key={slug} slug={slug} />;
+}
+
+// The editor: the words and labels on the left, saved as you leave each
+// field; the post as the blog will show it on the right; the actions
+// and the history below.
+function Editor({ slug }: { slug: string }) {
+  const post = usePost({ id: slug });
+  const blog = useBlog({ id: BLOG_ID });
+  const site = useSite({ id: SITE_ID });
+  const activity = useActivity({ id: ACTIVITY_ID });
+  const { response: draft } = post.useDraft();
+  const team = site.useTeam();
+  const history = activity.useHistory({ subject: `post-${slug}` });
+  const [text, setText] = useState<Text | null>(null);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState("");
+  // The save on its way, so publishing waits for it: a quick click on
+  // Publish must publish what was just typed or ticked.
+  const pending = useRef<Promise<unknown>>(Promise.resolve());
+
+  // The form starts from the draft as it is when the page opens.
+  useEffect(() => {
+    if (draft !== undefined && text === null) setText({ ...EMPTY, ...(draft.text ?? {}) });
+  }, [draft, text]);
+
+  if (draft === undefined || text === null) return <p className="calm">Loading the post…</p>;
+  const status = statusOf(draft);
+
+  async function save(next: Text) {
+    setText(next);
+    const saving = post.edit({ text: next });
+    pending.current = pending.current.then(() => saving);
+    const { aborted } = await saving;
+    if (aborted !== undefined) setError(friendlyError(aborted));
+    else {
+      setError("");
+      setSaved("Saved");
+    }
+  }
+
+  async function act(run: () => Promise<{ aborted?: { error: { type: string } & Record<string, unknown>; message: string } | undefined }>) {
+    setError("");
+    await pending.current;
+    const { aborted } = await run();
+    if (aborted !== undefined) setError(friendlyError(aborted));
+  }
+
+  const field = (name: keyof Text) => ({
+    value: String(text[name]),
+    onChange: (e: { target: { value: string } }) => {
+      setSaved("");
+      setText({ ...text, [name]: e.target.value });
+    },
+    onBlur: () => {
+      if (draft.text === undefined || draft.text[name] !== text[name]) void save(text);
+    },
+  });
+
+  return (
+    <main className="page">
+      <div className="statusbar">
+        <div>
+          <Link to="/">← Posts</Link>
+          <h1 style={{ marginTop: "var(--space-sm)" }}>{text.title || slug}</h1>
+        </div>
+        <div className="actions">
+          <span className={`pill ${status}`}>
+            {status === "draft" ? (draft.firstPublishedAt ? "Off the website" : "Not published yet") : status === "live" ? "Live · matches the website" : STATUS_WORDS[status]}
+          </span>
+          {saved && <span className="hint">{saved}</span>}
+          {status !== "live" && (
+            <button type="button" className="primary" onClick={() => void act(() => blog.publishPost({ slug }))}>
+              {status === "changes" ? "Publish changes" : "Publish"}
+            </button>
+          )}
+          {status === "changes" && (
+            <button type="button" onClick={() => void act(() => post.discardDraft()).then(() => setText(null))}>
+              Discard draft
+            </button>
+          )}
+          {draft.isPublished && (
+            <button type="button" className="danger" onClick={() => void act(() => blog.unpublishPost({ slug }))}>
+              Unpublish
+            </button>
+          )}
+        </div>
+      </div>
+      {error && (
+        <div className="alert" role="alert">
+          <span>{error}</span>
+          <button type="button" aria-label="Dismiss" onClick={() => setError("")}>
+            ✕
+          </button>
+        </div>
+      )}
+      <div className="editor">
+        <section className="panel form" aria-label="Draft">
+          <div className="field">
+            <label htmlFor="title">Title</label>
+            <input id="title" type="text" {...field("title")} />
+          </div>
+          <div className="field">
+            <label htmlFor="summary">Summary</label>
+            <input id="summary" type="text" {...field("summary")} />
+            <span className="hint">One sentence, shown on the blog's list and in link previews.</span>
+          </div>
+          <div className="field">
+            <label htmlFor="body">Body</label>
+            <textarea id="body" rows={18} {...field("body")} />
+            <span className="hint">Markdown: ## for headings, - for lists, ``` for code.</span>
+          </div>
+          <div className="row2">
+            <div className="field">
+              <label htmlFor="authorship">Authorship</label>
+              <select
+                id="authorship"
+                value={text.authorship}
+                onChange={(e) => void save({ ...text, authorship: e.target.value })}
+              >
+                <option value="">Choose…</option>
+                {Object.entries(AUTHORSHIP).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="owner">Owner</label>
+              <select
+                id="owner"
+                value={draft.ownerEmail}
+                onChange={(e) => void act(() => blog.assignOwner({ slug, email: e.target.value }))}
+              >
+                {draft.ownerEmail === "" && <option value="">Choose…</option>}
+                {(team.response?.team ?? []).map((member) => (
+                  <option key={member.email} value={member.email}>
+                    {member.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <label className="check" htmlFor="human-edited">
+            <input
+              id="human-edited"
+              type="checkbox"
+              checked={text.humanEdited}
+              onChange={(e) => void save({ ...text, humanEdited: e.target.checked })}
+            />
+            A person edited this post
+            {draft.humanEditedBy && <span className="hint">· confirmed by {draft.humanEditedBy}</span>}
+          </label>
+          <div className="row2">
+            <div className="field">
+              <label htmlFor="publish-date">Publish date</label>
+              <input
+                id="publish-date"
+                type="date"
+                value={draft.publishDate || (draft.firstPublishedAt ? draft.firstPublishedAt.slice(0, 10) : "")}
+                onChange={(e) => e.target.value && void act(() => post.setPublishDate({ date: e.target.value }))}
+              />
+              <span className="hint">
+                {draft.publishDate
+                  ? "The new day reaches the blog when you publish."
+                  : draft.firstPublishedAt
+                    ? `On the blog as ${formatDay(draft.firstPublishedAt)}.`
+                    : "The day you first publish, unless you choose one."}
+              </span>
+            </div>
+            <div className="field">
+              <label>Kind</label>
+              <p style={{ padding: "var(--space-sm) 0" }}>{KINDS[draft.kind] ?? draft.kind}</p>
+            </div>
+          </div>
+        </section>
+        <section className="panel preview" aria-label="Preview">
+          <p className="preview-label">As the blog will show it</p>
+          <h1>{text.title || "Untitled"}</h1>
+          {text.summary && <p className="lede">{text.summary}</p>}
+          <p className="byline">
+            {draft.ownerName && <span>Published by {draft.ownerName}</span>}
+            {text.authorship && <span className="pill neutral">{AUTHORSHIP[text.authorship]}</span>}
+            {text.humanEdited && <span className="pill neutral">Human edited</span>}
+            <span>{formatDay(draft.publishDate ? `${draft.publishDate}T12:00:00Z` : draft.firstPublishedAt) || "Not dated yet"}</span>
+          </p>
+          {text.body ? <Markdown source={text.body} /> : <p className="hint">The body is empty.</p>}
+        </section>
+      </div>
+      <section className="panel" aria-label="History" style={{ marginTop: "var(--space-lg)" }}>
+        <h2 style={{ marginBottom: "var(--space-md)" }}>History</h2>
+        <History entries={history.response?.entries ?? []} />
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,274 @@
+import asyncio
+from uuid import uuid4
+
+from access import SITE_ID, caller_email, caller_name, is_editor
+from history import KIND_NAMES, post_subject, published_changes, record
+from mokira.v1.cms import (
+    AddressTakenError,
+    InvalidAddressError,
+    InvalidKindError,
+    MissingBylineError,
+    NoSuchPostError,
+    NotOnTeamError,
+    NothingToPublishError,
+    NotPublishedError,
+    PostCard,
+    PostText,
+)
+from mokira.v1.cms_rbt import Blog, Post, Site
+from publishing import POST_KINDS, is_slug, page_limit, post_key
+from reboot.aio.auth.authorizers import allow_if, is_app_internal
+from reboot.aio.contexts import ReaderContext, TransactionContext
+from reboot.std.collections.ordered_map.v1.ordered_map import OrderedMap
+
+BLOG_ID = "mokira"
+
+
+class BlogServicer(Blog.Servicer):
+
+    def authorizer(self):
+        app_only = allow_if(all=[is_app_internal])
+        editors = allow_if(all=[is_editor])
+        return Blog.Authorizer(
+            create=app_only,
+            new_post=editors,
+            publish_post=editors,
+            unpublish_post=editors,
+            assign_owner=editors,
+            post_draft=editors,
+            posts=editors,
+            published_posts=editors,
+        )
+
+    async def create(
+        self,
+        context: TransactionContext,
+    ) -> None:
+        if not context.constructor:
+            return
+        self.state.posts_index_id = str(uuid4())
+        self.state.published_index_id = str(uuid4())
+        # Both are read before anything is in them (an empty blog), so
+        # they are constructed now, not on a first insert.
+        await asyncio.gather(
+            OrderedMap.ref(self.state.posts_index_id).create(context),
+            OrderedMap.ref(self.state.published_index_id).create(context),
+        )
+
+    async def _address_taken(
+        self,
+        context: ReaderContext | TransactionContext,
+        slug: str,
+    ) -> bool:
+        found = await OrderedMap.ref(self.state.posts_index_id).search(
+            context,
+            key=slug,
+        )
+        return found.found
+
+    async def new_post(
+        self,
+        context: TransactionContext,
+        request: Blog.NewPostRequest,
+    ) -> None:
+        if not is_slug(request.slug):
+            raise Blog.NewPostAborted(InvalidAddressError(slug=request.slug))
+        if request.kind not in POST_KINDS:
+            raise Blog.NewPostAborted(InvalidKindError(kind=request.kind))
+        if await self._address_taken(context, request.slug):
+            raise Blog.NewPostAborted(AddressTakenError(slug=request.slug))
+        # Whoever starts a post owns it, named as the team knows them.
+        email = await caller_email(context)
+        member = await Site.ref(SITE_ID).role_for(context, email=email)
+        name = member.name or await caller_name(context)
+        text = request.text or PostText()
+        await Post.create(
+            context,
+            request.slug,
+            kind=request.kind,
+            text=text,
+            author=name,
+            owner_email=email,
+            owner_name=name,
+            # A post that starts confirmed edited is confirmed by whoever
+            # starts it, as ticking the box would record.
+            human_edited_by=name if text.human_edited else "",
+        )
+        await record(
+            context,
+            subject=post_subject(request.slug),
+            action="created",
+            title=text.title,
+            detail=KIND_NAMES.get(request.kind, request.kind),
+            who=name,
+        )
+        await OrderedMap.ref(self.state.posts_index_id).insert(
+            context,
+            key=request.slug,
+            bytes=request.slug.encode(),
+        )
+
+    async def publish_post(
+        self,
+        context: TransactionContext,
+        request: Blog.PublishPostRequest,
+    ) -> None:
+        if not await self._address_taken(context, request.slug):
+            raise Blog.PublishPostAborted(NoSuchPostError(slug=request.slug))
+        post = Post.ref(request.slug)
+        before = await post.draft(context)
+        # What readers saw before, to say what this publish changed.
+        previous = (
+            (await post.published(context)).text or PostText()
+            if before.is_published else None
+        )
+        try:
+            response = await post.publish(context)
+        except Post.PublishAborted as aborted:
+            if isinstance(
+                aborted.error,
+                (NothingToPublishError, MissingBylineError),
+            ):
+                raise Blog.PublishPostAborted(aborted.error)
+            raise
+        card = response.card
+        assert card is not None
+        published = await post.published(context)
+        await record(
+            context,
+            subject=post_subject(request.slug),
+            action="published",
+            title=card.title,
+            detail=published_changes(previous, published.text or PostText()),
+        )
+        index = OrderedMap.ref(self.state.published_index_id)
+        # A post given a new day leaves its old place in the list.
+        if (
+            before.is_published and
+            before.first_published_at != card.published_at
+        ):
+            await index.remove(
+                context,
+                key=post_key(before.first_published_at, request.slug),
+            )
+        # Keyed by when it was first published, so a republish lands on
+        # the same entry and the list keeps its order.
+        await index.insert(
+            context,
+            key=post_key(card.published_at, card.slug),
+            bytes=card.model_dump_json().encode(),
+        )
+
+    async def unpublish_post(
+        self,
+        context: TransactionContext,
+        request: Blog.UnpublishPostRequest,
+    ) -> None:
+        if not await self._address_taken(context, request.slug):
+            raise Blog.UnpublishPostAborted(NoSuchPostError(slug=request.slug))
+        post = Post.ref(request.slug)
+        draft = await post.draft(context)
+        try:
+            await post.unpublish(context)
+        except Post.UnpublishAborted as aborted:
+            if isinstance(aborted.error, NotPublishedError):
+                raise Blog.UnpublishPostAborted(aborted.error)
+            raise
+        await record(
+            context,
+            subject=post_subject(request.slug),
+            action="unpublished",
+            title=(draft.text or PostText()).title,
+        )
+        await OrderedMap.ref(self.state.published_index_id).remove(
+            context,
+            key=post_key(draft.first_published_at, request.slug),
+        )
+
+    async def assign_owner(
+        self,
+        context: TransactionContext,
+        request: Blog.AssignOwnerRequest,
+    ) -> None:
+        if not await self._address_taken(context, request.slug):
+            raise Blog.AssignOwnerAborted(NoSuchPostError(slug=request.slug))
+        email = request.email.strip().lower()
+        member = await Site.ref(SITE_ID).role_for(context, email=email)
+        if member.role == "":
+            raise Blog.AssignOwnerAborted(NotOnTeamError(email=email))
+        post = Post.ref(request.slug)
+        await post.set_owner(context, email=email, name=member.name)
+        draft = await post.draft(context)
+        await record(
+            context,
+            subject=post_subject(request.slug),
+            action="changed the owner",
+            title=(draft.text or PostText()).title,
+            detail=f"to {member.name}",
+        )
+
+    async def post_draft(
+        self,
+        context: ReaderContext,
+        request: Blog.PostDraftRequest,
+    ) -> Blog.PostDraftResponse:
+        # The index first: an address no post has is never read, so it
+        # answers "not found" rather than an error a page's live
+        # subscription would keep asking again.
+        if not await self._address_taken(context, request.slug):
+            return Blog.PostDraftResponse(found=False)
+        post = await Post.ref(request.slug).draft(context)
+        return Blog.PostDraftResponse(found=True, post=post)
+
+    async def posts(
+        self,
+        context: ReaderContext,
+        request: Blog.PostsRequest,
+    ) -> Blog.PostsResponse:
+        limit = page_limit(request.limit)
+        index = OrderedMap.ref(self.state.posts_index_id)
+        if request.start_key == "":
+            page = await index.range(context, limit=limit + 1)
+        else:
+            page = await index.range(
+                context,
+                start_key=request.start_key,
+                limit=limit + 1,
+            )
+        entries = list(page.entries)
+        drafts = await asyncio.gather(
+            *[
+                Post.ref(entry.bytes.decode()).draft(context)
+                for entry in entries[:limit]
+            ]
+        )
+        return Blog.PostsResponse(
+            posts=list(drafts),
+            next_key=entries[limit].key if len(entries) > limit else "",
+        )
+
+    async def published_posts(
+        self,
+        context: ReaderContext,
+        request: Blog.PublishedPostsRequest,
+    ) -> Blog.PublishedPostsResponse:
+        limit = page_limit(request.limit)
+        index = OrderedMap.ref(self.state.published_index_id)
+        # Newest first. One more than the page, to know where the next
+        # page starts.
+        if request.start_key == "":
+            page = await index.reverse_range(context, limit=limit + 1)
+        else:
+            page = await index.reverse_range(
+                context,
+                start_key=request.start_key,
+                limit=limit + 1,
+            )
+        entries = list(page.entries)
+        return Blog.PublishedPostsResponse(
+            posts=[
+                PostCard.model_validate_json(entry.bytes)
+                for entry in entries[:limit]
+            ],
+            next_key=entries[limit].key if len(entries) > limit else "",
+        )

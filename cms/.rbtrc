@@ -1,0 +1,41 @@
+# Find API definition files in 'api/'.
+generate api/
+
+# Where `rbt` writes its generated files.
+generate --python=backend/api/
+generate --react=frontend/api
+
+# Watch source files during `rbt dev run`.
+dev run --watch=backend/api/**/*.py
+dev run --watch=backend/src/**/*.py
+
+# This is a Python application.
+dev run --python
+
+# Named local URLs by default: https://mokira-cms.localhost, with the
+# web app served from the Vite dev server at `/` on the backend's own
+# origin. `--config=ports` runs on plain ports instead (on 9993: other
+# projects' apps hold 9991 and 9992).
+dev run --default-config=portless
+
+dev run:portless --portless
+dev run:portless --frontend-url=https://frontend-mokira-cms.localhost
+dev run:portless --web-app
+
+dev run:ports --port=9993
+dev run:ports --frontend-url=http://localhost:5174
+dev run:ports --web-app
+
+dashboard --default-config=portless
+dashboard:portless --portless
+dashboard:ports --no-portless
+
+# Save state between `rbt dev run` restarts.
+dev run --application-name=mokira-cms
+dev expunge --application-name=mokira-cms
+
+# Secrets, from a git-ignored env file.
+dev run --env-file=.env
+
+# Run the application!
+dev run --application=backend/src/main.py
