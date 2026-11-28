@@ -1719,10 +1719,10 @@ document.documentElement.setAttribute('data-theme','dark');
   window.addEventListener('scroll', () => {
     clearTimeout(quiet); quiet = setTimeout(scrollEnded, 170);
     const moved = window.scrollY - from;
-    if (mode !== 'tumbling' && Math.abs(moved) > Math.max(200, window.innerHeight * 0.25)) startTumble(Math.sign(moved));
+    if (mode !== 'tumbling' && Math.abs(moved) > Math.max(900, window.innerHeight * 1.5)) startTumble(Math.sign(moved));
   }, { passive: true });
 
-  // A trip: off the corner, out at three to five of his spots one after
+  // A trip: off the corner, out at one or two of his spots one after
   // the other (never the same spot twice running), then home again.
   let lastSpot = null;
   const goPeek = async () => {
@@ -1742,12 +1742,12 @@ document.documentElement.setAttribute('data-theme','dark');
       const fresh = spots.filter((f) => f !== lastSpot || f === peekHere);
       return fresh.length ? fresh : spots;
     };
-    const stops = pick([3, 4, 4, 5]);
+    const stops = pick([1, 1, 2]);
     await wait(rnd(200, 1000));
     for (let k = 0; k < stops; k++) {
       const spot = pick(spotsNow()); lastSpot = spot;
       await spot();
-      await wait(rnd(400, 1500));
+      await wait(rnd(1500, 3000));
     }
     hideCopies(); m.style.visibility = '';
     m.classList.remove('mk-away'); await cls('mk-enter', 1800);
@@ -1772,9 +1772,9 @@ document.documentElement.setAttribute('data-theme','dark');
     try {
       busy = true; m.classList.add('mk-greet'); setTimeout(() => say("Hi, I'm Apeko!", 3000), 700);
       await wait(3400); m.classList.remove('mk-greet'); busy = false;
-      await wait(rnd(1500, 3000));
+      await wait(rnd(8000, 14000));
     } catch (e) { if (!stopped(e)) throw e; }
-    // Mostly out and about; the corner is where he rests between trips.
+    // Mostly resting in the corner; now and then a short trip or a fidget.
     // Swept off by a scroll, whatever he was at stops, and he starts
     // afresh once he has landed.
     for (;;) {
@@ -1782,10 +1782,10 @@ document.documentElement.setAttribute('data-theme','dark');
       try {
         if (!busy) {
           const r = Math.random();
-          if (r < 0.92) await goPeek();
+          if (r < 0.5) await goPeek();
           else await fidget();
         }
-        await wait(rnd(1200, 3000));
+        await wait(rnd(15000, 30000));
       } catch (e) { if (!stopped(e)) { console.error(e); await rawWait(1000); } }
     }
   })();
