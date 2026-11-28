@@ -1,0 +1,52 @@
+<!-- CONNECT -->
+<section id="mesh">
+  <div class="wrap">
+    <div class="product-head">
+      <div class="badge mesh" aria-hidden="true"><svg class="origami"><use href="#icon-mesh"/></svg></div>
+      <div>
+        <span class="label">Platform layer · L1</span>
+        <h2>Mokira Mesh</h2>
+        <p class="lede" style="margin:12px 0 0">The model mesh. It serves local and shared models, and connects machines into hubs so people, and their agents, can work together.</p>
+      </div>
+    </div>
+    <div class="two">
+      <ul class="facts">
+        <li><b>A runtime that stays running</b><span>Mokira Mesh keeps models loaded and exposes them through a standard model endpoint, so anything above it calls a model the way it would call any other provider.</span></li>
+        <li><b>Local and shared models</b><span>Run a model on your own machine, or reach a shared one on a hub. An app can send its hardest step to a stronger model without changing the app.</span></li>
+        <li><b>Hubs, and more than one</b><span>Mokira Mesh joins machines into hubs, and you can belong to several at once, one for each team you work with.</span></li>
+        <li><b>An agent registry</b><span>A hub keeps a registry where each agent records its role and current work, so an agent on one laptop can find an agent on another and ask it a question.</span></li>
+        <li><b>Every node is the same</b><span>A Mokira Mesh node on a laptop and one on a company server are identical, so an app built on a laptop can move to the company's hub and run with the company's models.</span></li>
+        <li><b>Useful on its own</b><span>If all you want is to run your own models, you can install Mokira Mesh and stop there.</span></li>
+      </ul>
+      <div class="panel hub reveal">
+        <svg viewBox="0 0 460 250" role="img" aria-label="Two laptops and a server joined in a hub, with an agent registry in the middle">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6262b2"/></marker></defs>
+          <g stroke="#e6e3e9" stroke-width="1.5" fill="none">
+            <path d="M110 70 L230 125"/><path d="M350 70 L230 125"/><path d="M230 210 L230 150"/>
+          </g>
+          <path id="ask" d="M110 92 Q 180 150 220 132" stroke="#6262b2" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="11">
+            <rect x="30" y="30" width="160" height="56" rx="10" fill="#fff" stroke="#e6e3e9"/>
+            <text x="44" y="52" fill="#777580">engineer's laptop</text>
+            <rect x="44" y="60" width="82" height="18" rx="5" fill="#ebeafa"/><text x="52" y="73" fill="#34397f">Engineering</text>
+            <rect x="270" y="30" width="160" height="56" rx="10" fill="#fff" stroke="#e6e3e9"/>
+            <text x="284" y="52" fill="#777580">designer's Mac</text>
+            <rect x="284" y="60" width="56" height="18" rx="5" fill="#ebeafa"/><text x="292" y="73" fill="#34397f">Design</text>
+            <rect x="346" y="60" width="70" height="18" rx="5" fill="#ebeafa"/><text x="353" y="73" fill="#34397f">Branding</text>
+            <rect x="160" y="112" width="140" height="40" rx="20" fill="#34397f"/>
+            <text x="230" y="136" fill="#fff" text-anchor="middle">hub · registry</text>
+            <rect x="150" y="196" width="160" height="40" rx="10" fill="#fff" stroke="#e6e3e9"/>
+            <text x="230" y="220" fill="#777580" text-anchor="middle">team server · shared models</text>
+          </g>
+        </svg>
+        <div class="chat" id="chat">
+          <div class="msg a"><span class="who">Engineering agent → registry</span>Who knows about design?</div>
+          <div class="msg r">registry → Design agent, designer's Mac</div>
+          <div class="msg a"><span class="who">Engineering agent → Design agent</span>Which layout should I build?</div>
+          <div class="msg b"><span class="who">Design agent</span>Use the two-column layout.</div>
+        </div>
+        <div class="cap">Each agent answers only within its sharing permissions.</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import IconDefs from '../components/platform/IconDefs.astro';
+import Header from '../components/platform/Header.astro';
+import Hero from '../components/platform/Hero.astro';
+import Bundle from '../components/platform/Bundle.astro';
+import Stack from '../components/platform/Stack.astro';
+import Mesh from '../components/platform/Mesh.astro';
+import Conductor from '../components/platform/Conductor.astro';
+import Apps from '../components/platform/Apps.astro';
+import StorePreview from '../components/platform/StorePreview.astro';
+import Compose from '../components/platform/Compose.astro';
+import Closing from '../components/platform/Closing.astro';
+import Footer from '../components/platform/Footer.astro';
+import Apeko from '../components/platform/Apeko.astro';
+import '../styles/platform.css';
+---
+<Base title="Mokira — your models, your agents, your machines" description="Mokira is an AI platform built from small parts that each do one job well. Mokira Mesh and Mokira Conductor run models and agents on hardware you already own; Mokira Code, Mokira Assistant and Mokira Desktop are apps built on top." themeColor="#34397f">
+<IconDefs />
+<Header />
+<main id="top">
+  <Hero />
+  <Bundle />
+  <Stack />
+  <Mesh />
+  <Conductor />
+  <Apps />
+  <StorePreview />
+  <Compose />
+  <Closing />
+</main>
+<Footer />
+<Apeko />
+<script>
+  import '../scripts/platform.js';
+  import '../scripts/apeko.js';
+</script>
+</Base>

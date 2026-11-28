@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Menubar from '../../components/store/Menubar.astro';
+import StoreWindow from '../../components/store/StoreWindow.astro';
+import '../../styles/store.css';
+---
+<Base title="Mokira App Store" description="A preview of the Mokira App Store: apps that run on Mokira Mesh and Mokira Conductor on your own machines and work on agents you own." themeColor="#272a64">
+<Menubar />
+<StoreWindow />
+<script>
+  import '../../scripts/store.js';
+</script>
+</Base>

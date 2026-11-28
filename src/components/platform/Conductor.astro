@@ -1,0 +1,39 @@
+<!-- FLOW -->
+<section id="conductor">
+  <div class="wrap">
+    <div class="product-head">
+      <div class="badge conductor" aria-hidden="true"><svg class="origami"><use href="#icon-conductor"/></svg></div>
+      <div>
+        <span class="label">Platform layer · L2</span>
+        <h2>Mokira Conductor</h2>
+        <p class="lede" style="margin:12px 0 0">The agent harness. It wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as a library, so any app can embed it without inheriting a command-line interface.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <div class="panel reveal">
+          <div class="label" style="margin-bottom:12px">What Mokira Conductor handles on a turn</div>
+          <div class="turn">
+            <div class="step"><span class="dot">1</span><div><b>Session</b><span>Keeps the conversation going across many prompts.</span></div></div>
+            <div class="step"><span class="dot">2</span><div><b>Compaction</b><span>Condenses earlier history when a conversation outgrows the model's context window.</span></div></div>
+            <div class="step"><span class="dot">3</span><div><b>Planning</b><span>Breaks a complex task into a plan before the model starts on it.</span></div></div>
+            <div class="step"><span class="dot">4</span><div><b>Tools</b><span>Connects tools and data through MCP, the Model Context Protocol, and runs the calls the model asks for.</span></div></div>
+            <div class="step"><span class="dot">5</span><div><b>End conditions</b><span>Notices when a model is looping on its own reasoning, stops it, and tells it what to do next.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="facts">
+          <li><b>Stateless by design</b><span>Mokira Mesh holds the loaded models and long-lived state. Mokira Conductor holds none, which keeps the harness simple to embed and easy to replace.</span></li>
+          <li><b>A clean contract</b><span>Mokira Conductor ships as an SDK. If you want something, you call a function.</span></li>
+          <li><b>No hard dependency</b><span>Mokira Conductor reaches Mokira Mesh through the same standard model endpoint it would use for any provider. Neither package depends on the other, and Mokira's own apps always pair them.</span></li>
+        </ul>
+        <div class="rule reveal">
+          <div class="label">The rule for app builders</div>
+          <div class="rule-row"><div>A simple, discrete request your app understands well, such as sorting one email</div><span class="arr">→</span><div>call Mesh</div></div>
+          <div class="rule-row"><div>A task that needs reasoning, a plan, or tools</div><span class="arr">→</span><div>call Conductor</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

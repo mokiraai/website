@@ -1,0 +1,54 @@
+<!-- COMPOSABILITY -->
+<section id="compose">
+  <div class="wrap">
+    <div class="label">Composability</div>
+    <h2 style="margin-top:14px;max-width:24ch">Each part works alone. Together they make the next app.</h2>
+    <p class="lede" style="margin-top:20px">The model is the Unix philosophy: each program does one thing well, and larger systems come from connecting them. Every Mokira component is held to four conditions.</p>
+    <div class="conditions">
+      <div class="cond reveal"><span class="num">01</span><b>It works alone</b><span>You can adopt a component without taking anything else.</span></div>
+      <div class="cond reveal"><span class="num">02</span><b>It has a published interface</b><span>Other pieces reach it through that interface and nothing else.</span></div>
+      <div class="cond reveal"><span class="num">03</span><b>It can be replaced</b><span>Swap it out without rewriting what sits above it.</span></div>
+      <div class="cond reveal"><span class="num">04</span><b>It declares its dependencies</b><span>It names the versions it works with, so installing one app can't quietly break another.</span></div>
+    </div>
+
+    <div class="composer">
+      <div>
+        <h3>Same core, different apps.</h3>
+        <p class="muted" style="margin-top:10px">Pick an app to see which modules it uses. Mokira Conductor and Mokira Mesh stay the same underneath all of them.</p>
+        <div class="picker" role="tablist" aria-label="Apps">
+          <button class="pick" role="tab" data-app="desktop"><b>Mokira Desktop</b><small>uses everything</small></button>
+          <button class="pick" role="tab" data-app="code"><b>Mokira Code</b><small>one linear thread</small></button>
+          <button class="pick" role="tab" data-app="support"><b>Support desk <span class="ex">example</span></b><small>drops memory and agent coordination</small></button>
+          <button class="pick" role="tab" data-app="research"><b>Research workspace <span class="ex">example</span></b><small>drops scheduling</small></button>
+        </div>
+      </div>
+      <div>
+        <div class="modgrid" id="modgrid">
+          <div class="mod" data-m="interaction">Interaction</div>
+                    <div class="mod" data-m="memory">Memory</div>
+          <div class="mod" data-m="scheduling">Scheduling</div>
+          <div class="mod" data-m="registry">Agent registry</div>
+          <div class="mod" data-m="a2a">Agent-to-agent</div>
+          <div class="base conductor"><span class="bn"><svg class="origami sm" aria-hidden="true"><use href="#icon-conductor"/></svg>Mokira Conductor</span> <small>harness</small></div>
+          <div class="base mesh"><span class="bn"><svg class="origami sm" aria-hidden="true"><use href="#icon-mesh"/></svg>Mokira Mesh</span> <small>models + mesh</small></div>
+        </div>
+        <p class="cap" id="composerCap"></p>
+      </div>
+    </div>
+
+    <div class="local">
+      <div>
+        <div class="label">Your data stays put</div>
+        <h3 style="font-size:30px;margin:12px 0 14px">An agent is a folder on your machine.</h3>
+        <p>When the model runs on your own hardware, an agent reaches your data with access you already have, and the data never has to leave the computer. Every request traces back to a known machine, and nobody has to build an integration.</p>
+        <p>Everything an agent is lives in one self-contained directory, with memory stored as plain Markdown you can open. Any compatible Mokira instance can load that directory and pick up where the agent left off.</p>
+      </div>
+      <pre class="tree reveal" aria-label="Agent directory layout">Agents/&lt;agent-id&gt;/
+  agent.json      <span class="c"># identity and settings</span>
+  history.sqlite  <span class="c"># conversation history</span>
+  memory/         <span class="c"># memory, in Markdown</span>
+  schedules.json  <span class="c"># saved prompts and schedules</span>
+  workspace/      <span class="c"># default working files</span></pre>
+    </div>
+  </div>
+</section>
