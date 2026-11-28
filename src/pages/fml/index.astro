@@ -3,6 +3,7 @@
 // inference engine for the Mac. Linked from nowhere and kept out of search
 // engines; the only clue to who made it is the crane in the corner.
 // Copy rule: tease, no speed numbers until the launch publishes real ones.
+import '../../styles/fml.css';
 const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
 ---
 <!doctype html>
@@ -73,94 +74,6 @@ const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
     <span>Made on a Mac. Obviously.</span>
   </footer>
 
-<style is:global>
-  :root{--bg:#050505;--ink:#ecebe6;--dim:#8a8984;--faint:#3a3a37;--lime:#c6ff3d;--vio:#8b7bff;
-    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
-  *{box-sizing:border-box}
-  html{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-  body{margin:0;min-height:100vh;font:15px/1.6 var(--sans);overflow-x:hidden}
-  ::selection{background:var(--lime);color:#000}
-  a{color:inherit}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .glow i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(110px);opacity:.22;
-    left:calc(var(--mx,60%) - 31vmax);top:calc(var(--my,30%) - 31vmax);transition:left 1.2s ease-out,top 1.2s ease-out;background:var(--vio)}
-  .glow i + i{width:40vmax;height:40vmax;opacity:.13;background:var(--lime);left:auto;right:-12vmax;top:auto;bottom:-14vmax;animation:drift 18s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:translate(-18vmax,-10vmax)}}
-  .grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.09;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation:grain .9s steps(4) infinite}
-  @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
-
-  .bar,main,.foot{position:relative;z-index:2}
-  .bar{display:flex;justify-content:space-between;padding:22px clamp(20px,4vw,48px);font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-  .bar b{color:var(--lime);font-weight:600;margin:0 .35em}
-  .count{font-variant-numeric:tabular-nums;color:var(--ink)}
-  main{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-
-  .hero{padding:clamp(48px,10vh,120px) 0 40px}
-  .kicker{display:flex;align-items:center;gap:10px;margin:0;font:600 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:blink 1.6s ease-in-out infinite}
-  @keyframes blink{50%{opacity:.25}}
-  .mark{display:flex;margin:18px 0 0;font:700 clamp(130px,29vw,380px)/.78 var(--sans);letter-spacing:-.075em}
-  .mark span{position:relative;display:inline-block}
-  .mark span::before,.mark span::after{content:attr(data-t);position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
-  .mark span::before{color:var(--lime)}
-  .mark span::after{color:var(--vio)}
-  .mark:hover span::before,.mark.glitch span::before{opacity:.9;animation:gl1 .38s steps(2) 2}
-  .mark:hover span::after,.mark.glitch span::after{opacity:.9;animation:gl2 .38s steps(2) 2}
-  @keyframes gl1{0%{transform:translate(-4px,2px);clip-path:inset(10% 0 55% 0)}50%{transform:translate(5px,-2px);clip-path:inset(60% 0 8% 0)}100%{transform:none;clip-path:inset(0 0 100% 0)}}
-  @keyframes gl2{0%{transform:translate(4px,-1px);clip-path:inset(45% 0 25% 0)}50%{transform:translate(-5px,3px);clip-path:inset(5% 0 70% 0)}100%{transform:none;clip-path:inset(100% 0 0 0)}}
-  .expand{margin:22px 0 0;font:600 13px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--lime)}
-  .line{margin:18px 0 0;font-size:clamp(28px,4.2vw,52px);line-height:1.1;letter-spacing:-.03em;font-weight:500;max-width:14em}
-  .line em,.join em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em;color:#fff}
-
-  .term{margin:40px 0 0;max-width:640px;border:1px solid #1f1f1d;border-radius:12px;background:rgba(12,12,11,.78);backdrop-filter:blur(8px);box-shadow:0 30px 80px -30px rgba(139,123,255,.35)}
-  .term-top{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #1a1a18}
-  .term-top i{width:10px;height:10px;border-radius:50%;background:#2a2a27}
-  .term-top span{margin-left:auto;font:11px var(--mono);color:var(--faint)}
-  .term pre{margin:0;padding:20px 22px 24px;font:13px/1.9 var(--mono);color:var(--ink);white-space:pre;overflow-x:auto}
-  @media (max-width:420px){.term pre{font-size:11px;padding:18px 16px 20px}}
-  .term .p{color:var(--lime)}
-  .term .dim{color:var(--dim)}
-  .term .ok{color:var(--lime)}
-  .term .rd{color:#1d1d1b;background:#1d1d1b;border-radius:2px;box-shadow:0 0 0 1px #2a2a27}
-  .term .cl{color:var(--vio)}
-  .cur{color:var(--lime);animation:blink 1s steps(1) infinite}
-
-  .tease{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:96px 0 0;background:#1a1a18;border:1px solid #1a1a18}
-  .tease div{background:var(--bg);padding:28px 26px 32px;transition:background .3s}
-  .tease div:hover{background:#0c0c0b}
-  .tease span{font:600 11px var(--mono);color:var(--lime);letter-spacing:.14em}
-  .tease h2{margin:18px 0 10px;font-size:24px;font-weight:700;letter-spacing:-.03em}
-  .tease p{margin:0;color:var(--dim);font-size:14px}
-
-  .join{margin:110px 0 0;padding:0 0 40px}
-  .join h2{margin:0;font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:12em}
-  .join form{display:flex;gap:10px;margin:36px 0 0;max-width:620px}
-  .join input{flex:1;min-width:0;padding:17px 18px;border:1px solid #2a2a27;border-radius:10px;background:rgba(10,10,9,.85);color:var(--ink);font:15px var(--mono);outline:none;transition:border-color .2s,box-shadow .2s}
-  .join input::placeholder{color:#55544f}
-  .join input:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(198,255,61,.12)}
-  .join button{flex:none;padding:0 22px;border:0;border-radius:10px;background:var(--lime);color:#000;font:700 14px var(--sans);cursor:pointer;transition:transform .15s,box-shadow .2s}
-  .join button:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(198,255,61,.6)}
-  .join button:disabled{opacity:.6;cursor:wait;transform:none}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .note{margin:14px 0 0;font:12px var(--mono);color:var(--dim)}
-  .note.ok{color:var(--lime)}
-  .note.err{color:#ff8a7a}
-  .join.done form{display:none}
-  .join.done .note{font-size:15px}
-
-  .foot{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:60px clamp(20px,4vw,48px) 36px;font:11px var(--mono);letter-spacing:.08em;color:var(--faint)}
-  .crane{display:inline-flex;opacity:.35;transition:opacity .3s,transform .3s}
-  .crane:hover{opacity:1;transform:translateY(-2px) rotate(-6deg)}
-  .crane svg{width:30px;height:24px;fill:var(--ink)}
-  .crane svg .f{fill:var(--vio)}
-
-  @media (max-width:760px){.tease{grid-template-columns:minmax(0,1fr)}.join form{flex-direction:column}.join button{padding:16px}.bar{font-size:10px;letter-spacing:.12em}}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
 
 <script>
   // Countdown to the launch, in the visitor's own clock.
