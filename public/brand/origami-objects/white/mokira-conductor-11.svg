@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-conductor-11-mark-title mokira-conductor-11-mark-desc">
+  <title id="mokira-conductor-11-mark-title">Mokira Conductor — Whale standalone symbol</title>
+  <desc id="mokira-conductor-11-mark-desc">A sleek adult whale in right-facing profile, folded from eight paper facets. Its long slender body and restrained blunt head extend from raised forked tail flukes, with one narrow angular pectoral fin and no facial details. The background is transparent.</desc>
+  <g>
+    <polygon points="240,287 276,276 244,350" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="84,171 132,184 138,202 153,228 123,208 99,198" fill="#FFFFFF"/>
+    <polygon points="84,171 138,202 123,208" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="138,202 153,183 203,163 187,210 153,228" fill="#FFFFFF"/>
+    <polygon points="123,208 153,228 167,251 145,266 127,231" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="145,258 211,227 287,208 354,212 405,230 430,251 430,277 319,272 226,263" fill="#FFFFFF"/>
+    <polygon points="145,258 226,263 319,272 430,277 387,294 302,307 217,289 154,273" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="276,276 289,292 244,350" fill="#FFFFFF"/>
+  </g>
+</svg>

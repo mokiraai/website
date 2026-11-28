@@ -53,8 +53,8 @@
   var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-code':'Terminal','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   // Each app's origami icon, from the branding repo (public/brand/origami-objects).
-  function art(a){return '<img src="/brand/origami-objects/'+a.img+'.svg" alt="" width="64" height="64">'}
-  function ico(a){return '<span class="ico origami" aria-hidden="true">'+art(a)+'</span>'}
+  function art(a){return '<img src="/brand/origami-objects/white/'+a.img+'.svg" alt="" width="64" height="64">'}
+  function ico(a){return '<span class="ico origami c-'+a.cat+'" aria-hidden="true">'+art(a)+'</span>'}
   function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
   function fine(a){return '<span class="fine">'+(a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
   function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
@@ -65,7 +65,7 @@
   }
   function inCat(c){return APPS.filter(function(a){return a.cat===c})}
   function ordered(){return APPS.filter(function(a){return a.st==='dev'}).concat(APPS.filter(function(a){return a.st!=='dev'}))}
-  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico origami" style="left:'+p[0]+'%;top:'+p[1]+'%">'+art(BY[id])+'</span>'}).join('')+'</div>'}
+  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico origami c-'+BY[id].cat+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+art(BY[id])+'</span>'}).join('')+'</div>'}
   function permIcon(name){return {'Agents':'◉','Connections':'⇄','Models':'◆','Where it runs':'⌂','Network':'◎','What changes on disk':'▤','Runs on':'✦'}[name]||'•'}
 
   function discover(){

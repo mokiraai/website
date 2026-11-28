@@ -73,8 +73,9 @@
   .orbit .orb-up{position:absolute;left:0;top:0;width:0;height:0;animation:orbit-up 180s linear infinite}
   .orbit .orb-body{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,calc(var(--ico)/-2))}
   /* the origami app icons, from the branding repo; their tile is the panel's indigo, so a hairline sets each one off */
+  .orbit .orb-ico.c-everyday{background:linear-gradient(160deg,#3a9a9c,#1d5f68)}.orbit .orb-ico.c-home{background:linear-gradient(160deg,#c96489,#7f3157)}.orbit .orb-ico.c-dev{background:linear-gradient(160deg,#4da474,#24613f)}
   .orbit .orb-ico{display:block;width:var(--ico);height:var(--ico);border-radius:21.7%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 14px 26px -10px rgba(0,0,0,.7)}
-  .orbit .orb-ico img{display:block;width:106.67%;height:106.67%;margin:-3.33%}
+  .orbit .orb-ico img{display:block;width:76%;height:76%;margin:12%}
   .orbit .orb small{font:600 11px/1 var(--sans,inherit);color:#e6e5ff;white-space:nowrap;opacity:.9}
   .orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;background:#fff;color:#34397f;
     display:grid;place-content:center;text-align:center;gap:3px;box-shadow:0 0 0 14px rgba(255,255,255,.1),0 0 0 30px rgba(255,255,255,.05),0 24px 40px -16px rgba(0,0,0,.6)}
@@ -469,8 +470,14 @@
   .sw-ico.i2{background:linear-gradient(160deg,#8b8bd6,#5555a4)}
   .sw-ico.i3{background:linear-gradient(160deg,#ffffff,#dedcf6);color:#34397f}
   .sw-ico.i4{background:linear-gradient(160deg,#4a4858,#1f1e26)}
-  .sw-ico.origami{position:relative;overflow:hidden;background:#30357F}
-  .sw-ico.origami img{position:absolute;left:-3.33%;top:-3.33%;width:106.67%;height:106.67%}
+  .sw-ico.origami{position:relative;overflow:hidden}
+  .sw-ico.origami img{position:absolute;left:12%;top:12%;width:76%;height:76%}
+  /* app tiles take their store category's colour; the origami figure sits on top in white */
+  .sw-ico.c-everyday{background:linear-gradient(160deg,#3a9a9c,#1d5f68)}
+  .sw-ico.c-home{background:linear-gradient(160deg,#c96489,#7f3157)}
+  .sw-ico.c-work{background:linear-gradient(160deg,#d9a046,#94601c)}
+  .sw-ico.c-dev{background:linear-gradient(160deg,#4da474,#24613f)}
+  .sw-ico.c-agents{background:linear-gradient(160deg,#6c70d6,#30357f)}
   .sw-ico.i5{background:linear-gradient(160deg,#b4b6f6,#7a7de0)}
   .sw-shelf-h{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
   .sw-shelf-h b{font-size:18px;font-weight:700;color:#1d1c22;letter-spacing:-.01em}

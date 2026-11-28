@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-conductor-10-mark-title mokira-conductor-10-mark-desc">
+  <title id="mokira-conductor-10-mark-title">Mokira Conductor — Falcon standalone symbol</title>
+  <desc id="mokira-conductor-10-mark-desc">A sharp origami falcon in right-facing flight, with an angular swept wing, a descending folded wing, tapered tail, and a distinct hooked beak. The bird has no eye or facial decoration. The background is transparent.</desc>
+  <g>
+    <polygon points="136,322 247,259 329,285 243,342 94,397 104,365" fill="#FFFFFF"/>
+    <polygon points="136,322 243,342 94,397" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="169,102 309,250 247,259" fill="#FFFFFF"/>
+    <polygon points="169,102 247,259 136,322" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="247,259 329,285 244,412" fill="#FFFFFF"/>
+    <polygon points="247,259 244,412 210,344" fill="#FFFFFF" fill-opacity=".74"/>
+    <path d="M 284 258 L 333 208 L 371 206 L 410 226 L 418 256 L 398 267 L 398 244 L 369 247 L 329 285 Z" fill="#FFFFFF"/>
+    <polygon points="371,206 410,226 369,247" fill="#FFFFFF" fill-opacity=".74"/>
+  </g>
+</svg>

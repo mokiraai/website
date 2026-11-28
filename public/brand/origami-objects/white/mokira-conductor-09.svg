@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-conductor-09-mark-title mokira-conductor-09-mark-desc">
+  <title id="mokira-conductor-09-mark-title">Mokira Conductor — Tulip standalone symbol</title>
+  <desc id="mokira-conductor-09-mark-desc">An upright origami tulip with three pointed petal tips, a folded flower cup, a straight stem, and two large angular folded leaves. The background is transparent.</desc>
+  <g>
+    <polygon points="247,266 265,266 260,419 242,419" fill="#FFFFFF"/>
+    <polygon points="115,298 199,314 251,371" fill="#FFFFFF"/>
+    <polygon points="115,298 251,371 184,365" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="258,352 397,286 337,362" fill="#FFFFFF"/>
+    <polygon points="258,352 337,362 299,374" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="143,128 222,172 256,263 204,279" fill="#FFFFFF"/>
+    <polygon points="222,172 256,92 298,172 256,263" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="298,172 367,128 312,279 256,263" fill="#FFFFFF"/>
+    <polygon points="204,279 256,263 312,279" fill="#FFFFFF" fill-opacity=".5"/>
+  </g>
+</svg>

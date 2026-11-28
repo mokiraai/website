@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-09-mark-title mokira-mesh-09-mark-desc">
+  <title id="mokira-mesh-09-mark-title">Mokira Mesh 09: Origami Fish symbol</title>
+  <desc id="mokira-mesh-09-mark-desc">An origami fish faces right, with a distinct forked tail at left, pointed dorsal and ventral fins, a faceted diamond-shaped body, and a single indigo eye. Broad white, lavender, and periwinkle planes show the paper construction. Transparent background; intended for use on a dark surface.</desc>
+  <g>
+    <polygon points="102,174 198,228 188,256 126,256" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="126,256 188,256 198,284 102,338" fill="#FFFFFF"/>
+    <polygon points="238,192 286,110 330,192" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="248,330 312,330 266,398" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="180,228 284,150 286,256" fill="#FFFFFF"/>
+    <polygon points="284,150 414,256 286,256" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="414,256 284,362 286,256" fill="#FFFFFF"/>
+    <polygon points="284,362 180,284 180,228 286,256" fill="#FFFFFF" fill-opacity=".74"/>
+    <circle cx="357" cy="241" r="10" fill="#000000" fill-opacity=".3"/>
+  </g>
+</svg>

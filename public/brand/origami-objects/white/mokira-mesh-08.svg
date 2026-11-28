@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-08-mark-title mokira-mesh-08-mark-desc">
+  <title id="mokira-mesh-08-mark-title">Mokira Mesh 08: Origami Butterfly symbol</title>
+  <desc id="mokira-mesh-08-mark-desc">A recognizable origami butterfly with four broad wings, larger upper wings, a narrow folded body, a small head, and two short antennae. Flat white, lavender, and periwinkle facets reveal the paper folds. Transparent background; intended for use on a dark surface.</desc>
+  <g>
+    <polygon points="112,102 92,234 190,278 245,274" fill="#FFFFFF"/>
+    <polygon points="112,102 218,183 245,222 245,274" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="400,102 267,274 322,278 420,234" fill="#FFFFFF"/>
+    <polygon points="400,102 267,274 267,222 294,183" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="245,274 190,278 124,350 198,410" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="245,274 198,410 245,334" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="267,274 314,410 388,350 322,278" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="267,274 267,334 314,410" fill="#FFFFFF"/>
+    <polygon points="251,188 261,188 269,225 267,348 256,379 245,348 243,225" fill="#FFFFFF"/>
+    <polygon points="256,188 261,188 269,225 267,348 256,379" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="249,178 255,175 237,145 229,148" fill="#FFFFFF"/>
+    <polygon points="263,178 257,175 275,145 283,148" fill="#FFFFFF"/>
+    <circle cx="256" cy="178" r="12" fill="#FFFFFF"/>
+  </g>
+</svg>

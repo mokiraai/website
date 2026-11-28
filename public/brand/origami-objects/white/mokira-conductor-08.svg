@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-conductor-08-mark-title mokira-conductor-08-mark-desc">
+  <title id="mokira-conductor-08-mark-title">Mokira Conductor — Sailboat standalone symbol</title>
+  <desc id="mokira-conductor-08-mark-desc">A recognizable origami sailboat with two large triangular folded sails, a narrow upright mast separated from the sails, and a broad three-facet paper hull. The background is transparent.</desc>
+  <g>
+    <polygon points="251,102 104,287 220,287" fill="#FFFFFF"/>
+    <polygon points="251,102 220,287 251,287" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="278,145 409,287 310,287" fill="#FFFFFF"/>
+    <polygon points="278,145 310,287 278,287" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="260,112 270,112 270,334 260,334" fill="#FFFFFF"/>
+    <polygon points="94,299 416,299 254,344" fill="#FFFFFF"/>
+    <polygon points="94,299 254,344 159,410" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="254,344 416,299 351,410 159,410" fill="#FFFFFF" fill-opacity=".74"/>
+  </g>
+</svg>

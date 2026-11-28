@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-12-mark-title mokira-mesh-12-mark-desc">
+  <title id="mokira-mesh-12-mark-title">Mokira Mesh 12: Origami Mountain symbol</title>
+  <desc id="mokira-mesh-12-mark-desc">A grounded origami mountain range has a tall primary peak, a lower secondary peak, sharp ridge folds, and white snowcap-like paper facets. Seven flat planes use white, lavender, and periwinkle to distinguish the mountain faces. Transparent background; intended for a dark surface.</desc>
+  <g>
+    <polygon points="92,390 246,104 250,390" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="246,104 334,390 250,390" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="246,104 189,210 232,192 250,222" fill="#FFFFFF"/>
+    <polygon points="246,104 250,222 277,208" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="294,390 348,244 358,390" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="348,244 420,390 358,390" fill="#FFFFFF" fill-opacity=".5"/>
+    <polygon points="348,244 332,287 350,278 365,279" fill="#FFFFFF"/>
+  </g>
+</svg>

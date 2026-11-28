@@ -26,5 +26,22 @@
     "mokira-mesh-10.svg": "7208cf11cee42c9f8ab5745aa2fc75558e5ceff607341d5a63a549515a24f6c2",
     "mokira-mesh-11.svg": "de3519073a22c764906dc1d4b549e4bc95b7348041dece1c454a51fda95251a8",
     "mokira-mesh-12.svg": "c3b15239330dd482faa5b6652672e41827cc0bbf19fbf731ba8119a6976f55da"
+  },
+  "white": {
+    "from": "the -mark.svg (transparent) version of each icon, same revision",
+    "change": "facet colours only: #FFFFFF stays, #BBBFFF and #868BE5 become white at 74% and 50%, #30357F becomes black at 30%; geometry untouched",
+    "sha256_of_marks": {
+      "mokira-conductor-07-mark.svg": "c8400fd365496e4ff46db9ee481982c36d34ca39c834dbb45cf737ab5af1becc",
+      "mokira-conductor-08-mark.svg": "455f1705ae0b08a4d8a4acef149ea51f4fcec9868fe0f93da8c8f90e56cfeadf",
+      "mokira-conductor-09-mark.svg": "40369f04968ec0d8a2c030906b02f5bde7ae4de9076d4c6056e5424932561157",
+      "mokira-conductor-10-mark.svg": "571963f10ee59ca0a2ccbc5d6c3d7eec81b9fc2829748199eff04feeaa3bd115",
+      "mokira-conductor-11-mark.svg": "2c159fb9f3cdfcb64341ecbafee955fe9a8e2f024df804722e48456dff880601",
+      "mokira-mesh-07-mark.svg": "5ab453be0211518ea5e0969b28d7a6e6e45c6d2faaef5b365457389bb957a9e6",
+      "mokira-mesh-08-mark.svg": "224b83c007d34f48bf0290b783dabaaab594229372604cfb716ec766e996369e",
+      "mokira-mesh-09-mark.svg": "4136f404c95c937d77a5d9fa938dcd0387cbb0a6fc40237cf41d353819443f75",
+      "mokira-mesh-10-mark.svg": "db8ef568b1900c1268d67159a0c8b28cb5861ade8b833b89d031e77474035786",
+      "mokira-mesh-11-mark.svg": "1dd47a6c2a2dbd9abe101ba08b1ff7919b1f1bf403997d1dce57838d8524a078",
+      "mokira-mesh-12-mark.svg": "d1aefb8e391aad013472393c5ba6ea81a1a19ebb9f3e02874ad99dfe1d69494a"
+    }
   }
 }

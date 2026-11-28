@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-11-mark-title mokira-mesh-11-mark-desc">
+  <title id="mokira-mesh-11-mark-title">Mokira Mesh 11: Origami Manta Ray symbol</title>
+  <desc id="mokira-mesh-11-mark-desc">A top-view origami manta ray has two broad swept wings, a central folded body, a subtly notched front edge with short forward lobes, and a long clean tapering tail. Six flat paper facets use white, lavender, and periwinkle without facial features. Transparent background; intended for a dark surface.</desc>
+  <g>
+    <polygon points="226,109.95 242,104.2 249,116.85 263,116.85 270,104.2 286,109.95 289,141 278,247.95 263,287.05 260,374.45 250,411.25 252,285.9 234,247.95 223,141" fill="#FFFFFF"/>
+    <polygon points="232,128.35 92,181.25 256,183.55" fill="#FFFFFF"/>
+    <polygon points="92,181.25 176,275.55 240,247.95 256,183.55" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="280,128.35 256,183.55 420,181.25" fill="#FFFFFF"/>
+    <polygon points="420,181.25 256,183.55 272,247.95 336,275.55" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="256,139.85 278,172.05 263,287.05 252,285.9 234,172.05" fill="#FFFFFF" fill-opacity=".5"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-10-mark-title mokira-mesh-10-mark-desc">
+  <title id="mokira-mesh-10-mark-title">Mokira Mesh 10: Origami Heron symbol</title>
+  <desc id="mokira-mesh-10-mark-desc">A restrained standing origami heron faces right. A long pointed bill, angular S-shaped neck, compact folded wing, and two sturdy slender legs establish the poised bird silhouette. Eight broad flat paper forms use white and lavender, with no face or eyes. Transparent background; intended for a dark surface.</desc>
+  <g>
+    <polygon points="218,310 233,310 220,380 243,395 235,406 202,383" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="248,300 262,300 256,394 286,402 283,414 241,405" fill="#FFFFFF"/>
+    <polygon points="104,248 222,218 272,236 296,268 276,304 216,322 146,296" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="104,248 222,218 276,304" fill="#FFFFFF"/>
+    <polygon points="282,124 298,106 302,141 291,170 315,209 291,254 269,245 293,211 270,174" fill="#FFFFFF"/>
+    <polygon points="270,174 291,170 315,209 293,211" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="298,106 323,119 326,146 302,141" fill="#FFFFFF" fill-opacity=".74"/>
+    <polygon points="323,119 412,142 326,146" fill="#FFFFFF"/>
+  </g>
+</svg>
