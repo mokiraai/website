@@ -35,7 +35,7 @@
   .nav-menu{display:flex;gap:33px;align-items:center}
   .nav-menu a{color:#e0e0fa;text-decoration:none;font-size:12px;font-weight:550}
   .nav-menu a:hover{color:#fff}
-  .nav-menu a[aria-current=page]{color:#fff;box-shadow:inset 0 -2px 0 #cec8ff;padding-bottom:4px}
+  .nav-menu a[aria-current=page]{color:#fff}
   .nav-cta{font-size:12px;padding:13px 19px;background:#fff;color:#32377c;border-radius:6px;font-weight:740;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
   .nav-cta:hover{background:#e9e8ff;transform:translateY(-2px)}
   .mobile-toggle{display:none;background:none;border:1px solid #ffffff55;border-radius:6px;padding:8px 10px;color:#fff;font:inherit;cursor:pointer}
@@ -559,7 +559,7 @@
 .nav-group{position:relative}
 .nav-group-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#e0e0fa;font:550 12px/1 var(--sans);cursor:pointer}
 .nav-group-btn:hover,.nav-group.open .nav-group-btn{color:#fff}
-.nav-group-btn.current{color:#fff;box-shadow:inset 0 -2px 0 #cec8ff;padding-bottom:4px}
+.nav-group-btn.current{color:#fff}
 .nav-group-btn svg{width:9px;height:6px;transition:transform .2s}
 .nav-group.open .nav-group-btn svg{transform:rotate(180deg)}
 .nav-sub{position:absolute;left:-18px;top:100%;padding-top:18px;display:none;z-index:30}
@@ -569,7 +569,7 @@
 .nav-menu .nav-sub a:hover,.nav-menu .nav-sub a:focus-visible{background:#2a2940}
 .nav-sub b{display:block;font-size:13px;font-weight:600;color:#fff}
 .nav-sub small{display:block;margin-top:3px;font-size:11.5px;color:#a9a6b6}
-.nav-menu .nav-sub a[aria-current=page]{background:#26254a;padding-bottom:9px}
+.nav-menu .nav-sub a[aria-current=page]{background:#26254a}
 .nav-menu .nav-sub a[aria-current=page] b{color:#cec8ff}
 @media (hover:hover) and (min-width:761px){.nav-group:hover .nav-sub{display:grid;padding:26px 8px 8px;min-width:250px}.nav-group:hover .nav-group-btn svg{transform:rotate(180deg)}}
 @media (max-width:760px){
@@ -579,6 +579,6 @@
   .nav-menu .nav-sub a{padding:0}.nav-sub small{display:none}
   .nav-menu .nav-sub a:hover{background:none}
   .nav-menu .nav-sub a[aria-current=page]{background:none;padding:0}
-  .nav-menu .nav-sub a[aria-current=page] b{color:#fff;text-decoration:underline;text-decoration-color:#cec8ff;text-underline-offset:4px}
+  .nav-menu .nav-sub a[aria-current=page] b{color:#fff}
   .nav-sub b{font-weight:550;font-size:12px;color:#e0e0fa}
 }
