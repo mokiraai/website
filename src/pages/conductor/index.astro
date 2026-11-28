@@ -1,7 +1,64 @@
 ---
 import Platform from '../../layouts/Platform.astro';
-import Conductor from '../../components/platform/Conductor.astro';
+import PageHead from '../../components/platform/PageHead.astro';
 ---
-<Platform title="Mokira Conductor — Mokira" description="Mokira Conductor is the agent harness: it wraps a model, sends it each turn, and runs the tool calls it asks for." current="/conductor/" next={{ href: '/apps/', label: 'Apps' }}>
-  <Conductor />
+<Platform title="Mokira Conductor — Mokira" description="Mokira Conductor is the agent harness behind every Mokira app: it wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as a library any app can embed." current="/conductor/" next={{ href: '/apps/', label: 'Apps' }}>
+  <PageHead label="Platform layer · L2">
+    <Fragment slot="title">Mokira Conductor</Fragment>
+    <Fragment slot="lede">The agent harness: the software that wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as an SDK with a clean contract. If you want something, you call a function.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">The work of a long conversation</div>
+        <h2>A model answers one turn. A harness keeps the conversation going.</h2>
+        <p class="lede">Mokira Conductor manages the session, the planning, and the rest of the work of coming up with a plan for the model.</p>
+      </div>
+      <div class="bundle-grid">
+        <div><span class="num">01 · History</span><h3>Ten prompts, then twenty.</h3><p>Ask enough and the history no longer fits in the model's context window. Mokira Conductor compacts it so the conversation can keep going.</p></div>
+        <div><span class="num">02 · Tools</span><h3>The model needs to act.</h3><p>Using tools means MCP support. Mokira Conductor runs the tool calls a model asks for.</p></div>
+        <div><span class="num">03 · End conditions</span><h3>Sometimes a model goes wrong.</h3><p>A harness needs end conditions that stop that behavior, surface the problem, and tell the model what to do next. That logic lives in Mokira Conductor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">A library, not a terminal</div>
+        <h2>Embed the harness without taking the rest.</h2>
+        <p class="lede">The harness was separated from the coding app so Mokira, and any app after it, can use it without inheriting a terminal interface.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Any app can embed it</b><span>An app can use Mokira Conductor without taking on the rest of the stack.</span></li>
+        <li><b>Any model endpoint</b><span>Mokira Conductor can call a model endpoint someone else runs, though Mokira's own apps always call Mokira Mesh.</span></li>
+        <li><b>Simple on the outside</b><span>The interface is as simple as possible, with the complexity hidden behind it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">Memory as a module</div>
+        <h2>Read, write, and a choice of where it's kept.</h2>
+        <p class="lede">Memory is designed as a set of read and write functions behind a storage adapter, which decides where the memory is kept.</p>
+      </div>
+      <ul class="facts">
+        <li><b>One memory for every app</b><span>Memory that one app keeps to itself can't help a second app, so memory belongs in the shared library rather than in any one app.</span></li>
+        <li><b>It may move lower</b><span>Later, memory may move down into Mokira Mesh, where it can span machines.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Built for agents that build apps</div>
+        <h2>Agents take the lazy path. We make it the right one.</h2>
+        <p class="lede">An agent asked to build software reaches for whatever is easiest. If the Mokira Conductor SDK is the easiest way to give an app memory, tools and a model, an agent asked to build something will build it as a Mokira app. If it isn't, the agent will write its own version of each piece, and the app it produces will compose with nothing.</p>
+      </div>
+    </div>
+  </section>
 </Platform>

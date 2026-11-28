@@ -1,7 +1,71 @@
 ---
 import Platform from '../../layouts/Platform.astro';
-import Stack from '../../components/platform/Stack.astro';
+import PageHead from '../../components/platform/PageHead.astro';
 ---
-<Platform title="The stack — Mokira" description="Mokira is five layers, from the hardware you already own up to the apps. Swap any one without rewriting the rest." current="/stack/" next={{ href: '/mesh/', label: 'Mokira Mesh' }}>
-  <Stack />
+<Platform title="The stack — Mokira" description="How the Mokira stack is arranged: the lower a piece sits, the more state it keeps and the slower it changes. A stateful runtime and a stateless SDK at the core, and one endpoint behind every app." current="/stack/" next={{ href: '/mesh/', label: 'Mokira Mesh' }}>
+  <PageHead label="The stack">
+    <Fragment slot="title">The lower a piece sits, the slower it should change.</Fragment>
+    <Fragment slot="lede">Mokira runs from the hardware you already own up to the apps you use. The order of the layers isn't arbitrary. The pieces at the bottom keep the most state, so they change the least, and that lets everything above them move quickly.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">The rule behind the order</div>
+        <h2>State at the bottom. Speed at the top.</h2>
+        <p class="lede">An app's screen layout can change quickly. The service that keeps your models loaded, or stores your memory, needs a slower release pace.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Apps change fastest</b><span>Each app is a choice of shared pieces plus the thinnest interface that gets one job done, so most of what changes in an app is its interface.</span></li>
+        <li><b>The core stays small</b><span>The core has to stay small and stable so the layers above it can change quickly.</span></li>
+        <li><b>State sinks down</b><span>The lower a piece sits, the more state it keeps. The model runtime holds loaded models and long sessions. The apps on top stay as simple as possible, with the logic in the libraries and the runtime below.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Two pieces at the core</div>
+        <h2>A stateful runtime and a stateless library.</h2>
+        <p class="lede">Every Mokira app stands on the same two pieces. One keeps running and holds things; the other holds nothing and is called like any other code.</p>
+      </div>
+      <div class="bundle-grid">
+        <div><span class="num">L1 · Runtime</span><h3>Mokira Mesh</h3><p>The stateful model runtime: a process that stays running, keeps models loaded, and exposes model endpoints to anything above it. Someone who only wants to run their own models can install it and stop there.</p></div>
+        <div><span class="num">L2 · Library</span><h3>Mokira Conductor</h3><p>The stateless agent harness, shipped as an SDK with a clean contract: if you want something, you call a function. Apps program against it.</p></div>
+        <div><span class="num">Installed once</span><h3>One shared copy</h3><p>Both install once per machine, as one shared copy that every app uses. Mokira Desktop declares which versions of each it works with, and the installer respects the declaration.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">Model or harness</div>
+        <h2>Discrete requests go to the model. Complex work goes through the harness.</h2>
+        <p class="lede">An app doesn't need the whole stack for every call. It picks the lowest piece that can do the job.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Straight to the model</b><span>A simple classification, like sorting one email, can go straight to a model through Mokira Mesh.</span></li>
+        <li><b>Through Mokira Conductor</b><span>A task that needs a plan and access to other software goes through the harness.</span></li>
+        <li><b>What the harness adds</b><span>As a conversation grows, history has to be compacted to fit the model's context window, tools have to be reached through MCP, and a model that goes wrong has to be stopped. Mokira Conductor does all of that.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">One endpoint</div>
+        <h2>The interface stays one size while the power behind it changes.</h2>
+        <p class="lede">An app calls the same endpoint whoever answers it. It moves up or down a size when you point it at a different endpoint, with no change to the app.</p>
+      </div>
+      <div class="bundle-grid short">
+        <div><span class="num">On your machine</span><h3>A small open model</h3><p>An open model on hardware you already own, answering on your own Mac.</p></div>
+        <div><span class="num">On your team's server</span><h3>A larger model</h3><p>A larger model on the team's GPU server, reached the same way.</p></div>
+        <div><span class="num">For the hardest step</span><h3>A frontier model</h3><p>A frontier model to handle the hardest step, behind the same endpoint.</p></div>
+      </div>
+      <p class="lede" style="margin-top:36px">The standards come from outside: MCP for tools and connectors, and a standard endpoint for models.</p>
+    </div>
+  </section>
 </Platform>

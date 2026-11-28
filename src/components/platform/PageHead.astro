@@ -1,0 +1,12 @@
+---
+// The opening of a page of its own: a label, the page's headline, a lede.
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<section class="page-head">
+  <div class="wrap">
+    <div class="label eyebrow">{label}</div>
+    <h1><slot name="title" /></h1>
+    <p class="lede"><slot name="lede" /></p>
+  </div>
+</section>
