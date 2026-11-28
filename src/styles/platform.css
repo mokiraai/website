@@ -596,3 +596,9 @@
 .theme-toggle .sun{display:none}
 [data-theme=dark] .theme-toggle .sun{display:block}
 [data-theme=dark] .theme-toggle .moon{display:none}
+
+/* the GitHub link in the nav, left of About us */
+.nav-menu a.nav-gh{display:inline-flex;align-items:center;gap:8px}
+.nav-gh svg{width:17px;height:17px}
+.nav-gh-label{display:none}
+@media (max-width:760px){.nav-gh-label{display:inline}.nav-gh svg{width:15px;height:15px}}
