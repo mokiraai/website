@@ -417,6 +417,12 @@ document.documentElement.setAttribute('data-theme','dark');
   [data-theme=dark] .hub rect[fill="#34397f"]{fill:#4b50b0}
   [data-theme=dark] .closing{background:#23265a}
   [data-theme=dark] footer{background:#100f15;border-top-color:#25232f;color:#8a8796}
+  footer .wrap.legal{justify-content:flex-start;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid #dedce7;font-size:11px;line-height:1.6}
+  footer .legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  footer .legal a:hover{color:#4b4aa7}
+  [data-theme=dark] footer .wrap.legal{border-top-color:#25232f}
+  [data-theme=dark] footer .legal a{color:#a9a6b6}
+  [data-theme=dark] footer .legal a:hover{color:#c8c7ff}
   [data-theme=dark] .footer-brand{color:#c8c7ff}
   [data-theme=dark] .mk-bubble,[data-theme=dark] .mk-think i,[data-theme=dark] .mk-btn-say{background:#262534;border-color:#3a3848;color:#ebeaf3}
   [data-theme=dark] .closing .btn.primary{background:#fff;color:var(--indigo);border-color:#fff}
@@ -883,6 +889,7 @@ document.documentElement.setAttribute('data-theme','dark');
 
 <footer>
   <div class="wrap"><a class="footer-brand" href="#top"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#30357f"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#3b3f8f"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#474ca6"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#474ca6"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#8d8fe8"/></g></svg>Mokira</a><span>MESH · CONDUCTOR · CODE · ASSISTANT · DESKTOP</span><nav class="footer-nav" aria-label="Footer"><a href="#stack">Stack</a><a href="#apps">Apps</a><a href="#compose">Composability</a><a href="store/">App Store</a></nav></div>
+  <div class="wrap legal"><span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span><span>© 2026 DYI AI Systems Inc.</span><a href="mailto:support@mokira.ai">support@mokira.ai</a></div>
 </footer>
 
 <script>
