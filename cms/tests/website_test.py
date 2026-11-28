@@ -18,7 +18,7 @@ from web_test import application, frontend  # noqa: F401
 @pytest.fixture(autouse=True)
 def website(monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeRepository]:
     repository = FakeRepository()
-    monkeypatch.setenv("SITE_REPOSITORY", "mtrifiro/mokira-platform")
+    monkeypatch.setenv("SITE_REPOSITORY", "mokiraai/website")
     monkeypatch.setenv("SITE_BRANCH", "main")
     monkeypatch.setenv("WEBSITE_CHECK_SECONDS", "1")
 

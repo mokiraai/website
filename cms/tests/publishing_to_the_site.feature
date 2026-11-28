@@ -37,7 +37,7 @@ Feature: Publishing updates the website
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "order: 1"
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "human_edited: true"
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "## Start"
-      And as "alice", `status` on the `Website` for "site" has `last_commit_url` containing `"https://github.com/mtrifiro/mokira-platform/commit/"`
+      And as "alice", `status` on the `Website` for "site" has `last_commit_url` containing `"https://github.com/mokiraai/website/commit/"`
 
     Scenario: A draft nobody has published stays off the website
       Given "alice" does a `new_post` with `slug="not-yet"` and `kind="how_to"` and `text={title: "Not yet", authorship: "human"}` on `Blog` of "mokira"
@@ -86,6 +86,6 @@ Feature: Publishing updates the website
   Scenario: An editor follows the website from the CMS, and updates it
     When "alice" opens the web app at "/website" in light mode
     Then "alice" eventually sees "Website updated: 1 file taken out." in the web app within 15 seconds
-    And "alice" sees "mtrifiro/mokira-platform" in the web app
+    And "alice" sees "mokiraai/website" in the web app
     When "alice" clicks the "Update the website now" button in the web app
     Then "alice" eventually sees "The website already has everything published here." in the web app within 15 seconds
