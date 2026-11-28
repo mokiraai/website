@@ -142,7 +142,7 @@ const STATS: [string, string, string][] = [
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = document.querySelector('.mark');
-  if (mark && !reduce) setInterval(() => { mark.classList.add('glitch'); setTimeout(() => mark.classList.remove('glitch'), 800); }, 5200);
+  if (mark && !reduce) setInterval(() => { mark.classList.add('glitch'); setTimeout(() => mark.classList.remove('glitch'), 800); }, 3200);
 
   // The bars and stats run once they scroll into view.
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
