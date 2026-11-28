@@ -2,13 +2,27 @@
 // The site's pages, in the order the nav lists them; `current` is the page being shown.
 interface Props { current?: string }
 const { current } = Astro.props;
-const LINKS: [string, string][] = [["/stack/", "The stack"], ["/mesh/", "Mesh"], ["/conductor/", "Conductor"], ["/apps/", "Apps"], ["/composability/", "Composability"]];
+// "The stack" opens a menu of its pages; Blog sits beside it.
+const STACK: [string, string, string][] = [
+  ["/stack/", "Overview", "How the layers fit together"],
+  ["/mesh/", "Mesh", "The model runtime"],
+  ["/conductor/", "Conductor", "The agent harness"],
+  ["/apps/", "Apps", "Code, Assistant and Desktop"],
+  ["/composability/", "Composability", "How the parts compose"],
+];
+const inStack = STACK.some(([href]) => href === current);
 ---
 <div class="topline">An AI stack that's yours</div>
 <header class="nav site-nav">
   <a class="brand" href="/" aria-label="Mokira platform home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira<span class="tag">PLATFORM</span></a>
   <nav class="nav-menu" id="site-menu" aria-label="Sections">
-    {LINKS.map(([href, label]) => <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>)}
+    <a href="/" aria-current={current === "/" ? "page" : undefined}>Home</a>
+    <div class="nav-group">
+      <button class={`nav-group-btn${inStack ? ' current' : ''}`} type="button" aria-expanded="false" aria-controls="stack-menu">The stack<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-sub" id="stack-menu">
+        {STACK.map(([href, label, line]) => <a href={href} aria-current={current === href ? "page" : undefined}><b>{label}</b><small>{line}</small></a>)}
+      </div>
+    </div>
     <a href="/blog/">Blog</a>
   </nav>
   <a class="store-btn" href="/store/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>App Store</a>

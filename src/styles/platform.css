@@ -554,3 +554,31 @@
 .section-link{display:inline-block;margin-top:36px;font-weight:600;color:#cec8ff;text-decoration:none}
 .section-link:hover{color:#fff}
 @media (max-width:900px){.bundle-grid.g2{grid-template-columns:1fr}}
+
+/* "The stack" menu in the header */
+.nav-group{position:relative}
+.nav-group-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#e0e0fa;font:550 12px/1 var(--sans);cursor:pointer}
+.nav-group-btn:hover,.nav-group.open .nav-group-btn{color:#fff}
+.nav-group-btn.current{color:#fff;box-shadow:inset 0 -2px 0 #cec8ff;padding-bottom:4px}
+.nav-group-btn svg{width:9px;height:6px;transition:transform .2s}
+.nav-group.open .nav-group-btn svg{transform:rotate(180deg)}
+.nav-sub{position:absolute;left:-18px;top:100%;padding-top:18px;display:none;z-index:30}
+.nav-sub::before{content:"";position:absolute;inset:18px 0 0;background:#1c1b29;border:1px solid #3a3868;border-radius:12px;box-shadow:0 24px 48px -16px rgba(0,0,0,.8);z-index:-1}
+.nav-group.open .nav-sub{display:grid;padding:26px 8px 8px;min-width:250px}
+.nav-menu .nav-sub a{display:block;padding:9px 12px;border-radius:8px;box-shadow:none}
+.nav-menu .nav-sub a:hover,.nav-menu .nav-sub a:focus-visible{background:#2a2940}
+.nav-sub b{display:block;font-size:13px;font-weight:600;color:#fff}
+.nav-sub small{display:block;margin-top:3px;font-size:11.5px;color:#a9a6b6}
+.nav-menu .nav-sub a[aria-current=page]{background:#26254a;padding-bottom:9px}
+.nav-menu .nav-sub a[aria-current=page] b{color:#cec8ff}
+@media (hover:hover) and (min-width:761px){.nav-group:hover .nav-sub{display:grid;padding:26px 8px 8px;min-width:250px}.nav-group:hover .nav-group-btn svg{transform:rotate(180deg)}}
+@media (max-width:760px){
+  .nav-group-btn{cursor:default;font-size:12px}.nav-group-btn svg{display:none}
+  .nav-sub,.nav-group.open .nav-sub{position:static;display:grid;padding:10px 0 0 14px;min-width:0;gap:14px}
+  .nav-sub::before{display:none}
+  .nav-menu .nav-sub a{padding:0}.nav-sub small{display:none}
+  .nav-menu .nav-sub a:hover{background:none}
+  .nav-menu .nav-sub a[aria-current=page]{background:none;padding:0}
+  .nav-menu .nav-sub a[aria-current=page] b{color:#fff;text-decoration:underline;text-decoration-color:#cec8ff;text-underline-offset:4px}
+  .nav-sub b{font-weight:550;font-size:12px;color:#e0e0fa}
+}
