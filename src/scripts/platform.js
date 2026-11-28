@@ -13,8 +13,8 @@
     var x=L[n];
     detail.innerHTML='<div class="label">'+x.k+'</div><h3>'+x.t+'</h3><p class="muted" style="margin:0">'+x.d+'</p><ul>'+x.li.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
   }
-  layers.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l)})});
-  show(1);
+  // Each part runs only on the page that has it.
+  if(detail){layers.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l)})});show(1)}
 
   // Composer
   var A={
@@ -29,8 +29,7 @@
     mods.forEach(function(m){m.classList.toggle('on',A[k].m.indexOf(m.dataset.m)>-1)});
     cap.textContent=A[k].c;
   }
-  picks.forEach(function(p){p.addEventListener('click',function(){pick(p.dataset.app)})});
-  pick('desktop');
+  if(cap){picks.forEach(function(p){p.addEventListener('click',function(){pick(p.dataset.app)})});pick('desktop')}
 
   // Reveal + chat sequence
   var chat=[].slice.call(document.querySelectorAll('#chat .msg'));
@@ -38,5 +37,5 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
   var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){chat.forEach(function(m,i){setTimeout(function(){m.classList.add('show')},250+i*650)});co.disconnect()}},{threshold:.4});
-  co.observe(document.getElementById('chat'));
+  var chatBox=document.getElementById('chat');if(chatBox)co.observe(chatBox);
 })();

@@ -19,7 +19,8 @@
   const anim = (el, frames, opts) => { const e = era; return el.animate(frames, { fill: 'none', ...opts }).finished.then((v) => { if (e !== era) throw STOP; return v; }); };
   // One mouse at a time: a peeking copy shows only for its own peek, and
   // the corner mouse is hidden while any copy is out.
-  const copies = ['mk-side', 'mk-edge', 'mk-peek', 'mk-btn-peek'].map((id) => document.getElementById(id));
+  // (The hero's two are only on the home page.)
+  const copies = ['mk-side', 'mk-edge', 'mk-peek', 'mk-btn-peek'].map((id) => document.getElementById(id)).filter(Boolean);
   const hideCopies = () => copies.forEach((c) => { c.getAnimations().forEach((a) => a.cancel()); c.style.visibility = 'hidden'; });
   const out = async (el, run) => {
     const e = era;
@@ -276,8 +277,8 @@
   // Now and then: up over the preview's top edge, out on top of it, a
   // trick up there (a backflip or two, a wave, a think, a celebration),
   // a look around, and back down behind it.
-  const sideSvg = side.querySelector('svg');
-  const perch = tricksOf(side, sideSvg);
+  const sideSvg = side && side.querySelector('svg');
+  const perch = side && tricksOf(side, sideSvg);
   let lastAct = '';
   const peekClimb = () => out(side, async () => {
     Object.assign(side.style, SIDES.top.place(rnd(12, 80)));
@@ -803,8 +804,8 @@
     const spotsNow = () => {
       const spots = [peekEdge];
       if (inView(navWindow.parentElement)) spots.push(peekNav, peekNav);
-      if (inView(side.parentElement)) spots.push(peekSide, peekClimb);
-      if (inView(btn.parentElement)) spots.push(peekButton);
+      if (side && inView(side.parentElement)) spots.push(peekSide, peekClimb);
+      if (btn && inView(btn.parentElement)) spots.push(peekButton);
       if (placesHere().length) spots.push(peekHere, peekHere, peekHere);
       const fresh = spots.filter((f) => f !== lastSpot || f === peekHere);
       return fresh.length ? fresh : spots;
