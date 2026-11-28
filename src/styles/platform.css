@@ -537,10 +537,13 @@
   [data-theme=dark] .sw-tile:hover .sw-get{background:#5156b8;color:#fff}
 
 /* the link on to the next page, at the foot of each page */
-.page-next{padding:56px 0 72px;border-top:1px solid #25232f}
-.page-next a{display:inline-flex;flex-direction:column;gap:8px;text-decoration:none;color:#ebeaf3}
+.page-next{padding:56px 0 72px;border-top:1px solid #ebe9ef}
+.page-next a{display:inline-flex;flex-direction:column;gap:8px;text-decoration:none;color:#25233a}
 .page-next b{font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.015em}
-.page-next a:hover b{color:#cec8ff}
+.page-next a:hover b{color:var(--indigo)}
+[data-theme=dark] .page-next{border-top-color:#25232f}
+[data-theme=dark] .page-next a{color:#ebeaf3}
+[data-theme=dark] .page-next a:hover b{color:#cec8ff}
 
 /* pages of their own (/stack/, /mesh/, ...) */
 .page-head{padding:110px 0 70px}
@@ -551,8 +554,10 @@
 .sec-head .lede{margin-top:18px}
 .bundle-grid.g2{grid-template-columns:repeat(2,1fr)}
 .bundle-grid.g2 > div,.bundle-grid.short > div{min-height:0}
-.section-link{display:inline-block;margin-top:36px;font-weight:600;color:#cec8ff;text-decoration:none}
-.section-link:hover{color:#fff}
+.section-link{display:inline-block;margin-top:36px;font-weight:600;color:var(--indigo);text-decoration:none}
+.section-link:hover{color:#25233a}
+[data-theme=dark] .section-link{color:#cec8ff}
+[data-theme=dark] .section-link:hover{color:#fff}
 @media (max-width:900px){.bundle-grid.g2{grid-template-columns:1fr}}
 
 /* "The stack" menu in the header */
@@ -582,3 +587,12 @@
   .nav-menu .nav-sub a[aria-current=page] b{color:#fff}
   .nav-sub b{font-weight:550;font-size:12px;color:#e0e0fa}
 }
+
+/* the light/dark button, left of "See the stack" */
+.theme-toggle{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.35);flex-shrink:0;transition:background .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.12)}
+.theme-toggle:focus-visible{outline:3px solid #9398ea;outline-offset:2px}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .sun{display:none}
+[data-theme=dark] .theme-toggle .sun{display:block}
+[data-theme=dark] .theme-toggle .moon{display:none}

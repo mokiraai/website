@@ -17,3 +17,12 @@
   group.addEventListener('focusout',function(e){if(!group.contains(e.relatedTarget))set(false)});
 })();
 
+// The light/dark button: shows the mode it switches to, and remembers
+// the choice for every page.
+(function(){
+  var b=document.getElementById('theme-toggle'),d=document.documentElement; if(!b) return;
+  function sync(){var dk=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',dk?'Switch to light mode':'Switch to dark mode');b.title=dk?'Light mode':'Dark mode'}
+  b.addEventListener('click',function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('mokira-theme',t)}catch(e){}sync()});
+  sync();
+})();
+
