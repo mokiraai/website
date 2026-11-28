@@ -142,7 +142,13 @@ const STATS: [string, string, string][] = [
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = document.querySelector('.mark');
-  if (mark && !reduce) setInterval(() => { mark.classList.add('glitch'); setTimeout(() => mark.classList.remove('glitch'), 800); }, 3200);
+  // Glitch at a random moment every 3.2 to 5.2 seconds, so it never feels like a metronome.
+  const glitch = () => {
+    mark?.classList.add('glitch');
+    setTimeout(() => mark?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (mark && !reduce) setTimeout(glitch, 3200 + Math.random() * 2000);
 
   // The bars and stats run once they scroll into view.
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
