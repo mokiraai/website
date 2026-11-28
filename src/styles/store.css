@@ -406,7 +406,7 @@
   .brand:hover .crane-flap-facet,.footer-brand:hover .crane-flap-facet,.closing-mark:hover .crane-flap-facet{animation:crane-flap-now-facet .9s ease-in-out}
   @keyframes crane-flap-now-wing{25%{transform:rotate(-14deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-9deg)}}
   @keyframes crane-flap-now-facet{25%{transform:rotate(12deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(8deg)}}
-  @media (prefers-reduced-motion:reduce){.crane *{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.exploded .slab,.msg{transition:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){.crane *{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.msg{transition:none}html{scroll-behavior:auto}}
 
 
   /* ---- dark mode ---- */
