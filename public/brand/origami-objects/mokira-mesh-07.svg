@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mokira-mesh-07-title mokira-mesh-07-desc">
+  <title id="mokira-mesh-07-title">Mokira Mesh 07: Origami Fox app icon</title>
+  <desc id="mokira-mesh-07-desc">A front-facing origami fox head with two tall pointed ears, angular eye marks, broad folded cheeks, and a long pointed muzzle. White, lavender, and periwinkle paper facets define the head; indigo eyes and nose make the animal immediately recognizable. Centered on an indigo rounded square with transparent margins and corners.</desc>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#30357F"/>
+  <g>
+    <polygon points="100,102 182,202 124,272" fill="#BBBFFF"/>
+    <polygon points="412,102 388,272 330,202" fill="#BBBFFF"/>
+    <polygon points="182,202 256,174 330,202 256,300" fill="#868BE5"/>
+    <polygon points="124,272 182,202 256,300" fill="#FFFFFF"/>
+    <polygon points="124,272 256,300 256,412" fill="#BBBFFF"/>
+    <polygon points="330,202 388,272 256,300" fill="#BBBFFF"/>
+    <polygon points="388,272 256,412 256,300" fill="#FFFFFF"/>
+    <polygon points="123,141 168,195 133,234" fill="#868BE5"/>
+    <polygon points="389,141 379,234 344,195" fill="#868BE5"/>
+    <polygon points="177,254 210,266 189,277" fill="#30357F"/>
+    <polygon points="335,254 323,277 302,266" fill="#30357F"/>
+    <polygon points="242,350 270,350 256,369" fill="#30357F"/>
+  </g>
+</svg>

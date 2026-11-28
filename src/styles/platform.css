@@ -63,7 +63,7 @@
   .orbit{position:relative;height:440px}
   .orbit-art{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:22px;border:1px solid #363470;
     background:radial-gradient(360px 260px at 68% 28%,rgba(141,143,232,.55) 0,transparent 70%),linear-gradient(135deg,#23265e,#3f449c);
-    box-shadow:0 30px 60px -30px rgba(0,0,0,.8);--r:158px;--ico:52px}
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.8);--r:158px;--ico:56px}
   .orbit-path{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,255,255,.16);transform:translate(-50%,-50%)}
   .orbit-path.p1{width:calc(var(--r)*2);height:calc(var(--r)*2)}
   .orbit-path.p2{width:calc(var(--r)*1.25);height:calc(var(--r)*1.25);border-style:dashed;border-color:rgba(255,255,255,.12)}
@@ -72,7 +72,9 @@
   .orbit .orb{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1*var(--a)))}
   .orbit .orb-up{position:absolute;left:0;top:0;width:0;height:0;animation:orbit-up 180s linear infinite}
   .orbit .orb-body{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,calc(var(--ico)/-2))}
-  .orbit .sw-ico{width:var(--ico);height:var(--ico);border-radius:13px;font-size:18px;box-shadow:0 14px 26px -10px rgba(0,0,0,.65)}
+  /* the origami app icons, from the branding repo; their tile is the panel's indigo, so a hairline sets each one off */
+  .orbit .orb-ico{display:block;width:var(--ico);height:var(--ico);border-radius:21.7%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 14px 26px -10px rgba(0,0,0,.7)}
+  .orbit .orb-ico img{display:block;width:106.67%;height:106.67%;margin:-3.33%}
   .orbit .orb small{font:600 11px/1 var(--sans,inherit);color:#e6e5ff;white-space:nowrap;opacity:.9}
   .orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;background:#fff;color:#34397f;
     display:grid;place-content:center;text-align:center;gap:3px;box-shadow:0 0 0 14px rgba(255,255,255,.1),0 0 0 30px rgba(255,255,255,.05),0 24px 40px -16px rgba(0,0,0,.6)}
@@ -80,7 +82,7 @@
   .orbit-core small{font:600 9.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6d6b80}
   @keyframes orbit-spin{to{transform:rotate(360deg)}}
   @keyframes orbit-up{from{rotate:0deg}to{rotate:-360deg}}
-  @media (max-width:520px){.orbit{height:360px}.orbit-art{--r:118px;--ico:42px}.orbit .sw-ico{border-radius:10px;font-size:14px}.orbit .orb small{display:none}
+  @media (max-width:520px){.orbit{height:360px}.orbit-art{--r:118px;--ico:44px}.orbit .orb small{display:none}
     .orbit-core{width:106px;height:106px;box-shadow:0 0 0 10px rgba(255,255,255,.1),0 0 0 22px rgba(255,255,255,.05)}.orbit-core b{font-size:14px}.orbit-core small{font-size:8px}}
 
   /* bundle */
