@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#34397f">
 <script>
-/* Theme: follows the system until the visitor picks one; the choice is shared by every page. */
+/* Theme: dark by default until the visitor picks one; the choice is shared by every page. */
 (function(){
-  var k='mokira-theme',d=document.documentElement,m=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  var k='mokira-theme',d=document.documentElement;
   function saved(){try{var s=localStorage.getItem(k);return s==='dark'||s==='light'?s:null}catch(e){return null}}
-  function pick(){return saved()||(m&&m.matches?'dark':'light')}
+  function pick(){return saved()||'dark'}
   function sync(){var b=document.getElementById('theme-toggle');if(!b)return;var dk=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',dk?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',String(dk));b.title=dk?'Light mode':'Dark mode'}
   d.setAttribute('data-theme',pick());
-  if(m&&m.addEventListener)m.addEventListener('change',function(){if(!saved()){d.setAttribute('data-theme',pick());sync()}});
   document.addEventListener('DOMContentLoaded',function(){
     sync();var b=document.getElementById('theme-toggle');
     if(b)b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem(k,n)}catch(e){}sync()});
