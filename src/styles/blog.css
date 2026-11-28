@@ -1,0 +1,66 @@
+/* The blog: its list of posts and a post, on the platform page's tokens and type. */
+.page-main{padding:84px 0 110px;min-height:60vh}
+.page-head{max-width:760px;margin-bottom:46px}
+.page-head h1{margin-top:14px;font-size:clamp(46px,5vw,72px)}
+.page-head .lede{margin-top:18px}
+.blog-empty{color:var(--muted)}
+
+.post-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.post-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px 26px 22px;display:flex;flex-direction:column;min-width:0;transition:border-color .2s,transform .2s}
+.post-card:hover{border-color:#c9c6e4;transform:translateY(-2px)}
+.post-card h2{font-size:26px;line-height:1.2;letter-spacing:-.035em;margin:6px 0 10px}
+.post-card h2 a{color:inherit;text-decoration:none}
+.post-card h2 a:after{content:"";position:absolute;inset:0}
+.post-card{position:relative}
+.post-summary{font-size:14px;line-height:1.7;color:#76727c;margin:0 0 18px}
+.post-kicker{display:flex;gap:8px;align-items:center;margin:0;min-height:18px;font:780 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#6f6aae}
+.sample-tag{font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:#fbe9c7;color:#7a5410}
+.article-back .sample-tag{margin-left:8px}
+
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;font-size:12.5px;color:var(--muted)}
+.byline-card{margin-top:auto;position:relative;z-index:1}
+.byline-owner{color:inherit}
+.byline time{color:inherit}
+.label-wrap{position:relative;display:inline-flex}
+.label-tag{font:650 11px/1 var(--sans);padding:5px 8px;border-radius:999px;background:var(--lavender);color:var(--indigo);cursor:help;outline:none}
+.label-tag:focus-visible{box-shadow:0 0 0 2px #9398ea}
+.label-tip{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;padding:10px 12px;border-radius:8px;background:#fff;color:#35334a;border:1px solid #e1dfea;box-shadow:0 10px 28px -10px rgba(39,34,92,.35);font-size:12.5px;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:5}
+.label-wrap:hover .label-tip,.label-tag:focus+.label-tip{opacity:1;visibility:visible;transform:translateY(0)}
+
+.article{max-width:820px}
+.article-back{font-size:13px;color:var(--muted);margin-bottom:26px}
+.article-back a{text-decoration:none;font-weight:650}
+.article-head{padding-bottom:30px;margin-bottom:38px;border-bottom:1px solid var(--line)}
+.article-head h1{font-size:clamp(40px,5vw,64px);line-height:1.06}
+.article-head .lede{margin:18px 0 22px;max-width:none;font-size:17px}
+.article-body{font-size:17px;line-height:1.8;max-width:700px}
+.article-body h2{font-size:clamp(28px,3vw,36px);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-size:23px;margin:36px 0 12px}
+.article-body p,.article-body ul,.article-body ol,.article-body blockquote,.article-body pre{margin:0 0 1.2em}
+.article-body ul,.article-body ol{padding-left:1.3em}
+.article-body li{margin-bottom:.4em}
+.article-body a{text-underline-offset:3px}
+.article-body blockquote{border-left:3px solid #8d8fe8;padding:2px 0 2px 20px;color:#5e5b68;font-style:italic}
+.article-body blockquote p:last-child{margin:0}
+.article-body code{background:var(--lavender);padding:2px 5px;border-radius:4px}
+.article-body pre{background:#1b1a24;color:#e8e7f2;padding:18px 20px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6}
+.article-body pre code{background:none;padding:0;font-size:inherit}
+.article-body img{max-width:100%;height:auto;border-radius:10px}
+.article-body hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+@media (max-width:760px){
+  .page-main{padding:56px 0 80px}
+  .post-cards{grid-template-columns:1fr}
+  .article-body{font-size:16px}
+  .label-tip{width:220px}
+}
+
+[data-theme=dark] .post-card:hover{border-color:#4a4866}
+[data-theme=dark] .post-summary,[data-theme=dark] .article-body blockquote{color:#a9a6b6}
+[data-theme=dark] .post-kicker{color:#a3a0e6}
+[data-theme=dark] .sample-tag{background:#3d3220;color:#f0cf8f}
+[data-theme=dark] .label-tag{color:#c8c7ff}
+[data-theme=dark] .label-tip{background:#262534;color:#ebeaf3;border-color:#3a3848}
+[data-theme=dark] .article-body code{color:#d9d8ff}
+[data-theme=dark] .article-body pre{background:#0e0d13;border:1px solid #2a2836}
+[data-theme=dark] .article-head{border-color:#302e3d}

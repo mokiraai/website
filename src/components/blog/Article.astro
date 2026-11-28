@@ -1,0 +1,32 @@
+---
+// One post: its title and summary, who's behind it, then its words.
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { inlineMarkdown } from "../../lib/inline-markdown";
+import { KINDS } from "../../lib/authorship";
+import Byline from "./Byline.astro";
+
+interface Props { entry: CollectionEntry<"blog">; back: { label: string; href: string } }
+const { entry, back } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+---
+
+<Page title={`${data.title} · Mokira`} description={data.summary}>
+  <article class="wrap article">
+    <p class="article-back">
+      <a href={back.href}>← {back.label}</a>
+      {KINDS[data.kind] && <span> · {KINDS[data.kind]}</span>}
+      {data.sample && <span class="sample-tag">Sample</span>}
+    </p>
+    <header class="article-head">
+      <h1>{data.title}</h1>
+      <p class="lede" set:html={inlineMarkdown(data.summary)} />
+      <Byline owner={data.owner} authorship={data.authorship} humanEdited={data.human_edited} publishedAt={data.published_at} />
+    </header>
+    <div class="article-body">
+      <Content />
+    </div>
+  </article>
+</Page>

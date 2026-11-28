@@ -1,0 +1,47 @@
+---
+// The list of posts, newest first.
+import type { CollectionEntry } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { inlineMarkdown } from "../../lib/inline-markdown";
+import { KINDS } from "../../lib/authorship";
+import Byline from "./Byline.astro";
+
+interface Props { title: string; lead: string; base: string; entries: CollectionEntry<"blog">[] }
+const { title, lead, base, entries } = Astro.props;
+const sorted = [...entries].sort((a, b) => a.data.order - b.data.order);
+---
+
+<Page title={`${title} · Mokira`} description={lead}>
+  <div class="wrap blog-index">
+    <header class="page-head">
+      <div class="label">Mokira</div>
+      <h1>{title}</h1>
+      <p class="lede">{lead}</p>
+    </header>
+    {
+      sorted.length === 0 ? (
+        <p class="blog-empty">Nothing is published here yet.</p>
+      ) : (
+        <ol class="post-cards" role="list">
+          {sorted.map((entry) => (
+            <li class="post-card">
+              <p class="post-kicker">
+                {KINDS[entry.data.kind] && <span>{KINDS[entry.data.kind]}</span>}
+                {entry.data.sample && <span class="sample-tag">Sample</span>}
+              </p>
+              <h2><a href={`${base}/${entry.id}/`}>{entry.data.title}</a></h2>
+              <p class="post-summary" set:html={inlineMarkdown(entry.data.summary)} />
+              <Byline
+                class="byline-card"
+                owner={entry.data.owner}
+                authorship={entry.data.authorship}
+                humanEdited={entry.data.human_edited}
+                publishedAt={entry.data.published_at}
+              />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</Page>

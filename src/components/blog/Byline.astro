@@ -1,0 +1,28 @@
+---
+// Who stands behind a post and how it was written: "Published by …",
+// the authorship labels, then the day it was first published.
+import { AUTHORSHIP, formatDay, HUMAN_EDITED } from "../../lib/authorship";
+import LabelTag from "./LabelTag.astro";
+
+interface Props {
+  owner: string;
+  authorship: string;
+  humanEdited: boolean;
+  publishedAt?: string;
+  class?: string;
+}
+
+const { owner, authorship, humanEdited, publishedAt, class: className } = Astro.props;
+const written = AUTHORSHIP[authorship];
+---
+
+{
+  (owner || written || humanEdited || publishedAt) && (
+    <p class:list={["byline", className]}>
+      {owner && <span class="byline-owner">Published by {owner}</span>}
+      {written && <LabelTag label={written.label} meaning={written.meaning} />}
+      {humanEdited && <LabelTag label={HUMAN_EDITED.label} meaning={HUMAN_EDITED.meaning} />}
+      {publishedAt && <time datetime={publishedAt}>{formatDay(publishedAt)}</time>}
+    </p>
+  )
+}

@@ -1,7 +1,4 @@
 (function(){
-  var tg=document.getElementById('mobile-toggle'),menu=document.getElementById('site-menu');
-  tg.addEventListener('click',function(){var o=menu.classList.toggle('open');tg.setAttribute('aria-expanded',o)});
-  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');tg.setAttribute('aria-expanded',false)}});
   // Stack layer details
   var L = {
     4:{k:"L4 · Apps",t:"Apps",d:"Ready-to-use apps built on the same parts. Each one takes only the modules it needs, so every new app starts with everything below it already working.",li:["Mokira Code: one linear coding thread in the terminal","Mokira Assistant: Gmail and Calendar as a morning paper","Mokira Desktop: many agents, organized into projects"]},

@@ -1,0 +1,27 @@
+---
+// A small pill whose meaning shows on hover, on keyboard focus, or on
+// a tap (which focuses it); a screen reader reads the meaning as its
+// description, and Esc puts it away.
+interface Props {
+  label: string;
+  meaning: string;
+}
+
+const { label, meaning } = Astro.props;
+const id = `tip-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<span class="label-wrap">
+  <span class="label-tag" tabindex="0" aria-describedby={id} data-label-tag>
+    {label}
+  </span>
+  <span role="tooltip" id={id} class="label-tip">{meaning}</span>
+</span>
+
+<script>
+  for (const tag of document.querySelectorAll<HTMLElement>("[data-label-tag]")) {
+    tag.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") tag.blur();
+    });
+  }
+</script>

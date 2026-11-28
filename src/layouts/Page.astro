@@ -1,0 +1,22 @@
+---
+// Every page other than the platform page itself: the site's header and
+// footer around the page's own content.
+import Base from './Base.astro';
+import Header from '../components/platform/Header.astro';
+import Footer from '../components/platform/Footer.astro';
+import '../styles/platform.css';
+import '../styles/blog.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description} themeColor="#34397f">
+<Header />
+<main id="top" class="page-main">
+<slot />
+</main>
+<Footer />
+<script>
+  import '../scripts/nav.js';
+</script>
+</Base>
