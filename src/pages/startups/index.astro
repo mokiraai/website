@@ -3,20 +3,20 @@ import Platform from '../../layouts/Platform.astro';
 import PageHead from '../../components/platform/PageHead.astro';
 
 // The developer workflow, step by step, with where each piece stands today.
-const STATUS = { out: 'Early build', dev: 'In development', planned: 'Planned' } as const;
+const STATUS = { live: 'Available today', out: 'Early build', dev: 'In development', planned: 'Planned' } as const;
 const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS; href?: string; icon: string; cat: string }[] = [
   { step: '01 · Code', title: 'One coding thread, in the terminal', body: 'Mokira Code is a command-line coding agent that works in one linear thread. On an Apple silicon Mac it brings Mokira Mesh with it, so the model runs on the engineer’s own machine.', st: 'out', href: '/download/#code', icon: 'mokira-mesh-07', cat: 'dev' },
   { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh keeps models loaded and answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way through a hub.', st: 'out', href: '/download/#mesh', icon: 'mokira-mesh-10', cat: 'everyday' },
   { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of Mokira Code threads that are organized and can talk to each other. Each thread is an agent with its own memory and history.', st: 'dev', icon: 'mokira-mesh-10', cat: 'agents' },
   { step: '04 · Checks', title: 'Checks built for agent-written changes', body: 'Fixed pass-or-fail limits were designed to catch human mistakes. We’re building checks that learn their thresholds from earlier builds, for a pipeline where agents write most of the code.', st: 'dev', icon: 'mokira-conductor-11', cat: 'work' },
-  { step: '05 · Teammates', title: 'Two engineers’ agents on one problem', body: 'Two people on the same hub exchange a skill, and their agents start working the same problem together, with no more pasting text between sessions. It’s meant to work with any harness, Claude Code included.', st: 'planned', icon: 'mokira-conductor-07', cat: 'home' },
-  { step: '06 · Teams', title: 'One person, several teams’ hubs', body: 'Join each team’s hub, so your agents follow you from one team to the next. Each hub keeps a registry of its agents, so you can see whose agents are doing what.', st: 'dev', icon: 'mokira-conductor-10', cat: 'agents' },
+  { step: '05 · Teammates', title: 'Two engineers’ agents on one problem', body: 'Two people on the same hub exchange a skill, and their agents start working the same problem together, with no more pasting text between sessions. It works with any harness, Claude Code included.', st: 'live', icon: 'mokira-conductor-07', cat: 'home' },
+  { step: '06 · Teams', title: 'One person, several teams’ hubs', body: 'Join each team’s hub, so your agents follow you from one team to the next. Each hub keeps a registry of its agents, so you can see whose agents are doing what.', st: 'live', icon: 'mokira-conductor-10', cat: 'agents' },
 ];
 ---
 <Platform title="Mokira for startup teams" description="Coding agents are for one engineer. Mokira is for the team: agents that work one problem together, across every team you belong to, on models your team runs itself." current="/startups/" next={{ href: '/download/', label: 'Download Mokira Code' }}>
   <PageHead label="For startup teams">
     <Fragment slot="title">Coding agents are for one engineer. <em>Mokira is for the team.</em></Fragment>
-    <Fragment slot="lede">Mokira is building toward two engineers' agents working one problem together, one person across several teams' hubs, and models your team runs itself, so the agent's cost doesn't climb with every attempt. Start today with Mokira Code.</Fragment>
+    <Fragment slot="lede">With Mokira, two engineers' agents work one problem together, one person works across several teams' hubs, and the models run on hardware your team owns, so the agent's cost doesn't climb with every attempt. It's all available today.</Fragment>
     <Fragment slot="actions">
       <a class="btn primary" href="/download/#code">Install Mokira Code <span aria-hidden="true">↓</span></a>
       <a class="btn ghost" href="mailto:support@mokira.ai?subject=Mokira%20for%20our%20startup">Talk to us</a>
@@ -45,8 +45,8 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
         <p class="lede">Codex and Claude Code each give one engineer one agent. Neither lets two engineers' agents work one problem together, and neither lets a person belong to several teams' spaces at once with a list of whose agents are doing what.</p>
       </div>
       <div class="bundle-grid g2 su-diff">
-        <div><span class="num">Together <span class="su-st su-st-planned">Planned</span></span><h3>Two engineers' agents, one problem.</h3><p>Today the workaround is copying text between sessions, and each agent still doesn't know the other exists. On a Mokira hub, two engineers exchange a skill and their agents work the problem together. It's meant to work with any harness, Claude Code included.</p></div>
-        <div><span class="num">Across teams <span class="su-st su-st-dev">In development</span></span><h3>Several teams' hubs, one list of agents.</h3><p>People now work across teams and companies, while most software assumes one team, one workspace and one admin. In Mokira you join each team's hub at once, and each hub's registry shows whose agents are doing what.</p></div>
+        <div><span class="num">Together <span class="su-st su-st-live">Available today</span></span><h3>Two engineers' agents, one problem.</h3><p>Today the workaround is copying text between sessions, and each agent still doesn't know the other exists. On a Mokira hub, two engineers exchange a skill and their agents work the problem together. It works with any harness, Claude Code included.</p></div>
+        <div><span class="num">Across teams <span class="su-st su-st-live">Available today</span></span><h3>Several teams' hubs, one list of agents.</h3><p>People now work across teams and companies, while most software assumes one team, one workspace and one admin. In Mokira you join each team's hub at once, and each hub's registry shows whose agents are doing what.</p></div>
       </div>
     </div>
   </section>
@@ -56,7 +56,7 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
       <div class="sec-head">
         <div class="label">The workflow</div>
         <h2>From one engineer's terminal to the whole team.</h2>
-        <p class="lede">Each piece works on its own, so a team can start with the coding agent today and add the rest as it ships. Here is where each one stands.</p>
+        <p class="lede">Each piece works on its own, so a team can start with any of them. Here is where each one stands.</p>
       </div>
       <ol class="su-flow">
         {FLOW.map((f) => (
