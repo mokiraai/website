@@ -9,9 +9,9 @@ const { title, description, themeColor } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content={themeColor}>
 <script is:inline>
-/* Theme: dark unless the visitor has picked light with the header's
+/* Theme: light unless the visitor has picked dark with the header's
    button; the choice is shared by every page. */
-(function(){var t='dark';try{t=localStorage.getItem('mokira-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
+(function(){var t='light';try{t=localStorage.getItem('mokira-theme')==='dark'?'dark':'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <title>{title}</title>
 <meta name="description" content={description}>

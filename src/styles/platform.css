@@ -28,7 +28,7 @@
 
   /* nav */
   .topline{background:#272a64;color:#cecffa;min-height:29px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.19em;font-weight:650;text-transform:uppercase;text-align:center;padding:0 14px}
-  header.nav{position:sticky;top:0;z-index:20;height:79px;background:var(--indigo);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:36px;padding:0 clamp(24px,5.6vw,86px)}
+  header.nav{position:sticky;top:0;z-index:20;height:79px;background:var(--indigo);color:#fff;display:flex;justify-content:flex-start;align-items:center;gap:44px;padding:0 max(clamp(24px,5.6vw,86px),calc((100% - var(--wrap))/2 + clamp(24px,5.6vw,86px)))}
   .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;font-family:Comfortaa,var(--sans);font-weight:700;font-size:27px;white-space:nowrap}
   .brand svg{width:40px;height:30px;flex-shrink:0}
   .brand .tag{font:600 8px/1 var(--sans);letter-spacing:.05em;background:#5155a7;color:#fff;padding:5px 9px;border-radius:20px;margin-left:-2px}
@@ -602,3 +602,9 @@
 .nav-gh svg{width:17px;height:17px}
 .nav-gh-label{display:none}
 @media (max-width:760px){.nav-gh-label{display:inline}.nav-gh svg{width:15px;height:15px}}
+
+/* the header's buttons sit together at the right */
+.nav-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+@media (max-width:760px){.nav-actions{gap:10px}}
+/* narrow phones: drop the logo's PLATFORM tag so the header's buttons fit */
+@media (max-width:470px){.site-nav .brand .tag{display:none}header.nav{gap:8px}.nav-actions{gap:8px}.store-btn{padding:7px 10px}}
