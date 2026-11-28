@@ -55,6 +55,8 @@
     box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12)}
   .ico.i1{background:linear-gradient(160deg,#575cb8,#2f3477)}.ico.i2{background:linear-gradient(160deg,#8b8bd6,#5555a4)}
   .ico.i3{background:linear-gradient(160deg,#ffffff,#dedcf6);color:var(--indigo)}.ico.i4{background:linear-gradient(160deg,#4a4858,#1f1e26)}
+  .ico.origami{position:relative;overflow:hidden;background:#30357F}
+  .ico.origami img{position:absolute;left:-3.33%;top:-3.33%;width:106.67%;height:106.67%}
   .ico.i5{background:linear-gradient(160deg,#b4b6f6,#7a7de0)}.ico.i6{background:linear-gradient(160deg,#f7d0df,#d58fae);color:#5a2d42}
   .get{all:unset;cursor:pointer;font:700 13px/1 var(--sys);padding:6px 16px;border-radius:14px;background:rgba(75,80,176,.1);color:var(--accent);white-space:nowrap;text-align:center;min-width:34px}
   .get:hover{background:rgba(75,80,176,.18)}

@@ -2,32 +2,32 @@
   var CATS={everyday:'Everyday',home:'Home & family',work:'Work & teams',dev:'Developer tools',agents:'Built by your agents'};
   var CORE=[['Runs on','Mokira Mesh for models and Mokira Conductor for each turn, installed once and shared by every app.']];
   var APPS=[
-    {id:'mokira-desktop',name:'Mokira Desktop',sub:'Many agents, organized into projects',cat:'everyday',st:'dev',fe:'Mac app',ic:'≡',c:'i2',kind:'desktop',mods:['Every module'],
+    {id:'mokira-desktop',name:'Mokira Desktop',sub:'Many agents, organized into projects',cat:'everyday',st:'dev',fe:'Mac app',ic:'≡',img:'mokira-mesh-10',c:'i2',kind:'desktop',mods:['Every module'],
      desc:['A familiar chat window with a list of agents down the side. Each thread is an agent with its own memory and history.','Agents register on a hub, so other agents can ask them what they know. Desktop uses every module in the stack, and it’s where the app drawer will live.'],
      perms:[['Agents','Creates and runs your agents. Each one keeps its memory in its own folder, which you can open.'],['Where it runs','On this Mac, or on a machine in server mode so schedules run while your laptop is closed.']]},
-    {id:'mokira-assistant',name:'Mokira Assistant',sub:'Your inbox and calendar as a morning paper',cat:'everyday',st:'dev',fe:'Mac app',ic:'☼',c:'i3',kind:'paper',mods:['Connectors'],
+    {id:'mokira-assistant',name:'Mokira Assistant',sub:'Your inbox and calendar as a morning paper',cat:'everyday',st:'dev',fe:'Mac app',ic:'☼',img:'mokira-conductor-10',c:'i3',kind:'paper',mods:['Connectors'],
      desc:['A native Mac app that reads Gmail and Google Calendar and lays out the day: what needs you, your schedule and your to-dos.','You choose the model behind it, from Claude to one running on your own Mac or hub. There’s no Mokira server.'],
      perms:[['Connections','Gmail and Google Calendar.'],['Models','Your choice: Claude, or a model on your own Mac or hub.'],['Where it runs','On this Mac. There’s no Mokira server.'],['What changes on disk','A database on your Mac that holds your mail.']]},
-    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'dev',fe:'Terminal',ic:'›_',c:'i1',kind:'term',mods:['Interaction'],
+    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'dev',fe:'Terminal',ic:'›_',img:'mokira-mesh-07',c:'i1',kind:'term',mods:['Interaction'],
      desc:['A command-line coding agent that works in one linear thread.','It was the first app on the stack, and it’s the most direct way to use Mokira Conductor and Mokira Mesh together.']},
-    {id:'group-chat',name:'Group Chat',sub:'An agent in the family WhatsApp group',cat:'home',st:'idea',fe:'WhatsApp group',ic:'✉',c:'i2',kind:'chat',mods:['Memory','Scheduling','Connectors'],update:true,
+    {id:'group-chat',name:'Group Chat',sub:'An agent in the family WhatsApp group',cat:'home',st:'idea',fe:'WhatsApp group',ic:'✉',img:'mokira-conductor-07',c:'i2',kind:'chat',mods:['Memory','Scheduling','Connectors'],update:true,
      desc:['Add an agent to the family group chat. Send it a voice note with the holiday dates and it adds every one to the shared calendar.','It works on the same Household agent you use in Mokira Desktop, so it already knows the family’s week.'],
      perms:[['Agents','The Household agent, which you pick. It can read and change that agent’s memory.'],['Connections','Google Calendar, through Mokira’s connector.'],['Models','A small model with audio transcription.'],['Where it runs','On a Mac in server mode, so it answers when your laptop is closed.'],['Network','web.whatsapp.com <span class="ext">outside your machines</span>'],['What changes on disk','A new folder in Apps/, and new schedules in the Household agent.']]},
-    {id:'kitchen-dashboard',name:'Kitchen Dashboard',sub:'The week ahead, on the counter',cat:'home',st:'idea',fe:'Kitchen display or TV',ic:'▦',c:'i1',kind:'kitchen',mods:['Scheduling'],
+    {id:'kitchen-dashboard',name:'Kitchen Dashboard',sub:'The week ahead, on the counter',cat:'home',st:'idea',fe:'Kitchen display or TV',ic:'▦',img:'mokira-conductor-09',c:'i1',kind:'kitchen',mods:['Scheduling'],
      desc:['The family’s week on an iPad or TV in the kitchen, served by a Mac in the house that stays on.','It asks to read the calendar and nothing else.'],
      perms:[['Agents','The Household agent, read only.'],['Connections','Google Calendar, read only.'],['Where it runs','On a Mac in server mode, which serves the screen to the display.']]},
-    {id:'claude-privacy',name:'Privacy for Claude',sub:'Keep private work on your own machine',cat:'everyday',st:'idea',fe:'A toggle inside Claude Desktop',ic:'◐',c:'i5',kind:'toggle',mods:['Interaction'],
+    {id:'claude-privacy',name:'Privacy for Claude',sub:'Keep private work on your own machine',cat:'everyday',st:'idea',fe:'A toggle inside Claude Desktop',ic:'◐',img:'mokira-mesh-12',c:'i5',kind:'toggle',mods:['Interaction'],
      desc:['Claude stays the app you see. Private work, such as your own notes and files, goes to a model on your own machine instead.','It works like an ad blocker: you keep the app you already use and add the protection to it.']},
-    {id:'support-desk',name:'Support Desk',sub:'Works through the ticket queue',cat:'work',st:'idea',fe:'Ticket queue',ic:'#',c:'i3',kind:'tickets',mods:['Scheduling','Connectors'],
+    {id:'support-desk',name:'Support Desk',sub:'Works through the ticket queue',cat:'work',st:'idea',fe:'Ticket queue',ic:'#',img:'mokira-conductor-11',c:'i3',kind:'tickets',mods:['Scheduling','Connectors'],
      desc:['An agent that works through a ticket queue on a schedule.','It skips memory and agent coordination because the job doesn’t need them.']},
-    {id:'research-workspace',name:'Research Workspace',sub:'Several agents, one question',cat:'work',st:'idea',fe:'Document view',ic:'¶',c:'i2',kind:'doc',mods:['Memory','Registry','Agent-to-agent'],
+    {id:'research-workspace',name:'Research Workspace',sub:'Several agents, one question',cat:'work',st:'idea',fe:'Document view',ic:'¶',img:'mokira-mesh-11',c:'i2',kind:'doc',mods:['Memory','Registry','Agent-to-agent'],
      desc:['A document view where several agents work on the same question and share what they find.','It keeps memory and agent coordination and skips scheduling.']},
-    {id:'pr-reviewer',name:'PR Reviewer',sub:'Reviews pull requests from Slack',cat:'dev',st:'idea',fe:'Slack channel',ic:'⑂',c:'i4',kind:'slack',mods:['Connectors','Agent-to-agent'],
+    {id:'pr-reviewer',name:'PR Reviewer',sub:'Reviews pull requests from Slack',cat:'dev',st:'idea',fe:'Slack channel',ic:'⑂',img:'mokira-mesh-09',c:'i4',kind:'slack',mods:['Connectors','Agent-to-agent'],
      desc:['Mention it in a Slack channel and it reviews the pull request.','When it needs more context, it asks other agents on your hub.']},
-    {id:'model-launcher',name:'Model Launcher',sub:'Run a local model in two clicks',cat:'dev',st:'idea',fe:'Small Mac app',ic:'▶',c:'i4',kind:'launch',mods:['Mesh only'],
+    {id:'model-launcher',name:'Model Launcher',sub:'Run a local model in two clicks',cat:'dev',st:'idea',fe:'Small Mac app',ic:'▶',img:'mokira-conductor-08',c:'i4',kind:'launch',mods:['Mesh only'],
      desc:['Pick a local model, download it and run it, from a small Mac app.','It leaves Mokira Mesh and a model on your machine, so every app you install after it starts in seconds.'],
      perms:[['Models','Downloads the local model you pick.'],['What changes on disk','Mokira Mesh, installed once and shared by every app, and the model files.']]},
-    {id:'personal-dashboard',name:'Personal Dashboard',sub:'A dashboard your agent built, as an app',cat:'agents',st:'idea',fe:'Browser page or Mac app',ic:'◔',c:'i6',kind:'dash',mods:['Whatever its agent used'],
+    {id:'personal-dashboard',name:'Personal Dashboard',sub:'A dashboard your agent built, as an app',cat:'agents',st:'idea',fe:'Browser page or Mac app',ic:'◔',img:'mokira-mesh-08',c:'i6',kind:'dash',mods:['Whatever its agent used'],
      desc:['Your agents already build dashboards. This is where one becomes an app.','Mokira drafts a manifest from what the agent used, you review the install screen, and the dashboard installs on your other machines or your household’s.']}
   ];
   var BY={};APPS.forEach(function(a){BY[a.id]=a});
@@ -52,7 +52,9 @@
   CATS.dev='Develop';
   var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-code':'Terminal','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function ico(a){return '<span class="ico '+a.c+'" aria-hidden="true">'+a.ic+'</span>'}
+  // Each app's origami icon, from the branding repo (public/brand/origami-objects).
+  function art(a){return '<img src="/brand/origami-objects/'+a.img+'.svg" alt="" width="64" height="64">'}
+  function ico(a){return '<span class="ico origami" aria-hidden="true">'+art(a)+'</span>'}
   function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
   function fine(a){return '<span class="fine">'+(a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
   function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
@@ -63,7 +65,7 @@
   }
   function inCat(c){return APPS.filter(function(a){return a.cat===c})}
   function ordered(){return APPS.filter(function(a){return a.st==='dev'}).concat(APPS.filter(function(a){return a.st!=='dev'}))}
-  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico '+BY[id].c+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+BY[id].ic+'</span>'}).join('')+'</div>'}
+  function circ(cls,ids,pos){return '<div class="circ '+cls+'" aria-hidden="true">'+ids.map(function(id,i){var p=pos[i];return '<span class="ico origami" style="left:'+p[0]+'%;top:'+p[1]+'%">'+art(BY[id])+'</span>'}).join('')+'</div>'}
   function permIcon(name){return {'Agents':'◉','Connections':'⇄','Models':'◆','Where it runs':'⌂','Network':'◎','What changes on disk':'▤','Runs on':'✦'}[name]||'•'}
 
   function discover(){

@@ -469,6 +469,8 @@
   .sw-ico.i2{background:linear-gradient(160deg,#8b8bd6,#5555a4)}
   .sw-ico.i3{background:linear-gradient(160deg,#ffffff,#dedcf6);color:#34397f}
   .sw-ico.i4{background:linear-gradient(160deg,#4a4858,#1f1e26)}
+  .sw-ico.origami{position:relative;overflow:hidden;background:#30357F}
+  .sw-ico.origami img{position:absolute;left:-3.33%;top:-3.33%;width:106.67%;height:106.67%}
   .sw-ico.i5{background:linear-gradient(160deg,#b4b6f6,#7a7de0)}
   .sw-shelf-h{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
   .sw-shelf-h b{font-size:18px;font-weight:700;color:#1d1c22;letter-spacing:-.01em}

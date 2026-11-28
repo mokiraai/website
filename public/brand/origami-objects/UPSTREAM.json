@@ -2,21 +2,29 @@
   "source": "https://github.com/mokiraai/branding/tree/main/logos/origami-objects",
   "revision": "349ccc8",
   "apps": {
-    "Mokira Desktop": "mokira-mesh-10",
-    "Mokira Assistant": "mokira-conductor-10",
-    "Mokira Code": "mokira-mesh-07",
-    "Group Chat": "mokira-conductor-07",
-    "Privacy for Claude": "mokira-mesh-12",
-    "Model Launcher": "mokira-conductor-08",
-    "Kitchen Dashboard": "mokira-conductor-09"
+    "mokira-desktop": "mokira-mesh-10",
+    "mokira-assistant": "mokira-conductor-10",
+    "mokira-code": "mokira-mesh-07",
+    "group-chat": "mokira-conductor-07",
+    "kitchen-dashboard": "mokira-conductor-09",
+    "claude-privacy": "mokira-mesh-12",
+    "support-desk": "mokira-conductor-11",
+    "research-workspace": "mokira-mesh-11",
+    "pr-reviewer": "mokira-mesh-09",
+    "model-launcher": "mokira-conductor-08",
+    "personal-dashboard": "mokira-mesh-08"
   },
   "sha256": {
-    "mokira-mesh-10.svg": "7208cf11cee42c9f8ab5745aa2fc75558e5ceff607341d5a63a549515a24f6c2",
-    "mokira-conductor-10.svg": "fa41ff8824bb8a6e8a7d3f6a1aa04a038bb0d41253cb79b66c1da662118df660",
-    "mokira-mesh-07.svg": "b789849c70bbd6d58fbf50e42c3f1810e2a0c9dd718c72b72514e21442d5fbd0",
     "mokira-conductor-07.svg": "a85a2d260618964ec08b56e994dc86d7fb2a84144a12e09e48e6fcd82f19f60b",
-    "mokira-mesh-12.svg": "c3b15239330dd482faa5b6652672e41827cc0bbf19fbf731ba8119a6976f55da",
     "mokira-conductor-08.svg": "cf3b42ca4b4ff70f36fc0081d6e1e4fef254b0ae31844fdb04807f59ca13828d",
-    "mokira-conductor-09.svg": "0514ba646ccc831af98c2a6d3123049e54e24b66084069aa17b72b4846b6410c"
+    "mokira-conductor-09.svg": "0514ba646ccc831af98c2a6d3123049e54e24b66084069aa17b72b4846b6410c",
+    "mokira-conductor-10.svg": "fa41ff8824bb8a6e8a7d3f6a1aa04a038bb0d41253cb79b66c1da662118df660",
+    "mokira-conductor-11.svg": "7546937fd5b6b9f48703b1260df3a4fa9ffcee623f542dc42495e84d34b8fe08",
+    "mokira-mesh-07.svg": "b789849c70bbd6d58fbf50e42c3f1810e2a0c9dd718c72b72514e21442d5fbd0",
+    "mokira-mesh-08.svg": "23bfc3cea790bd9ace102f73c4228fb4c21cf41f3510e7134b3eb4f32dd95376",
+    "mokira-mesh-09.svg": "869eb998cf6bfd2a3a626bbb4ec1e012bafcaa04196d36c72fd4bbea92663c81",
+    "mokira-mesh-10.svg": "7208cf11cee42c9f8ab5745aa2fc75558e5ceff607341d5a63a549515a24f6c2",
+    "mokira-mesh-11.svg": "de3519073a22c764906dc1d4b549e4bc95b7348041dece1c454a51fda95251a8",
+    "mokira-mesh-12.svg": "c3b15239330dd482faa5b6652672e41827cc0bbf19fbf731ba8119a6976f55da"
   }
 }
