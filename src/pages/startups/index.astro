@@ -1,0 +1,132 @@
+---
+import Platform from '../../layouts/Platform.astro';
+import PageHead from '../../components/platform/PageHead.astro';
+
+// The developer workflow, step by step, with where each piece stands today.
+const STATUS = { out: 'Early build', dev: 'In development', planned: 'Planned' } as const;
+const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS; href?: string; icon: string; cat: string }[] = [
+  { step: '01 · Code', title: 'One coding thread, in the terminal', body: 'Mokira Code is a command-line coding agent that works in one linear thread. On an Apple silicon Mac it brings Mokira Mesh with it, so the model runs on the engineer’s own machine.', st: 'out', href: '/download/#code', icon: 'mokira-mesh-07', cat: 'dev' },
+  { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh keeps models loaded and answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way through a hub.', st: 'out', href: '/download/#mesh', icon: 'mokira-mesh-10', cat: 'everyday' },
+  { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of Mokira Code threads that are organized and can talk to each other. Each thread is an agent with its own memory and history.', st: 'dev', icon: 'mokira-mesh-10', cat: 'agents' },
+  { step: '04 · Checks', title: 'Checks built for agent-written changes', body: 'Fixed pass-or-fail limits were designed to catch human mistakes. We’re building checks that learn their thresholds from earlier builds, for a pipeline where agents write most of the code.', st: 'dev', icon: 'mokira-conductor-11', cat: 'work' },
+  { step: '05 · Teammates', title: 'Two engineers’ agents on one problem', body: 'Two people on the same hub exchange a skill, and their agents start working the same problem together, with no more pasting text between sessions. It’s meant to work with any harness, Claude Code included.', st: 'planned', icon: 'mokira-conductor-07', cat: 'home' },
+  { step: '06 · Teams', title: 'One person, several teams’ hubs', body: 'Join each team’s hub, so your agents follow you from one team to the next. Each hub keeps a registry of its agents, so you can see whose agents are doing what.', st: 'dev', icon: 'mokira-conductor-10', cat: 'agents' },
+];
+---
+<Platform title="Mokira for startup teams" description="For small startup teams that code with agents all day: a coding agent whose cost doesn't climb with every attempt, on models your team runs itself." current="/startups/" next={{ href: '/download/', label: 'Download Mokira Code' }}>
+  <PageHead label="For startup teams">
+    <Fragment slot="title">Run the second review. <em>Run the extra experiment.</em></Fragment>
+    <Fragment slot="lede">When your engineers code with agents all day and every token is billed by someone else, the team tries the safest idea and skips the second code review. Mokira runs the coding agent on models your team runs itself, so its cost doesn't climb with every attempt.</Fragment>
+    <Fragment slot="actions">
+      <a class="btn primary" href="/download/#code">Install Mokira Code <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="mailto:support@mokira.ai?subject=Mokira%20for%20our%20startup">Talk to us</a>
+    </Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Where the workflow breaks</div>
+        <h2>Agents made coding cheap to try. The bill didn't.</h2>
+      </div>
+      <div class="bundle-grid">
+        <div><span class="num">Every attempt</span><h3>You ration the agent.</h3><p>Every token is billed, so teams pick experiments carefully, stop an agent before it finishes, and skip the review that would have caught the bug.</p></div>
+        <div><span class="num">Every release</span><h3>One lab decides what you ship.</h3><p>A coding agent sold together with one lab's model means switching to a better model changes everything around it. You want to switch the day it ships.</p></div>
+        <div><span class="num">Every product</span><h3>Every team writes its own harness.</h3><p>Put an agent inside your product and you rediscover how models misbehave: histories that outgrow the context window, tools to wire up, loops that never end.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">What the labs' coding agents don't do</div>
+        <h2>Codex and Claude Code give one engineer one agent. Mokira is built for the team.</h2>
+        <p class="lede">Neither lets two engineers' agents work one problem together, and neither lets a person belong to several teams' spaces at once with a list of whose agents are doing what.</p>
+      </div>
+      <div class="bundle-grid g2 su-diff">
+        <div><span class="num">Together <span class="su-st su-st-planned">Planned</span></span><h3>Two engineers' agents, one problem.</h3><p>Today the workaround is copying text between sessions, and each agent still doesn't know the other exists. On a Mokira hub, two engineers exchange a skill and their agents work the problem together. It's meant to work with any harness, Claude Code included.</p></div>
+        <div><span class="num">Across teams <span class="su-st su-st-dev">In development</span></span><h3>Several teams' hubs, one list of agents.</h3><p>People now work across teams and companies, while most software assumes one team, one workspace and one admin. In Mokira you join each team's hub at once, and each hub's registry shows whose agents are doing what.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">The workflow</div>
+        <h2>From one engineer's terminal to the whole team.</h2>
+        <p class="lede">Each piece works on its own, so a team can start with the coding agent today and add the rest as it ships. Here is where each one stands.</p>
+      </div>
+      <ol class="su-flow">
+        {FLOW.map((f) => (
+          <li class="su-step">
+            <span class={`dl-ico origami c-${f.cat}`} aria-hidden="true"><img src={`/brand/origami-objects/white/${f.icon}.svg`} alt="" width="64" height="64" /></span>
+            <div>
+              <div class="su-step-top"><span class="num">{f.step}</span><span class={`su-st su-st-${f.st}`}>{STATUS[f.st]}</span></div>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+              {f.href && <a class="su-link" href={f.href}>Download →</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">Change the model, keep the workflow</div>
+        <h2>Switch to a better model the day it ships.</h2>
+        <p class="lede">Mokira Mesh gives everything above it one standard model endpoint. What answers behind it is your choice, and the day a local model can do a job on its own, every tool on the stack can switch to it.</p>
+      </div>
+      <ul class="facts">
+        <li><b>On the engineer's Mac</b><span>A small open model, with the code on the same machine.</span></li>
+        <li><b>On the team's GPU server</b><span>A larger model shared through a hub, reached through the same endpoint.</span></li>
+        <li><b>For the hardest step</b><span>A frontier model can still take the step that needs one.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">Building AI into your product</div>
+        <h2>Spend your time on the product, not the harness.</h2>
+        <p class="lede">Mokira Conductor is the harness from Mokira Code, separated so any app can embed it without inheriting a terminal interface.</p>
+        <a class="section-link" href="/conductor/">How Mokira Conductor works →</a>
+      </div>
+      <ul class="facts">
+        <li><b>Long conversations</b><span>It compacts the history when a conversation outgrows the model's context window.</span></li>
+        <li><b>Tools</b><span>It runs the tool calls a model asks for, through MCP.</span></li>
+        <li><b>End conditions</b><span>It stops a model that has started going in circles, surfaces the problem, and tells the model what to do next.</span></li>
+        <li><b>No API keys from your users</b><span>An app can call Mokira Mesh on the user's own machine, so you don't run a backend that resells someone else's model.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">How we work</div>
+        <h2>We build Mokira with Mokira.</h2>
+        <p class="lede">Our team builds Mokira on the coding thread every day. Because we don't ration tokens, we run agents as hard as a problem needs: we build an idea, throw it away, and build another, with two or three independent agent reviews on each change. Across six or seven months of building this way, we haven't seen our CI catch anything those reviews missed. That's the workflow we want your team to have.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="su-cta">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Start today</div>
+        <h2>Put Mokira Code on one engineer's machine.</h2>
+        <p class="lede">It installs with one command and runs on macOS and Linux. Then tell us what your team uses a coding agent for today, and where it gets in the way: write to <a href="mailto:support@mokira.ai?subject=Mokira%20for%20our%20startup">support@mokira.ai</a>.</p>
+      </div>
+      <div class="su-actions">
+        <a class="btn primary" href="/download/#code">Install Mokira Code <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="/stack/">See the stack</a>
+      </div>
+    </div>
+  </section>
+</Platform>

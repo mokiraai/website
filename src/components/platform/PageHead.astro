@@ -8,5 +8,6 @@ const { label } = Astro.props;
     <div class="label eyebrow">{label}</div>
     <h1><slot name="title" /></h1>
     <p class="lede"><slot name="lede" /></p>
+    {Astro.slots.has('actions') && <div class="page-head-actions"><slot name="actions" /></div>}
   </div>
 </section>
