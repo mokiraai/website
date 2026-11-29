@@ -1,12 +1,14 @@
 ---
 // The stack as an exploded isometric diagram: the Mac at the base, FML as
 // the one solid, lit slab, and three wireframe slabs above it named only by
-// what they do. It opens as it scrolls into view: the slabs start as one
-// pressed block and pull apart, each label arriving with its slab. Open,
-// pulses rise from the Mac through FML, a shine crosses FML's face, and
-// now and then a redaction leaks a line of noise. Hovering pulls the slabs
-// further apart. On narrow screens the SVG labels hide and a plain list
-// carries them. Reduced motion gets the open, still diagram.
+// what they do. When it reaches the middle of the screen it holds there
+// for about two screens of scrolling: the first opens it (the slabs start
+// as one pressed block and pull apart, each label arriving with its slab),
+// the rest sends a scan plane up through it, lighting each layer as it
+// passes and making each classified one glitch. Then the page scrolls on. Open, a shine crosses FML's face, and now and then
+// a redaction leaks a line of noise. Hovering pulls the slabs further
+// apart. On narrow screens the SVG labels hide and a plain list carries
+// them. Reduced motion gets the open, still diagram, unpinned.
 interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret'; href?: string; status: string }
 const LAYERS: Layer[] = [
   { name: 'Your Mac', job: 'Hardware you already own', kind: 'base', status: 'Already on your desk' },
@@ -25,10 +27,9 @@ const slabs = LAYERS.map((l, k) => {
 });
 const ORDER = [...slabs].reverse(); // the list reads top layer first
 const LIVE = slabs.find((s) => s.kind === 'live')!;
-// The pulses' path: from the middle of the Mac's face to the top slab's.
-const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
 ---
 <div class="iso">
+  <div class="iso-stage">
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
     <title id="iso-title">The Mokira stack: your Mac, then FML, then three layers still classified</title>
     <defs>
@@ -38,7 +39,6 @@ const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
       <filter id="iso-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
       <clipPath id="iso-fml-face"><polygon points={LIVE.top} /></clipPath>
       <linearGradient id="iso-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="iso-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c6ff3d" stop-opacity=".0"/><stop offset=".3" stop-color="#c6ff3d" stop-opacity=".5"/><stop offset="1" stop-color="#8b7bff" stop-opacity=".0"/></linearGradient>
     </defs>
 
     {slabs.map((s) => {
@@ -68,11 +68,11 @@ const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
       return s.href ? <a href={s.href} aria-label={`${s.name}: ${s.job}`}>{body}</a> : body;
     })}
 
-    <g class="rise" aria-hidden="true">
-      <line class="beam" x1={CX} y1={RISE_FROM} x2={CX} y2={RISE_FROM - RISE} stroke="url(#iso-beam)" />
-      {[0, 1, 2].map((n) => <circle class="pulse" cx={CX} cy={RISE_FROM} r="5" style={`--n:${n};--rise:${-RISE}px`} />)}
-    </g>
+    <polygon class="scan" points={slabs[0].top} aria-hidden="true" />
   </svg>
+  </div>
+  <!-- The scroll that opens the stack while it holds mid-screen. -->
+  <div class="iso-run" aria-hidden="true"></div>
 
   <ol class="iso-legend">
     {ORDER.map((s) => (
@@ -90,11 +90,21 @@ const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
      script as the diagram scrolls into view; 1 without the script.
      --h: 1 while hovered. */
   .iso{--p:1;--h:0;margin:30px 0 0}
+  /* Held mid-screen (the script sets `top`) while .iso-run scrolls by. */
+  .iso-stage{position:sticky;top:10vh}
+  .iso-run{height:200vh}
+  /* --lit: how close the scan plane is to this slab, 0 to 1 (the script). */
+  .slab{--lit:0}
+  .slab .face{filter:drop-shadow(0 0 calc(var(--lit) * 18px) rgba(198,255,61,calc(var(--lit) * .75)))}
+  .secret .face{stroke:color-mix(in srgb,#c6ff3d calc(var(--lit) * 100%),#5a5480)}
+  .base .face{stroke:color-mix(in srgb,#c6ff3d calc(var(--lit) * 100%),#6b6a64)}
+  .iso-lab .jb{fill:color-mix(in srgb,#ecebe6 calc(var(--lit) * 100%),#a9a8a2)}
+  .scan{fill:rgba(198,255,61,.06);stroke:#c6ff3d;stroke-width:2;opacity:var(--scan-o,0);transform:translateY(var(--scan-y,0px));filter:drop-shadow(0 0 10px rgba(198,255,61,.8));pointer-events:none}
   .iso:hover{--h:1}
-  .iso-svg{display:block;width:100%;max-width:1040px;height:auto;overflow:visible}
-  .slab{transform:translateY(calc(var(--k) * ((1 - var(--p)) * 104px - 4px - 12px * var(--h))));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .iso-svg{display:block;width:100%;max-width:1040px;height:auto;max-height:80vh;overflow:visible}
+  .slab{transform:translateY(calc(var(--k) * ((1 - var(--p)) * 104px - 4px - 12px * var(--h))));transition:transform .2s ease-out}
   /* Each label arrives once its slab is nearly in place, bottom first. */
-  .iso-lab{--in:clamp(0, calc((var(--p) - .25 - var(--k) * .11) * 6), 1);opacity:var(--in);transform:translateX(calc((1 - var(--in)) * 28px));transition:opacity .3s,transform .3s}
+  .iso-lab{--in:clamp(0, calc((var(--p) - .68 - var(--k) * .05) * 10), 1);opacity:var(--in);transform:translateX(calc((1 - var(--in)) * 28px));transition:opacity .3s,transform .3s}
   .slab.secret{animation:bob 7s ease-in-out infinite;animation-delay:calc(var(--k) * -1.3s)}
   @keyframes bob{50%{translate:0 -5px}}
 
@@ -116,11 +126,6 @@ const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
   @keyframes pulse{50%{opacity:.55}}
   .shine{animation:shine 5.5s ease-in-out infinite;animation-delay:1.2s}
   @keyframes shine{0%{transform:translateX(0)}45%,100%{transform:translateX(480px)}}
-  .rise{opacity:clamp(0, calc((var(--p) - .9) * 10), 1);transition:opacity .4s;pointer-events:none}
-  .beam{stroke-width:2;stroke-dasharray:3 9;animation:beam 1.6s linear infinite}
-  @keyframes beam{to{stroke-dashoffset:-24}}
-  .pulse{fill:#c6ff3d;filter:drop-shadow(0 0 6px #c6ff3d);opacity:0;animation:rise 3.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--n) * -1.2s)}
-  @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{opacity:.9}100%{transform:translateY(var(--rise));opacity:0}}
   .leak{font:600 15px var(--mono);letter-spacing:.06em;fill:#c6ff3d;opacity:0;pointer-events:none}
   .leaking .redact{fill:#2a2a12;stroke:#c6ff3d}
   .leaking .leak{opacity:.9}
@@ -150,54 +155,85 @@ const RISE_FROM = BASE + H, RISE = (LAYERS.length - 1) * GAP;
   .iso-legend li.base b{color:var(--dim)}
 
   @media (max-width:700px){
-    .iso-svg{width:200%;margin-left:4%;max-width:none}
+    .iso-svg{width:200%;margin-left:4%;max-width:none;max-height:none}
+    .iso-run{height:160vh}
     .iso-svg .iso-lab{display:none}
     .iso-legend{display:block}
-    .iso{overflow:hidden}
+    .iso{overflow:clip}
   }
   @media (prefers-reduced-motion:reduce){
     .iso{--p:1!important}
-    .slab,.secret .face,.halo,.iso-lab,.shine,.beam,.pulse{animation:none!important;transition:none!important}
-    .shine,.pulse{display:none}
+    .iso-stage{position:static}
+    .iso-run,.scan{display:none}
+    .slab,.secret .face,.halo,.iso-lab,.shine{animation:none!important;transition:none!important}
+    .shine{display:none}
   }
 </style>
 
 <script>
-  // Opens the stack as it scrolls in: --p goes from 0, when the diagram's
-  // top reaches the bottom tenth of the screen, to 1 by the time it's a
-  // quarter of the way down. Then, every few seconds, one redaction leaks.
+  // Holds the stack mid-screen through .iso-run's scroll. The first 40%
+  // of it opens the stack (--p, 0 to 1); from 45% to 95% a scan plane
+  // rises from the Mac to the top (--scan-y), lighting each slab it nears
+  // (--lit) and making each classified one leak a line of noise. Outside
+  // the scan, a redaction leaks now and then on its own.
   const iso = document.querySelector<HTMLElement>('.iso');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (iso && !still) {
+    const stage = iso.querySelector<HTMLElement>('.iso-stage')!;
+    const run = iso.querySelector<HTMLElement>('.iso-run')!;
+    const scan = iso.querySelector<SVGPolygonElement>('.scan')!;
+    const slabs = [...iso.querySelectorAll<SVGGElement>('.slab')];
+    const GAP = 122, STEP = GAP + 4; // a slab's rise, open
+    const NOISE = '▓▒░█#@%&$/\\<>=+*';
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+    const leak = (slab: SVGGElement) => {
+      const text = slab.querySelector<SVGTextElement>('.leak');
+      if (!text || slab.classList.contains('leaking')) return;
+      const count = Math.floor(Number(text.dataset.width) / 11);
+      let frames = 0;
+      slab.classList.add('leaking');
+      const scramble = setInterval(() => {
+        text.textContent = Array.from({ length: count }, () => NOISE[Math.floor(Math.random() * NOISE.length)]).join('');
+        if (++frames > 6) { clearInterval(scramble); slab.classList.remove('leaking'); text.textContent = ''; }
+      }, 60);
+    };
+
     let queued = false;
+    let wasLit = slabs.map(() => false);
+    let open = 1, scanning = false;
     const update = () => {
       queued = false;
-      const top = iso.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.9 - top) / (innerHeight * 0.65)));
-      iso.style.setProperty('--p', p.toFixed(3));
+      // Pinned with its middle at the screen's middle, or at the top when
+      // it's taller than the screen.
+      const pin = Math.max(0, (innerHeight - stage.offsetHeight) / 2);
+      stage.style.top = `${pin}px`;
+      const progress = clamp((pin - iso.getBoundingClientRect().top) / run.offsetHeight);
+      open = clamp(progress / 0.4);
+      const q = clamp((progress - 0.45) / 0.5);
+      scanning = q > 0 && q < 1;
+      iso.style.setProperty('--p', open.toFixed(3));
+      const at = q * (slabs.length - 1); // which slab the plane is at
+      scan.style.setProperty('--scan-y', `${(-at * STEP).toFixed(1)}px`);
+      scan.style.setProperty('--scan-o', scanning ? Math.min(1, q * 12, (1 - q) * 12).toFixed(2) : '0');
+      slabs.forEach((slab, k) => {
+        const lit = scanning ? clamp(1 - Math.abs(at - k) * 1.4) : 0;
+        slab.style.setProperty('--lit', lit.toFixed(3));
+        // A classified layer glitches as the plane reaches it.
+        if (lit > 0.7 && !wasLit[k] && slab.classList.contains('secret')) leak(slab);
+        wasLit[k] = lit > 0.7;
+      });
     };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask, { passive: true });
     update();
 
-    const NOISE = '▓▒░█#@%&$/\\<>=+*';
-    const secrets = [...iso.querySelectorAll<SVGGElement>('.slab.secret')];
-    const leak = () => {
-      const open = parseFloat(iso.style.getPropertyValue('--p') || '1') > 0.9;
-      const slab = secrets[Math.floor(Math.random() * secrets.length)];
-      const text = slab?.querySelector<SVGTextElement>('.leak');
-      if (open && slab && text) {
-        const count = Math.floor(Number(text.dataset.width) / 11);
-        let frames = 0;
-        slab.classList.add('leaking');
-        const scramble = setInterval(() => {
-          text.textContent = Array.from({ length: count }, () => NOISE[Math.floor(Math.random() * NOISE.length)]).join('');
-          if (++frames > 6) { clearInterval(scramble); slab.classList.remove('leaking'); text.textContent = ''; }
-        }, 60);
-      }
-      setTimeout(leak, 2600 + Math.random() * 2400);
+    const secrets = slabs.filter((slab) => slab.classList.contains('secret'));
+    const now_and_then = () => {
+      if (open > 0.9 && !scanning) leak(secrets[Math.floor(Math.random() * secrets.length)]);
+      setTimeout(now_and_then, 2600 + Math.random() * 2400);
     };
-    setTimeout(leak, 2000);
+    setTimeout(now_and_then, 2000);
   }
 </script>
