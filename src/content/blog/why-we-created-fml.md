@@ -8,14 +8,14 @@ authorship: "human_and_ai"
 human_edited: true
 human_edited_by: "Matt Trifiro"
 published_at: "2026-11-29T09:04:38.966-06:00"
-updated_at: "2026-11-29T09:50:23.568-06:00"
+updated_at: "2026-11-29T10:03:06.765-06:00"
 ---
 
-Most people who use AI at work rent it from a lab. Every prompt is billed by the token and read on the lab's servers, and the bill changes how people work. Teams ration experiments: they try the safest idea, skip the second review, and stop an agent before it finishes exploring. Meanwhile the Mac on the desk, a machine that can run a 27B open model, spends most of the day drawing browser tabs.
+Most teams building with AI rent it from a lab. Every call is billed by the token and sent to the lab's servers, so teams ration experiments: they try the safest idea, skip the second review, and stop an agent before it finishes exploring. Meanwhile the Mac on the desk, a machine that can run a capable open model, spends most of the day drawing browser tabs.
 
 We started with that Mac.
 
-FML, the Fast Model Loader, is the inference engine we built to put it to work. Inference means running a trained model to get answers, which is most of what anyone does with AI on a given day. FML does that one job on Apple silicon, and nothing you type leaves the machine. On a MacBook Pro with an M4 Max and 128 GB of memory, it loads Qwen 3.8 27B in 0.84 seconds from a cold start, returns the first token in 31 milliseconds, and generates 142 tokens per second. It runs on macOS 14 or later:
+FML, the Fast Model Loader, is the inference engine we built to put it to work. FML is built for Apple silicon, and nothing you type leaves the machine. On a MacBook Pro with an M4 Max and 128 GB of memory, it loads Qwen 3.8 27B in 0.84 seconds from a cold start, returns the first token in 31 milliseconds, and generates 142 tokens per second. It runs on macOS 14 or later:
 
 ```
 $ [NEED: install command]
