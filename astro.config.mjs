@@ -1,10 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import agentMarkdown from './integrations/agent-markdown.mjs';
 
 // Every page is still prerendered to static HTML. The adapter only exists so the
 // one route that opts out (src/pages/api/early-access.ts) runs as a Vercel Function.
 export default defineConfig({
   output: 'static',
   adapter: vercel(),
+  // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
+  integrations: [agentMarkdown()],
 });

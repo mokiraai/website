@@ -12,5 +12,8 @@
     "@astrojs/vercel": "^11.0.22",
     "@neondatabase/serverless": "^1.2.2",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.5"
   }
 }
