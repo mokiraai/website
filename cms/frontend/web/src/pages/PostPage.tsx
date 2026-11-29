@@ -1,11 +1,11 @@
-import { useActivity, useBlog, usePost, useSite } from "@api/mokira/v1/cms_rbt_react";
+import { useActivity, useBlog, usePost, useSite, useWebsite } from "@api/mokira/v1/cms_rbt_react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { History } from "../components/History";
 import { Markdown } from "../components/Markdown";
 import { friendlyError } from "../errors";
 import { AUTHORSHIP, formatDay, KINDS, statusOf, STATUS_WORDS } from "../format";
-import { ACTIVITY_ID, BLOG_ID, SITE_ID } from "../ids";
+import { ACTIVITY_ID, BLOG_ID, SITE_ID, WEBSITE_ID } from "../ids";
 
 type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean };
 
@@ -39,7 +39,9 @@ function Editor({ slug }: { slug: string }) {
   const blog = useBlog({ id: BLOG_ID });
   const site = useSite({ id: SITE_ID });
   const activity = useActivity({ id: ACTIVITY_ID });
+  const website = useWebsite({ id: WEBSITE_ID });
   const { response: draft } = post.useDraft();
+  const { response: websiteStatus } = website.useStatus();
   const team = site.useTeam();
   const history = activity.useHistory({ subject: `post-${slug}` });
   const [text, setText] = useState<Text | null>(null);
@@ -56,6 +58,10 @@ function Editor({ slug }: { slug: string }) {
 
   if (draft === undefined || text === null) return <p className="calm">Loading the post…</p>;
   const status = statusOf(draft);
+  // Where readers find the post, while it's on the website and the CMS
+  // knows the blog's address.
+  const siteUrl = websiteStatus?.siteUrl.replace(/\/+$/, "") ?? "";
+  const liveUrl = draft.isPublished && siteUrl ? `${siteUrl}/blog/${slug}/` : "";
 
   async function save(next: Text) {
     setText(next);
@@ -99,6 +105,11 @@ function Editor({ slug }: { slug: string }) {
             {status === "draft" ? (draft.firstPublishedAt ? "Off the website" : "Not published yet") : status === "live" ? "Live · matches the website" : STATUS_WORDS[status]}
           </span>
           {saved && <span className="hint">{saved}</span>}
+          {liveUrl && (
+            <a className="button" href={liveUrl} target="_blank" rel="noopener">
+              View on the website <span aria-hidden="true">↗</span>
+            </a>
+          )}
           {status !== "live" && (
             <button type="button" className="primary" onClick={() => void act(() => blog.publishPost({ slug }))}>
               {status === "changes" ? "Publish changes" : "Publish"}

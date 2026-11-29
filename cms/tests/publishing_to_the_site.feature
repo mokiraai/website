@@ -113,6 +113,24 @@ Feature: Publishing updates the website
     And the website has "src/content/blog/hello.md" with "title: \"Hello\""
 
   @wip
+  Rule: A post that's on the website can be opened there from its page
+    A post's page in the CMS has a "View on the website" link to the
+    post on the blog, from when the post is published until it's taken
+    off. Vercel rebuilds the blog in about a minute after an update, so
+    a just-published post may not show there at once.
+
+    Scenario: A live post's page links to it on the website
+      When "alice" opens the web app at "/posts/sample-post" in light mode
+      Then "alice" eventually sees "Live · matches the website" in the web app within 15 seconds
+      And "alice" sees "View on the website" in the web app
+
+    Scenario: A draft's page has no link to the website
+      Given "alice" does a `new_post` with `slug="not-yet"` and `kind="how_to"` and `text={title: "Not yet", authorship: "human"}` on `Blog` of "mokira"
+      When "alice" opens the web app at "/posts/not-yet" in light mode
+      Then "alice" eventually sees "Not published yet" in the web app within 15 seconds
+      And "alice" does not see "View on the website" in the web app
+
+  @wip
   Scenario: An editor follows the website from the CMS, and updates it
     When "alice" opens the web app at "/website" in light mode
     Then "alice" eventually sees "The website already has everything published here." in the web app within 15 seconds

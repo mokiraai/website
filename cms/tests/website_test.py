@@ -27,6 +27,7 @@ def website(
     )
     monkeypatch.setenv("SITE_REPOSITORY", "mokiraai/website")
     monkeypatch.setenv("SITE_BRANCH", "main")
+    monkeypatch.setenv("SITE_URL", "https://www.example.org")
     monkeypatch.setenv("WEBSITE_CHECK_SECONDS", "1")
 
     async def open_repository() -> FakeRepository:
