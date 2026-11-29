@@ -95,9 +95,13 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   }, { passive: true });
 
   const card = document.querySelector('.sfml');
-  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => { card.classList.add('glitch'); setTimeout(() => card.classList.remove('glitch'), 800); }, 5200);
-  }
+  // As on the FML page: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const glitch = () => {
+    card?.classList.add('glitch');
+    setTimeout(() => card?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
 
   const form = document.getElementById('join-form') as HTMLFormElement | null;
   const note = document.getElementById('join-note');
