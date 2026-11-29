@@ -4,11 +4,11 @@ summary: "The Mac on your desk was built to run models, and most of the time it 
 order: 1
 kind: "perspective"
 owner: "Matt Trifiro"
-authorship: "ai"
-human_edited: false
-human_edited_by: ""
+authorship: "human_and_ai"
+human_edited: true
+human_edited_by: "Matt Trifiro"
 published_at: "2026-11-29T09:04:38.966-06:00"
-updated_at: "2026-11-29T09:04:38.966-06:00"
+updated_at: "2026-11-29T09:04:50.898-06:00"
 ---
 
 Most people who use AI at work rent it as one bundle from one lab. The model, the harness that runs it, the memory and the interface arrive together, and your data travels to the lab's servers to be processed.
