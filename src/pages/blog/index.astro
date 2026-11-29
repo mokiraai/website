@@ -1,8 +1,48 @@
 ---
+// The blog on the stealth site: the same posts as /classic/blog/, in FML's look.
 import { getCollection } from "astro:content";
-import ArticleIndex from "../../components/blog/ArticleIndex.astro";
+import Stealth from "../../layouts/Stealth.astro";
+import { inlineMarkdown } from "../../lib/inline-markdown";
+import { AUTHORSHIP, formatDay, KINDS } from "../../lib/authorship";
 
-const posts = await getCollection("blog");
+const posts = (await getCollection("blog")).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = posts;
 ---
+<Stealth title="Blog · Mokira" description="Notes from the Mokira team." current="blog">
+  <section class="bhead">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Field notes</p>
+    <h1 class="hh1">Notes from <em>the workshop.</em></h1>
+    <p class="hlede">What we're thinking about while we build.</p>
+  </section>
 
-<ArticleIndex title="Blog" lead="Notes from the Mokira team." base="/blog" entries={posts} />
+  {posts.length === 0 && <p class="bempty">Nothing is published here yet.</p>}
+
+  {lead && (
+    <a class="bfeat" href={`/blog/${lead.id}/`}>
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Latest{KINDS[lead.data.kind] && ` · ${KINDS[lead.data.kind]}`}{lead.data.sample && ' · Sample'}</span>
+      <span class="bfeat-t">{lead.data.title}</span>
+      <span class="bfeat-s" set:html={inlineMarkdown(lead.data.summary)} />
+      <span class="bmeta">
+        {lead.data.owner && <span>{lead.data.owner}</span>}
+        {AUTHORSHIP[lead.data.authorship] && <span>{AUTHORSHIP[lead.data.authorship].label}</span>}
+        {lead.data.published_at && <time datetime={lead.data.published_at}>{formatDay(lead.data.published_at)}</time>}
+      </span>
+      <span class="bgo">Read <span aria-hidden="true">→</span></span>
+    </a>
+  )}
+
+  {rest.length > 0 && (
+    <ol class="blist" role="list">
+      {rest.map((p, k) => (
+        <li>
+          <a href={`/blog/${p.id}/`}>
+            <span class="bn">{String(k + 2).padStart(2, "0")}</span>
+            <span class="bt">{p.data.title}{p.data.sample && <small> Sample</small>}</span>
+            <span class="bs" set:html={inlineMarkdown(p.data.summary)} />
+            <span class="bd">{p.data.published_at && formatDay(p.data.published_at)}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )}
+</Stealth>

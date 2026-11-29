@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import Article from "../../../components/blog/Article.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Article entry={entry} back={{ label: "Blog", href: "/classic/blog/" }} />

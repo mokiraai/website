@@ -1,6 +1,10 @@
 ---
-import { getCollection } from "astro:content";
-import Article from "../../components/blog/Article.astro";
+// One post on the stealth site, in FML's look. The light version is at /classic/blog/.
+import { getCollection, render } from "astro:content";
+import Stealth from "../../layouts/Stealth.astro";
+import LabelTag from "../../components/blog/LabelTag.astro";
+import { inlineMarkdown } from "../../lib/inline-markdown";
+import { AUTHORSHIP, formatDay, HUMAN_EDITED, KINDS } from "../../lib/authorship";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -8,6 +12,27 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const written = AUTHORSHIP[d.authorship];
 ---
-
-<Article entry={entry} back={{ label: "Blog", href: "/blog/" }} />
+<Stealth title={`${d.title} · Mokira`} description={d.summary} current="blog">
+  <article class="bpost">
+    <p class="kicker bback"><a href="/blog/">← Blog</a>{KINDS[d.kind] && <span>· {KINDS[d.kind]}</span>}{d.sample && <span class="bsample">Sample</span>}</p>
+    <header class="bpost-head">
+      <h1>{d.title}</h1>
+      <p class="bpost-lede" set:html={inlineMarkdown(d.summary)} />
+      <p class="bmeta">
+        {d.owner && <span>Published by {d.owner}</span>}
+        {written && <LabelTag label={written.label} meaning={written.meaning} />}
+        {d.human_edited && <LabelTag label={HUMAN_EDITED.label} meaning={HUMAN_EDITED.meaning} />}
+        {d.published_at && <time datetime={d.published_at}>{formatDay(d.published_at)}</time>}
+      </p>
+    </header>
+    <div class="bbody"><Content /></div>
+    <footer class="bpost-end">
+      <a class="hlink" href="/blog/">← All notes</a>
+      <a class="hdl" href="/fml/">See FML <span aria-hidden="true">→</span></a>
+    </footer>
+  </article>
+</Stealth>
