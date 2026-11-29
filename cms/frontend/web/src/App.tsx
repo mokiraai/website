@@ -19,7 +19,7 @@ export default function App() {
     return (
       <main className="gate">
         <div className="gate-card">
-          <div className="brand-mark" style={{ background: "var(--color-brand)", borderRadius: "var(--radius-md)", padding: "var(--space-md)" }}>
+          <div className="brand-mark">
             <Crane />
           </div>
           <h1>Mokira CMS</h1>
