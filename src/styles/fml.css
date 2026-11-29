@@ -88,6 +88,7 @@
 
 /* Launch-day page */
 .comp-tag{position:fixed;right:14px;bottom:14px;z-index:9;padding:6px 10px;border:1px dashed #ff8a7a;border-radius:6px;background:rgba(5,5,5,.85);color:#ff8a7a;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.bar-links{display:flex;gap:28px}
 .bar-gh{color:var(--ink);text-decoration:none;transition:color .2s}
 .bar-gh:hover{color:var(--lime)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
