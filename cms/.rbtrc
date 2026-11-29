@@ -39,3 +39,20 @@ dev run --env-file=.env
 
 # Run the application!
 dev run --application=backend/src/main.py
+
+# Dist mode (no Vite): the built web app, as production serves it.
+# `cd frontend && npm run build`, then `rbt dev run --config=dist`.
+dev run:dist --web-app-dist-path=frontend/dist/web
+
+# Production: what the Dockerfile's `rbt serve run` reads. The backend
+# serves the built web app at `/`, same-origin with the API.
+serve run --python
+serve run --application=backend/src/main.py
+serve run --application-name=mokira-cms
+serve run --web-app-dist-path=frontend/dist/web
+serve run --tls=external
+
+# Reboot Cloud.
+cloud up --application-name=mokira-cms
+cloud down --application-name=mokira-cms --expunge
+cloud logs --application-name=mokira-cms

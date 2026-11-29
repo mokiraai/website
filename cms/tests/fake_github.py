@@ -4,23 +4,45 @@ Borrowed from the Reboot editor's tests."""
 
 from typing import Sequence
 
+from export import post_markdown
 from repository import blob_sha
 
 BRANCH = "main"
 
 BLOG = "src/content/blog"
 
+# A post the website had before the CMS did, in the website's format,
+# bylined to Alice, who is on the team.
+SAMPLE_POST = post_markdown(
+    {
+        "title": "A sample post",
+        "summary": "One the website had first.",
+        "order": 1,
+        "kind": "perspective",
+        "owner": "Alice",
+        "authorship": "human",
+        "human_edited": False,
+        "human_edited_by": "",
+        "published_at": "2026-11-01T09:00:00-06:00",
+        "updated_at": "2026-11-01T09:00:00-06:00",
+    },
+    "## Hello\n\nThe website had this first.",
+)
+
 
 class FakeRepository:
-    """The website's repository: the site's code, a sample post nobody
-    published here, and the branch Vercel builds from."""
+    """The website's repository: the site's code, a post the website had
+    before the CMS did, and the branch Vercel builds from. With
+    `unreadable`, also a post file the CMS can't read."""
 
-    def __init__(self) -> None:
+    def __init__(self, unreadable: bool = False) -> None:
         self.files: dict[str, str] = {
             "README.md": "# Mokira platform site\n",
             "src/pages/index.astro": "---\n---\n",
-            f"{BLOG}/sample-post.md": "---\ntitle: \"Sample\"\n---\n",
+            f"{BLOG}/sample-post.md": SAMPLE_POST,
         }
+        if unreadable:
+            self.files[f"{BLOG}/broken.md"] = "No front matter here.\n"
         self.commits = 0
         # How many of the next commits fail as if GitHub were down.
         self.failures = 0
@@ -33,6 +55,15 @@ class FakeRepository:
             path: blob_sha(content)
             for path, content in self.files.items()
             if path.startswith(folder + "/")
+        }
+
+    async def read_files(self, ref: str, folder: str) -> dict[str, str]:
+        return {
+            path: content
+            for path, content in self.files.items()
+            if path.startswith(folder + "/") and
+            "/" not in path.removeprefix(folder + "/") and
+            path.endswith(".md")
         }
 
     async def commit(

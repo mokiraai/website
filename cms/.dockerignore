@@ -1,0 +1,33 @@
+# Python runtime caches and venv — rebuilt inside the image.
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+
+# Reboot runtime state (dev-only).
+.rbt/
+
+# Secrets stay local; production's come from `rbt cloud secret set`.
+.env
+
+# Generated code — regenerated inside the image.
+backend/api/
+frontend/api/
+
+# Node deps + build output — rebuilt inside the image.
+frontend/node_modules/
+frontend/dist/
+
+# The scenarios and their recordings aren't part of the app.
+tests/
+
+# VCS.
+.git/
+.gitignore
+
+# Editor / OS.
+.vscode/
+.idea/
+*.swp
+.DS_Store

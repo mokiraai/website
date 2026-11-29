@@ -30,6 +30,7 @@ class BlogServicer(Blog.Servicer):
         app_only = allow_if(all=[is_app_internal])
         editors = allow_if(all=[is_editor])
         return Blog.Authorizer(
+            take_in_posts=app_only,
             create=app_only,
             new_post=editors,
             publish_post=editors,
@@ -65,6 +66,62 @@ class BlogServicer(Blog.Servicer):
             key=slug,
         )
         return found.found
+
+    async def take_in_posts(
+        self,
+        context: TransactionContext,
+        request: Blog.TakeInPostsRequest,
+    ) -> Blog.TakeInPostsResponse:
+        taken_in = 0
+        # A byline that names someone on the team makes them the owner,
+        # so they can publish it again; any other byline is kept as it is.
+        team = (await Site.ref(SITE_ID).team(context)).team
+        emails = {member.name.casefold(): member.email for member in team}
+        for taken in request.posts:
+            post = taken.post
+            if post is None or await self._address_taken(context, taken.slug):
+                continue
+            text = post.text or PostText()
+            await Post.take_in(
+                context,
+                taken.slug,
+                kind=post.kind,
+                text=text,
+                owner_email=emails.get(post.owner_name.casefold(), ""),
+                owner_name=post.owner_name,
+                human_edited_by=post.human_edited_by,
+                first_published_at=post.first_published_at,
+                published_at=post.published_at,
+            )
+            await OrderedMap.ref(self.state.posts_index_id).insert(
+                context,
+                key=taken.slug,
+                bytes=taken.slug.encode(),
+            )
+            card = PostCard(
+                slug=taken.slug,
+                kind=post.kind,
+                title=text.title,
+                summary=text.summary,
+                published_at=post.first_published_at,
+                owner_name=post.owner_name,
+                authorship=text.authorship,
+                human_edited=text.human_edited,
+            )
+            await OrderedMap.ref(self.state.published_index_id).insert(
+                context,
+                key=post_key(post.first_published_at, taken.slug),
+                bytes=card.model_dump_json().encode(),
+            )
+            await record(
+                context,
+                subject=post_subject(taken.slug),
+                action="took in from the website",
+                title=text.title,
+                who="Mokira CMS",
+            )
+            taken_in += 1
+        return Blog.TakeInPostsResponse(taken_in=taken_in)
 
     async def new_post(
         self,

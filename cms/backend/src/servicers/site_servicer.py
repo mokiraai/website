@@ -28,8 +28,9 @@ class SiteServicer(Site.Servicer):
         return Site.Authorizer(
             create=app_only,
             set_team=app_only,
-            # Addresses stay with the team.
-            team=allow_if(all=[is_team_editor]),
+            # Addresses stay with the team, and the app, which matches a
+            # byline on the website to a team member when it takes posts in.
+            team=allow_if(any=[is_team_editor, is_app_internal]),
             my_role=signed_in,
             role_for=signed_in,
         )

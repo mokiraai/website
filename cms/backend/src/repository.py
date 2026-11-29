@@ -35,6 +35,11 @@ class Repository(Protocol):
         anywhere under `folder`."""
         ...
 
+    async def read_files(self, ref: str, folder: str) -> dict[str, str]:
+        """The text of each post file directly in `folder` at `ref`, by
+        path: the files an update would write or take out."""
+        ...
+
     async def commit(
         self,
         branch: str,
@@ -167,6 +172,29 @@ class GitHubRepository:
                 elif entry["type"] == "file":
                     shas[entry["path"]] = entry["sha"]
         return shas
+
+    async def read_files(self, ref: str, folder: str) -> dict[str, str]:
+        response = await self._call(
+            "GET",
+            f"/contents/{folder}",
+            params={"ref": ref},
+        )
+        if response.status_code == 404:
+            return {}
+        response.raise_for_status()
+        files: dict[str, str] = {}
+        for entry in response.json():
+            if entry["type"] != "file" or not _managed(entry["path"], folder):
+                continue
+            raw = await self._call(
+                "GET",
+                f"/contents/{entry['path']}",
+                params={"ref": ref},
+                headers={"Accept": "application/vnd.github.raw+json"},
+            )
+            raw.raise_for_status()
+            files[entry["path"]] = raw.text
+        return files
 
     async def commit(
         self,

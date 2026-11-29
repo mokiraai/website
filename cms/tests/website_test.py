@@ -1,7 +1,7 @@
 """Publishing updates the website, against a stand-in for GitHub.
 
-The repository here is `FakeRepository`: the site's code, and a sample
-post file nobody published here, which the first update takes out.
+The repository here is `FakeRepository`: the site's code, and a post the
+website had before the CMS did, which the CMS takes in first.
 """
 
 from typing import Iterator
@@ -16,8 +16,15 @@ from web_test import application, frontend  # noqa: F401
 
 
 @pytest.fixture(autouse=True)
-def website(monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeRepository]:
-    repository = FakeRepository()
+def website(
+    request: pytest.FixtureRequest,
+    monkeypatch: pytest.MonkeyPatch,
+) -> Iterator[FakeRepository]:
+    # A scenario tagged `@unreadable_post` starts with a post file the
+    # CMS can't read.
+    repository = FakeRepository(
+        unreadable=request.node.get_closest_marker("unreadable_post") is not None,
+    )
     monkeypatch.setenv("SITE_REPOSITORY", "mokiraai/website")
     monkeypatch.setenv("SITE_BRANCH", "main")
     monkeypatch.setenv("WEBSITE_CHECK_SECONDS", "1")

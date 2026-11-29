@@ -7,6 +7,9 @@ website's branch in one commit. A post no longer published has its file
 taken out. The check reschedules itself, so the chain runs as long as
 the app does; `update_now` lets an editor update at once.
 
+Before its first update, a CMS takes in the posts the website already
+has (`take_in`), so a new CMS keeps them rather than taking them out.
+
 Borrowed from the Reboot editor's staging servicer.
 """
 
@@ -19,7 +22,7 @@ from datetime import timedelta
 from access import is_editor
 from export import content_dir, published_files
 from mokira.v1.cms import AlreadySyncingError, ContentFile, WebsiteState
-from mokira.v1.cms_rbt import Website
+from mokira.v1.cms_rbt import Blog, Website
 from publishing import now_iso
 from reboot.aio.auth.authorizers import allow_if, is_app_internal
 from reboot.aio.contexts import (
@@ -31,11 +34,16 @@ from reboot.aio.contexts import (
 )
 from reboot.aio.workflows import at_least_once
 from repository import RepositoryProblem, SyncOutcome, sync_files
+from take_in import UnreadablePost, read_posts
 from website_github import branch, open_repository, repository_name, site_url
 
 WEBSITE_ID = "site"
 
 UP_TO_DATE = "The website already has everything published here."
+
+TAKING_IN = "Taking in the posts the website already has…"
+
+BLOG_ID = "mokira"
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +87,12 @@ def _problem(error: Exception) -> str:
 
 
 @dataclass
+class ReadResult:
+    files: dict[str, str]
+    problem: str
+
+
+@dataclass
 class SyncResult:
     outcome: SyncOutcome | None
     problem: str
@@ -95,6 +109,7 @@ class WebsiteServicer(Website.Servicer):
             status=editors,
             check=app_only,
             update_now=editors,
+            take_in=app_only,
             run_sync=app_only,
         )
 
@@ -134,11 +149,25 @@ class WebsiteServicer(Website.Servicer):
         self.state.message = "Updating the website…"
         await self.ref().schedule().run_sync(context)
 
+    async def _begin_take_in(self, context: TransactionContext) -> None:
+        self.state.taking_in = True
+        self.state.failed = False
+        self.state.message = TAKING_IN
+        await self.ref().schedule().take_in(context)
+
     async def check(
         self,
         context: TransactionContext,
     ) -> None:
-        if repository_name() != "" and not self.state.syncing:
+        if repository_name() == "":
+            pass
+        elif not self.state.took_in:
+            # Nothing is written until the website's posts are taken in. A
+            # take-in that failed waits for an editor's "Update the website
+            # now" rather than asking GitHub again every few seconds.
+            if not self.state.taking_in and not self.state.failed:
+                await self._begin_take_in(context)
+        elif not self.state.syncing:
             files = await published_files(context)
             if digest(files) != self.state.synced_digest:
                 await self._begin(context)
@@ -149,7 +178,7 @@ class WebsiteServicer(Website.Servicer):
         self,
         context: TransactionContext,
     ) -> None:
-        if self.state.syncing:
+        if self.state.syncing or self.state.taking_in:
             raise Website.UpdateNowAborted(AlreadySyncingError())
         if repository_name() == "":
             self.state.failed = True
@@ -157,7 +186,59 @@ class WebsiteServicer(Website.Servicer):
                 "No website is set up: set SITE_REPOSITORY to `owner/name`."
             )
             return
+        if not self.state.took_in:
+            await self._begin_take_in(context)
+            return
         await self._begin(context)
+
+    @classmethod
+    async def take_in(
+        cls,
+        context: WorkflowContext,
+    ) -> None:
+
+        async def read() -> ReadResult:
+            try:
+                repository = await open_repository()
+                files = await repository.read_files(branch(), content_dir())
+                return ReadResult(files, "")
+            except RepositoryProblem as error:
+                return ReadResult({}, str(error))
+            # Anything else (GitHub down, a timeout) is raised, so the
+            # workflow tries again.
+
+        result = await at_least_once("Read the website's posts", context, read)
+        problem = result.problem
+        taken_in = 0
+        if problem == "":
+            try:
+                posts = read_posts(result.files)
+            except UnreadablePost as error:
+                problem = f"{error} Nothing was written to the website."
+            else:
+                response = await Blog.ref(BLOG_ID).per_workflow(
+                    "Take in the website's posts",
+                ).take_in_posts(context, posts=posts)
+                taken_in = response.taken_in
+
+        async def record(state: WebsiteState) -> None:
+            state.taking_in = False
+            if problem != "":
+                state.failed = True
+                state.message = (
+                    f"{problem} Use Update the website now to try again."
+                )
+                return
+            state.took_in = True
+            state.failed = False
+            state.message = (
+                f"Took in {_plural(taken_in, 'post')} from the website."
+            )
+
+        await Website.ref().per_workflow("Record the take-in").write(
+            context,
+            record,
+        )
 
     @classmethod
     async def run_sync(

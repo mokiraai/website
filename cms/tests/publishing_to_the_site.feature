@@ -8,6 +8,10 @@ Feature: Publishing updates the website
   update carries on after the publish that started it, and an editor
   can see how the last one went, and run it again.
 
+  A CMS that has never updated the website first takes in the posts the
+  website already has, so a new CMS never takes a post off the website
+  just because it hasn't seen it before.
+
   Background:
     Given the application is up
     And the CMS is set up for Alice and Ben
@@ -16,21 +20,47 @@ Feature: Publishing updates the website
     And "anonymous" is an unauthenticated user
 
   @wip
+  Rule: A new CMS first takes in the posts the website already has
+    Before it writes anything, a CMS that has never updated the website
+    reads every post file in the blog folder and makes each a live post,
+    with its words, labels, byline and dates, owned by the team member
+    the byline names. Then it keeps the website up to date as usual, so
+    the posts the website had stay on it. It does this once.
+
+    Scenario: The first check takes in the website's posts and leaves them there
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
+      And as "alice", `published_posts` on the `Blog` for "mokira" has `posts` of length `1` and `posts[0].slug="sample-post"` and `posts[0].title="A sample post"` and `posts[0].owner_name="Alice"` and `posts[0].published_at="2026-11-01T09:00:00-06:00"`
+      And the website still has "src/content/blog/sample-post.md"
+      And the website still has "src/pages/index.astro"
+      And the website has had 0 commits from the CMS
+
+    Scenario: A taken-in post is edited and published like any other
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
+      When "alice" does an `edit` with `text={title: "A better title", summary: "Still a sample.", body: "## Better\n\nHello.", authorship: "human"}` on `Post` of "sample-post"
+      And "alice" does a `publish_post` with `slug="sample-post"` on `Blog` of "mokira"
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written."` within 15 seconds
+      And the website has "src/content/blog/sample-post.md" with "title: \"A better title\""
+      And the website has "src/content/blog/sample-post.md" with "published_at: \"2026-11-01T09:00:00-06:00\""
+      And the website has "src/content/blog/sample-post.md" with "owner: \"Alice\""
+
+    @unreadable_post
+    Scenario: A post file the CMS can't read stops it before it writes anything
+      Then as "alice", `status` on the `Website` for "site" eventually has `failed=true` within 15 seconds
+      And as "alice", `status` on the `Website` for "site" has `message` containing `"src/content/blog/broken.md"`
+      And the website still has "src/content/blog/broken.md"
+      And the website still has "src/content/blog/sample-post.md"
+      And the website has had 0 commits from the CMS
+
+  @wip
   Rule: The website has exactly the posts that are published, and no draft
     The blog folder holds one file per published post, in the format
     the website reads, and only the files that changed are written.
 
-    Scenario: The first check takes out a post nobody published here
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
-      And the website has no "src/content/blog/sample-post.md"
-      And the website still has "src/pages/index.astro"
-      And the website still has "README.md"
-
     Scenario: A publish reaches the website within seconds
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
       When "alice" does a `new_post` with `slug="running-a-model-on-your-mac"` and `kind="how_to"` and `text={title: "Running a model: on your Mac", summary: "Two clicks.", body: "## Start\n\nHello.", authorship: "human", human_edited: true}` on `Blog` of "mokira"
       And "alice" does a `publish_post` with `slug="running-a-model-on-your-mac"` on `Blog` of "mokira"
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 2 changed files written."` within 15 seconds
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "title: \"Running a model: on your Mac\""
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "owner: \"Alice\""
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "kind: \"how_to\""
@@ -41,17 +71,17 @@ Feature: Publishing updates the website
 
     Scenario: A draft nobody has published stays off the website
       Given "alice" does a `new_post` with `slug="not-yet"` and `kind="how_to"` and `text={title: "Not yet", authorship: "human"}` on `Blog` of "mokira"
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
       And the website has no "src/content/blog/not-yet.md"
 
     Scenario: Unpublishing a post takes its file out
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
       When "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello", authorship: "human"}` on `Blog` of "mokira"
       And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 2 changed files written."` within 15 seconds
       And the website has "src/content/blog/hello.md" with "title: \"Hello\""
       When "alice" does an `unpublish_post` with `slug="hello"` on `Blog` of "mokira"
-      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
+      Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written and 1 file taken out."` within 15 seconds
       And the website has no "src/content/blog/hello.md"
 
   @wip
@@ -66,10 +96,10 @@ Feature: Publishing updates the website
 
   @wip
   Scenario: Updating the website when it already has everything changes nothing
-    Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 file taken out."` within 15 seconds
+    Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
     When "alice" does an `update_now` on `Website` of "site"
     Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
-    And the website has had 1 commits from the CMS
+    And the website has had 0 commits from the CMS
 
   @wip
   Scenario: When GitHub is down, the update keeps trying until it takes
@@ -79,13 +109,13 @@ Feature: Publishing updates the website
     Given GitHub fails the next 2 times it is asked to commit
     When "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello", authorship: "human"}` on `Blog` of "mokira"
     And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
-    Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written."` and `failed=false` within 60 seconds
+    Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 2 changed files written."` and `failed=false` within 60 seconds
     And the website has "src/content/blog/hello.md" with "title: \"Hello\""
 
   @wip
   Scenario: An editor follows the website from the CMS, and updates it
     When "alice" opens the web app at "/website" in light mode
-    Then "alice" eventually sees "Website updated: 1 file taken out." in the web app within 15 seconds
+    Then "alice" eventually sees "The website already has everything published here." in the web app within 15 seconds
     And "alice" sees "mokiraai/website" in the web app
     When "alice" clicks the "Update the website now" button in the web app
     Then "alice" eventually sees "The website already has everything published here." in the web app within 15 seconds

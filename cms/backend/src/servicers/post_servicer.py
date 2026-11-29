@@ -39,6 +39,8 @@ class PostServicer(Post.Servicer):
         app_only = allow_if(all=[is_app_internal])
         editors = allow_if(all=[is_editor])
         return Post.Authorizer(
+            # Through `Blog.take_in_posts`, once, for the website's posts.
+            take_in=app_only,
             # Through the `Blog`, which checks the address and who asks.
             create=app_only,
             published=editors,
@@ -72,6 +74,34 @@ class PostServicer(Post.Servicer):
             self.state.human_edited_by = request.human_edited_by
         # Never published, so there is always something to publish.
         self.state.draft_changed = True
+
+    async def take_in(
+        self,
+        context: WriterContext,
+        request: Post.TakeInRequest,
+    ) -> None:
+        if not context.constructor:
+            return
+        text = request.text or PostText()
+        self.state.slug = self.ref().state_id
+        self.state.kind = request.kind
+        self.state.author = request.owner_name
+        self.state.owner_email = request.owner_email
+        self.state.owner_name = request.owner_name
+        # Live already, reading as the website shows it: the draft and the
+        # published words are the same, so there is nothing to publish.
+        self.state.draft = text.model_copy(deep=True)
+        self.state.published_text = text.model_copy(deep=True)
+        self.state.is_published = True
+        self.state.draft_changed = False
+        self.state.first_published_at = request.first_published_at
+        self.state.published_at = (
+            request.published_at or request.first_published_at
+        )
+        self.state.published_by = request.owner_name
+        self.state.published_owner_name = request.owner_name
+        self.state.human_edited_by = request.human_edited_by
+        self.state.published_human_edited_by = request.human_edited_by
 
     def _response(self, text: PostText | None) -> PostResponse:
         return PostResponse(

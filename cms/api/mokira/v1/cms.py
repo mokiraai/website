@@ -585,7 +585,60 @@ class InvalidPublishDateError(Model):
     )
 
 
+class TakeInPostRequest(Model):
+    kind: str = Field(
+        tag=1,
+        default="",
+        description="`how_to` or `perspective`.",
+    )
+    text: Optional[PostText] = Field(
+        tag=2,
+        default=None,
+        description="The words the website already shows, which become "
+        "both the published words and the draft.",
+    )
+    owner_email: str = Field(
+        tag=3,
+        default="",
+        description="The verified address of the team member the byline "
+        "names; empty when the byline names no one on the team.",
+    )
+    owner_name: str = Field(
+        tag=4,
+        default="",
+        description="The byline's name, as the website shows it.",
+    )
+    human_edited_by: str = Field(
+        tag=5,
+        default="",
+        description="Who the website says confirmed a person edited it; "
+        "empty for no one.",
+    )
+    first_published_at: str = Field(
+        tag=6,
+        default="",
+        description="When the website says the post was first published, "
+        "ISO 8601 with its time zone.",
+    )
+    published_at: str = Field(
+        tag=7,
+        default="",
+        description="When the website says the post was last published, "
+        "ISO 8601.",
+    )
+
+
 PostMethods = Methods(
+    take_in=Writer(
+        request=TakeInPostRequest,
+        response=None,
+        factory=True,
+        description="Bring into existence, already published, a post the "
+        "website had before this CMS did: its words, byline and dates as "
+        "the website shows them. Called by the app, through "
+        "`Blog.take_in_posts`.",
+        mcp=None,
+    ),
     create=Writer(
         request=CreatePostRequest,
         response=None,
@@ -834,7 +887,47 @@ class NotOnTeamError(Model):
     )
 
 
+class TakenInPost(Model):
+    slug: str = Field(
+        tag=1,
+        default="",
+        description="The post's address, from its file's name.",
+    )
+    post: Optional[TakeInPostRequest] = Field(
+        tag=2,
+        default=None,
+        description="The post as its file on the website has it.",
+    )
+
+
+class TakeInPostsRequest(Model):
+    posts: list[TakenInPost] = Field(
+        tag=1,
+        default_factory=list,
+        description="Every post file the website has, read.",
+    )
+
+
+class TakeInPostsResponse(Model):
+    taken_in: int = Field(
+        tag=1,
+        default=0,
+        description="How many posts were new here and were taken in; a "
+        "post at an address the CMS already has is left as it is.",
+    )
+
+
 BlogMethods = Methods(
+    take_in_posts=Transaction(
+        mode=Exclusive(),
+        request=TakeInPostsRequest,
+        response=TakeInPostsResponse,
+        description="Make each post the website already has a live post "
+        "here, in the blog's lists, all at once. An address the CMS "
+        "already has is skipped. The app only, through the website's "
+        "first update.",
+        mcp=None,
+    ),
     create=Transaction(
         mode=Exclusive(),
         request=None,
@@ -986,6 +1079,17 @@ class WebsiteState(Model):
         description="Whether the regular check is running: it looks for "
         "newly published changes every few seconds.",
     )
+    took_in: bool = Field(
+        tag=10,
+        default=False,
+        description="Whether the CMS has taken in the posts the website "
+        "already had. Until it has, it writes nothing to the website.",
+    )
+    taking_in: bool = Field(
+        tag=11,
+        default=False,
+        description="Whether taking in the website's posts is under way.",
+    )
 
 
 class WebsiteStatusResponse(Model):
@@ -1071,6 +1175,15 @@ WebsiteMethods = Methods(
         description="Update the website now, even when nothing seems to "
         "have changed. Raises `AlreadySyncingError` while an update is "
         "under way. Editors only.",
+        mcp=None,
+    ),
+    take_in=Workflow(
+        request=None,
+        response=None,
+        description="Read the post files the website already has and take "
+        "them in as live posts, before the first update writes anything; "
+        "a file it can't read stops it, and nothing is written. The app "
+        "only.",
         mcp=None,
     ),
     run_sync=Workflow(

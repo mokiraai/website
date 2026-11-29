@@ -19,6 +19,10 @@ Reboot editor (`~/projects/one-offs/reboot-site`), cut down to the blog.
   matching `../src/content.config.ts`. Change both together.
 - `backend/src/repository.py`, `website_github.py`: the GitHub side.
   Settings in `.env` (see `.env.example`).
+- `backend/src/take_in.py`: reads the website's post files back, for
+  the take-in a new CMS does before its first update (`Website.take_in`
+  → `Blog.take_in_posts` → `Post.take_in`), so it never takes a post
+  off the website just because it hasn't seen it.
 - `backend/src/access.py`, `team.py`: who may do what, by verified
   address; the team is the `EDITORS` setting, never in code (the repo
   is public).
@@ -43,7 +47,17 @@ cd frontend && npm install && npm run build
 ```
 
 Run the app with the Reboot plugin's `run` skill (`rbt dev run` plus
-`npm run dev` in `frontend/`), at https://mokira-cms.localhost.
+`npm run dev` in `frontend/`), at https://mokira-cms.localhost. Stop the
+dev frontend before `pytest`: the scenarios start their own Vite, and
+Vite refuses a second one for the same project.
+
+Online it runs on Reboot Cloud (the plugin's `deploy` skill): the
+`Dockerfile` builds the web app into the image and `.rbtrc`'s
+`serve run` lines serve it; `rbt cloud up` deploys. The team signs in
+with Google there (`GOOGLE_OAUTH_CLIENT_ID` / `_SECRET`); every `.env`
+setting goes in as an `rbt cloud secret set` instead. After a change to
+`pyproject.toml`'s dependencies, refresh `requirements.lock` with
+`uv export --no-dev --no-hashes --no-emit-project -o requirements.lock`.
 
 ## Rules
 
@@ -56,4 +70,6 @@ Run the app with the Reboot plugin's `run` skill (`rbt dev run` plus
   disagrees with the posts.
 - The website update owns only `src/content/blog/*.md` on its branch;
   never write anything else in the repository.
+- Nothing is written to the website until the CMS has taken in the
+  posts it already has (`WebsiteState.took_in`).
 - Never read generated code (`backend/api/`, `frontend/api/`).

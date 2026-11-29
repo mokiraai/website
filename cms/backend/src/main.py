@@ -1,11 +1,13 @@
 import asyncio
 import logging
+import os
 
 from dev_sign_in import Person, TeamDevelopment
 from reboot.aio.applications import Application
 from reboot.aio.auth.oauth import OAuth
 from reboot.aio.auth.oauth_providers import (
     Development,
+    Google,
     OAuthProviderByEnvironment,
 )
 from reboot.aio.external import InitializeContext
@@ -61,10 +63,18 @@ async def main():
         oauth=OAuth(
             provider=OAuthProviderByEnvironment(
                 dev=development(),
-                # A real provider (Google, say) is chosen before the CMS
-                # goes online; until then `rbt serve` refuses to start.
-                prod=None,
+                # Online, the team signs in with Google; the CMS lets in
+                # only the verified addresses `EDITORS` lists. `.get()`, so
+                # local runs need no Google credentials.
+                prod=Google(
+                    client_id=os.environ.get("GOOGLE_OAUTH_CLIENT_ID"),
+                    client_secret=os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET"),
+                    claims=CLAIMS,
+                ),
             ),
+            # The backend serves the web app itself, so the app's only
+            # browser origin is its own, which is always trusted.
+            allowed_origins=[],
         ),
     ).run()
 
