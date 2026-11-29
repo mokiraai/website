@@ -134,6 +134,10 @@
 .pfi em{font:italic 400 1.06em var(--serif);letter-spacing:-.02em;background:linear-gradient(92deg,var(--vio),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .free{margin:22px 0 0;font:600 13px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--lime)}
 .maker-lede{margin:22px 0 0;max-width:34em;font-size:18px;line-height:1.6;color:#bcbbb5}
+.maker-read{display:inline-block;margin:20px 0 0;color:var(--lime);text-decoration:none;font:700 15px var(--sans);border-bottom:1px solid rgba(198,255,61,.35);padding-bottom:2px;transition:border-color .2s}
+.maker-read:hover{border-color:var(--lime)}
+.maker-read span{display:inline-block;transition:transform .2s}
+.maker-read:hover span{transform:translateX(4px)}
 .next{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1a1a18;border:1px solid #1a1a18}
 .next li{background:var(--bg);padding:22px}
 .next span{font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
