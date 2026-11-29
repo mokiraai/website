@@ -44,7 +44,7 @@ export function WebsitePage() {
         </p>
         <dl className="facts">
           <dt>Repository</dt>
-          <dd>{response.repository ? <a href={`https://github.com/${response.repository}`}>{response.repository}</a> : "Not set"}</dd>
+          <dd>{response.repository ? <a href={`https://github.com/${response.repository}`} target="_blank" rel="noopener">{response.repository}</a> : "Not set"}</dd>
           <dt>Branch</dt>
           <dd>{response.branch}</dd>
           <dt>Folder</dt>
@@ -54,7 +54,7 @@ export function WebsitePage() {
           <dt>Last change</dt>
           <dd>
             {response.lastCommitUrl ? (
-              <a href={response.lastCommitUrl}>{formatWhen(response.lastSyncedAt) || "View on GitHub"}</a>
+              <a href={response.lastCommitUrl} target="_blank" rel="noopener">{formatWhen(response.lastSyncedAt) || "View on GitHub"}</a>
             ) : (
               "None yet"
             )}
@@ -63,7 +63,7 @@ export function WebsitePage() {
             <>
               <dt>The blog</dt>
               <dd>
-                <a href={response.siteUrl}>{response.siteUrl}</a>
+                <a href={response.siteUrl} target="_blank" rel="noopener">{response.siteUrl}</a>
               </dd>
             </>
           )}
