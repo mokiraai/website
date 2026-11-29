@@ -54,7 +54,12 @@
 .bbody blockquote p:last-child{margin:0}
 .bbody code{font:.88em var(--mono);padding:2px 6px;border-radius:4px;background:#141416;color:var(--lime)}
 .bbody pre{padding:20px 22px;border:1px solid #1f1f1d;border-radius:12px;background:#0a0a0b;overflow-x:auto;font-size:14px;line-height:1.6}
-.bbody pre code{padding:0;background:none;color:var(--ink)}
+.bbody pre code{padding:0;background:none;color:var(--ink);font-size:1em}
+/* Astro's highlighter wraps each code line in `.line`, which fml.css
+   uses for the FML page's big tagline: undo that inside a post. */
+.bbody pre .line{margin:0;font:inherit;line-height:inherit;letter-spacing:0;max-width:none}
+/* The highlighter sets its own background inline; the site's near-black instead. */
+.bbody pre.astro-code{background-color:#0a0a0b!important}
 .bbody img{max-width:100%;height:auto;border-radius:12px}
 .bbody hr{margin:48px 0;border:0;border-top:1px solid #1f1f1d}
 
