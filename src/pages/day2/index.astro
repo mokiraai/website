@@ -1,15 +1,24 @@
 ---
-// The homepage for once FML is out (/day2/; it moves to / on launch day).
-// It names no products beyond FML. It shares the pre-launch homepage's hero,
-// Why the Mac and the loading race, here with FML and MLX-LM named; the
-// race's timing (0.84 s against 9.6 s) shows no numbers, and MLX-LM's load
-// time still needs measuring.
-// It says who Mokira is in mokira.ai's words, hints at what we're building,
-// and points to FML, the first open-source release. The full homepage for
-// after the announcement waits at /next/; the previous site is at /classic/.
+// /day2/: the homepage for launch day. It moves to / when FML is out, and
+// matches the pre-launch homepage with FML named: the same hero, intro and
+// Where hardware is going chart, then the FML card (with its glitch), a
+// terminal that types the real commands, the stack with FML lit, and the
+// launch-day sign-up. Chart sources, as on the homepage:
+// Apple Newsroom for M1 Max (Oct 18, 2021, 64 GB), M1 Ultra (Mar 8, 2022,
+// 128 GB), M2 Ultra (Jun 5, 2023, 192 GB), M3 Ultra (Mar 5, 2025, 512 GB) and
+// M5 Ultra (Aug 2026, 512 GB, 1.2 TB/s); AMD for Ryzen AI Max+ 395 (CES, Jan
+// 2025, 128 GB with up to 96 GB for graphics); NVIDIA for DGX Spark (128 GB,
+// shipping Jan 5, 2026). The 600-billion-parameter line is Apple's claim
+// for the 512 GB Mac Studio.
+//
+// RACE switches the terminal for the race between FML and MLX-LM. Leave it
+// off until MLX-LM's cold-load time is measured, then set SLOW in the race
+// script to that number (FAST is FML's 0.84 s) and turn it on.
 import '../../styles/fml.css';
 import '../../styles/home.css';
 import IsoStack from '../../components/stealth/IsoStack.astro';
+
+const RACE = false;
 
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
@@ -45,9 +54,9 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   <main>
     <section class="shero">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
-      <h1 class="hh1">Frontier AI that runs on <em>the machines you already own.</em></h1>
+      <h1 class="hh1">Frontier AI is moving onto <em>the machine on your desk.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede">Mokira builds AI from small parts that each do one job. Every part runs on hardware you already own, so what you know stays on your machines. We release the parts in the open, one at a time, and the first one, FML, is out.</p>
+      <p class="hlede">Desktop chips now put the CPU and the GPU on one pool of memory, and each generation gives that pool more room. Open models keep improving. Mokira builds the software that runs them, in small parts that each do one job. What you know stays on your machine. The first part, FML, is out.</p>
     </section>
 
     <a class="sfml" href="/fml/">
@@ -58,6 +67,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
     </a>
 
+    {RACE ? (
     <a class="race2" href="/fml/" aria-label="FML loads a 27B model on a Mac far faster than stock MLX-LM">
       <div class="r2-head">
         <p class="t-k"><span class="dot" aria-hidden="true"></span>Cold load · Qwen 3.8 27B, 4-bit</p>
@@ -72,30 +82,47 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
         <p class="r2-line">Open source and built on MLX. <em>Your Mac was holding back.</em></p>
       </div>
     </a>
+    ) : (
+    <section class="run1" aria-label="Running FML">
+      <div class="r1-head">
+        <p class="t-k"><span class="dot" aria-hidden="true"></span>Try it on your Mac</p>
+        <p class="r1-title">One command to a running model.</p>
+      </div>
+      <div class="term r1-term">
+        <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
+        <pre><span class="p">$</span> <span data-l="0">fml run qwen3.8-27b</span>
+<span class="dim" data-l="1">  loading weights into unified memory</span> <span class="ok" data-l="2">done</span>
+<span class="p">&gt;</span> <span data-l="3">Unified memory lets the GPU read the weights where they already sit, so nothing has to be copied before the first token.</span>
+<span class="p">$</span> <span data-l="4">fml benchmark</span>
+<span class="dim" data-l="5">  # times the load, the first token and generation, against MLX-LM, on your Mac</span><span class="cur" aria-hidden="true">▍</span></pre>
+      </div>
+      <div class="r1-foot">
+        <p class="r1-line">We'll publish our numbers with the conditions beside them. <em>Run it and you'll have your own.</em></p>
+        <a class="r1-go" href="https://github.com/mokiraai/fml">Star on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    )}
 
     <section class="hsec in">
       <p class="kicker">What we believe</p>
       <div class="tease">
-        <div><span>01</span><h2>Start with what you own.</h2><p>The Mac on your desk is more capable than anyone lets it be.</p></div>
+        <div><span>01</span><h2>The desk is catching up.</h2><p>Each generation of desktop chips holds bigger models than the last.</p></div>
         <div><span>02</span><h2>Your data stays put.</h2><p>When the model runs on your machine, nothing has to leave it.</p></div>
         <div><span>03</span><h2>No one model, no one lab.</h2><p>Models keep improving. Nothing you build should be tied to one of them.</p></div>
       </div>
     </section>
 
-    <section class="hsec in whymac">
-      <p class="kicker">Why the Mac</p>
-      <h2 class="h2x">A 70B model needs about 40 GB. <em>Your Mac has room.</em></h2>
+    <section class="hsec in whymac trend">
+      <p class="kicker">Where hardware is going</p>
+      <h2 class="h2x">Eight times the memory in under four years. <em>Room for much bigger models.</em></h2>
       <div class="wm-grid">
         <div class="wm-copy">
-          <p>Apple silicon gives the CPU and the GPU one shared pool of memory, called unified memory. Generating each token means reading the model's weights out of that memory, so the amount of memory decides which models you can run.</p>
-          <p>A 70B model stored at 4 bits per weight needs about 40 GB. That won't fit on a 24 GB graphics card, and it fits on a 128 GB Mac with room to spare.</p>
+          <p>In October 2021 the most memory you could give a Mac was 64 GB. By March 2025 it was 512 GB, and the CPU and GPU share all of it. AMD and NVIDIA now sell desktops with 128 GB of shared memory too.</p>
+          <p>A 70B model stored at 4 bits per weight needs about 40 GB, so it went from fitting to leaving most of the machine free. Apple says the 512 GB Mac Studio runs models with over 600 billion parameters entirely in memory.</p>
         </div>
-        <figure class="wm-fig">
-          <ol class="wm-fit" style="--need:31.25%">
-            <li class="no" style="--w:18.75%"><span class="who">Graphics card, 24 GB</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">doesn't fit</span></li>
-            <li class="ok" style="--w:100%"><span class="who">Mac, 128 GB unified memory</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">fits</span></li>
-          </ol>
-          <figcaption>Memory the model can use, against what a 70B model at 4 bits needs (dashed line, 40 GB).</figcaption>
+        <figure class="wm-fig tr-fig">
+          <svg class="d" viewBox="0 0 760 330" role="img" aria-label="The most unified memory you could put in a Mac rose from 64 GB in October 2021 to 512 GB in March 2025; AMD and NVIDIA desktops reached 96 to 128 GB in 2025 and 2026"><line x1="56" x2="736" y1="286.0" y2="286.0" class="g"/><text x="46" y="290.0" text-anchor="end" class="ax">0</text><line x1="56" x2="736" y1="225.7" y2="225.7" class="g"/><text x="46" y="229.7" text-anchor="end" class="ax">128</text><line x1="56" x2="736" y1="165.3" y2="165.3" class="g"/><text x="46" y="169.3" text-anchor="end" class="ax">256</text><line x1="56" x2="736" y1="105.0" y2="105.0" class="g"/><text x="46" y="109.0" text-anchor="end" class="ax">384</text><line x1="56" x2="736" y1="44.6" y2="44.6" class="g"/><text x="46" y="48.6" text-anchor="end" class="ax">512</text><text x="117.8" y="316" text-anchor="middle" class="ax">2022</text><text x="241.5" y="316" text-anchor="middle" class="ax">2023</text><text x="365.1" y="316" text-anchor="middle" class="ax">2024</text><text x="488.7" y="316" text-anchor="middle" class="ax">2025</text><text x="612.4" y="316" text-anchor="middle" class="ax">2026</text><line x1="56" x2="736" y1="267.1" y2="267.1" class="need"/><text x="736" y="283.1" text-anchor="end" class="lb n">A 70B model at 4 bits · 40</text><path d="M92.1,255.8 H140.5 V225.7 H294.0 V195.5 H510.4 V44.6 H692.7 V44.6 H729.8" class="st"/><g class="ap"><circle cx="92.1" cy="255.8" r="5"/><text x="92.1" y="243.8" text-anchor="middle" class="lb">M1 Max · 64</text></g><g class="ap"><circle cx="140.5" cy="225.7" r="5"/><text x="140.5" y="213.7" text-anchor="middle" class="lb">M1 Ultra · 128</text></g><g class="ap"><circle cx="294.0" cy="195.5" r="5"/><text x="294.0" y="183.5" text-anchor="middle" class="lb">M2 Ultra · 192</text></g><g class="ap"><circle cx="510.4" cy="44.6" r="5"/><text x="510.4" y="32.6" text-anchor="middle" class="lb">M3 Ultra · 512</text></g><g class="ap"><circle cx="692.7" cy="44.6" r="5"/><text x="692.7" y="32.6" text-anchor="middle" class="lb">M5 Ultra · 512</text></g><g class="op"><rect x="485.8" y="235.7" width="10" height="10" transform="rotate(45 490.8 240.7)"/><text x="478.8" y="230.7" text-anchor="end" class="lb o">AMD Ryzen AI Max+ · 96</text></g><g class="op"><rect x="608.9" y="220.7" width="10" height="10" transform="rotate(45 613.9 225.7)"/><text x="613.9" y="211.7" text-anchor="middle" class="lb o">NVIDIA DGX Spark · 128</text></g></svg><svg class="m" viewBox="0 0 360 300" role="img" aria-label="The most unified memory in a Mac rose from 64 GB in 2021 to 512 GB in 2025"><line x1="40" x2="346" y1="266.0" y2="266.0" class="g"/><text x="34" y="270.0" text-anchor="end" class="ax">0</text><line x1="40" x2="346" y1="157.2" y2="157.2" class="g"/><text x="34" y="161.2" text-anchor="end" class="ax">256</text><line x1="40" x2="346" y1="48.4" y2="48.4" class="g"/><text x="34" y="52.4" text-anchor="end" class="ax">512</text><text x="67.8" y="290" text-anchor="middle" class="ax">22</text><text x="123.5" y="290" text-anchor="middle" class="ax">23</text><text x="179.1" y="290" text-anchor="middle" class="ax">24</text><text x="234.7" y="290" text-anchor="middle" class="ax">25</text><text x="290.4" y="290" text-anchor="middle" class="ax">26</text><line x1="40" x2="346" y1="249.0" y2="249.0" class="need"/><path d="M56.2,238.8 H78.0 V211.6 H147.1 V184.4 H244.5 V48.4 H326.5 V48.4 H343.2" class="st"/><g class="ap"><circle cx="56.2" cy="238.8" r="4"/></g><g class="ap"><circle cx="78.0" cy="211.6" r="4"/></g><g class="ap"><circle cx="147.1" cy="184.4" r="4"/></g><g class="ap"><circle cx="244.5" cy="48.4" r="4"/></g><g class="ap"><circle cx="326.5" cy="48.4" r="4"/></g><g class="op"><rect x="231.7" y="221.2" width="8" height="8" transform="rotate(45 235.7 225.2)"/></g><g class="op"><rect x="287.1" y="207.6" width="8" height="8" transform="rotate(45 291.1 211.6)"/></g><text x="56.2" y="226.8" class="lb">64</text><text x="238.5" y="38.4" text-anchor="end" class="lb">512</text></svg>
+          <figcaption>The most unified memory, in GB, each desktop offered when it was announced. Circles are Macs, diamonds are AMD and NVIDIA (the AMD point is the 96 GB its graphics can use). Sources: Apple Newsroom (M1 Max, Oct 2021; M1 Ultra, Mar 2022; M2 Ultra, Jun 2023; M3 Ultra, Mar 2025; M5 Ultra, Aug 2026), AMD (Ryzen AI Max+ 395, Jan 2025) and NVIDIA (DGX Spark, shipping Jan 2026).</figcaption>
         </figure>
       </div>
     </section>
@@ -141,13 +168,6 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   };
   if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
 
-  // The memory chart's bars grow when it scrolls into view.
-  const fit = document.querySelector('.wm-fit');
-  if (fit) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fit.classList.add('go');
-    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fit.classList.add('go'); o.disconnect(); } }, { threshold: 0.5 }).observe(fit);
-  }
-
   // The race: both bars load the same model; ours is ready in under a
   // second and starts answering while the usual way is still loading. It
   // loops while on screen. Reduced motion gets the moment ours is ready.
@@ -176,6 +196,33 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
         requestAnimationFrame(frame);
       };
       new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { start = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(race);
+    }
+  }
+
+  // The terminal types its lines in order, pauses, and starts again while
+  // it's on screen. Reduced motion shows every line at once.
+  const term = document.querySelector<HTMLElement>('.r1-term');
+  if (term) {
+    const lines = [...term.querySelectorAll<HTMLElement>('[data-l]')];
+    const full = lines.map((l) => l.textContent || '');
+    const SPEED = [28, 0, 0, 70, 28, 0]; // characters a second; 0 shows the line whole after a pause
+    const PAUSE = [0, 0.35, 0.6, 0.25, 0.9, 0.3];
+    const show = (t: number) => {
+      let clock = 0;
+      lines.forEach((l, k) => {
+        clock += PAUSE[k];
+        const span = SPEED[k] ? full[k].length / SPEED[k] : 0;
+        const p = t < clock ? 0 : SPEED[k] ? Math.min(1, (t - clock) / span) : 1;
+        l.textContent = full[k].slice(0, Math.round(full[k].length * p));
+        clock += span;
+      });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(1e9);
+    else {
+      let start = 0, on = false;
+      const LOOP = 11;
+      const frame = (now: number) => { if (!on) return; if (!start) start = now; show(((now - start) / 1000) % LOOP); requestAnimationFrame(frame); };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { start = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(term);
     }
   }
 
@@ -224,6 +271,35 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
   @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
 
+  /* The terminal card that takes the race's place. */
+  .run1{display:grid;gap:22px;margin:20px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
+  .r1-head .t-k{margin:0}
+  .r1-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
+  .run1 .r1-term{margin:0;max-width:none}
+  .run1 .r1-term pre{white-space:pre-wrap;min-height:9.6em}
+  .r1-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .r1-line{margin:0;max-width:34em;font:500 clamp(17px,1.9vw,21px)/1.4 var(--sans)}
+  .r1-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .r1-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--sans)}
+  @media (max-width:640px){ .run1{padding:24px 20px} }
+  .trend .wm-grid{grid-template-columns:1fr}
+  .trend .wm-copy{max-width:46em}
+  .tr-fig svg{display:block;width:100%;height:auto}
+  .tr-fig .g{stroke:#1d1d1b}
+  .tr-fig .ax{fill:#55544f;font:12px var(--mono)}
+  .tr-fig .st{fill:none;stroke:#c6ff3d;stroke-width:2.5}
+  .tr-fig .ap circle{fill:#c6ff3d;stroke:#050505;stroke-width:3}
+  .tr-fig .op rect{fill:#8b7bff;stroke:#050505;stroke-width:2}
+  .tr-fig .lb{fill:#ecebe6;font:600 11.5px var(--mono)}
+  .tr-fig .lb.o{fill:#a99cff}
+  .tr-fig .need{stroke:#ff7a85;stroke-width:1.5;stroke-dasharray:5 5}
+  .tr-fig .lb.n{fill:#ff7a85}
+  .tr-fig svg.m{display:none}
+  @media (max-width:640px){
+    .tr-fig svg.d{display:none}
+    .tr-fig svg.m{display:block}
+    .tr-fig .lb{font-size:14px}
+  }
   /* The race: two lanes loading the same model, then ours answering. */
   .sfml + .race2{margin-top:20px}
   .race2{position:relative;display:grid;gap:26px;margin:90px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07));color:var(--ink);text-decoration:none;transition:border-color .25s}
