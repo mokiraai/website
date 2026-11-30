@@ -44,9 +44,9 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   <main>
     <section class="shero">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
-      <h1 class="hh1">Your models.<br>Your agents.<br><em>Your machines.</em></h1>
+      <h1 class="hh1">Frontier AI that runs on <em>the machines you already own.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede">We're building AI that runs on hardware you already own, from small parts that each do one job well, so what you know stays on your machines. We'll release the parts one at a time, in the open. The first one ships December 1.</p>
+      <p class="hlede">Mokira builds AI from small parts that each do one job. Every part runs on hardware you already own, so what you know stays on your machines. We release the parts in the open, one at a time. The first ships December 1.</p>
     </section>
 
     <a class="sfml pre" href="#join" data-ships={SHIPS}>
@@ -142,6 +142,9 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   });
 </script>
 <style is:global>
+  /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
+  .shero .hh1{max-width:12em;font-size:clamp(44px,6.4vw,100px);line-height:.96;text-wrap:balance}
+
   /* The unnamed release: its name is a redaction bar that glitches. */
   .sfml.pre .sfml-mark span{color:#141416;-webkit-text-stroke:1px #34343a}
   .sfml.pre .cd b{color:var(--lime);font-variant-numeric:tabular-nums}
