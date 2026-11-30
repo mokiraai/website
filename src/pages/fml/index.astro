@@ -71,7 +71,7 @@ const MAXGB = 128;
       </header>
 
       <div class="prose">
-        <p class="lede">FML, the Fast Model Loader, is the inference engine we built to put the Mac on your desk to work. It's built on MLX, Apple's open-source framework for machine learning on its own chips, and nothing you type leaves the machine. This note covers what we measured, how we measured it, how to rerun it, and why we're building it at all.</p>
+        <p class="lede">FML, the Fast Model Loader, is the inference engine we built so the Mac on your desk can do the work you now rent from a lab by the token. It's built on MLX, Apple's open-source framework for machine learning on its own chips, and nothing you type leaves the machine.</p>
       </div>
 
       <figure class="fig" id="figure-1">
@@ -82,7 +82,7 @@ const MAXGB = 128;
 <span class="dim">  first token</span>  <span class="hi">31 ms</span>
 <span class="dim">  throughput </span>  <span class="hi">142 tok/s</span></pre>
         </div>
-        <figcaption><b>Figure 1:</b> A cold start of {MODEL} on a {MACHINE}: the time to load the weights, the time to the first token, and the sustained generation speed. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
+        <figcaption><b>Figure 1:</b> A cold start of {MODEL} on a {MACHINE}. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
       </figure>
 
       <figure class="fig panel wide" id="figure-2">
@@ -125,12 +125,12 @@ const MAXGB = 128;
       </figure>
 
       <section class="prose">
-        <p>Training is a different job. It needs far more arithmetic, plus memory for gradients and optimizer state on top of the weights, and NVIDIA's data-center GPUs win that work easily. Apple's design is weak for training and strong for inference, and inference is the work people do every day. The hardware was ready first. The software is where Mac inference fell behind.</p>
+        <p>Training needs far more arithmetic, plus memory for gradients and optimizer state on top of the weights, and NVIDIA's data-center GPUs win that work easily. Apple's design is weak for training and strong for inference, and inference is the work people do every day. On the Mac, the hardware got good at inference before the software did.</p>
       </section>
 
       <section class="prose" id="setup">
         <h2>How we measured it</h2>
-        <p>We ran every engine on one machine, with one model at one quantization and one prompt, and measured three things for FML: the time to load the model from a cold start, the time to the first token, and the sustained generation speed. <a href="#table-1">Table 1</a> lists the conditions.</p>
+        <p>We ran every engine on one machine, with one model at one quantization and one prompt, and measured FML's cold-load time, its time to the first token, and its sustained generation speed. <a href="#table-1">Table 1</a> lists the conditions.</p>
       </section>
 
       <figure class="fig tbl" id="table-1">
@@ -148,7 +148,7 @@ const MAXGB = 128;
       </figure>
 
       <section class="prose" id="results">
-        <h2>Results</h2>
+        <h2>142 tokens a second on a laptop</h2>
         <p>FML loads the model from a cold start in under a second and generates about 3.5 times as many tokens per second as stock MLX-LM on the same machine (<a href="#table-2">Table 2</a>, <a href="#figure-2">Figure 2</a>).</p>
       </section>
 
@@ -165,18 +165,18 @@ const MAXGB = 128;
         <figcaption><b>Table 2:</b> FML on {MODEL}, {MACHINE}, {PROMPT}. Conditions in Table 1.</figcaption>
       </figure>
 
-      <div class="prose"><p>If you're checking these numbers against memory bandwidth, and you should: Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its parameters for each token, so each token reads roughly 2.3 GB of weights, not the 15 GB a dense 27B model would. At the M4 Max's 546 GB/s that puts the ceiling above 200 tokens per second, and every engine here runs under it. The gap between them is how much of that ceiling each one reaches.</p></div>
+      <div class="prose"><p>Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its 27B parameters for each token, so each token reads about 2.3 GB of weights from memory. At the M4 Max's 546 GB/s, that puts the ceiling above 200 tokens per second, which is how these numbers clear the 36 tokens per second a dense model of this size would top out at. Every engine here runs under the ceiling, and the gap between them is how much of it each one reaches.</p></div>
 
       <section class="prose" id="what-fml-does">
         <h2>What FML does differently</h2>
-        <p>FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load is mostly macOS setting up page tables instead of copying 15 GB. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX does the rest: the arrays, the Metal backend, and every operation FML doesn't replace.</p>
+        <p>FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load mostly consists of macOS setting up page tables over files already on disk. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX still does the array math and talks to Metal, and FML replaces only the loader and those kernels.</p>
         <p>The first sub-second cold load came the night we stopped copying weights and started mapping them. The same 27B model went from 9.6 seconds to 0.84, and we reran it about forty times before anyone believed it.</p>
       </section>
 
       <section class="prose" id="where-fml-is-slower">
         <h2>Where FML is slower</h2>
         <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
-        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M2 Pro Mac mini with 32 GB, running the same 27B model, FML generates 52 tokens per second against MLX-LM's 15.</p>      </section>
+        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. FML is faster on smaller Macs too. On an M2 Pro Mac mini with 32 GB, running the same 27B model, it generates 52 tokens per second against MLX-LM's 15.</p>      </section>
 
       <figure class="fig tbl" id="table-3">
           <table class="cmp">
@@ -195,7 +195,7 @@ const MAXGB = 128;
 <span class="p">$</span> fml run qwen3.8-27b
 <span class="p">$</span> fml benchmark   <span class="dim"># rerun Table 2 on your Mac</span></pre>
         </div>
-        <p>A stranger's benchmark is worth more than ours. If you rerun it, post your numbers, including the ones where FML looks worse.</p>
+        <p>A stranger's benchmark is worth more than ours. If you rerun it, post your numbers in <a href={`${FML_GITHUB}/discussions`}>Discussions</a>, including the ones where FML looks worse.</p>
       </section>
 
       <section class="prose" id="open-source">
@@ -220,9 +220,9 @@ const MAXGB = 128;
       </figure>
 
       <section class="prose" id="get-started">
-        <h2>Get started</h2>
+        <h2>The source is on GitHub</h2>
         <ul class="links">
-          <li><a href={FML_GITHUB}>FML on GitHub</a>: the source, the README, and the benchmark script</li>
+          <li><a href={FML_GITHUB}>FML on GitHub</a>: the source and the benchmark script</li>
           <li><a href={LAUNCH_POST}>Why we built FML</a>: the launch notes</li>
           <li><a href="https://github.com/ml-explore/mlx">MLX on GitHub</a>: the framework FML is built on</li>
           <li>Questions and numbers: <a href="mailto:support@mokira.ai">support@mokira.ai</a></li>
@@ -277,7 +277,7 @@ const MAXGB = 128;
     if (!note) return;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     const website = (form.elements.namedItem('website') as HTMLInputElement).value;
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note-line err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note-line err'; note.textContent = "That email address doesn't look right."; return; }
     const btn = form.querySelector('button');
     if (btn) btn.disabled = true;
     note.className = 'note-line'; note.textContent = 'Sending…';
@@ -286,7 +286,7 @@ const MAXGB = 128;
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note-line ok'; note.textContent = 'You’re on the list. The next transmission comes to you first.';
+      note.className = 'note-line ok'; note.textContent = "You're on the list. The next transmission comes to you first.";
     } catch (err) {
       note.className = 'note-line err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
