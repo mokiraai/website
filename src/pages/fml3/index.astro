@@ -95,7 +95,7 @@ const FAQ: [string, string][] = [
 <span class="dim">  throughput </span>  <span class="hi">142 tok/s</span>
 
 <span class="dim"># rerun the benchmark against the other engines</span>
-<span class="p">$</span> fml bench --compare {DRAFT && <span class="need">NEED: confirm the command</span>}</pre>
+<span class="p">$</span> fml benchmark</pre>
       </div>
       <p class="o-note">Needs a Mac with Apple silicon and macOS 14 or later. Nothing you type leaves the machine.</p>
     </section>
@@ -119,7 +119,7 @@ const FAQ: [string, string][] = [
         <div><dt>Run date</dt><dd>{DRAFT && <span class="need">NEED</span>}</dd></div>
       </dl>
       {DRAFT && <p class="o-p"><span class="need">NEED: one plain sentence on why FML clears the memory-bandwidth ceiling (about 36 tok/s for a dense 27B at 4 bits on an M4 Max), and the rows where FML is slower. The launch plan commits to publishing losses.</span></p>}
-      <p class="o-p">Your numbers are worth more than ours. Rerun <code>fml bench --compare</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
+      <p class="o-p">Your numbers are worth more than ours. Rerun <code>fml benchmark</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
     </section>
 
     <section class="o-sec" id="how">

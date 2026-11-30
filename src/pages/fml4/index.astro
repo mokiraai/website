@@ -132,7 +132,7 @@ const TOC: [string, string][] = [
             <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
             <pre><span class="p">$</span> {DRAFT ? <span class="need">NEED: install command</span> : ''}
 <span class="p">$</span> fml run qwen3.8-27b
-<span class="p">$</span> fml bench --compare   <span class="dim"># {DRAFT ? 'NEED: confirm the command' : 'reruns Table 2 on your Mac'}</span></pre>
+<span class="p">$</span> fml benchmark   <span class="dim"># reruns Table 2 on your Mac</span></pre>
           </div>
         </section>
 
@@ -215,7 +215,7 @@ const TOC: [string, string][] = [
 
         <section class="prose" id="slower">
           <h2>Where FML is slower</h2>
-          <p>Every engine loses somewhere, and we'd rather you hear it from us. A stranger's benchmark is worth more than ours: rerun <code>fml bench --compare</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
+          <p>Every engine loses somewhere, and we'd rather you hear it from us. A stranger's benchmark is worth more than ours: rerun <code>fml benchmark</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
           {DRAFT && <p><span class="need">NEED: the rows where FML loses (prompt processing on long contexts, small models, a specific quantization), and the same table on more Macs (an M1 Air, an M2 Pro, the M4 Max).</span></p>}
         </section>
 
