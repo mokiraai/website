@@ -1,4 +1,4 @@
-/* FML pages: the launch page (/fml/) and the pre-launch teaser (/fml/teaser/). */
+/* FML pages: /fml/ (the research note), /fml1/ (the first launch page), /fml/teaser/, and the mockups at /fml3/ and on. */
   :root{--bg:#050505;--ink:#ecebe6;--dim:#8a8984;--faint:#3a3a37;--lime:#c6ff3d;--vio:#8b7bff;
     --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
   *{box-sizing:border-box}

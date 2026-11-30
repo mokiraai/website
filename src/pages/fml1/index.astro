@@ -1,0 +1,187 @@
+---
+// The first FML page (/fml1/; it was /fml/ until the research note took
+// that address): a COMP for Tuesday's open-source release. Every number
+// below is a placeholder, and so is the download link. Replace them with
+// measured figures and the real release before this goes anywhere public.
+// While COMP is true the page shows a small "comp" tag in the corner.
+import '../../styles/fml.css';
+
+const COMP = false;
+const FML_DOWNLOAD = 'https://github.com/mokiraai/fml/releases/latest'; // placeholder
+const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder
+// Mokira's own site.
+const MOKIRA_SITE = 'https://mokira.org';
+
+// Placeholder benchmark: one model on one Mac, tokens per second.
+const RIG = 'Qwen 3.8 27B · 4-bit · MacBook Pro M4 Max, 128 GB · 512-token prompt';
+const BARS: [string, number][] = [['FML', 142], ['MLX-LM', 41], ['llama.cpp', 33], ['Ollama', 29]];
+const MAX = Math.max(...BARS.map(([, v]) => v));
+const STATS: [string, string, string][] = [
+  ['0.84', 's', 'to load a 27B model, cold'],
+  ['31', 'ms', 'to the first token'],
+  ['142', 'tok/s', 'sustained, on one laptop'],
+  ['3.5', '×', 'faster than stock MLX'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>FML: Fast Model Loader</title>
+<meta name="description" content="FML loads and runs models on your Mac faster than anything else. Open source, from Mokira.">
+<meta property="og:title" content="FML: Fast Model Loader">
+<meta property="og:description" content="Open source, from Mokira. Private Frontier Intelligence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  {COMP && <div class="comp-tag">Comp · placeholder numbers</div>}
+
+  <header class="bar">
+    <span>FML<b>/</b>v1.0</span>
+    <nav class="bar-links" aria-label="Site">
+      <a class="bar-gh" href="/blog/why-we-created-fml/">Launch notes</a>
+      <a class="bar-gh" href={FML_GITHUB}>Star on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Released 12.01 · Open source</p>
+      <h1 class="mark" aria-label="FML">
+        <span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span>
+      </h1>
+      <p class="expand">Fast&nbsp;Model&nbsp;Loader.</p>
+      <p class="line">Your Mac was holding back. <em>Not anymore.</em></p>
+      <div class="cta">
+        <a class="btn-dl" href={FML_DOWNLOAD}>Download for Mac <span aria-hidden="true">↓</span></a>
+        <a class="btn-gh" href={FML_GITHUB}><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the source</a>
+      </div>
+      <p class="req">Apple silicon · macOS 14 or later · free and open source</p>
+    </section>
+
+    <section class="term" aria-label="FML loading and running a model">
+      <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
+      <pre><span class="p">$</span> fml run qwen3.8-27b
+<span class="dim">  loading weights into unified memory</span> <span class="ok">done</span> <span class="hi">0.84 s</span>
+<span class="dim">  first token</span>  <span class="hi">31 ms</span>
+<span class="dim">  throughput </span>  <span class="hi">142 tok/s</span>
+
+<span class="cl">  [ declassified ]</span><span class="cur" aria-hidden="true">▍</span></pre>
+    </section>
+
+    <section class="stats" aria-label="FML by the numbers">
+      {STATS.map(([n, u, l]) => <div><b>{n}<small>{u}</small></b><span>{l}</span></div>)}
+    </section>
+
+    <section class="race">
+      <div class="race-head">
+        <h2>Same model. Same Mac. <em>Not close.</em></h2>
+        <p>Tokens per second, generating.</p>
+      </div>
+      <ol class="bars">
+        {BARS.map(([name, v], k) => (
+          <li class={k === 0 ? 'us' : ''} style={`--w:${(v / MAX) * 100}%`}>
+            <span class="who">{name}</span><span class="track"><i></i></span><span class="val">{v}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="rig">{RIG}</p>
+    </section>
+
+    <section class="tease">
+      <div><span>01</span><h2>Built on MLX.</h2><p>Apple's own machine-learning framework, taken somewhere it doesn't usually go.</p></div>
+      <div><span>02</span><h2>One pool of memory.</h2><p>On Apple silicon the CPU and GPU share it. FML stops acting like they don't.</p></div>
+      <div><span>03</span><h2>Open source.</h2><p>All of it. Read it, fork it, run it on your machine.</p></div>
+    </section>
+
+    <section class="maker">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Who made this</p>
+      <a class="maker-crane" href={MOKIRA_SITE} aria-label="Mokira"><svg aria-hidden="true" viewBox="140 240 575 430"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg><span>Mokira</span></a>
+      <h2 class="pfi">Private<br>Frontier<br><em>Intelligence</em></h2>
+      <p class="free">Intelligence should set you free.</p>
+      <p class="maker-lede">FML is the first piece we're letting out. The rest runs models, agents and apps on the machines you already own, so what you know stays with you.</p>
+      <a class="maker-read" href="/blog/why-we-created-fml/">Why we built FML <span aria-hidden="true">→</span></a>
+      <ul class="next">
+        <li><span>Shipped</span><b>FML</b><small>Fast Model Loader</small></li>
+        <li><span>Next</span><b class="rd">████████</b><small>Models on every machine you own</small></li>
+        <li><span>Then</span><b class="rd">█████████</b><small>Agents that belong to you</small></li>
+        <li><span>Later</span><b class="rd">██████</b><small>Classified</small></li>
+      </ul>
+      <div class="cta">
+        <a class="btn-dl alt" href={FML_DOWNLOAD}>Download Mokira FML for Mac <span aria-hidden="true">↓</span></a>
+        <a class="btn-gh" href={MOKIRA_SITE}>mokira.org <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <h2>Be first to see <em>what's next.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list, for the next transmission.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+    <span>© 2026 DYI AI Systems Inc.</span>
+    <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mark = document.querySelector('.mark');
+  // Glitch at a random moment every 3.2 to 5.2 seconds, so it never feels like a metronome.
+  const glitch = () => {
+    mark?.classList.add('glitch');
+    setTimeout(() => mark?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (mark && !reduce) setTimeout(glitch, 3200 + Math.random() * 2000);
+
+  // The bars and stats run once they scroll into view.
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('go'); io.unobserve(en.target); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('.bars, .stats').forEach((el) => reduce ? el.classList.add('go') : io.observe(el));
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira-next' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = 'You’re on the list. The next transmission comes to you first.';
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
