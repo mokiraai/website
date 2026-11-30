@@ -1,0 +1,229 @@
+---
+// /2/: a test of the pre-launch homepage built on where hardware is going,
+// in place of "the machines you already own". The hero says frontier AI is
+// moving onto the desk; Where hardware is going charts the most memory a
+// desktop can give a model, by announcement date, with each point sourced:
+// Apple Newsroom for M1 Max (Oct 18, 2021, 64 GB), M1 Ultra (Mar 8, 2022,
+// 128 GB), M2 Ultra (Jun 5, 2023, 192 GB), M3 Ultra (Mar 5, 2025, 512 GB) and
+// M5 Ultra (Aug 2026, 512 GB, 1.2 TB/s); AMD for Ryzen AI Max+ 395 (CES, Jan
+// 2025, 128 GB with up to 96 GB for graphics); NVIDIA for DGX Spark (128 GB,
+// shipping Jan 5, 2026). The 600-billion-parameter line is Apple's claim
+// for the 512 GB Mac Studio. Everything else matches the homepage.
+import '../../styles/fml.css';
+import '../../styles/home.css';
+import IsoStack from '../../components/stealth/IsoStack.astro';
+
+const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>Mokira · Private Frontier Intelligence</title>
+<meta name="description" content="Intelligence should set you free.">
+<meta property="og:title" content="Mokira · Private Frontier Intelligence">
+<meta property="og:description" content="Intelligence should set you free.">
+<link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home stealth">
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hnav">
+    <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
+    <nav class="hlinks open" aria-label="Site">
+      <a href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub" class="hgh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+    <a class="hdl" href="#join">Early access <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+    <section class="shero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
+      <h1 class="hh1">Frontier AI is moving onto <em>the machine on your desk.</em></h1>
+      <p class="free">Intelligence should set you free.</p>
+      <p class="hlede">Desktop chips now put the CPU and the GPU on one pool of memory, and each generation gives that pool more room. Open models keep improving. Mokira builds the software that runs them on your desk, in small parts that each do one job. What you know stays on your machine. The first part is almost ready.</p>
+    </section>
+
+    <section class="run1" aria-label="The first layer, running">
+      <div class="r1-head">
+        <p class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Coming soon</p>
+        <p class="r1-title">One command to a running model.</p>
+      </div>
+      <div class="term r1-term">
+        <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
+        <pre><span class="p">$</span> <span class="rd">███</span> <span data-l="0">run qwen3.8-27b</span>
+<span class="dim" data-l="1">  loading weights into unified memory</span> <span class="ok" data-l="2">done</span>
+<span class="p">&gt;</span> <span data-l="3">Unified memory lets the GPU read the weights where they already sit, so nothing has to be copied before the first token.</span>
+<span class="p">$</span> <span class="rd">███</span> <span data-l="4">benchmark</span>
+<span class="dim" data-l="5">  # times the load, the first token and generation, against MLX-LM, on your Mac</span><span class="cur" aria-hidden="true">▍</span></pre>
+      </div>
+      <div class="r1-foot">
+        <p class="r1-line">Your Mac has been holding back. <em>We'll show you how much.</em></p>
+        <a class="r1-go" href="#join">Tell me when <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">What we believe</p>
+      <div class="tease">
+        <div><span>01</span><h2>The desk is catching up.</h2><p>Each generation of desktop chips holds bigger models than the last.</p></div>
+        <div><span>02</span><h2>Your data stays put.</h2><p>When the model runs on your machine, nothing has to leave it.</p></div>
+        <div><span>03</span><h2>No one model, no one lab.</h2><p>Models keep improving. Nothing you build should be tied to one of them.</p></div>
+      </div>
+    </section>
+
+    <section class="hsec in whymac trend">
+      <p class="kicker">Where hardware is going</p>
+      <h2 class="h2x">Eight times the memory in under four years. <em>Room for much bigger models.</em></h2>
+      <div class="wm-grid">
+        <div class="wm-copy">
+          <p>In October 2021 the most memory you could give a Mac was 64 GB. By March 2025 it was 512 GB, and the CPU and GPU share all of it. AMD and NVIDIA now sell desktops with 128 GB of shared memory too.</p>
+          <p>A 70B model stored at 4 bits per weight needs about 40 GB, so it went from fitting to leaving most of the machine free. Apple says the 512 GB Mac Studio runs models with over 600 billion parameters entirely in memory.</p>
+        </div>
+        <figure class="wm-fig tr-fig">
+          <svg viewBox="0 0 760 330" role="img" aria-label="The most unified memory you could put in a Mac rose from 64 GB in October 2021 to 512 GB in March 2025; AMD and NVIDIA desktops reached 96 to 128 GB in 2025 and 2026"><line x1="56" x2="736" y1="286.0" y2="286.0" class="g"/><text x="46" y="290.0" text-anchor="end" class="ax">0</text><line x1="56" x2="736" y1="225.7" y2="225.7" class="g"/><text x="46" y="229.7" text-anchor="end" class="ax">128</text><line x1="56" x2="736" y1="165.3" y2="165.3" class="g"/><text x="46" y="169.3" text-anchor="end" class="ax">256</text><line x1="56" x2="736" y1="105.0" y2="105.0" class="g"/><text x="46" y="109.0" text-anchor="end" class="ax">384</text><line x1="56" x2="736" y1="44.6" y2="44.6" class="g"/><text x="46" y="48.6" text-anchor="end" class="ax">512</text><text x="117.8" y="316" text-anchor="middle" class="ax">2022</text><text x="241.5" y="316" text-anchor="middle" class="ax">2023</text><text x="365.1" y="316" text-anchor="middle" class="ax">2024</text><text x="488.7" y="316" text-anchor="middle" class="ax">2025</text><text x="612.4" y="316" text-anchor="middle" class="ax">2026</text><line x1="56" x2="736" y1="267.1" y2="267.1" class="need"/><text x="736" y="283.1" text-anchor="end" class="lb n">A 70B model at 4 bits · 40</text><path d="M92.1,255.8 H140.5 V225.7 H294.0 V195.5 H510.4 V44.6 H692.7 V44.6 H729.8" class="st"/><g class="ap"><circle cx="92.1" cy="255.8" r="5"/><text x="92.1" y="243.8" text-anchor="middle" class="lb">M1 Max · 64</text></g><g class="ap"><circle cx="140.5" cy="225.7" r="5"/><text x="140.5" y="213.7" text-anchor="middle" class="lb">M1 Ultra · 128</text></g><g class="ap"><circle cx="294.0" cy="195.5" r="5"/><text x="294.0" y="183.5" text-anchor="middle" class="lb">M2 Ultra · 192</text></g><g class="ap"><circle cx="510.4" cy="44.6" r="5"/><text x="510.4" y="32.6" text-anchor="middle" class="lb">M3 Ultra · 512</text></g><g class="ap"><circle cx="692.7" cy="44.6" r="5"/><text x="692.7" y="32.6" text-anchor="middle" class="lb">M5 Ultra · 512</text></g><g class="op"><rect x="485.8" y="235.7" width="10" height="10" transform="rotate(45 490.8 240.7)"/><text x="478.8" y="230.7" text-anchor="end" class="lb o">AMD Ryzen AI Max+ · 96</text></g><g class="op"><rect x="608.9" y="220.7" width="10" height="10" transform="rotate(45 613.9 225.7)"/><text x="613.9" y="211.7" text-anchor="middle" class="lb o">NVIDIA DGX Spark · 128</text></g></svg>
+          <figcaption>The most unified memory, in GB, each desktop offered when it was announced. Circles are Macs, diamonds are AMD and NVIDIA (the AMD point is the 96 GB its graphics can use). Sources: Apple Newsroom (M1 Max, Oct 2021; M1 Ultra, Mar 2022; M2 Ultra, Jun 2023; M3 Ultra, Mar 2025; M5 Ultra, Aug 2026), AMD (Ryzen AI Max+ 395, Jan 2025) and NVIDIA (DGX Spark, shipping Jan 2026).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">What we're building</p>
+      <h2 class="h2x">The first layer is almost ready. <em>There's more on top.</em></h2>
+      <IsoStack prelaunch />
+    </section>
+
+    <section class="join" id="join">
+      <h2>Be first to get <em>the first layer.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when the first part ships, and when each one after it does.</p>
+    </section>
+  </main>
+
+  <footer class="hfoot">
+    <div class="hfoot-legal">
+      <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+      <span>© 2026 DYI AI Systems Inc.</span>
+      <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+    </div>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+
+  // The card doesn't glitch before launch; /day2 brings the glitch back with FML.
+
+  // The terminal types its lines in order, pauses, and starts again while
+  // it's on screen. Reduced motion shows every line at once.
+  const term = document.querySelector<HTMLElement>('.r1-term');
+  if (term) {
+    const lines = [...term.querySelectorAll<HTMLElement>('[data-l]')];
+    const full = lines.map((l) => l.textContent || '');
+    const SPEED = [28, 0, 0, 70, 28, 0]; // characters a second; 0 shows the line whole after a pause
+    const PAUSE = [0, 0.35, 0.6, 0.25, 0.9, 0.3];
+    const show = (t: number) => {
+      let clock = 0;
+      lines.forEach((l, k) => {
+        clock += PAUSE[k];
+        const span = SPEED[k] ? full[k].length / SPEED[k] : 0;
+        const p = t < clock ? 0 : SPEED[k] ? Math.min(1, (t - clock) / span) : 1;
+        l.textContent = full[k].slice(0, Math.round(full[k].length * p));
+        clock += span;
+      });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(1e9);
+    else {
+      let start = 0, on = false;
+      const LOOP = 11;
+      const frame = (now: number) => { if (!on) return; if (!start) start = now; show(((now - start) / 1000) % LOOP); requestAnimationFrame(frame); };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { start = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(term);
+    }
+  }
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = "That email address doesn't look right."; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = "You're on the list. We'll write when it ships.";
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+<style is:global>
+  /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
+  .shero .hh1{max-width:12em;font-size:clamp(44px,6.4vw,100px);line-height:.96;text-wrap:balance}
+
+  /* Why the Mac: the copy beside a two-bar memory chart. */
+  .wm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+  .wm-copy p{margin:0 0 1em;font-size:17px;line-height:1.7;color:#bcbbb5}
+  .wm-copy p:last-child{margin:0}
+  .wm-fig{margin:0;padding:26px 26px 20px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72)}
+  .wm-fit{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+  .wm-fit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;font:13px var(--mono)}
+  .wm-fit .who{grid-column:1/-1;color:var(--dim)}
+  .wm-fit .track{position:relative;height:30px;border-radius:6px;background:#0f0f0e}
+  .wm-fit .track i{display:block;height:100%;width:0;border-radius:6px;background:#2c2c29;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .wm-fit.go .track i{width:var(--w)}
+  .wm-fit li.ok .track i{background:linear-gradient(90deg,var(--vio),var(--lime));box-shadow:0 0 22px rgba(198,255,61,.3)}
+  .wm-fit li.ok .who{color:var(--ink)}
+  .wm-fit .track s{position:absolute;top:-6px;bottom:-6px;left:var(--need);border-left:2px dashed #ff7a85}
+  .wm-fit .val{min-width:84px;text-align:right}
+  .wm-fit li.ok .val{color:var(--lime);font-weight:600} .wm-fit li.no .val{color:#ff7a85}
+  .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
+  @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
+  .trend .wm-grid{grid-template-columns:1fr}
+  .trend .wm-copy{max-width:46em}
+  .tr-fig svg{display:block;width:100%;height:auto}
+  .tr-fig .g{stroke:#1d1d1b}
+  .tr-fig .ax{fill:#55544f;font:12px var(--mono)}
+  .tr-fig .st{fill:none;stroke:#c6ff3d;stroke-width:2.5}
+  .tr-fig .ap circle{fill:#c6ff3d;stroke:#050505;stroke-width:3}
+  .tr-fig .op rect{fill:#8b7bff;stroke:#050505;stroke-width:2}
+  .tr-fig .lb{fill:#ecebe6;font:600 11.5px var(--mono)}
+  .tr-fig .lb.o{fill:#a99cff}
+  .tr-fig .need{stroke:#ff7a85;stroke-width:1.5;stroke-dasharray:5 5}
+  .tr-fig .lb.n{fill:#ff7a85}
+  @media (max-width:760px){ .trend .wm-grid{grid-template-columns:1fr} .tr-fig .ax,.tr-fig .lb{font-size:16px} }
+
+  /* The terminal card that takes the race's place. */
+  .run1{display:grid;gap:22px;margin:90px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
+  .r1-head .t-k{margin:0}
+  .r1-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
+  .run1 .r1-term{margin:0;max-width:none}
+  .run1 .r1-term pre{white-space:pre-wrap;min-height:9.6em}
+  .r1-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .r1-line{margin:0;max-width:34em;font:500 clamp(17px,1.9vw,21px)/1.4 var(--sans)}
+  .r1-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .r1-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--sans)}
+  @media (max-width:640px){ .run1{padding:24px 20px} }
+</style>
+</body>
+</html>
