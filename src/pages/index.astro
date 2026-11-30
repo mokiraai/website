@@ -72,6 +72,24 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       </div>
     </section>
 
+    <section class="hsec in whymac">
+      <p class="kicker">Why the Mac</p>
+      <h2 class="h2x">A 70B model needs about 40 GB. <em>Your Mac has room.</em></h2>
+      <div class="wm-grid">
+        <div class="wm-copy">
+          <p>Apple silicon gives the CPU and the GPU one shared pool of memory, called unified memory. Generating each token means reading the model's weights out of that memory, so the amount of memory decides which models you can run.</p>
+          <p>A 70B model stored at 4 bits per weight needs about 40 GB. That won't fit on a 24 GB graphics card, and it fits on a 128 GB Mac with room to spare.</p>
+        </div>
+        <figure class="wm-fig">
+          <ol class="wm-fit" style="--need:31.25%">
+            <li class="no" style="--w:18.75%"><span class="who">Graphics card, 24 GB</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">doesn't fit</span></li>
+            <li class="ok" style="--w:100%"><span class="who">Mac, 128 GB unified memory</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">fits</span></li>
+          </ol>
+          <figcaption>Memory the model can use, against what a 70B model at 4 bits needs (dashed line, 40 GB).</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="hsec in">
       <p class="kicker">What we're building</p>
       <h2 class="h2x">The first layer is almost ready. <em>There's more on top.</em></h2>
@@ -105,6 +123,13 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   }, { passive: true });
 
   // The card doesn't glitch before launch; /day2 brings the glitch back with FML.
+
+  // The memory chart's bars grow when it scrolls into view.
+  const fit = document.querySelector('.wm-fit');
+  if (fit) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fit.classList.add('go');
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fit.classList.add('go'); o.disconnect(); } }, { threshold: 0.5 }).observe(fit);
+  }
 
   // The race: both bars load the same model; ours is ready in under a
   // second and starts answering while the usual way is still loading. It
@@ -162,6 +187,25 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 <style is:global>
   /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
   .shero .hh1{max-width:12em;font-size:clamp(44px,6.4vw,100px);line-height:.96;text-wrap:balance}
+
+  /* Why the Mac: the copy beside a two-bar memory chart. */
+  .wm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+  .wm-copy p{margin:0 0 1em;font-size:17px;line-height:1.7;color:#bcbbb5}
+  .wm-copy p:last-child{margin:0}
+  .wm-fig{margin:0;padding:26px 26px 20px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72)}
+  .wm-fit{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+  .wm-fit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;font:13px var(--mono)}
+  .wm-fit .who{grid-column:1/-1;color:var(--dim)}
+  .wm-fit .track{position:relative;height:30px;border-radius:6px;background:#0f0f0e}
+  .wm-fit .track i{display:block;height:100%;width:0;border-radius:6px;background:#2c2c29;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .wm-fit.go .track i{width:var(--w)}
+  .wm-fit li.ok .track i{background:linear-gradient(90deg,var(--vio),var(--lime));box-shadow:0 0 22px rgba(198,255,61,.3)}
+  .wm-fit li.ok .who{color:var(--ink)}
+  .wm-fit .track s{position:absolute;top:-6px;bottom:-6px;left:var(--need);border-left:2px dashed #ff7a85}
+  .wm-fit .val{min-width:84px;text-align:right}
+  .wm-fit li.ok .val{color:var(--lime);font-weight:600} .wm-fit li.no .val{color:#ff7a85}
+  .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
+  @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
 
   /* The race: two lanes loading the same model, then ours answering. */
   .race2{position:relative;display:grid;gap:26px;margin:90px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07));color:var(--ink);text-decoration:none;transition:border-color .25s}
