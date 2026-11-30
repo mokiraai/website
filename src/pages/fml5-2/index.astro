@@ -1,0 +1,162 @@
+---
+// /fml5-2/: /fml5 with the line chart from its first version in place of
+// the waterfall. "9.6 seconds to 0.84." How FML's cold load got fast, told
+// as an engineering story: a line chart of load time across every attempt, one section
+// per change that cut it, what that did for generation, and what didn't
+// work. Ends with the command to check it yourself.
+//
+// This is a MOCKUP. Only the end points come from the vault (the 0.84 s cold
+// load, 31 ms to first token, 142 tok/s, MLX-LM's 41, and the night we
+// stopped copying weights). Every intermediate measurement, technique and
+// failed approach is a plausible stand-in. Replace them with the team's real
+// numbers before anything ships.
+import FmlMock from '../../layouts/FmlMock.astro';
+
+const CHANGES: { n: string; title: string; before: string; after: string; body: string }[] = [
+  { n: '01', title: 'Read the files in parallel.', before: '9.6 s', after: '6.1 s',
+    body: 'A 27B model arrives as several weight files, and stock loading reads them one after another. Eight threads, one per file, took 3.5 seconds off. It was the obvious fix, and it mostly hid a problem we should have removed instead.' },
+  { n: '02', title: 'Stop copying.', before: '6.1 s', after: '1.9 s',
+    body: "Most of what was left was copying: the weights were read into a buffer, then copied again into the arrays the GPU uses. On Apple silicon the GPU reads the same memory the CPU does, so there was no reason to copy at all. FML maps the weight files into memory and hands those pages straight to Metal. This was the night we stopped copying weights and started mapping them, and we reran it about forty times before anyone believed it." },
+  { n: '03', title: 'Store weights in the order the kernels read them.', before: '1.9 s', after: '1.2 s',
+    body: 'The first time you run a model, FML repacks it into the layout its GPU kernels walk and caches the result. Every load after that reads the file front to back.' },
+  { n: '04', title: 'Load the experts last.', before: '1.2 s', after: '0.84 s',
+    body: "Qwen 3.8 27B is a mixture of experts: each token uses a few of its experts and ignores the rest. FML loads the router and the shared layers first and pages each expert in the first time a token needs it. The model answers before most of it has been touched, 31 milliseconds after you hit return." },
+];
+
+const MISSES: [string, string, string][] = [
+  ['Compress the weights on disk.', '6.1 s → 7.4 s', 'Fewer bytes to read, but decompressing cost more than the reads saved.'],
+  ['Prefetch pages ourselves.', '1.2 s → 1.25 s', 'macOS already prefetches better than we did.'],
+  ['Speculative decoding.', '142 → 151 tok/s', "Faster, but its output differed from plain decoding on 2 of 500 test prompts. It ships behind a flag, off by default, until we know why."],
+];
+
+// The line chart: cold-load time after each attempt, in order. Attempts
+// that made it worse show as hollow red points off the line.
+const PTS: [string, number, boolean][] = [
+  ['Stock', 9.6, true], ['Parallel', 6.1, true], ['Compress', 7.4, false], ['No copy', 1.9, true],
+  ['Layout', 1.2, true], ['Prefetch', 1.25, false], ['Experts', 0.84, true],
+];
+const W = 960, H = 300, PADL = 52, PADR = 56, PADT = 26, PADB = 40, MAXS = 10;
+const x = (i: number) => PADL + (i / (PTS.length - 1)) * (W - PADL - PADR);
+const y = (v: number) => PADT + (1 - v / MAXS) * (H - PADT - PADB);
+const line = PTS.map((p, i) => ({ p, i })).filter(({ p }) => p[2]).map(({ p, i }, k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+---
+<FmlMock title="9.6 seconds to 0.84 · how FML got fast" description="Where the time went when a Mac loads a 27B model, and the four changes that took it from 9.6 seconds to 0.84." links={[['The chart', '#chart'], ['What didn’t work', '#misses']]} bodyClass="hf">
+  <section class="hf-hero">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>FML · How it got fast</p>
+    <h1>9.6 seconds to <em>0.84.</em></h1>
+    <p class="hf-lede">Loading Qwen 3.8 27B on a MacBook Pro used to take long enough to lose your train of thought. Here's where the time went, the four changes that took it out, and the ones that made it worse.</p>
+  </section>
+
+  <figure class="nb-chart" id="chart">
+    <div class="nb-chart-head"><h2>Cold-load time, attempt by attempt</h2><p>Qwen 3.8 27B, 4-bit · MacBook Pro, M4 Max, 128 GB · seconds, lower is better</p></div>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cold-load time fell from 9.6 seconds to 0.84 seconds across seven attempts, two of which made it worse">
+      <defs><linearGradient id="nbg" x1="0" x2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#c6ff3d"/></linearGradient></defs>
+      {[0, 2, 4, 6, 8, 10].map((v) => (
+        <g><line x1={PADL} x2={W - PADR} y1={y(v)} y2={y(v)} class="grid" /><text x={PADL - 12} y={y(v) + 4} class="ax" text-anchor="end">{v}</text></g>
+      ))}
+      <path d={line} class="ln" />
+      {PTS.map(([label, v, kept], i) => (
+        <g class={kept ? 'pt' : 'pt rv'}>
+          <circle cx={x(i)} cy={y(v)} r={kept ? 6 : 5} />
+          <text x={x(i)} y={y(v) - 14} text-anchor="middle" class="v">{v}</text>
+          <text x={x(i)} y={H - 12} text-anchor="middle" class="ax">{label}</text>
+        </g>
+      ))}
+    </svg>
+    <figcaption>Each point is the cold-load time after one attempt. Hollow red points made it worse and were undone, so the line skips them.</figcaption>
+  </figure>
+
+  <section class="hf-changes">
+    {CHANGES.map((c) => (
+      <article class="hf-c">
+        <p class="hf-n">{c.n}</p>
+        <div>
+          <h3>{c.title}</h3>
+          <p class="hf-m"><span>{c.before}</span><i aria-hidden="true">→</i><b>{c.after}</b></p>
+          <p>{c.body}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="hf-gen">
+    <p class="kicker">Then generation</p>
+    <h2>68 to <em>142</em> tokens a second.</h2>
+    <p>With loading solved, generation was the slow part. FML routes each token to its experts and unpacks the 4-bit weights in the same Metal kernel, so the GPU reads each active weight once. Generation more than doubled, to 3.5 times stock MLX-LM's 41.</p>
+  </section>
+
+  <section class="hf-misses" id="misses">
+    <h2>What didn't work</h2>
+    <ul>
+      {MISSES.map(([t, m, d]) => <li><h3>{t}</h3><p class="hf-mm">{m}</p><p>{d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="hf-end">
+    <p>Don't take our word for it. Run it on your Mac.</p>
+    <div class="term">
+      <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
+      <pre><span class="p">$</span> brew install mokiraai/tap/fml
+<span class="p">$</span> fml benchmark   <span class="dim"># cold load, first token and generation, against MLX-LM</span></pre>
+    </div>
+    <div class="cta">
+      <a class="btn-dl" href="https://github.com/mokiraai/fml">Star on GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn-gh" href="/fml/">See FML <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</FmlMock>
+
+
+<style is:global>
+  .hf main{max-width:1040px}
+  .hf-hero{padding:clamp(56px,10vh,120px) 0 0;max-width:880px}
+  .hf-hero h1{margin:20px 0 0;font:700 clamp(56px,10vw,140px)/.92 var(--sans);letter-spacing:-.06em}
+  .hf-hero h1 em{font:italic 400 1.08em var(--serif);color:var(--lime);letter-spacing:-.02em}
+  .hf-lede{margin:26px 0 0;max-width:36em;font-size:19px;line-height:1.6;color:#d4d3cd}
+
+
+  .nb-chart{margin:70px 0 0;padding:26px clamp(16px,3vw,32px) 20px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72);backdrop-filter:blur(8px)}
+  .nb-chart-head h2{margin:0;font:700 18px var(--sans)}
+  .nb-chart-head p{margin:4px 0 16px;font:12px var(--mono);color:var(--dim)}
+  .nb-chart svg{display:block;width:100%;height:auto}
+  .nb-chart .grid{stroke:#1d1d1b;stroke-width:1}
+  .nb-chart .ax{fill:#55544f;font:12px var(--mono)}
+  .nb-chart .ln{fill:none;stroke:url(#nbg);stroke-width:3;stroke-linejoin:round}
+  .nb-chart .pt circle{fill:var(--lime);stroke:#050505;stroke-width:3}
+  .nb-chart .pt.rv circle{fill:#050505;stroke:#ff7a85;stroke-width:2}
+  .nb-chart .v{fill:var(--ink);font:600 13px var(--mono)}
+  .nb-chart .rv .v{fill:#ff7a85}
+  .nb-chart figcaption{margin-top:12px;padding-top:12px;border-top:1px solid #1f1f1d;font-size:14px;color:var(--dim)}
+
+  .hf-changes{margin:90px 0 0;border-top:1px solid #1f1f1d}
+  .hf-c{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:36px 0;border-bottom:1px solid #1f1f1d}
+  .hf-n{margin:0;font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.05em;color:#2a2a27}
+  .hf-c div{max-width:660px}
+  .hf-c h3{margin:0;font:700 clamp(24px,2.8vw,32px)/1.15 var(--sans);letter-spacing:-.03em}
+  .hf-c p{margin:12px 0 0;font-size:17px;line-height:1.7;color:#d4d3cd}
+  .hf-m{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid #232321;border-radius:8px;background:#0c0c0b;font:13px var(--mono)!important}
+  .hf-m span{color:var(--dim)} .hf-m i{color:var(--faint);font-style:normal} .hf-m b{color:var(--lime)}
+
+  .hf-gen{margin:100px 0 0;max-width:760px}
+  .hf-gen h2{margin:16px 0 0;font:700 clamp(40px,6vw,80px)/.95 var(--sans);letter-spacing:-.05em}
+  .hf-gen h2 em{font:italic 400 1.08em var(--serif);color:var(--lime)}
+  .hf-gen p:last-child{margin:20px 0 0;font-size:17.5px;line-height:1.7;color:#d4d3cd}
+
+  .hf-misses{margin:100px 0 0}
+  .hf-misses h2{margin:0;font:700 clamp(28px,3.6vw,40px) var(--sans);letter-spacing:-.035em}
+  .hf-misses ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .hf-misses li{padding:20px;border:1px solid #2a1f20;border-radius:12px;background:rgba(255,122,133,.04)}
+  .hf-misses h3{margin:0;font:700 17px var(--sans);text-decoration:line-through;text-decoration-color:#ff7a85;text-decoration-thickness:2px}
+  .hf-mm{margin:10px 0 0;font:600 13px var(--mono);color:#ff7a85}
+  .hf-misses p:last-child{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--dim)}
+
+  .hf-end{margin:100px 0 0;max-width:720px}
+  .hf-end > p{margin:0;font:700 clamp(24px,3vw,34px)/1.2 var(--sans);letter-spacing:-.03em}
+  .hf .term{margin:22px 0 0;max-width:none}
+
+  @media (max-width:760px){
+    .nb-chart .ax,.nb-chart .v{font-size:20px}
+        .hf-c{grid-template-columns:1fr;gap:8px}
+    .hf-misses ul{grid-template-columns:1fr}
+  }
+</style>
