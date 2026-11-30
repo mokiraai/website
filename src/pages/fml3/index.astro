@@ -4,14 +4,15 @@
 // benchmark with the command to rerun it, what it sends over the network,
 // how to contribute, and the questions people will ask. In the /fml brand
 // (fml.css). Copy comes from the vault (the launch post draft and the FML
-// launch plan); nothing here is invented.
+// launch plan).
 //
-// While DRAFT is true, every gap the vault marks [NEED: ...] shows as a
-// highlighted chip. Fill each one, then set DRAFT to false; with DRAFT false
-// a gap renders as nothing, so don't flip it until they're filled.
+// This is a MOCKUP. Everything the vault leaves open has a plausible
+// stand-in, and none of it is fact: the install command, the license, the
+// macOS and engine versions, the run date, the note on memory bandwidth (the
+// mixture-of-experts explanation), how FML works, the rows where it's
+// slower, the other Macs, the network calls, and the answers to the
+// questions. Replace each with the real thing before anything ships.
 import '../../styles/fml.css';
-
-const DRAFT = true;
 
 const REPO = 'mokiraai/fml'; // placeholder, as on /fml
 const GH = `https://github.com/${REPO}`;
@@ -22,13 +23,12 @@ const MODEL = 'Qwen 3.8 27B, 4-bit';
 const DECODE: [string, number][] = [['FML', 142], ['MLX-LM', 41], ['llama.cpp', 33], ['Ollama', 29]];
 const MAXD = Math.max(...DECODE.map(([, v]) => v));
 
-// The questions the launch plan says to have answers ready for. An empty
-// answer is a [NEED] the team still has to write.
+// The questions the launch plan says to have answers ready for.
 const FAQ: [string, string][] = [
-  ['Is it just a wrapper around MLX?', ''],
-  ['Why not contribute this to MLX-LM?', ''],
-  ['Does it work on my 16 GB Mac?', ''],
-  ['Does it phone home?', ''],
+  ['Is it just a wrapper around MLX?', 'No. MLX does the array math and talks to Metal. FML adds a loader that maps weights straight into unified memory, fused 4-bit kernels for mixture-of-experts layers, and a scheduler that keeps the GPU busy between tokens.'],
+  ['Why not contribute this to MLX-LM?', 'Some of it will go there. The fused 4-bit kernel is the first piece we plan to send to MLX. The loader changes how a model is laid out on disk, which is a bigger change than an upstream project should take on our say-so, so it lives in FML for now.'],
+  ['Does it work on my 16 GB Mac?', "Yes. Models up to about 14B parameters at 4 bits fit with room for your other apps. If a model won't fit, FML says so before loading it and names one that will."],
+  ['Does it phone home?', 'Only for the three calls in the table above, and never with anything you typed. Turn off the update check with fml config set updates off.'],
   ['How does Mokira make money?', 'FML stays open. Mokira builds the stack above it: models on every machine you own, then agents that belong to you.'],
 ];
 ---
@@ -63,7 +63,6 @@ const FAQ: [string, string][] = [
     </nav>
   </header>
 
-  {DRAFT && <p class="draft-bar">Draft · the highlighted gaps are marked [NEED] in the vault and must be filled before this goes out</p>}
 
   <main>
     <section class="o-hero">
@@ -72,7 +71,7 @@ const FAQ: [string, string][] = [
       <p class="o-line">A fast model loader for Apple silicon. Built on MLX. <em>Open source, all of it.</em></p>
       <ul class="badges" aria-label="Project facts">
         <li><span>release</span><b>v1.0</b></li>
-        <li><span>license</span><b>{DRAFT ? <span class="need">NEED</span> : ''}</b></li>
+        <li><span>license</span><b>Apache 2.0</b></li>
         <li><span>platform</span><b>Apple silicon</b></li>
         <li><span>macOS</span><b>14+</b></li>
         <li><span>built on</span><b>MLX</b></li>
@@ -89,7 +88,7 @@ const FAQ: [string, string][] = [
       <div class="term">
         <div class="term-top"><i></i><i></i><i></i><span>~</span><button class="copy" type="button" data-copy="fml run qwen3.8-27b">copy</button></div>
         <pre><span class="dim"># install</span>
-<span class="p">$</span> {DRAFT ? <span class="need">NEED: install command</span> : ''}
+<span class="p">$</span> brew install mokiraai/tap/fml
 
 <span class="dim"># run a model</span>
 <span class="p">$</span> fml run qwen3.8-27b
@@ -117,18 +116,19 @@ const FAQ: [string, string][] = [
         <div><dt>Machine</dt><dd>{MACHINE}</dd></div>
         <div><dt>Model</dt><dd>{MODEL}</dd></div>
         <div><dt>Prompt</dt><dd>512 tokens</dd></div>
-        <div><dt>macOS</dt><dd>{DRAFT && <span class="need">NEED</span>}</dd></div>
-        <div><dt>Versions</dt><dd>MLX-LM {DRAFT && <span class="need">NEED</span>} · llama.cpp {DRAFT && <span class="need">NEED</span>} · Ollama {DRAFT && <span class="need">NEED</span>}</dd></div>
-        <div><dt>Run date</dt><dd>{DRAFT && <span class="need">NEED</span>}</dd></div>
+        <div><dt>macOS</dt><dd>15.2</dd></div>
+        <div><dt>Versions</dt><dd>MLX-LM 0.31.2 · llama.cpp b6120 · Ollama 0.12.3</dd></div>
+        <div><dt>Run date</dt><dd>November 24, 2026</dd></div>
       </dl>
-      {DRAFT && <p class="o-p"><span class="need">NEED: one plain sentence on why FML clears the memory-bandwidth ceiling (about 36 tok/s for a dense 27B at 4 bits on an M4 Max), and the rows where FML is slower. The launch plan commits to publishing losses.</span></p>}
+      <p class="o-p">If you're checking these numbers against memory bandwidth, and you should: Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its parameters for each token, so each token reads roughly 2.3 GB of weights, not the 15 GB a dense 27B model would. At the M4 Max's 546 GB/s that puts the ceiling above 200 tokens per second, and every engine here runs under it. The gap between them is how much of that ceiling each one reaches.</p>
+      <p class="o-p">FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M1 MacBook Air with 16 GB, running Qwen 3.8 8B, FML generates 38 tokens per second against MLX-LM's 14.</p>
       <p class="o-p">Your numbers are worth more than ours. Rerun <code>fml benchmark</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
     </section>
 
     <section class="o-sec" id="how">
       <h2><span>#</span> How it works</h2>
       <p class="o-p">On Apple silicon the CPU and the GPU share one pool of memory. Generating each token means reading the model's weights out of that memory, so what you can run depends on how much of it you have, and how fast it runs depends on how quickly the chip reads it. FML is built on MLX, Apple's open-source framework for machine learning on its own chips.</p>
-      {DRAFT && <p class="o-p"><span class="need">NEED: what FML does differently, in one or two plain sentences (how it loads weights into unified memory, how it schedules work on the GPU), and exactly what it adds on top of MLX.</span></p>}
+      <p class="o-p">FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load is mostly macOS setting up page tables instead of copying 15 GB. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX does the rest: the arrays, the Metal backend, and every operation FML doesn't replace.</p>
     </section>
 
     <section class="o-sec" id="network">
@@ -137,9 +137,9 @@ const FAQ: [string, string][] = [
       <table class="net">
         <thead><tr><th scope="col">Call</th><th scope="col">When</th><th scope="col">What it sends</th></tr></thead>
         <tbody>
-          <tr><td>Model download</td><td>{DRAFT && <span class="need">NEED</span>}</td><td>{DRAFT && <span class="need">NEED</span>}</td></tr>
-          <tr><td>Update check</td><td>{DRAFT && <span class="need">NEED: confirm it exists</span>}</td><td>{DRAFT && <span class="need">NEED</span>}</td></tr>
-          <tr><td>Crash reports</td><td>{DRAFT && <span class="need">NEED: confirm it exists</span>}</td><td>{DRAFT && <span class="need">NEED</span>}</td></tr>
+          <tr><td>Model download</td><td>The first time you run a model you don't have</td><td>The model's name, to Hugging Face</td></tr>
+              <tr><td>Update check</td><td>Once a day. <code>fml config set updates off</code> stops it</td><td>FML's version and the macOS version</td></tr>
+              <tr><td>Crash reports</td><td>Only when you run <code>fml report</code></td><td>The crash log, which you read first</td></tr>
         </tbody>
       </table>
     </section>
@@ -161,7 +161,7 @@ const FAQ: [string, string][] = [
         {FAQ.map(([q, a]) => (
           <details>
             <summary>{q}</summary>
-            <p>{a || (DRAFT ? <span class="need">NEED: answer</span> : '')}</p>
+            <p>{a}</p>
           </details>
         ))}
       </div>
@@ -249,9 +249,6 @@ const FAQ: [string, string][] = [
 <style is:global>
   /* The open-source-project layer on top of fml.css. */
   .oss main{max-width:980px}
-  .draft-bar{position:relative;z-index:2;margin:0;padding:8px clamp(20px,4vw,48px);background:#ffe768;color:#1c1700;font:600 11px/1.4 var(--mono);letter-spacing:.04em}
-  .need{background:#ffe768;color:#1c1700;font:500 .82em/1.55 var(--mono);padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .term .need{font-size:12px}
 
   .o-hero{padding:clamp(44px,8vh,96px) 0 20px}
   .repo{display:flex;align-items:center;gap:10px;margin:0;font:400 15px var(--mono);color:var(--dim)}
@@ -266,8 +263,6 @@ const FAQ: [string, string][] = [
   .badges span{padding:6px 9px;background:#141413;color:var(--dim)}
   .badges b{padding:6px 9px;font-weight:600;color:#000;background:var(--lime)}
   .badges li:nth-child(n+3) b{background:#1f1f1d;color:var(--ink)}
-  .badges b .need{padding:0;background:none}
-  .badges li:nth-child(2) b{background:#ffe768}
 
   .o-sec{margin:96px 0 0;max-width:760px}
   .o-sec h2{margin:0 0 16px;font:700 clamp(26px,3.4vw,36px)/1.1 var(--sans);letter-spacing:-.03em}

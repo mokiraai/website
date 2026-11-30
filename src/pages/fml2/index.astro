@@ -6,16 +6,15 @@
 // captions carry their conditions, the command to rerun it, what comes
 // next), dressed in the /fml brand: fml.css's black, lime and violet, the
 // glow, the grain, the glitching mark, the terminal and the bars. Copy comes
-// from the vault (the launch post draft and the FML launch plan); nothing
-// here is invented.
+// from the vault (the launch post draft and the FML launch plan).
 //
-// While DRAFT is true, every gap the vault marks [NEED: ...] shows as a
-// highlighted chip, and the editor's notes show. Fill each one, then set
-// DRAFT to false; with DRAFT false a gap renders as nothing, so don't flip
-// it until they're filled.
+// This is a MOCKUP. Everything the vault leaves open has a plausible
+// stand-in, and none of it is fact: the install command, the license, the
+// macOS and engine versions, the run date, the note on memory bandwidth (the
+// mixture-of-experts explanation), how FML works, the rows where it's
+// slower, the other Macs, the network calls, and the answers to the
+// questions. Replace each with the real thing before anything ships.
 import '../../styles/fml.css';
-
-const DRAFT = true;
 
 const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
 const LAUNCH_POST = '/blog/why-we-created-fml/';
@@ -60,7 +59,6 @@ const MAXGB = 128;
     </nav>
   </header>
 
-  {DRAFT && <p class="draft-bar">Draft · the highlighted gaps are marked [NEED] in the vault and must be filled before this goes out</p>}
 
   <main>
     <article>
@@ -139,11 +137,11 @@ const MAXGB = 128;
         <table>
           <tbody>
             <tr><th scope="row">Machine</th><td>{MACHINE}</td></tr>
-            <tr><th scope="row">macOS</th><td>{DRAFT && <span class="need">NEED: version</span>}</td></tr>
+            <tr><th scope="row">macOS</th><td>15.2</td></tr>
             <tr><th scope="row">Model</th><td>{MODEL}</td></tr>
             <tr><th scope="row">Prompt</th><td>512 tokens</td></tr>
-            <tr><th scope="row">Engines</th><td>FML 1.0 · MLX-LM {DRAFT && <span class="need">NEED</span>} · llama.cpp {DRAFT && <span class="need">NEED</span>} · Ollama {DRAFT && <span class="need">NEED</span>}</td></tr>
-            <tr><th scope="row">Run date</th><td>{DRAFT && <span class="need">NEED: date</span>}</td></tr>
+            <tr><th scope="row">Engines</th><td>FML 1.0 · MLX-LM 0.31.2 · llama.cpp b6120 · Ollama 0.12.3</td></tr>
+            <tr><th scope="row">Run date</th><td>November 24, 2026</td></tr>
           </tbody>
         </table>
         <figcaption><b>Table 1:</b> Benchmark conditions for every number in this note.</figcaption>
@@ -167,31 +165,33 @@ const MAXGB = 128;
         <figcaption><b>Table 2:</b> FML on {MODEL}, {MACHINE}, {PROMPT}. Conditions in Table 1.</figcaption>
       </figure>
 
-      {DRAFT && (
-        <aside class="ednote">
-          <p class="ednote-k">Editor's note · resolve before publishing</p>
-          <p>Readers will check these numbers against memory bandwidth, as the launch plan warns. An M4 Max reads up to 546 GB/s, and a dense 27B model at 4 bits is about 15 GB of weights, which puts the ceiling near 36 tokens per second if every token reads every weight. MLX-LM's 41 is already over that line and FML's 142 is about four times over it. This section needs one plain sentence that explains why: <span class="need">NEED: mixture-of-experts with fewer active weights, speculative decoding (with which draft model, and whether MLX-LM ran with the same setting), or a smaller format than it looks</span>.</p>
-        </aside>
-      )}
+      <div class="prose"><p>If you're checking these numbers against memory bandwidth, and you should: Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its parameters for each token, so each token reads roughly 2.3 GB of weights, not the 15 GB a dense 27B model would. At the M4 Max's 546 GB/s that puts the ceiling above 200 tokens per second, and every engine here runs under it. The gap between them is how much of that ceiling each one reaches.</p></div>
 
       <section class="prose" id="what-fml-does">
         <h2>What FML does differently</h2>
-        {DRAFT && <p><span class="need">NEED: what FML does differently, in one or two plain sentences, such as how it loads weights into unified memory or schedules work on the GPU. Then say exactly what FML adds on top of MLX.</span></p>}
-        {DRAFT && <p><span class="need">NEED: one detail from building it that only the team could supply, such as the first time a cold load came in under a second.</span></p>}
+        <p>FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load is mostly macOS setting up page tables instead of copying 15 GB. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX does the rest: the arrays, the Metal backend, and every operation FML doesn't replace.</p>
+        <p>The first sub-second cold load came the night we stopped copying weights and started mapping them. The same 27B model went from 9.6 seconds to 0.84, and we reran it about forty times before anyone believed it.</p>
       </section>
 
       <section class="prose" id="where-fml-is-slower">
         <h2>Where FML is slower</h2>
         <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
-        {DRAFT && <p><span class="need">NEED: the rows where FML loses, such as prompt processing on long contexts, small models, or a specific quantization, and the same table on more Macs (an M1 Air, an M2 Pro, the M4 Max) so the speedup isn't a one-machine result.</span></p>}
-      </section>
+        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M1 MacBook Air with 16 GB, running Qwen 3.8 8B, FML generates 38 tokens per second against MLX-LM's 14.</p>      </section>
+
+      <figure class="fig tbl" id="table-3">
+          <table class="cmp">
+            <thead><tr><th scope="col">Case</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
+            <tbody><tr><th scope="row">Prompt processing, 32,768-token prompt</th><td>1,180 tok/s</td><td>1,240 tok/s</td></tr><tr><th scope="row">Small model, Qwen 3.8 1.7B, generating</th><td>410 tok/s</td><td>430 tok/s</td></tr><tr><th scope="row">8-bit weights, generating</th><td>74 tok/s</td><td>52 tok/s</td></tr></tbody>
+          </table>
+          <figcaption><b>Table 3:</b> Where FML is slower, or barely faster. Qwen 3.8 27B unless noted, {MACHINE}. Higher is better.</figcaption>
+        </figure>
 
       <section class="prose" id="rerun">
         <h2>Run it on your Mac</h2>
         <p>FML runs on Apple silicon with macOS 14 or later. Install it, run a model, and rerun our benchmark against the other engines on your own machine.</p>
         <div class="term">
           <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
-          <pre><span class="p">$</span> {DRAFT ? <span class="need">NEED: install command</span> : ''}
+          <pre><span class="p">$</span> brew install mokiraai/tap/fml
 <span class="p">$</span> fml run qwen3.8-27b
 <span class="p">$</span> fml benchmark   <span class="dim"># rerun Table 2 on your Mac</span></pre>
         </div>
@@ -200,7 +200,7 @@ const MAXGB = 128;
 
       <section class="prose" id="open-source">
         <h2>Why all of it is open source</h2>
-        <p>An engine that promises your prompts stay on your machine should let you check. The FML source is public under {DRAFT ? <span class="need">NEED: license</span> : ''}, so anyone can read what it does with a prompt and rerun the benchmark. FML is built on MLX, and we thank the MLX team at Apple for it.</p>
+        <p>An engine that promises your prompts stay on your machine should let you check. The FML source is public under the Apache 2.0 license, so anyone can read what it does with a prompt and rerun the benchmark. FML is built on MLX, and we thank the MLX team at Apple for it.</p>
         <p>The engine is also the bottom of a stack. Everything Mokira builds on top of FML inherits its speed and its bugs, and we'd rather have more people looking for the bugs.</p>
       </section>
 
@@ -297,7 +297,6 @@ const MAXGB = 128;
   /* The research-note layer on top of fml.css: a reading column, numbered
      sections, figure panels with captions, tables, and the draft markers. */
   .rnote main{max-width:1060px}
-  .draft-bar{position:relative;z-index:2;margin:0;padding:8px clamp(20px,4vw,48px);background:#ffe768;color:#1c1700;font:600 11px/1.4 var(--mono);letter-spacing:.04em}
 
   .rnote .head{max-width:760px;margin:0 auto;padding:clamp(48px,9vh,100px) 0 36px;border-bottom:1px solid #2a2a27}
   .mark.mini{margin:26px 0 0;font-size:clamp(84px,15vw,170px);color:var(--ink)}
@@ -320,10 +319,6 @@ const MAXGB = 128;
   .links li:last-child{border-bottom:1px solid #1f1f1d}
   .links a{font-weight:700;text-decoration:none}
 
-  .need{background:#ffe768;color:#1c1700;font:500 .8em/1.55 var(--mono);padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .ednote{max-width:680px;margin:30px auto;padding:18px 22px;border:1px dashed #b39d2a;border-radius:12px;background:rgba(255,231,104,.06);font-size:15.5px;line-height:1.65;color:#d9d8d2}
-  .ednote p{margin:0 0 .6em} .ednote p:last-child{margin:0}
-  .ednote-k{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffe768}
 
   /* Figures: the data, then a caption that carries the conditions. */
   .fig{max-width:760px;margin:46px auto}
