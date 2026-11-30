@@ -11,8 +11,8 @@
 // them. Reduced motion gets the open, still diagram, unpinned.
 //
 // `prelaunch` is for the homepage before FML is announced: the lit layer
-// keeps its glow, but its name is blacked out, it links nowhere, and its
-// face and status show the release date.
+// keeps its glow, but its name is blacked out, it links nowhere, its face
+// reads 01, and its status says it's coming soon.
 interface Props { prelaunch?: boolean }
 const { prelaunch = false } = Astro.props;
 interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret'; href?: string; status: string }
@@ -23,7 +23,7 @@ const ALL: Layer[] = [
   { name: '', job: 'Runs your agents', kind: 'secret', status: 'Classified' },
   { name: '', job: 'The apps you use every day', kind: 'secret', status: 'Classified' },
 ];
-const LAYERS = ALL.map((l) => (prelaunch && l.kind === 'live' ? { ...l, name: '█████', href: undefined, status: 'Ships 12.01' } : l));
+const LAYERS = ALL.map((l) => (prelaunch && l.kind === 'live' ? { ...l, name: '█████', href: undefined, status: 'Coming soon' } : l));
 const CX = 210, W = 170, H = W / 2, T = 14, GAP = 122, BASE = 560, LX = 470;
 const slabs = LAYERS.map((l, k) => {
   const y = BASE - k * GAP; // top corner of the slab's upper face
@@ -38,7 +38,7 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
 <div class="iso">
   <div class="iso-stage">
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
-    <title id="iso-title">{prelaunch ? 'The Mokira stack: your Mac, then a layer that ships December 1, then three layers still unnamed' : 'The Mokira stack: your Mac, then FML, then three layers still classified'}</title>
+    <title id="iso-title">{prelaunch ? 'The Mokira stack: your Mac, then a layer coming soon, then three layers still unnamed' : 'The Mokira stack: your Mac, then FML, then three layers still classified'}</title>
     <defs>
       <linearGradient id="iso-live" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#8b7bff"/></linearGradient>
       <linearGradient id="iso-live-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa82a"/><stop offset="1" stop-color="#3d3a78"/></linearGradient>
@@ -57,7 +57,7 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
           <polygon class="face" points={s.top} />
           {s.kind === 'secret' && <polygon class="hatch" points={s.top} />}
           {s.kind === 'live' && <g clip-path="url(#iso-fml-face)"><rect class="shine" x={CX - W - 120} y={s.y} width="120" height={2 * H} fill="url(#iso-shine)" /></g>}
-          {s.kind === 'live' && <text class="on-face" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${CX} ${s.y + H}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{prelaunch ? '12.01' : 'FML'}</text>}
+          {s.kind === 'live' && <text class="on-face" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${CX} ${s.y + H}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{prelaunch ? '01' : 'FML'}</text>}
           <g class="iso-lab">
             <line class="lead" x1={CX + W + 10} y1={s.ly} x2={LX - 14} y2={s.ly} />
             <circle class="lead-dot" cx={CX + W + 10} cy={s.ly} r="3" />

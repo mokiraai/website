@@ -1,16 +1,14 @@
 ---
-// The homepage before FML is announced. It names no product: it says who
-// Mokira is in mokira.ai's words, counts down to the first release on
-// December 1 with its name blacked out, shows the stack with that layer
+// The homepage before FML is announced. It names no product and no date:
+// it says who Mokira is in mokira.ai's words, races two progress bars
+// loading the same model (the usual way and what we built) to show what the
+// first release does without naming it, shows the stack with that layer
 // unnamed, and collects early-access sign-ups. On launch day /day2/ (the
 // same page, pointing at FML) replaces it. The full homepage for
 // after the announcement waits at /next/; the previous site is at /classic/.
 import '../styles/fml.css';
 import '../styles/home.css';
 import IsoStack from '../components/stealth/IsoStack.astro';
-
-// The first release: December 1, 2026, 8:00 US Eastern (the launch plan's time).
-const SHIPS = '2026-12-01T13:00:00Z';
 
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
@@ -46,15 +44,23 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
       <h1 class="hh1">Frontier AI that runs on <em>the machines you already own.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede">Mokira builds AI from small parts that each do one job. Every part runs on hardware you already own, so what you know stays on your machines. We release the parts in the open, one at a time. The first ships December 1.</p>
+      <p class="hlede">Mokira builds AI from small parts that each do one job. Every part runs on hardware you already own, so what you know stays on your machines. We release the parts in the open, one at a time, and the first one is almost ready.</p>
     </section>
 
-    <a class="sfml pre" href="#join" data-ships={SHIPS}>
-      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Ships 12.01<span class="cd" aria-live="off"> · <b data-u="d">00</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></span>
-      <span class="sfml-mark" aria-hidden="true"><span data-t="█">█</span><span data-t="█">█</span><span data-t="█">█</span></span>
-      <span class="sfml-name">Open source. For your Mac.</span>
-      <span class="sfml-line">Your Mac has been holding back. <em>We'll show you how much.</em></span>
-      <span class="sfml-go">Tell me when <span aria-hidden="true">→</span></span>
+    <a class="race2" href="#join" aria-label="Get early access to the first layer">
+      <div class="r2-head">
+        <p class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Coming soon</p>
+        <p class="r2-title">The same 27B model, loading on the same Mac.</p>
+      </div>
+      <div class="r2-lanes" aria-hidden="true">
+        <div class="r2-lane slow"><span class="r2-who">The usual way</span><span class="r2-track"><i></i></span><span class="r2-st">loading</span></div>
+        <div class="r2-lane fast"><span class="r2-who">What we built</span><span class="r2-track"><i></i></span><span class="r2-st">loading</span></div>
+        <pre class="r2-out"><span class="p">&gt;</span> <span class="r2-type"></span><span class="cur">▍</span></pre>
+      </div>
+      <div class="r2-foot">
+        <p class="r2-line">Your Mac has been holding back. <em>We'll show you how much.</em></p>
+        <span class="r2-go">Tell me when <span aria-hidden="true">→</span></span>
+      </div>
     </a>
 
     <section class="hsec in">
@@ -68,7 +74,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 
     <section class="hsec in">
       <p class="kicker">What we're building</p>
-      <h2 class="h2x">The first layer ships December 1. <em>There's more on top.</em></h2>
+      <h2 class="h2x">The first layer is almost ready. <em>There's more on top.</em></h2>
       <IsoStack prelaunch />
     </section>
 
@@ -80,7 +86,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit">Get early access <span aria-hidden="true">→</span></button>
       </form>
-      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write on December 1, and when the next part ships.</p>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when the first part ships, and when each one after it does.</p>
     </section>
   </main>
 
@@ -100,17 +106,36 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 
   // The card doesn't glitch before launch; /day2 brings the glitch back with FML.
 
-  // The countdown to the first release; at zero it says so.
-  const cd = document.querySelector<HTMLElement>('.sfml[data-ships]');
-  const ships = cd ? Date.parse(cd.dataset.ships!) : 0;
-  const tick = () => {
-    if (!cd) return;
-    const left = Math.max(0, ships - Date.now());
-    const parts: Record<string, number> = { d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60 };
-    cd.querySelectorAll<HTMLElement>('[data-u]').forEach((b) => { b.textContent = String(parts[b.dataset.u!]).padStart(2, '0'); });
-    if (!left) cd.querySelector('.cd')!.textContent = ' · Shipping today';
-  };
-  tick(); setInterval(tick, 1000);
+  // The race: both bars load the same model; ours is ready in under a
+  // second and starts answering while the usual way is still loading. It
+  // loops while on screen. Reduced motion gets the moment ours is ready.
+  const race = document.querySelector<HTMLElement>('.race2');
+  if (race) {
+    const SLOW = 9.6, FAST = 0.84, LOOP = 12.5;
+    const TEXT = 'Unified memory lets the GPU read the weights where they already sit, so nothing has to be copied before the first token. ';
+    const bars = [...race.querySelectorAll<HTMLElement>('.r2-lane')];
+    const type = race.querySelector<HTMLElement>('.r2-type')!;
+    const set = (t: number) => {
+      [SLOW, FAST].forEach((d, k) => {
+        const p = Math.min(1, t / d);
+        bars[k].style.setProperty('--p', String(p));
+        bars[k].querySelector('.r2-st')!.textContent = p < 1 ? 'loading' : 'ready';
+        bars[k].classList.toggle('done', p >= 1);
+      });
+      type.textContent = TEXT.slice(0, Math.max(0, Math.floor((t - FAST) * 38)));
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(FAST + 1.2);
+    else {
+      let start = 0, on = false;
+      const frame = (now: number) => {
+        if (!on) return;
+        if (!start) start = now;
+        set(((now - start) / 1000) % LOOP);
+        requestAnimationFrame(frame);
+      };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { start = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(race);
+    }
+  }
 
   const form = document.getElementById('join-form') as HTMLFormElement | null;
   const note = document.getElementById('join-note');
@@ -128,7 +153,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = "You're on the list. We'll write on December 1.";
+      note.className = 'note ok'; note.textContent = "You're on the list. We'll write when it ships.";
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
@@ -138,10 +163,32 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
   .shero .hh1{max-width:12em;font-size:clamp(44px,6.4vw,100px);line-height:.96;text-wrap:balance}
 
-  /* The unnamed release: its name is a redaction bar. */
-  .sfml.pre .sfml-mark span{color:#141416;-webkit-text-stroke:1px #34343a}
-  .sfml.pre .sfml-mark span::before,.sfml.pre .sfml-mark span::after{display:none}
-  .sfml.pre .cd b{color:var(--lime);font-variant-numeric:tabular-nums}
+  /* The race: two lanes loading the same model, then ours answering. */
+  .race2{position:relative;display:grid;gap:26px;margin:90px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07));color:var(--ink);text-decoration:none;transition:border-color .25s}
+  .race2:hover{border-color:var(--lime)}
+  .r2-head .t-k{margin:0}
+  .r2-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
+  .r2-lanes{display:grid;gap:14px;padding:22px;border:1px solid #1f1f1d;border-radius:12px;background:rgba(5,5,5,.6)}
+  .r2-lane{display:grid;grid-template-columns:130px minmax(0,1fr) 72px;align-items:center;gap:16px;font:13px var(--mono)}
+  .r2-who{color:var(--dim)}
+  .r2-track{height:26px;border-radius:5px;background:#121211;overflow:hidden}
+  .r2-track i{display:block;height:100%;width:calc(var(--p,0) * 100%);border-radius:5px;background:#3a3a37}
+  .r2-lane.fast .r2-track i{background:linear-gradient(90deg,var(--vio),var(--lime));box-shadow:0 0 22px rgba(198,255,61,.3)}
+  .r2-st{text-align:right;color:var(--faint)}
+  .r2-lane.done .r2-st{color:var(--ink)}
+  .r2-lane.fast.done .r2-st,.r2-lane.fast .r2-who{color:var(--lime)}
+  .r2-out{margin:4px 0 0;min-height:3.4em;white-space:pre-wrap;font:13px/1.7 var(--mono);color:#d4d3cd}
+  .r2-out .p{color:var(--lime)}
+  .r2-out .cur{color:var(--lime);animation:blink 1.1s steps(2) infinite}
+  .r2-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .r2-line{margin:0;font:500 clamp(18px,2vw,22px)/1.35 var(--sans)}
+  .r2-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .r2-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;font:700 14px var(--sans)}
+  @media (max-width:640px){
+    .race2{padding:24px 20px}
+    .r2-lane{grid-template-columns:minmax(0,1fr) 64px;gap:6px 10px}
+    .r2-who{grid-column:1/-1}
+  }
 </style>
 </body>
 </html>
