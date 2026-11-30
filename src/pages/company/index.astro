@@ -1,26 +1,16 @@
 ---
 // /company/: Mokira's about page, written for the engineers we want to work
 // with. Its shape borrows from Electronic Arts' 1983 "Can a computer make
-// you cry?" advertisement: a question big enough to be a mission, a portrait
-// of the people asking it, then long, plain copy about the medium and the
-// work. It stays inside the stealth rules: it names FML and no other
+// you cry?" advertisement: a question big enough to be a mission, then
+// long, plain copy about the medium and the work. (The founders' portrait
+// is out for now.) It stays inside the stealth rules: it names FML and no other
 // product, and it describes the rest of the stack only by what it does.
 //
 // Copy comes from the vault: "Mokira pitch for hires and first customers"
 // and "Mokira manifesto (one-pager)" (both in 01 Company/Defining Mokira/
 // _Archive), "Mokira - Operating Principles (Draft)", and the meeting notes
-// for the Mesosphere history. The founders' captions say only what the
-// vault says about them.
-//
-// Portraits: drop a photo at public/team/<id>.jpg and set `photo` below.
-// Until then each frame shows the person's initials.
+// for the Mesosphere history.
 import Stealth from '../../layouts/Stealth.astro';
-
-const PEOPLE = [
-  { id: 'florian', name: 'Florian Leibert', initials: 'FL', photo: '', line: 'Building the inference engine over MLX. Worked with Matt at Mesosphere.' },
-  { id: 'marius', name: 'Marius Treitz', initials: 'MT', photo: '', line: 'Working out where memory lives, and how to stop a model going in circles.' },
-  { id: 'matt', name: 'Matt Trifiro', initials: 'MT', photo: '', line: 'The marketing guy at Mesosphere who insisted engineers would want a dashboard.' },
-];
 
 const PROBLEMS: [string, string][] = [
   ['Make local inference fast.', "Apple's chips share one pool of memory between the CPU and the GPU, which makes them poor for training and very good for inference. FML is our first answer. There's more speed left in the hardware than anyone is using."],
@@ -38,28 +28,14 @@ const PROBLEMS: [string, string][] = [
       <h1>Can a computer <em>keep a secret?</em></h1>
     </header>
 
-    <figure class="ab-people" aria-label="The people building Mokira">
-      <ul>
-        {PEOPLE.map((p) => (
-          <li>
-            <div class="ab-frame">
-              {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <span aria-hidden="true">{p.initials}</span>}
-            </div>
-            <p class="ab-name">{p.name}</p>
-            <p class="ab-line">{p.line}</p>
-          </li>
-        ))}
-      </ul>
-      <figcaption>The three of us, so far.</figcaption>
-    </figure>
 
     <div class="ab-copy">
       <p class="ab-first">Right now, the honest answer is no. The most capable software anyone can buy runs on someone else's servers. Ask it about your inbox, your payroll or your codebase, and the question travels to a lab, gets billed by the token, and stays wherever the lab keeps it. People have made that trade because the intelligence was worth it.</p>
       <p>We think the trade is about to end. A capable open model now runs on the Mac on your desk, and the hardware underneath it is better suited to the work than most people realize. The software that makes a machine you own feel like the frontier mostly doesn't exist yet. Writing it is the job.</p>
-      <p>Renting changes what people try. When every token is metered, teams try the safest idea, skip the second review, and stop an agent before it finishes exploring. When the compute is yours, you run agents as hard as a problem needs. We build Mokira that way. We run agents without rationing, so we can build an idea, throw it away and build another. Flo calls it having infinite engineering teams.</p>
+      <p>Renting changes what people try. When every token is metered, teams try the safest idea, skip the second review, and stop an agent before it finishes exploring. When the compute is yours, you run agents as hard as a problem needs. We build Mokira that way. We run agents without rationing, so we can build an idea, throw it away and build another. It's like having infinite engineering teams.</p>
       <p>Every change we make gets two or three independent agent reviews. In six or seven months of building this way, traditional CI hasn't caught a problem those reviews missed, so we replaced it with something that learns from earlier builds and checks whether each one got faster or noisier.</p>
       <p>We're building the stack in parts, the way Unix was built: small programs that each do one job and connect to the others. A part has to do useful work alone. Other parts reach it only through a published interface. You can replace it without rewriting what sits above it, and it declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of.</p>
-      <p>Each part ships as open source, on its own schedule, with its own launch. Flo and Matt did this before at Mesosphere, letting infrastructure out one component at a time. FML, our inference engine for Apple silicon, is the first. The rest runs models on every machine you own, then agents that belong to you, and we'll talk about each one when it ships.</p>
+      <p>Each part ships as open source, on its own schedule, with its own launch. Some of us did this before at Mesosphere, letting infrastructure out one component at a time. FML, our inference engine for Apple silicon, is the first. The rest runs models on every machine you own, then agents that belong to you, and we'll talk about each one when it ships.</p>
     </div>
 
     <section class="ab-problems" aria-labelledby="ab-problems-h">
@@ -90,16 +66,6 @@ const PROBLEMS: [string, string][] = [
   .ab-head h1{margin:22px 0 0;max-width:11em;font:700 clamp(54px,9.4vw,138px)/.92 var(--sans);letter-spacing:-.055em;text-wrap:balance}
   .ab-head h1 em{display:block;font:italic 400 1.08em/.95 var(--serif);letter-spacing:-.02em;color:#fff}
 
-  /* The portrait, under the question. */
-  .ab-people{margin:clamp(56px,8vw,96px) 0 0}
-  .ab-people ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);list-style:none;margin:0;padding:0}
-  .ab-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:radial-gradient(120% 90% at 30% 20%,#2a2a2e,#0b0b0c 70%);box-shadow:inset 0 0 0 1px #1f1f1d}
-  .ab-frame::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:overlay;pointer-events:none}
-  .ab-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
-  .ab-frame span{position:absolute;left:8%;bottom:4%;font:italic 400 clamp(64px,10vw,150px)/1 var(--serif);color:#3a3a40}
-  .ab-name{margin:16px 0 0;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-  .ab-line{margin:6px 0 0;max-width:24em;font-size:14.5px;line-height:1.55;color:var(--dim)}
-  .ab-people figcaption{margin-top:22px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 
   /* The long copy, in columns, the way the ad ran it. */
   .ab-copy{margin:clamp(64px,9vw,110px) 0 0;padding-top:40px;border-top:1px solid #2a2a27;columns:2 340px;column-gap:56px;font-size:17.5px;line-height:1.72;color:#d4d3cd}
@@ -126,10 +92,6 @@ const PROBLEMS: [string, string][] = [
   .ab-sign i{font:italic 400 24px var(--serif);color:var(--dim);letter-spacing:0;padding-left:14px;border-left:1px solid #2a2a27}
 
   @media (max-width:760px){
-    .ab-people ul{grid-template-columns:1fr 1fr}
-    .ab-people li:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
-    .ab-people li:last-child .ab-frame{grid-row:1/4}
-    .ab-people li:last-child .ab-name{margin-top:0}
     .ab-problems ol{grid-template-columns:1fr}
     .ab-copy{font-size:16.5px}
   }
