@@ -1,11 +1,16 @@
 ---
-// The stealth homepage: nothing is announced yet, so it names no products.
-// It says who Mokira is in mokira.ai's words, hints at what we're building,
-// and points to FML, the first open-source release. The full homepage for
+// The homepage before FML is announced. It names no product: it says who
+// Mokira is in mokira.ai's words, counts down to the first release on
+// December 1 with its name blacked out, shows the stack with that layer
+// unnamed, and collects early-access sign-ups. On launch day /day2/ (the
+// same page, pointing at FML) replaces it. The full homepage for
 // after the announcement waits at /next/; the previous site is at /classic/.
 import '../styles/fml.css';
 import '../styles/home.css';
 import IsoStack from '../components/stealth/IsoStack.astro';
+
+// The first release: December 1, 2026, 8:00 US Eastern (the launch plan's time).
+const SHIPS = '2026-12-01T13:00:00Z';
 
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 ---
@@ -31,10 +36,9 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   <header class="hnav">
     <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
     <nav class="hlinks open" aria-label="Site">
-      <a href="/blog/">Field notes</a>
       <a href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub" class="hgh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </nav>
-    <a class="hdl" href="/fml/">FML <span aria-hidden="true">→</span></a>
+    <a class="hdl" href="#join">Early access <span aria-hidden="true">→</span></a>
   </header>
 
   <main>
@@ -42,15 +46,15 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
       <h1 class="hh1">Your models.<br>Your agents.<br><em>Your machines.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede">We're building AI that runs on hardware you already own, from small parts that each do one job well, so what you know stays on your machines. We're letting the parts out one at a time. Here's the first.</p>
+      <p class="hlede">We're building AI that runs on hardware you already own, from small parts that each do one job well, so what you know stays on your machines. We'll release the parts one at a time, in the open. The first one ships December 1.</p>
     </section>
 
-    <a class="sfml" href="/fml/">
-      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Out 12.01</span>
-      <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
-      <span class="sfml-name">Fast Model Loader.</span>
-      <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
-      <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
+    <a class="sfml pre" href="#join" data-ships={SHIPS}>
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Ships 12.01<span class="cd" aria-live="off"> · <b data-u="d">00</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></span>
+      <span class="sfml-mark" aria-hidden="true"><span data-t="█">█</span><span data-t="█">█</span><span data-t="█">█</span></span>
+      <span class="sfml-name">Open source. For your Mac.</span>
+      <span class="sfml-line">Your Mac has been holding back. <em>We'll show you how much.</em></span>
+      <span class="sfml-go">Tell me when <span aria-hidden="true">→</span></span>
     </a>
 
     <section class="hsec in">
@@ -64,19 +68,19 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 
     <section class="hsec in">
       <p class="kicker">What we're building</p>
-      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
-      <IsoStack />
+      <h2 class="h2x">The first layer ships December 1. <em>There's more on top.</em></h2>
+      <IsoStack prelaunch />
     </section>
 
     <section class="join" id="join">
-      <h2>Be first to see <em>what goes on top.</em></h2>
+      <h2>Be first to get <em>the first layer.</em></h2>
       <form id="join-form" novalidate>
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit">Get early access <span aria-hidden="true">→</span></button>
       </form>
-      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when something ships.</p>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write on December 1, and when the next part ships.</p>
     </section>
   </main>
 
@@ -103,6 +107,18 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   };
   if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
 
+  // The countdown to the first release; at zero it says so.
+  const cd = document.querySelector<HTMLElement>('.sfml[data-ships]');
+  const ships = cd ? Date.parse(cd.dataset.ships!) : 0;
+  const tick = () => {
+    if (!cd) return;
+    const left = Math.max(0, ships - Date.now());
+    const parts: Record<string, number> = { d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60 };
+    cd.querySelectorAll<HTMLElement>('[data-u]').forEach((b) => { b.textContent = String(parts[b.dataset.u!]).padStart(2, '0'); });
+    if (!left) cd.querySelector('.cd')!.textContent = ' · Shipping today';
+  };
+  tick(); setInterval(tick, 1000);
+
   const form = document.getElementById('join-form') as HTMLFormElement | null;
   const note = document.getElementById('join-note');
   form?.addEventListener('submit', async (e) => {
@@ -110,7 +126,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     if (!note) return;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     const website = (form.elements.namedItem('website') as HTMLInputElement).value;
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = "That email address doesn't look right."; return; }
     const btn = form.querySelector('button');
     if (btn) btn.disabled = true;
     note.className = 'note'; note.textContent = 'Sending…';
@@ -119,11 +135,16 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re on the list. You’ll hear about the next layer first.';
+      note.className = 'note ok'; note.textContent = "You're on the list. We'll write on December 1.";
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
   });
 </script>
+<style is:global>
+  /* The unnamed release: its name is a redaction bar that glitches. */
+  .sfml.pre .sfml-mark span{color:#141416;-webkit-text-stroke:1px #34343a}
+  .sfml.pre .cd b{color:var(--lime);font-variant-numeric:tabular-nums}
+</style>
 </body>
 </html>

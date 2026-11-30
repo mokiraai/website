@@ -1,0 +1,131 @@
+---
+// The homepage for once FML is out (/day2/; it moves to / on launch day).
+// It names no products beyond FML.
+// It says who Mokira is in mokira.ai's words, hints at what we're building,
+// and points to FML, the first open-source release. The full homepage for
+// after the announcement waits at /next/; the previous site is at /classic/.
+import '../../styles/fml.css';
+import '../../styles/home.css';
+import IsoStack from '../../components/stealth/IsoStack.astro';
+
+const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>Mokira — Private Frontier Intelligence</title>
+<meta name="description" content="Intelligence should set you free.">
+<meta property="og:title" content="Mokira — Private Frontier Intelligence">
+<meta property="og:description" content="Intelligence should set you free.">
+<link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home stealth">
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hnav">
+    <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
+    <nav class="hlinks open" aria-label="Site">
+      <a href="/blog/">Field notes</a>
+      <a href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub" class="hgh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+    <a class="hdl" href="/fml/">FML <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+    <section class="shero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
+      <h1 class="hh1">Your models.<br>Your agents.<br><em>Your machines.</em></h1>
+      <p class="free">Intelligence should set you free.</p>
+      <p class="hlede">We're building AI that runs on hardware you already own, from small parts that each do one job well, so what you know stays on your machines. We're letting the parts out one at a time. Here's the first.</p>
+    </section>
+
+    <a class="sfml" href="/fml/">
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Out 12.01</span>
+      <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
+      <span class="sfml-name">Fast Model Loader.</span>
+      <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
+      <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
+    </a>
+
+    <section class="hsec in">
+      <p class="kicker">What we believe</p>
+      <div class="tease">
+        <div><span>01</span><h2>Start with what you own.</h2><p>The Mac on your desk is more capable than anyone lets it be.</p></div>
+        <div><span>02</span><h2>Your data stays put.</h2><p>When the model runs on your machine, nothing has to leave it.</p></div>
+        <div><span>03</span><h2>No one model, no one lab.</h2><p>Models keep improving. Nothing you build should be tied to one of them.</p></div>
+      </div>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">What we're building</p>
+      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
+      <IsoStack />
+    </section>
+
+    <section class="join" id="join">
+      <h2>Be first to see <em>what goes on top.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when something ships.</p>
+    </section>
+  </main>
+
+  <footer class="hfoot">
+    <div class="hfoot-legal">
+      <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+      <span>© 2026 DYI AI Systems Inc.</span>
+      <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+    </div>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+
+  const card = document.querySelector('.sfml');
+  // As on the FML page: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const glitch = () => {
+    card?.classList.add('glitch');
+    setTimeout(() => card?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = 'You’re on the list. You’ll hear about the next layer first.';
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
