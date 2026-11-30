@@ -51,9 +51,11 @@ const MAXGB = 128;
   <div class="grain" aria-hidden="true"></div>
 
   <header class="bar">
-    <span>FML<b>/</b>Research note</span>
+    <div class="bar-left">
+      <a class="bar-mk" href="/" aria-label="About Mokira"><svg viewBox="140 240 575 430" aria-hidden="true"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg><span>About Mokira</span></a>
+      <span class="bar-id">FML<b>/</b>Research note</span>
+    </div>
     <nav class="bar-links" aria-label="Site">
-      <a class="bar-gh" href="/">About Mokira</a>
       <a class="bar-gh" href={FML_GITHUB}>Star on GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -365,15 +367,23 @@ const MAXGB = 128;
   .note-line.ok{color:var(--lime)} .note-line.err{color:#ff7a85}
 
   @media (max-width:700px){
+    .bar-id{display:none}
     .prose{font-size:16.5px}
     .lede{font-size:19px}
-    .bar-links a:first-child{display:none}
     .fit li{grid-template-columns:minmax(0,1fr) 84px;gap:8px 12px}
     .fit li .who{grid-column:1/-1}
     .axis{display:none}
     .fig .next{grid-template-columns:1fr 1fr}
   }
   @media (prefers-reduced-motion:reduce){ .fit .track i{transition:none;width:var(--w)} }
+
+  /* Top left: a quiet Mokira crane and the way to Mokira, then the FML label. */
+  .bar-left{display:flex;align-items:center;gap:16px}
+  .bar-mk{display:flex;align-items:center;gap:9px;color:var(--dim);text-decoration:none;transition:color .2s}
+  .bar-mk svg{width:22px;height:17px;fill:currentColor;opacity:.75;transition:opacity .2s}
+  .bar-mk svg .f{fill:var(--vio)}
+  .bar-mk:hover{color:var(--ink)} .bar-mk:hover svg{opacity:1}
+  .bar-id{padding-left:16px;border-left:1px solid #2a2a27}
 </style>
 </body>
 </html>
