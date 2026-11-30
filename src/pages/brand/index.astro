@@ -1,0 +1,24 @@
+---
+// /brand/: Mokira's brand book, the public copy. The full book is a private
+// artifact; this copy leaves out what the stealth site can't say yet (the
+// unannounced product names, the origami families and file names, the notes
+// on what to say before an announcement, and paths into the vault).
+// _head.html holds the book's title, fonts and styles; _book.html its body.
+import head from './_head.html?raw';
+import book from './_book.html?raw';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Mokira's mark, color, type, building blocks, voice and names.">
+<link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
+<Fragment set:html={head} />
+</head>
+<body>
+<Fragment set:html={book} />
+</body>
+</html>
