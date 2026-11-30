@@ -1,0 +1,387 @@
+---
+// /fml2/: FML presented as a research note instead of a product page, after
+// a co-founder's note that the FML page should show we're serious and
+// building things. Modelled on the shape of Apple's MLX research write-ups:
+// a dated note from a team, a lede, numbered figures and tables whose
+// captions carry their conditions, the command to rerun it, and what comes
+// next. Copy comes from the vault (the launch post draft and the FML launch
+// plan); nothing here is invented.
+//
+// While DRAFT is true, every gap the vault marks [NEED: ...] shows as a
+// highlighted chip, and the editor's notes show. Fill each one, then set
+// DRAFT to false; with DRAFT false a gap renders as nothing, so don't flip
+// it until they're filled.
+const DRAFT = true;
+
+const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
+const LAUNCH_POST = '/blog/why-we-created-fml/';
+
+// The benchmark on /fml: one model on one Mac, generating.
+const MACHINE = 'MacBook Pro, M4 Max, 128 GB';
+const MODEL = 'Qwen 3.8 27B, 4-bit';
+const PROMPT = '512-token prompt';
+const DECODE: [string, number][] = [['FML', 142], ['MLX-LM', 41], ['llama.cpp', 33], ['Ollama', 29]];
+const MAXD = Math.max(...DECODE.map(([, v]) => v));
+
+// Figure 2: will a 70B model at 4 bits (about 40 GB) fit?
+const FIT: [string, number][] = [['Graphics card, 24 GB', 24], ['Mac, 128 GB unified memory', 128]];
+const NEEDGB = 40;
+const MAXGB = 128;
+
+const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f3ee">
+<title>FML: a fast model loader for Apple silicon · Mokira Research</title>
+<meta name="description" content="How FML loads and runs open models on a Mac, how we measured it, and what we're building on top of it.">
+<link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
+    <span class="sect">Research</span>
+    <nav aria-label="Site">
+      <a href="/blog/">Field notes</a>
+      <a href={FML_GITHUB}>FML on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  {DRAFT && <p class="draft-bar">Draft · highlighted gaps are marked [NEED] in the vault and must be filled before this goes out</p>}
+
+  <main>
+    <article>
+      <header class="head">
+        <p class="kicker">Technical note · Inference on Apple silicon</p>
+        <h1>FML: loading and running open models on the Mac <em>you already own</em></h1>
+        <p class="meta"><span>The Mokira team</span><span>December 1, 2026</span><span>FML v1.0</span></p>
+      </header>
+
+      <div class="prose">
+        <p class="lede">Most teams building with AI rent it from a lab. Every call is billed by the token and sent to the lab's servers, so teams ration their experiments. Meanwhile the Mac on the desk, a machine that can run a capable open model, spends most of the day drawing browser tabs.</p>
+        <p>FML, the Fast Model Loader, is the inference engine we built to put that Mac to work. It's built on MLX, Apple's open-source framework for machine learning on its own chips, and nothing you type leaves the machine. This note describes what we measured, how we measured it, how to rerun it, and why we're building it at all.</p>
+      </div>
+
+      <figure class="fig wide" id="figure-1">
+        <div class="fig-head">
+          <h3>Decode speed</h3>
+          <p>{MODEL} · {MACHINE} · {PROMPT}</p>
+        </div>
+        <ol class="bars" aria-label="Tokens per second, generating">
+          {DECODE.map(([name, v], k) => (
+            <li class={k === 0 ? 'us' : ''} style={`--w:${(v / MAXD) * 100}%`}>
+              <span class="who">{name}</span><span class="track"><i></i></span><span class="val">{v}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="axis"><span>0</span><span>tokens per second</span><span>{MAXD}</span></p>
+        <figcaption><b>Figure 1:</b> Tokens per second while generating, one request at a time. Higher is better. Same model, same machine, same prompt for every engine. Run date, macOS version and each engine's version are in <a href="#table-1">Table 1</a>.</figcaption>
+      </figure>
+
+      <section class="prose" id="why-the-mac">
+        <h2>Why the Mac is ready for inference</h2>
+        <p>Apple silicon gives the CPU and the GPU one shared pool of memory, called unified memory, and for inference that matters more than anything else on the spec sheet. Generating each token means reading the model's weights out of memory. So what you can run depends on how much memory holds the model, and how fast you can run it depends on how quickly the chip reads it.</p>
+        <p>A 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16) needs roughly 40 GB. It won't fit on a 24 GB graphics card, and it fits on a 128 GB Mac with room to spare (<a href="#figure-2">Figure 2</a>).</p>
+      </section>
+
+      <figure class="fig" id="figure-2">
+        <div class="fig-head">
+          <h3>Will a 70B model fit?</h3>
+          <p>70B parameters at 4 bits ≈ {NEEDGB} GB of weights</p>
+        </div>
+        <ol class="fit" style={`--need:${(NEEDGB / MAXGB) * 100}%`}>
+          {FIT.map(([name, gb]) => (
+            <li class={gb >= NEEDGB ? 'ok' : 'no'} style={`--w:${(gb / MAXGB) * 100}%`}>
+              <span class="who">{name}</span>
+              <span class="track"><i></i><s aria-hidden="true"></s></span>
+              <span class="val">{gb >= NEEDGB ? 'fits' : "doesn't fit"}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="axis"><span>0 GB</span><span>dashed line: the model, {NEEDGB} GB</span><span>{MAXGB} GB</span></p>
+        <figcaption><b>Figure 2:</b> Memory available to the model against the memory a 4-bit 70B model needs. On a Mac the GPU can use the same pool as the CPU, so the whole model sits in one place.</figcaption>
+      </figure>
+
+      <section class="prose">
+        <p>Training is a different job. It needs far more arithmetic, plus memory for gradients and optimizer state on top of the weights, and NVIDIA's data-center GPUs win that work easily. Apple's design is weak for training and strong for inference, and inference is the work people do every day. The hardware was ready first. The software is where Mac inference fell behind.</p>
+      </section>
+
+      <section class="prose" id="setup">
+        <h2>How we measured it</h2>
+        <p>We ran every engine on one machine, with one model at one quantization and one prompt, and measured three things for FML: the time to load the model from a cold start, the time to the first token, and the sustained generation speed. <a href="#table-1">Table 1</a> lists the conditions.</p>
+      </section>
+
+      <figure class="tbl" id="table-1">
+        <table>
+          <tbody>
+            <tr><th scope="row">Machine</th><td>{MACHINE}</td></tr>
+            <tr><th scope="row">macOS</th><td>{DRAFT && <span class="need">NEED: version</span>}</td></tr>
+            <tr><th scope="row">Model</th><td>{MODEL}</td></tr>
+            <tr><th scope="row">Prompt</th><td>512 tokens</td></tr>
+            <tr><th scope="row">Engines</th><td>FML 1.0 · MLX-LM {DRAFT && <span class="need">NEED</span>} · llama.cpp {DRAFT && <span class="need">NEED</span>} · Ollama {DRAFT && <span class="need">NEED</span>}</td></tr>
+            <tr><th scope="row">Run date</th><td>{DRAFT && <span class="need">NEED: date</span>}</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 1:</b> Benchmark conditions for every number in this note.</figcaption>
+      </figure>
+
+      <section class="prose" id="results">
+        <h2>Results</h2>
+        <p>FML loads the model from a cold start in under a second and generates about 3.5 times as many tokens per second as stock MLX-LM on the same machine (<a href="#table-2">Table 2</a>, <a href="#figure-1">Figure 1</a>).</p>
+      </section>
+
+      <figure class="tbl" id="table-2">
+        <table class="num">
+          <thead><tr><th scope="col">Measure</th><th scope="col">FML</th><th scope="col">Better</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Load the model, cold</th><td>0.84 s</td><td>lower</td></tr>
+            <tr><th scope="row">Time to first token</th><td>31 ms</td><td>lower</td></tr>
+            <tr><th scope="row">Generation, sustained</th><td>142 tok/s</td><td>higher</td></tr>
+            <tr><th scope="row">Against MLX-LM, generating</th><td>3.5×</td><td>higher</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 2:</b> FML on {MODEL}, {MACHINE}, {PROMPT}. Conditions in Table 1.</figcaption>
+      </figure>
+
+      {DRAFT && (
+        <aside class="ednote">
+          <p class="ednote-k">Editor's note · resolve before publishing</p>
+          <p>Readers will check these numbers against memory bandwidth, as the launch plan warns. An M4 Max reads up to 546 GB/s, and a dense 27B model at 4 bits is about 15 GB of weights, which puts the ceiling near 36 tokens per second if every token reads every weight. MLX-LM's 41 is already over that line and FML's 142 is about four times over it. This section needs one plain sentence that explains why: <span class="need">NEED: mixture-of-experts with fewer active weights, speculative decoding (and with which draft model, and whether MLX-LM ran with the same setting), or a smaller format than it looks</span>.</p>
+        </aside>
+      )}
+
+      <section class="prose" id="what-fml-does">
+        <h2>What FML does differently</h2>
+        {DRAFT && <p><span class="need">NEED: what FML does differently, in one or two plain sentences, such as how it loads weights into unified memory or schedules work on the GPU. Then say exactly what FML adds on top of MLX.</span></p>}
+        {DRAFT && <p><span class="need">NEED: one detail from building it that only the team could supply, such as the first time a cold load came in under a second.</span></p>}
+      </section>
+
+      <section class="prose" id="where-fml-is-slower">
+        <h2>Where FML is slower</h2>
+        <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
+        {DRAFT && <p><span class="need">NEED: the rows where FML loses, such as prompt processing on long contexts, small models, or a specific quantization, and the same table on more Macs (an M1 Air, an M2 Pro, the M4 Max) so the speedup isn't a one-machine result.</span></p>}
+      </section>
+
+      <section class="prose" id="rerun">
+        <h2>Run it on your Mac</h2>
+        <p>FML runs on Apple silicon with macOS 14 or later. Install it, run a model, and rerun our benchmark against the other engines on your own machine.</p>
+        <pre><code><span class="p">$</span> {DRAFT ? <span class="need">NEED: install command</span> : ''}
+<span class="p">$</span> fml run qwen3.8-27b
+<span class="p">$</span> fml bench --compare   <span class="c"># {DRAFT ? 'NEED: confirm the command' : 'rerun Table 2 on your Mac'}</span></code></pre>
+        <p>A stranger's benchmark is worth more than ours. If you rerun it, post your numbers, including the ones where FML looks worse.</p>
+      </section>
+
+      <section class="prose" id="open-source">
+        <h2>Why all of it is open source</h2>
+        <p>An engine that promises your prompts stay on your machine should let you check. The FML source is public under {DRAFT ? <span class="need">NEED: license</span> : ''}, so anyone can read what it does with a prompt and rerun the benchmark. FML is built on MLX, and we thank the MLX team at Apple for it.</p>
+        <p>The engine is also the bottom of a stack. Everything Mokira builds on top of FML inherits its speed and its bugs, and we'd rather have more people looking for the bugs.</p>
+      </section>
+
+      <section class="prose" id="on-top">
+        <h2>What we're building on top</h2>
+        <p>FML is the first piece of Mokira, a company building private AI that runs on the machines you already own. Agents and apps sit above the engine, and they're only as fast as the model underneath them. We're letting the parts out one at a time.</p>
+      </section>
+
+      <figure class="fig wide" id="figure-3">
+        <ol class="road">
+          <li class="done"><span>Shipped</span><b>FML</b><small>Fast Model Loader</small></li>
+          <li><span>Next</span><b class="rd" aria-label="redacted">████████</b><small>Models on every machine you own</small></li>
+          <li><span>Then</span><b class="rd" aria-label="redacted">█████████</b><small>Agents that belong to you</small></li>
+          <li><span>Later</span><b class="rd" aria-label="redacted">██████</b><small>Classified</small></li>
+        </ol>
+        <figcaption><b>Figure 3:</b> The Mokira stack, bottom first. Names stay redacted until each part ships.</figcaption>
+      </figure>
+
+      <section class="prose" id="get-started">
+        <h2>Get started</h2>
+        <ul class="links">
+          <li><a href={FML_GITHUB}>FML on GitHub</a>: the source, the README, and the benchmark script</li>
+          <li><a href={LAUNCH_POST}>Why we built FML</a>: the launch notes</li>
+          <li><a href="https://github.com/ml-explore/mlx">MLX on GitHub</a>: the framework FML is built on</li>
+          <li>Questions and numbers: <a href="mailto:support@mokira.ai">support@mokira.ai</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="join" id="join">
+      <p class="kicker">Follow the work</p>
+      <h2>We write when the next part ships.</h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get the next note</button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. No marketing in between.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+    <span>© 2026 DYI AI Systems Inc.</span>
+    <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+  </footer>
+
+<script>
+  // The bars grow once they scroll into view.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('go'); io.unobserve(en.target); }
+  }), { threshold: 0.4 });
+  document.querySelectorAll('.bars, .fit').forEach((el) => reduce ? el.classList.add('go') : io.observe(el));
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira-next' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      note.className = 'note ok'; note.textContent = 'You’re on the list. The next note comes to you first.';
+      form.reset();
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+
+<style is:global>
+  :root{
+    --paper:#f4f3ee; --sheet:#fbfaf6; --ink:#141413; --soft:#5d5c57; --faint:#8f8e88;
+    --rule:#dddbd2; --rule-2:#c9c7bc; --lime:#c6ff3d; --lime-ink:#3d5200; --violet:#5b4bd6;
+    --sans:"Space Grotesk",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
+    --display:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{margin:0;font:400 19px/1.62 var(--serif)}
+  a{color:inherit;text-decoration-color:var(--rule-2);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .top{display:flex;align-items:center;gap:18px;padding:18px clamp(20px,4vw,48px);border-bottom:1px solid var(--rule);font:500 14px var(--sans)}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+  .brand svg{width:26px;height:20px;fill:var(--ink)} .brand svg .f{fill:var(--violet)}
+  .sect{color:var(--soft);padding-left:18px;border-left:1px solid var(--rule)}
+  .top nav{margin-left:auto;display:flex;gap:22px}
+  .top nav a{text-decoration:none;color:var(--soft)} .top nav a:hover{color:var(--ink)}
+  .draft-bar{margin:0;padding:8px clamp(20px,4vw,48px);background:#fff4c2;border-bottom:1px solid #ecd98a;font:500 12px/1.4 var(--mono);color:#5a4a00}
+
+  main{padding:0 clamp(20px,4vw,48px)}
+  article{max-width:980px;margin:0 auto}
+  .head{max-width:820px;margin:0 auto;padding:clamp(56px,9vw,110px) 0 40px;border-bottom:1px solid var(--ink)}
+  .kicker{margin:0 0 22px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+  h1{margin:0;font:500 clamp(36px,5.6vw,64px)/1.04 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  h1 em{font:italic 400 1.08em/1 var(--display);letter-spacing:-.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:30px 0 0;font:500 13px var(--mono);color:var(--soft)}
+  .meta span+span::before{content:"·";margin-right:22px;color:var(--rule-2)}
+
+  .prose{max-width:680px;margin:0 auto}
+  .prose p{margin:0 0 1.1em}
+  .lede{font-size:23px;line-height:1.5;margin-top:44px!important}
+  .prose h2{margin:2.4em 0 .7em;font:700 26px/1.2 var(--sans);letter-spacing:-.02em;counter-increment:sec}
+  article{counter-reset:sec}
+  .prose h2::before{content:counter(sec);display:inline-block;min-width:1.6em;font:500 .62em var(--mono);color:var(--faint);vertical-align:.32em}
+  .prose a{text-decoration-color:var(--violet)}
+  .prose pre{margin:1.4em 0;padding:20px 22px;background:#121211;color:#ecebe6;border-radius:10px;overflow-x:auto;font:400 14.5px/1.75 var(--mono)}
+  .prose pre .p{color:var(--lime)} .prose pre .c{color:#7d7c76}
+  .prose pre .need{color:#3a2f00}
+  .links{padding:0;list-style:none;margin:0}
+  .links li{padding:12px 0;border-top:1px solid var(--rule)} .links li:last-child{border-bottom:1px solid var(--rule)}
+  .links a{font:700 17px var(--sans);text-decoration:none} .links a:hover{text-decoration:underline}
+
+  .need{background:#ffe768;color:#3a2f00;font:500 .78em/1.5 var(--mono);padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .ednote{max-width:680px;margin:28px auto;padding:18px 22px;border:1px dashed #c9a800;background:#fffbe2;border-radius:10px;font-size:16.5px}
+  .ednote p{margin:0 0 .6em} .ednote p:last-child{margin:0}
+  .ednote-k{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6d5a00}
+
+  /* Figures: a titled panel, the data, then a caption that carries the conditions. */
+  .fig,.tbl{max-width:820px;margin:44px auto}
+  .fig.wide{max-width:980px}
+  .fig{padding:28px clamp(18px,3vw,34px) 22px;background:var(--sheet);border:1px solid var(--rule);border-radius:14px}
+  .fig-head h3{margin:0;font:700 18px var(--sans);letter-spacing:-.01em}
+  .fig-head p{margin:4px 0 22px;font:400 13px var(--mono);color:var(--soft)}
+  figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font:400 15px/1.55 var(--serif);color:var(--soft)}
+  figcaption b{font:700 13px var(--sans);color:var(--ink);letter-spacing:.01em;margin-right:4px}
+  .tbl figcaption{border-top:0;padding-top:0}
+
+  .bars,.fit,.road{list-style:none;margin:0;padding:0}
+  .bars li,.fit li{display:grid;grid-template-columns:minmax(90px,200px) 1fr 70px;align-items:center;gap:14px;padding:7px 0;font:500 14px var(--mono)}
+  .track{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+  .track i{position:absolute;inset:0 auto 0 0;width:0;background:#c3c1b8;border-radius:0 4px 4px 0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .go .track i{width:var(--w)}
+  .bars li.us .track i{background:var(--ink)}
+  .bars li.us .who{font-weight:600}
+  .bars li.us .who::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink)}
+  .val{text-align:right;font-weight:600}
+  .bars li:nth-child(2) .track i{transition-delay:.08s} .bars li:nth-child(3) .track i{transition-delay:.16s} .bars li:nth-child(4) .track i{transition-delay:.24s}
+  .axis{display:grid;grid-template-columns:minmax(90px,200px) 1fr 70px;gap:14px;margin:6px 0 0;font:400 11.5px var(--mono);color:var(--faint)}
+  .axis span{grid-column:2;grid-row:1;white-space:nowrap} .axis span:nth-child(1){justify-self:start} .axis span:nth-child(2){justify-self:center} .axis span:nth-child(3){justify-self:end}
+
+  .fit li,.fit + .axis{grid-template-columns:minmax(90px,200px) 1fr 96px}
+  .fit li.ok .track i{background:var(--ink)} .fit li.no .track i{background:#c3c1b8}
+  .fit .track s{position:absolute;top:-6px;bottom:-6px;left:var(--need);border-left:2px dashed #c0392b}
+  .fit li.no .val{color:#a3352a} .fit li.ok .val{color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font:400 15px var(--mono)}
+  table th,table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:first-child th,tbody tr:first-child td{border-top:2px solid var(--ink)}
+  thead th{border-bottom:2px solid var(--ink);font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  thead + tbody tr:first-child th,thead + tbody tr:first-child td{border-top:0}
+  tbody th{font-weight:500;color:var(--soft);width:34%}
+  table.num td:nth-child(2){font-weight:600;font-size:17px}
+  table.num td:nth-child(3){color:var(--faint)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+  .road li{padding:16px 14px 6px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:4px}
+  .road li:last-child{border-right:0}
+  .road span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .road b{font:700 22px var(--sans);letter-spacing:-.02em}
+  .road b.rd{color:var(--ink);letter-spacing:-.12em;font-family:var(--mono)}
+  .road li.done span{color:var(--lime-ink)} .road li.done b{background:linear-gradient(transparent 58%,var(--lime) 58%);width:max-content}
+  .road small{font:400 14px/1.4 var(--serif);color:var(--soft)}
+
+  .join{max-width:680px;margin:90px auto 0;padding:44px 0 70px;border-top:1px solid var(--ink)}
+  .join h2{margin:0 0 22px;font:700 30px/1.15 var(--sans);letter-spacing:-.025em}
+  .join form{display:flex;gap:10px;flex-wrap:wrap}
+  .join input[type=email]{flex:1 1 260px;padding:14px 16px;font:400 16px var(--mono);background:var(--sheet);border:1px solid var(--rule-2);border-radius:10px;color:var(--ink)}
+  .join input:focus{outline:2px solid var(--violet);outline-offset:1px}
+  .join button{padding:14px 22px;font:700 15px var(--sans);background:var(--ink);color:var(--paper);border:0;border-radius:10px;cursor:pointer}
+  .join button:hover{background:#000} .join button:disabled{opacity:.6}
+  .hp{position:absolute;left:-9999px}
+  .note{margin:14px 0 0;font:400 13px var(--mono);color:var(--soft)} .note.ok{color:#2f6b00} .note.err{color:#a3352a}
+
+  .foot{display:flex;flex-wrap:wrap;gap:8px 26px;padding:26px clamp(20px,4vw,48px);border-top:1px solid var(--rule);font:400 12px var(--mono);color:var(--faint)}
+  .foot a{color:inherit}
+
+  @media (max-width:700px){
+    body{font-size:18px}
+    .sect{display:none}
+    .top nav a:first-child{display:none}
+    .lede{font-size:20px}
+    .bars li,.fit li,.axis{grid-template-columns:78px 1fr 52px;gap:10px;font-size:12.5px}
+    .fit li{grid-template-columns:1fr 84px} .fit li .who{grid-column:1/-1} .fit .track{grid-column:1}
+    .fit + .axis{display:none}
+    .axis span:nth-child(2){display:none}
+    .road{grid-template-columns:1fr 1fr} .road li:nth-child(2){border-right:0} .road li:nth-child(n+3){border-top:1px solid var(--rule)}
+  }
+  @media (prefers-reduced-motion:reduce){ .track i{transition:none} html{scroll-behavior:auto} }
+</style>
+</body>
+</html>
