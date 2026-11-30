@@ -1,0 +1,72 @@
+---
+// The frame the FML mockup pages share (/fml5/ and on): the /fml brand from
+// fml.css (black, lime, violet, the glow and the grain), the quiet Mokira
+// logo at top left, the page's own links at right ending in About, and the
+// footer. A `.mark` anywhere on the page glitches on /fml's timing. Pages
+// put their own content in the slot and their own styles beside it.
+import '../styles/fml.css';
+
+interface Props { title: string; description: string; links?: [string, string][]; bodyClass?: string }
+const { title, description, links = [], bodyClass = '' } = Astro.props;
+const GH = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class={`fm ${bodyClass}`}>
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar-logo" href="/" aria-label="Mokira home"><svg viewBox="140 240 575 430" aria-hidden="true"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg>Mokira</a>
+    <nav class="bar-links" aria-label="Site">
+      {links.map(([label, href]) => <a class="bar-gh in" href={href}>{label}</a>)}
+      <a class="bar-gh" href={GH}>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="bar-gh" href="/company/">About</a>
+    </nav>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="foot">
+    <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+    <span>© 2026 DYI AI Systems Inc.</span>
+    <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+  // As on /fml: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const mark = document.querySelector('.mark');
+  const glitch = () => {
+    mark?.classList.add('glitch');
+    setTimeout(() => mark?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
+</script>
+
+<style is:global>
+  .fm .bar{align-items:center}
+  .bar-logo{display:inline-flex;align-items:center;gap:8px;color:#5f5e5a;text-decoration:none;font:700 15px var(--sans);letter-spacing:-.02em;text-transform:none;transition:color .2s}
+  .bar-logo svg{width:23px;height:18px;fill:currentColor}
+  .bar-logo svg .f{fill:#4a4380;transition:fill .2s}
+  .bar-logo:hover{color:var(--ink)} .bar-logo:hover svg .f{fill:var(--vio)}
+  @media (max-width:700px){ .bar-links a.in{display:none} }
+</style>
+</body>
+</html>

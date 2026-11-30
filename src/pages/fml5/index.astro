@@ -1,0 +1,140 @@
+---
+// /fml5/: FML as a lab notebook. The story of how a 27B model came to load
+// in 0.84 seconds, told as dated entries from the team's log: the problem,
+// what we tried, what failed, the measurement. Failures get as much room as
+// wins. A chart of cold-load time over the entries leads.
+//
+// This is a MOCKUP. Only the end points come from the vault (the 0.84 s cold
+// load, 31 ms to first token, 142 tok/s, MLX-LM's 41, and the night we
+// stopped copying weights). Every entry, date, intermediate measurement and
+// failed approach is a plausible stand-in. Replace them with the team's real
+// log before anything ships.
+import FmlMock from '../../layouts/FmlMock.astro';
+
+type Entry = { n: number; date: string; title: string; body: string; before?: string; after?: string; load?: number; outcome: 'kept' | 'reverted' | 'baseline' | 'off by default' };
+const ENTRIES: Entry[] = [
+  { n: 1, date: 'Sep 8', title: 'Baseline.', outcome: 'baseline', load: 9.6, after: '9.6 s cold · 41 tok/s',
+    body: "Stock MLX-LM loads Qwen 3.8 27B at 4 bits in 9.6 seconds from a cold start and generates 41 tokens per second. Most of the load is copying: the weight files are read into a buffer, then copied again into MLX arrays." },
+  { n: 2, date: 'Sep 15', title: 'Read the shards in parallel.', outcome: 'kept', load: 6.1, before: '9.6 s', after: '6.1 s',
+    body: 'Eight threads, one per shard. The SSD was never the bottleneck, so this mostly hid latency we should have removed instead. We kept it anyway.' },
+  { n: 3, date: 'Sep 29', title: 'Compress the weights on disk.', outcome: 'reverted', load: 7.4, before: '6.1 s', after: '7.4 s',
+    body: 'Smaller files, fewer bytes to read. Decompressing them cost more than the reads saved. Reverted the same afternoon.' },
+  { n: 4, date: 'Oct 6', title: 'Stop copying.', outcome: 'kept', load: 1.9, before: '6.1 s', after: '1.9 s',
+    body: 'Map the weight files into memory and hand the pages to Metal as buffers, with no copy. On Apple silicon the GPU reads the same memory the file is mapped into. This is the night we stopped copying weights and started mapping them, and we reran it about forty times before anyone believed it.' },
+  { n: 5, date: 'Oct 13', title: 'Store weights in the order the kernels read them.', outcome: 'kept', load: 1.2, before: '1.9 s', after: '1.2 s',
+    body: 'The first run repacks the model into the layout our kernels walk, and caches the result. Every load after that is sequential.' },
+  { n: 6, date: 'Oct 20', title: 'Prefetch the page cache ourselves.', outcome: 'reverted', load: 1.25, before: '1.2 s', after: '1.25 s',
+    body: 'A background thread touching pages ahead of the GPU. macOS already prefetches better than we did. Reverted.' },
+  { n: 7, date: 'Oct 27', title: 'Load the experts last.', outcome: 'kept', load: 0.84, before: '1.2 s', after: '0.84 s · 31 ms to first token',
+    body: "Qwen 3.8 27B is a mixture of experts. Load the router and the shared layers first and page each expert in the first time a token needs it. The model is ready before most of it has been touched." },
+  { n: 8, date: 'Nov 10', title: 'One kernel for routing and dequantizing.', outcome: 'kept', before: '68 tok/s', after: '142 tok/s',
+    body: 'Route each token to its experts and unpack the 4-bit weights in the same Metal kernel, so the GPU reads each active weight once. Generation more than doubled.' },
+  { n: 9, date: 'Nov 17', title: 'Speculative decoding with a small draft model.', outcome: 'off by default', before: '142 tok/s', after: '151 tok/s',
+    body: "A 0.6B draft model proposes tokens and the 27B model checks them. It's faster, but its output differed from plain decoding on 2 of 500 test prompts. It ships behind a flag, off by default, until we know why." },
+];
+
+// The chart: cold-load time per entry that changed it. Reverted entries
+// show as hollow points off the line.
+const pts = ENTRIES.filter((e) => e.load !== undefined);
+const W = 960, H = 300, PADL = 52, PADR = 24, PADT = 20, PADB = 40, MAXS = 10;
+const x = (i: number) => PADL + (i / (pts.length - 1)) * (W - PADL - PADR);
+const y = (s: number) => PADT + (1 - s / MAXS) * (H - PADT - PADB);
+const kept = pts.map((e, i) => ({ e, i })).filter(({ e }) => e.outcome !== 'reverted');
+const line = kept.map(({ e, i }, k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(e.load!).toFixed(1)}`).join(' ');
+---
+<FmlMock title="FML lab notebook · how a 27B model came to load in 0.84 seconds" description="The FML team's log: what we tried to make models load fast on a Mac, what failed, and what we measured." links={[['Chart', '#chart'], ['Entries', '#entries']]} bodyClass="nb">
+  <section class="nb-hero">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>FML · Lab notebook · Sep to Nov 2026</p>
+    <h1>9.6 seconds to <em>0.84.</em></h1>
+    <p class="nb-lede">How we got Qwen 3.8 27B to load on a MacBook Pro in under a second, from the log we kept while doing it. Nine entries: six that worked, two that made it worse, and one we shipped switched off.</p>
+  </section>
+
+  <figure class="nb-chart" id="chart">
+    <div class="nb-chart-head"><h2>Cold-load time</h2><p>Qwen 3.8 27B, 4-bit · MacBook Pro, M4 Max, 128 GB · seconds, lower is better</p></div>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cold-load time fell from 9.6 seconds to 0.84 seconds over seven entries">
+      <defs><linearGradient id="nbg" x1="0" x2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#c6ff3d"/></linearGradient></defs>
+      {[0, 2, 4, 6, 8, 10].map((s) => (
+        <g><line x1={PADL} x2={W - PADR} y1={y(s)} y2={y(s)} class="grid" /><text x={PADL - 12} y={y(s) + 4} class="ax" text-anchor="end">{s}</text></g>
+      ))}
+      <path d={line} class="ln" />
+      {pts.map((e, i) => (
+        <g class={e.outcome === 'reverted' ? 'pt rv' : 'pt'}>
+          <circle cx={x(i)} cy={y(e.load!)} r={e.outcome === 'reverted' ? 5 : 6} />
+          <text x={x(i)} y={y(e.load!) - 14} text-anchor="middle" class="v">{e.load}</text>
+          <text x={x(i)} y={H - 12} text-anchor="middle" class="ax">#{e.n}</text>
+        </g>
+      ))}
+    </svg>
+    <figcaption>Each point is a notebook entry that changed the load time. Hollow points were reverted. Entries 8 and 9 changed generation speed and aren't on this chart.</figcaption>
+  </figure>
+
+  <section class="nb-list" id="entries">
+    <ol>
+      {ENTRIES.map((e) => (
+        <li class={`nb-e o-${e.outcome.replace(/ /g, '-')}`}>
+          <div class="nb-meta"><span class="nb-n">#{String(e.n).padStart(2, '0')}</span><time>{e.date}</time><span class="nb-o">{e.outcome}</span></div>
+          <div class="nb-body">
+            <h3>{e.title}</h3>
+            <p>{e.body}</p>
+            {(e.before || e.after) && <p class="nb-m">{e.before && <span>{e.before}</span>}{e.before && <i aria-hidden="true">→</i>}<b>{e.after}</b></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="nb-end">
+    <p>The notebook keeps going in the repo, with every benchmark script that produced a number here. If you can make entry #10, send it.</p>
+    <div class="cta">
+      <a class="btn-dl" href="https://github.com/mokiraai/fml">Star on GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn-gh" href="/fml/">See FML <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</FmlMock>
+
+<style is:global>
+  .nb main{max-width:1080px}
+  .nb-hero{padding:clamp(56px,10vh,120px) 0 0;max-width:860px}
+  .nb-hero h1{margin:20px 0 0;font:700 clamp(56px,10vw,140px)/.92 var(--sans);letter-spacing:-.06em}
+  .nb-hero h1 em{font:italic 400 1.08em var(--serif);color:var(--lime);letter-spacing:-.02em}
+  .nb-lede{margin:26px 0 0;max-width:36em;font-size:19px;line-height:1.6;color:#d4d3cd}
+
+  .nb-chart{margin:70px 0 0;padding:26px clamp(16px,3vw,32px) 20px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72);backdrop-filter:blur(8px)}
+  .nb-chart-head h2{margin:0;font:700 18px var(--sans)}
+  .nb-chart-head p{margin:4px 0 16px;font:12px var(--mono);color:var(--dim)}
+  .nb-chart svg{display:block;width:100%;height:auto}
+  .nb-chart .grid{stroke:#1d1d1b;stroke-width:1}
+  .nb-chart .ax{fill:#55544f;font:12px var(--mono)}
+  .nb-chart .ln{fill:none;stroke:url(#nbg);stroke-width:3;stroke-linejoin:round}
+  .nb-chart .pt circle{fill:var(--lime);stroke:#050505;stroke-width:3}
+  .nb-chart .pt.rv circle{fill:#050505;stroke:#ff7a85;stroke-width:2}
+  .nb-chart .v{fill:var(--ink);font:600 13px var(--mono)}
+  .nb-chart .rv .v{fill:#ff7a85}
+  .nb-chart figcaption{margin-top:12px;padding-top:12px;border-top:1px solid #1f1f1d;font-size:14px;color:var(--dim)}
+
+  .nb-list ol{list-style:none;margin:80px 0 0;padding:0;border-top:1px solid #1f1f1d}
+  .nb-e{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:30px 0;border-bottom:1px solid #1f1f1d}
+  .nb-meta{display:flex;flex-direction:column;gap:6px;font:600 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+  .nb-n{font-size:22px;color:var(--ink);letter-spacing:0}
+  .nb-o{align-self:start;padding:3px 8px;border-radius:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#000;background:var(--lime)}
+  .o-reverted .nb-o{background:#ff7a85}
+  .o-baseline .nb-o{background:#2a2a27;color:var(--ink)}
+  .o-off-by-default .nb-o{background:var(--vio);color:#000}
+  .nb-body{max-width:640px}
+  .nb-body h3{margin:0;font:700 24px/1.2 var(--sans);letter-spacing:-.025em}
+  .nb-body p{margin:10px 0 0;font-size:16.5px;line-height:1.7;color:#d4d3cd}
+  .o-reverted .nb-body h3{text-decoration:line-through;text-decoration-color:#ff7a85;text-decoration-thickness:2px}
+  .nb-m{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px!important;padding:8px 12px;border:1px solid #232321;border-radius:8px;background:#0c0c0b;font:13px var(--mono)!important}
+  .nb-m span{color:var(--dim)} .nb-m i{color:var(--faint);font-style:normal} .nb-m b{color:var(--lime)}
+  .o-reverted .nb-m b{color:#ff7a85}
+
+  .nb-end{margin:90px 0 0;max-width:640px}
+  .nb-end p{margin:0;font:500 clamp(20px,2.4vw,26px)/1.45 var(--sans);letter-spacing:-.015em}
+
+  @media (max-width:700px){
+    .nb-e{grid-template-columns:1fr;gap:12px}
+    .nb-meta{flex-direction:row;align-items:center;gap:12px}
+    .nb-n{font-size:16px}
+    .nb-chart .ax,.nb-chart .v{font-size:20px}
+  }
+</style>

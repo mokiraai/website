@@ -1,0 +1,209 @@
+---
+// /fml6/: "Will it run on my Mac?" Pick a chip and its memory, and the page
+// shows which models fit, how fast FML and MLX-LM should run each one, the
+// command to run the biggest one that fits, and a table of results people
+// have shared from their own Macs.
+//
+// This is a MOCKUP. The chips' memory bandwidths and memory sizes are
+// Apple's published figures. The rest is a plausible stand-in: the model
+// sizes, the estimate (an efficiency times bandwidth over the bytes each
+// token reads, tuned so an M4 Max on Qwen 3.8 27B gives the 142 and 41 on
+// /fml), the 75% of memory macOS lets the GPU use, `fml benchmark --share`,
+// and every row of the community table. Replace them before anything ships.
+import FmlMock from '../../layouts/FmlMock.astro';
+
+// Chip, memory bandwidth in GB/s, memory sizes in GB.
+const CHIPS: [string, number, number[]][] = [
+  ['M1', 68, [8, 16]], ['M1 Pro', 200, [16, 32]], ['M1 Max', 400, [32, 64]],
+  ['M2', 100, [8, 16, 24]], ['M2 Pro', 200, [16, 32]], ['M2 Max', 400, [32, 64, 96]],
+  ['M3', 100, [8, 16, 24]], ['M3 Pro', 150, [18, 36]], ['M3 Max', 400, [36, 48, 64, 96, 128]],
+  ['M4', 120, [16, 24, 32]], ['M4 Pro', 273, [24, 48, 64]], ['M4 Max', 546, [36, 48, 64, 128]],
+];
+// Model, its tag for `fml run`, GB on disk at 4 bits, GB each token reads, mixture of experts?
+const MODELS: [string, string, number, number, boolean][] = [
+  ['Qwen 3.8 1.7B', 'qwen3.8-1.7b', 1.1, 1.1, false],
+  ['Qwen 3.8 8B', 'qwen3.8-8b', 4.7, 4.7, false],
+  ['Qwen 3.8 14B', 'qwen3.8-14b', 8.3, 8.3, false],
+  ['Qwen 3.8 27B', 'qwen3.8-27b', 15.4, 2.3, true],
+  ['Qwen 3.8 70B', 'qwen3.8-70b', 40, 40, false],
+  ['Qwen 3.8 235B', 'qwen3.8-235b', 132, 12, true],
+];
+// Shared results: chip, memory, model, FML tok/s, runs.
+const SHARED: [string, number, string, number, number][] = [
+  ['M4 Max', 128, 'Qwen 3.8 27B', 141, 212], ['M3 Max', 64, 'Qwen 3.8 27B', 103, 164], ['M4 Pro', 48, 'Qwen 3.8 27B', 70, 131],
+  ['M2 Max', 96, 'Qwen 3.8 70B', 7.4, 58], ['M3 Pro', 36, 'Qwen 3.8 27B', 38, 97], ['M1 Max', 64, 'Qwen 3.8 27B', 101, 44],
+  ['M2 Pro', 32, 'Qwen 3.8 27B', 51, 77], ['M4', 24, 'Qwen 3.8 14B', 10, 69], ['M1', 16, 'Qwen 3.8 8B', 10, 121],
+];
+const DATA = JSON.stringify({ CHIPS, MODELS });
+---
+<FmlMock title="Will FML run on my Mac?" description="Pick your Mac and see which models fit, how fast FML runs them, and the command to start." links={[['Your Mac', '#pick'], ['Shared results', '#shared']]} bodyClass="wr">
+  <section class="wr-hero">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>FML · Will it run?</p>
+    <h1>Will it run on <em>my Mac?</em></h1>
+    <p class="wr-lede">Pick your chip and memory. You'll see which models fit, how fast FML should run them, and the one command to start.</p>
+  </section>
+
+  <section class="wr-pick" id="pick" aria-label="Your Mac">
+    <div class="wr-row">
+      <p class="wr-label">Chip</p>
+      <div class="wr-seg" id="chips" role="radiogroup" aria-label="Chip">
+        {CHIPS.map(([c], k) => <button type="button" role="radio" aria-checked={k === 11 ? 'true' : 'false'} data-chip={k}>{c}</button>)}
+      </div>
+    </div>
+    <div class="wr-row">
+      <p class="wr-label">Memory</p>
+      <div class="wr-seg" id="mems" role="radiogroup" aria-label="Memory"></div>
+    </div>
+  </section>
+
+  <section class="wr-out" aria-live="polite">
+    <p class="wr-verdict" id="verdict"></p>
+    <ol class="wr-models" id="models"></ol>
+    <p class="wr-note" id="note"></p>
+    <div class="term">
+      <div class="term-top"><i></i><i></i><i></i><span>~</span><button class="copy" type="button" id="copy">copy</button></div>
+      <pre><span class="p">$</span> brew install mokiraai/tap/fml
+<span class="p">$</span> <span id="cmd">fml run qwen3.8-27b</span>
+<span class="p">$</span> fml benchmark --share   <span class="dim"># adds your Mac to the table below</span></pre>
+    </div>
+  </section>
+
+  <section class="wr-shared" id="shared">
+    <h2>Shared from <em>real Macs.</em></h2>
+    <p class="wr-sub">Results people posted with <code>fml benchmark --share</code>. Sharing is opt-in, shows you exactly what it sends, and sends nothing else: the chip, the memory, the model and the numbers.</p>
+    <table>
+      <thead><tr><th scope="col">Mac</th><th scope="col">Model</th><th scope="col">FML, tok/s</th><th scope="col">Runs</th></tr></thead>
+      <tbody>
+        {SHARED.map(([c, m, model, t, r]) => <tr><td>{c} · {m} GB</td><td>{model}</td><td class="t">{t}</td><td class="r">{r}</td></tr>)}
+      </tbody>
+    </table>
+    <p class="wr-sub">Median of every shared run per row. Generation speed, one request at a time, 4-bit weights.</p>
+  </section>
+
+  <script type="application/json" id="wr-data" set:html={DATA}></script>
+</FmlMock>
+
+<script>
+  type Chip = [string, number, number[]];
+  type Model = [string, string, number, number, boolean];
+  const { CHIPS, MODELS } = JSON.parse(document.getElementById('wr-data')!.textContent!) as { CHIPS: Chip[]; MODELS: Model[] };
+  const chipsEl = document.getElementById('chips')!;
+  const memsEl = document.getElementById('mems')!;
+  const modelsEl = document.getElementById('models')!;
+  const verdict = document.getElementById('verdict')!;
+  const note = document.getElementById('note')!;
+  const cmd = document.getElementById('cmd')!;
+  let chip = 11, mem = 128;
+
+  // macOS lets the GPU use about 75% of unified memory.
+  const usable = (gb: number) => gb * 0.75;
+  // Tokens per second: efficiency times bandwidth over the bytes each token reads.
+  const speed = (bw: number, m: Model, fml: boolean) => {
+    const eff = m[4] ? (fml ? 0.6 : 0.173) : (fml ? 0.72 : 0.6);
+    return (eff * bw) / m[3];
+  };
+  const fmt = (n: number) => (n >= 20 ? Math.round(n).toString() : n.toFixed(1));
+
+  function mems() {
+    const sizes = CHIPS[chip][2];
+    if (!sizes.includes(mem)) mem = sizes[sizes.length - 1];
+    memsEl.innerHTML = sizes.map((g) => `<button type="button" role="radio" aria-checked="${g === mem}" data-mem="${g}">${g} GB</button>`).join('');
+  }
+
+  function render() {
+    const [name, bw] = CHIPS[chip];
+    const room = usable(mem);
+    const rows = MODELS.map((m) => ({ m, fits: m[2] <= room, f: speed(bw, m, true), x: speed(bw, m, false) }));
+    const max = Math.max(...rows.filter((r) => r.fits).map((r) => r.f), 1);
+    // Recommend the biggest model that still runs at a comfortable 20 tok/s or more.
+    const biggest = [...rows].reverse().find((r) => r.fits);
+    const best = [...rows].reverse().find((r) => r.fits && r.f >= 20) || biggest;
+    verdict.innerHTML = !best
+      ? `Nothing fits in ${mem} GB yet.`
+      : `On an <b>${name} with ${mem} GB</b>, run <b>${best.m[0]}</b> at about <b class="lime">${fmt(best.f)} tokens per second</b>.`
+        + (biggest && biggest !== best ? ` <span class="aside">${biggest.m[0]} also fits, at about ${fmt(biggest.f)}.</span>` : '');
+    modelsEl.innerHTML = rows.map((r) => `
+      <li class="${r.fits ? 'fit' : 'nofit'}${r === best ? ' pick' : ''}">
+        <span class="who">${r.m[0]}<small>${r.m[2]} GB${r.m[4] ? ' · experts' : ''}</small></span>
+        <span class="track"><i style="--w:${r.fits ? (r.f / max) * 100 : 0}%"></i></span>
+        <span class="val">${r.fits ? `${fmt(r.f)}<small>MLX-LM ${fmt(r.x)}</small>` : `needs ${Math.ceil(r.m[2] / 0.75)} GB`}</span>
+      </li>`).join('');
+    note.textContent = `Estimates for ${name}, ${bw} GB/s memory bandwidth, about ${Math.round(room)} GB usable by the GPU. Your numbers will vary; share them and they'll show up below.`;
+    if (best) cmd.textContent = `fml run ${best.m[1]}`;
+    chipsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.chip) === chip)));
+    requestAnimationFrame(() => modelsEl.classList.add('go'));
+  }
+
+  chipsEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    chip = Number(b.dataset.chip); modelsEl.classList.remove('go'); mems(); render();
+  });
+  memsEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    mem = Number(b.dataset.mem); modelsEl.classList.remove('go'); mems(); render();
+  });
+  document.getElementById('copy')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(cmd.textContent || ''); b.textContent = 'copied'; } catch { b.textContent = 'press ⌘C'; }
+    setTimeout(() => { b.textContent = 'copy'; }, 1600);
+  });
+  mems(); render();
+</script>
+
+<style is:global>
+  .wr main{max-width:1000px}
+  .wr-hero{padding:clamp(56px,10vh,120px) 0 0}
+  .wr-hero h1{margin:20px 0 0;font:700 clamp(52px,9vw,124px)/.92 var(--sans);letter-spacing:-.055em}
+  .wr-hero h1 em{display:block;font:italic 400 1.08em var(--serif);color:#fff;letter-spacing:-.02em}
+  .wr-lede{margin:24px 0 0;max-width:34em;font-size:19px;line-height:1.6;color:#d4d3cd}
+
+  .wr-pick{margin:56px 0 0;padding:24px clamp(16px,3vw,28px);border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72);backdrop-filter:blur(8px)}
+  .wr-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start}
+  .wr-row + .wr-row{margin-top:18px;padding-top:18px;border-top:1px solid #1a1a18}
+  .wr-label{margin:8px 0 0;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .wr-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .wr-seg button{padding:8px 12px;border:1px solid #2a2a27;border-radius:7px;background:#0c0c0b;color:var(--ink);font:500 13px var(--mono);cursor:pointer;transition:border-color .15s,background .15s}
+  .wr-seg button:hover{border-color:#55544f}
+  .wr-seg button[aria-checked=true]{background:var(--lime);border-color:var(--lime);color:#000;font-weight:600}
+
+  .wr-out{margin:40px 0 0}
+  .wr-verdict{margin:0;max-width:30em;font:500 clamp(22px,2.8vw,30px)/1.3 var(--sans);letter-spacing:-.02em;color:#d4d3cd}
+  .wr-verdict b{color:var(--ink);font-weight:700} .wr-verdict .lime{color:var(--lime)}
+  .wr-verdict .aside{display:block;margin-top:8px;font-size:.6em;color:var(--dim)}
+  .wr-models li.pick .who{color:var(--lime);font-weight:600}
+  .wr-models li.pick .who::after{content:"recommended";margin-top:2px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .wr-models{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
+  .wr-models li{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 130px;align-items:center;gap:16px;font:13px var(--mono)}
+  .wr-models .who{display:flex;flex-direction:column;color:var(--ink)}
+  .wr-models .who small,.wr-models .val small{font-size:11px;color:var(--faint)}
+  .wr-models .track{height:30px;border-radius:6px;background:#0f0f0e;overflow:hidden}
+  .wr-models .track i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--lime));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .wr-models.go .track i{width:var(--w)}
+  .wr-models .val{display:flex;flex-direction:column;align-items:flex-end;color:var(--lime);font-weight:600;font-size:15px}
+  .wr-models .nofit .who{color:var(--faint)}
+  .wr-models .nofit .track{background:repeating-linear-gradient(135deg,#0f0f0e 0 6px,#141413 6px 12px)}
+  .wr-models .nofit .val{color:#ff7a85;font-weight:400;font-size:12px}
+  .wr-note{margin:16px 0 0;font:12px var(--mono);color:var(--dim)}
+  .wr .term{margin:26px 0 0;max-width:none}
+  .copy{margin-left:12px;padding:3px 9px;border:1px solid #2a2a27;border-radius:5px;background:transparent;color:var(--dim);font:11px var(--mono);cursor:pointer}
+  .copy:hover{color:var(--lime);border-color:var(--lime)}
+
+  .wr-shared{margin:110px 0 0}
+  .wr-shared h2{margin:0;font:700 clamp(32px,4.6vw,56px)/1 var(--sans);letter-spacing:-.045em}
+  .wr-shared h2 em{font:italic 400 1.08em var(--serif);color:#fff}
+  .wr-sub{margin:16px 0 0;max-width:40em;font-size:15.5px;line-height:1.65;color:var(--dim)}
+  .wr-sub code{font:13px var(--mono);color:var(--lime)}
+  .wr-shared table{width:100%;margin:26px 0 0;border-collapse:collapse;font:13.5px var(--mono)}
+  .wr-shared th,.wr-shared td{text-align:left;padding:12px 10px;border-bottom:1px solid #1f1f1d}
+  .wr-shared thead th{border-bottom:1px solid var(--lime);font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .wr-shared td.t{color:var(--lime);font-weight:600}
+  .wr-shared td.r{color:var(--dim)}
+
+  @media (max-width:700px){
+    .wr-row{grid-template-columns:1fr;gap:8px}
+    .wr-label{margin:0}
+    .wr-models li{grid-template-columns:minmax(0,1fr) 92px;gap:6px 12px}
+    .wr-models .who{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}
+    .wr-shared th,.wr-shared td{padding:10px 6px;font-size:12px}
+  }
+</style>

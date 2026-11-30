@@ -176,7 +176,7 @@ const MAXGB = 128;
       <section class="prose" id="where-fml-is-slower">
         <h2>Where FML is slower</h2>
         <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
-        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M1 MacBook Air with 16 GB, running Qwen 3.8 8B, FML generates 38 tokens per second against MLX-LM's 14.</p>      </section>
+        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M2 Pro Mac mini with 32 GB, running the same 27B model, FML generates 52 tokens per second against MLX-LM's 15.</p>      </section>
 
       <figure class="fig tbl" id="table-3">
           <table class="cmp">

@@ -121,7 +121,7 @@ const FAQ: [string, string][] = [
         <div><dt>Run date</dt><dd>November 24, 2026</dd></div>
       </dl>
       <p class="o-p">If you're checking these numbers against memory bandwidth, and you should: Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its parameters for each token, so each token reads roughly 2.3 GB of weights, not the 15 GB a dense 27B model would. At the M4 Max's 546 GB/s that puts the ceiling above 200 tokens per second, and every engine here runs under it. The gap between them is how much of that ceiling each one reaches.</p>
-      <p class="o-p">FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M1 MacBook Air with 16 GB, running Qwen 3.8 8B, FML generates 38 tokens per second against MLX-LM's 14.</p>
+      <p class="o-p">FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. The speedup holds on smaller Macs: on an M2 Pro Mac mini with 32 GB, running the same 27B model, FML generates 52 tokens per second against MLX-LM's 15.</p>
       <p class="o-p">Your numbers are worth more than ours. Rerun <code>fml benchmark</code> and post the result in <a href={`${GH}/discussions`}>Discussions</a>, including the runs where FML looks worse.</p>
     </section>
 
