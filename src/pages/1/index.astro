@@ -1,0 +1,237 @@
+---
+// /1/: the launch-day homepage (/day2/) for before any benchmark numbers
+// are measured. The race between FML and MLX-LM gives way to a terminal that
+// types the real commands with no timings, and invites readers to measure
+// FML themselves with `fml benchmark`. Why the Mac keeps its hardware facts
+// (a 70B model at 4 bits, 24 GB and 128 GB), which don't depend on FML.
+import '../../styles/fml.css';
+import '../../styles/home.css';
+import IsoStack from '../../components/stealth/IsoStack.astro';
+
+const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>Mokira · Private Frontier Intelligence</title>
+<meta name="description" content="Intelligence should set you free.">
+<meta property="og:title" content="Mokira · Private Frontier Intelligence">
+<meta property="og:description" content="Intelligence should set you free.">
+<link rel="icon" href="/brand/origami-objects/mokira-mesh-10.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home stealth">
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hnav">
+    <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
+    <nav class="hlinks open" aria-label="Site">
+      <a href="/blog/">Field notes</a>
+      <a href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub" class="hgh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+    <a class="hdl" href="/fml/">FML <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+    <section class="shero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
+      <h1 class="hh1">Frontier AI that runs on <em>the machines you already own.</em></h1>
+      <p class="free">Intelligence should set you free.</p>
+      <p class="hlede">Mokira builds AI from small parts that each do one job. Every part runs on hardware you already own, so what you know stays on your machines. We release the parts in the open, one at a time, and the first one, FML, is out.</p>
+    </section>
+
+    <a class="sfml" href="/fml/">
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Out 12.01</span>
+      <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
+      <span class="sfml-name">Fast Model Loader.</span>
+      <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
+      <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
+    </a>
+
+    <section class="run1" aria-label="Running FML">
+      <div class="r1-head">
+        <p class="t-k"><span class="dot" aria-hidden="true"></span>Try it on your Mac</p>
+        <p class="r1-title">One command to a running model.</p>
+      </div>
+      <div class="term r1-term">
+        <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
+        <pre><span class="p">$</span> <span data-l="0">fml run qwen3.8-27b</span>
+<span class="dim" data-l="1">  loading weights into unified memory</span> <span class="ok" data-l="2">done</span>
+<span class="p">&gt;</span> <span data-l="3">Unified memory lets the GPU read the weights where they already sit, so nothing has to be copied before the first token.</span>
+<span class="p">$</span> <span data-l="4">fml benchmark</span>
+<span class="dim" data-l="5">  # times the load, the first token and generation, against MLX-LM, on your Mac</span><span class="cur" aria-hidden="true">▍</span></pre>
+      </div>
+      <div class="r1-foot">
+        <p class="r1-line">We'll publish our numbers with the conditions beside them. <em>Run it and you'll have your own.</em></p>
+        <a class="r1-go" href="https://github.com/mokiraai/fml">Star on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">What we believe</p>
+      <div class="tease">
+        <div><span>01</span><h2>Start with what you own.</h2><p>The Mac on your desk is more capable than anyone lets it be.</p></div>
+        <div><span>02</span><h2>Your data stays put.</h2><p>When the model runs on your machine, nothing has to leave it.</p></div>
+        <div><span>03</span><h2>No one model, no one lab.</h2><p>Models keep improving. Nothing you build should be tied to one of them.</p></div>
+      </div>
+    </section>
+
+    <section class="hsec in whymac">
+      <p class="kicker">Why the Mac</p>
+      <h2 class="h2x">A 70B model needs about 40 GB. <em>Your Mac has room.</em></h2>
+      <div class="wm-grid">
+        <div class="wm-copy">
+          <p>Apple silicon gives the CPU and the GPU one shared pool of memory, called unified memory. Generating each token means reading the model's weights out of that memory, so the amount of memory decides which models you can run.</p>
+          <p>A 70B model stored at 4 bits per weight needs about 40 GB. That won't fit on a 24 GB graphics card, and it fits on a 128 GB Mac with room to spare.</p>
+        </div>
+        <figure class="wm-fig">
+          <ol class="wm-fit" style="--need:31.25%">
+            <li class="no" style="--w:18.75%"><span class="who">Graphics card, 24 GB</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">doesn't fit</span></li>
+            <li class="ok" style="--w:100%"><span class="who">Mac, 128 GB unified memory</span><span class="track"><i></i><s aria-hidden="true"></s></span><span class="val">fits</span></li>
+          </ol>
+          <figcaption>Memory the model can use, against what a 70B model at 4 bits needs (dashed line, 40 GB).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">What we're building</p>
+      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
+      <IsoStack />
+    </section>
+
+    <section class="join" id="join">
+      <h2>Be first to see <em>what goes on top.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when something ships.</p>
+    </section>
+  </main>
+
+  <footer class="hfoot">
+    <div class="hfoot-legal">
+      <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+      <span>© 2026 DYI AI Systems Inc.</span>
+      <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+    </div>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+
+  const card = document.querySelector('.sfml');
+  // As on the FML page: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const glitch = () => {
+    card?.classList.add('glitch');
+    setTimeout(() => card?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
+
+  // The memory chart's bars grow when it scrolls into view.
+  const fit = document.querySelector('.wm-fit');
+  if (fit) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fit.classList.add('go');
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fit.classList.add('go'); o.disconnect(); } }, { threshold: 0.5 }).observe(fit);
+  }
+
+  // The terminal types its lines in order, pauses, and starts again while
+  // it's on screen. Reduced motion shows every line at once.
+  const term = document.querySelector<HTMLElement>('.r1-term');
+  if (term) {
+    const lines = [...term.querySelectorAll<HTMLElement>('[data-l]')];
+    const full = lines.map((l) => l.textContent || '');
+    const SPEED = [28, 0, 0, 70, 28, 0]; // characters a second; 0 shows the line whole after a pause
+    const PAUSE = [0, 0.35, 0.6, 0.25, 0.9, 0.3];
+    const show = (t: number) => {
+      let clock = 0;
+      lines.forEach((l, k) => {
+        clock += PAUSE[k];
+        const span = SPEED[k] ? full[k].length / SPEED[k] : 0;
+        const p = t < clock ? 0 : SPEED[k] ? Math.min(1, (t - clock) / span) : 1;
+        l.textContent = full[k].slice(0, Math.round(full[k].length * p));
+        clock += span;
+      });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(1e9);
+    else {
+      let start = 0, on = false;
+      const LOOP = 11;
+      const frame = (now: number) => { if (!on) return; if (!start) start = now; show(((now - start) / 1000) % LOOP); requestAnimationFrame(frame); };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { start = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(term);
+    }
+  }
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = 'You’re on the list. You’ll hear about the next layer first.';
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+<style is:global>
+  /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
+  .shero .hh1{max-width:12em;font-size:clamp(44px,6.4vw,100px);line-height:.96;text-wrap:balance}
+
+  /* Why the Mac: the copy beside a two-bar memory chart. */
+  .wm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+  .wm-copy p{margin:0 0 1em;font-size:17px;line-height:1.7;color:#bcbbb5}
+  .wm-copy p:last-child{margin:0}
+  .wm-fig{margin:0;padding:26px 26px 20px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72)}
+  .wm-fit{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+  .wm-fit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;font:13px var(--mono)}
+  .wm-fit .who{grid-column:1/-1;color:var(--dim)}
+  .wm-fit .track{position:relative;height:30px;border-radius:6px;background:#0f0f0e}
+  .wm-fit .track i{display:block;height:100%;width:0;border-radius:6px;background:#2c2c29;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .wm-fit.go .track i{width:var(--w)}
+  .wm-fit li.ok .track i{background:linear-gradient(90deg,var(--vio),var(--lime));box-shadow:0 0 22px rgba(198,255,61,.3)}
+  .wm-fit li.ok .who{color:var(--ink)}
+  .wm-fit .track s{position:absolute;top:-6px;bottom:-6px;left:var(--need);border-left:2px dashed #ff7a85}
+  .wm-fit .val{min-width:84px;text-align:right}
+  .wm-fit li.ok .val{color:var(--lime);font-weight:600} .wm-fit li.no .val{color:#ff7a85}
+  .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
+  @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
+
+  /* The terminal card that takes the race's place. */
+  .run1{display:grid;gap:22px;margin:20px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
+  .r1-head .t-k{margin:0}
+  .r1-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
+  .run1 .r1-term{margin:0;max-width:none}
+  .run1 .r1-term pre{white-space:pre-wrap;min-height:9.6em}
+  .r1-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .r1-line{margin:0;max-width:34em;font:500 clamp(17px,1.9vw,21px)/1.4 var(--sans)}
+  .r1-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .r1-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--sans)}
+  @media (max-width:640px){ .run1{padding:24px 20px} }
+</style>
+</body>
+</html>
