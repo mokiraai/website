@@ -1,0 +1,287 @@
+---
+// /learn/model-names/: an interactive decoder for open-model file names.
+// Pick an example or paste a name; the page splits it into parts, explains
+// each one, and estimates how much memory the weights take. The parsing and
+// the explanations live in the script below; the glossary at the bottom
+// carries the same content for readers without JavaScript.
+import Stealth from '../../../layouts/Stealth.astro';
+
+const EXAMPLES = [
+  'Qwen3.8-27B-Instruct-UD-Q4_K_M.gguf',
+  'mlx-community/Qwen3.8-27B-Instruct-4bit',
+  'Qwen3-30B-A3B-Instruct-2507',
+  'gemma-3-27b-it-qat-q4_0',
+  'Mixtral-8x7B-Instruct-v0.1',
+];
+
+const GLOSSARY: [string, string, string][] = [
+  ['Publisher', 'mlx-community/', 'Who uploaded the files. The lab that made the model publishes the reference copy; groups like mlx-community and Unsloth publish converted and quantized versions of it.'],
+  ['Family and version', 'Qwen3.8', 'The model family and its version. A family shares a design and a training recipe, and higher version numbers are newer.'],
+  ['Total parameters', '27B', 'How many weights the model has. B is billions, T trillions. This sets how much memory the model needs.'],
+  ['Active parameters', 'A3B', 'In a mixture-of-experts model, how many of those weights each token actually uses. All of them have to fit in memory, but speed depends mostly on the active part.'],
+  ['Variant', 'Instruct', 'What the model was tuned for. Instruct, Chat and it (instruction-tuned) answer questions; Base only continues text; Thinking reasons before it answers.'],
+  ['Date code', '2507', 'When this checkpoint was released, as year and month: 2507 is July 2025. Labs use it to tell updated versions of the same model apart.'],
+  ['Quantization', 'Q4_K_M · 4bit · q4_0', 'How many bits each weight was squeezed into, and how. Fewer bits mean less memory and faster tokens, with some loss of quality.'],
+  ['File format', '.gguf · .safetensors', 'GGUF is llama.cpp\'s single-file format. MLX models, the kind FML runs, come as a folder of safetensors files.'],
+];
+---
+<Stealth title="How to read a model's name · Mokira" description="Paste an open model's name and see what each part means: family, size, active parameters, variant, quantization and format, and roughly how much memory it needs." current="/learn/model-names/">
+  <section class="mhead">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn</p>
+    <h1 class="hh1">How to read <em>a model's name.</em></h1>
+    <p class="hlede">An open model's name tells you what it is, how big it is, what it was tuned for and how it was compressed. Pick an example or paste one, then click any part.</p>
+  </section>
+
+  <section class="decoder" aria-label="Model name decoder">
+    <div class="mexamples" role="group" aria-label="Examples">
+      {EXAMPLES.map((n, i) => <button type="button" class:list={['mex', { on: i === 0 }]} data-name={n}>{n}</button>)}
+    </div>
+
+    <label class="minput">
+      <span>Or paste a model name</span>
+      <input id="mname" type="text" value={EXAMPLES[0]} spellcheck="false" autocomplete="off" autocapitalize="off" />
+    </label>
+
+    <div class="mparts" id="mparts" aria-live="polite"></div>
+
+    <div class="mgrid">
+      <article class="mdetail" id="mdetail" aria-live="polite"></article>
+      <aside class="mmem" id="mmem" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="mgloss">
+    <h2>The parts, in order</h2>
+    <dl>
+      {GLOSSARY.map(([k, ex, d]) => <div><dt>{k} <code>{ex}</code></dt><dd>{d}</dd></div>)}
+    </dl>
+    <p class="mnext">Want to know which of these fits your machine? <a href="/fml/work-on-my-mac/">Will FML run on my Mac? →</a></p>
+  </section>
+</Stealth>
+
+<script>
+  type Kind = 'pub' | 'fam' | 'size' | 'active' | 'experts' | 'variant' | 'date' | 'ud' | 'qat' | 'quant' | 'fmt' | 'ver' | 'other';
+  interface Part { text: string; kind: Kind; title: string; body: string; bits?: number; total?: number; active?: number }
+
+  const LABEL: Record<Kind, string> = {
+    pub: 'Publisher', fam: 'Family + version', size: 'Total parameters', active: 'Active parameters',
+    experts: 'Experts', variant: 'Variant', date: 'Date code', ud: 'Quant method', qat: 'Training',
+    quant: 'Quantization', fmt: 'File format', ver: 'Release', other: 'Not recognized',
+  };
+
+  const num = (s: string) => parseFloat(s);
+  const sizeOf = (s: string) => { const u = s.slice(-1).toUpperCase(); const n = num(s); return u === 'T' ? n * 1000 : u === 'M' ? n / 1000 : n; };
+  const fmtB = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(2)} trillion` : n < 1 ? `${Math.round(n * 1000)} million` : `${+n.toFixed(1)} billion`);
+
+  const VARIANTS: Record<string, [string, string]> = {
+    instruct: ['Instruct', 'Fine-tuned to follow instructions and hold a conversation. This is the version you want for an assistant or an agent.'],
+    it: ['Instruction-tuned', '"it" is Google\'s short form of Instruct: tuned to follow instructions and chat.'],
+    chat: ['Chat', 'Tuned for back-and-forth conversation, an older name for what most labs now call Instruct.'],
+    base: ['Base', 'Pretrained on raw text only. It continues whatever you give it rather than answering, and is mostly a starting point for further training.'],
+    thinking: ['Thinking', 'Trained to reason step by step before it answers. Slower per answer, and better at hard problems.'],
+    coder: ['Coder', 'Further trained on code, for programming work.'],
+    vl: ['Vision-language', 'Takes images as well as text.'],
+  };
+
+  // Bits per weight, counting the shared scales each format stores with its blocks. Approximate.
+  const GGUF_BITS: Record<string, number> = {
+    Q2_K: 2.6, Q3_K_S: 3.5, Q3_K_M: 3.9, Q3_K_L: 4.3, Q4_0: 4.5, Q4_1: 5, Q4_K_S: 4.6, Q4_K_M: 4.8, Q4_K_L: 5, Q4_K_XL: 5,
+    Q5_0: 5.5, Q5_1: 6, Q5_K_S: 5.5, Q5_K_M: 5.7, Q6_K: 6.6, Q8_0: 8.5,
+    IQ1_S: 1.6, IQ1_M: 1.8, IQ2_XXS: 2.1, IQ2_XS: 2.3, IQ2_S: 2.5, IQ2_M: 2.7, IQ3_XXS: 3.1, IQ3_XS: 3.3, IQ3_S: 3.4, IQ3_M: 3.7, IQ4_XS: 4.3, IQ4_NL: 4.5,
+  };
+
+  function quantPart(t: string): Part | null {
+    const u = t.toUpperCase();
+    if (u in GGUF_BITS) {
+      const m = u.match(/^(I?Q)(\d)(?:_(K|0|1|NL))?(?:_(XXS|XS|S|M|L|XL))?$/)!;
+      const [, fam, b, kind, mix] = m;
+      const bits = GGUF_BITS[u];
+      const lines = [`<b>${fam === 'IQ' ? 'IQ' : 'Q'}${b}</b>: about ${b} bits per weight before overhead, ${bits} once each block's scale is counted.`];
+      if (fam === 'IQ') lines.push('<b>IQ</b>: llama.cpp\'s i-quants, which keep more quality at 1 to 4 bits by fitting each block to a codebook. They can be slower on some hardware.');
+      if (kind === 'K') lines.push('<b>K</b>: llama.cpp\'s k-quants. Weights are stored in small blocks that share a scale, and blocks are grouped into super-blocks.');
+      if (kind === '0' || kind === '1') lines.push(`<b>_${kind}</b>: the original llama.cpp format, blocks of 32 weights with one scale${kind === '1' ? ' and one offset' : ''}.`);
+      if (mix) lines.push({ S: '<b>S</b>: the small mix, keeping nearly every tensor at the base size.', M: '<b>M</b>: the medium mix, giving a few sensitive tensors more bits than the rest.', L: '<b>L</b>: the large mix, giving more tensors extra bits.', XL: '<b>XL</b>: an extra-large mix that keeps the most sensitive tensors near 8 bits.', XS: '<b>XS</b>: an extra-small variant.', XXS: '<b>XXS</b>: the smallest variant at this bit count.' }[mix]!);
+      return { text: t, kind: 'quant', title: `${u}: a GGUF quantization`, body: lines.join('<br>'), bits };
+    }
+    let m = t.match(/^(\d+)[-_]?bits?$/i);
+    if (m) { const b = +m[1]; const bits = b + 0.5; return { text: t, kind: 'quant', title: `${b}-bit, the MLX way`, body: `Each weight squeezed to ${b} bits. MLX stores weights in groups of 64 that share a scale and a bias, so it works out to about ${bits} bits per weight. This is the kind of model file FML runs.`, bits }; }
+    m = t.match(/^(B?F|FP)(\d+)$/i);
+    if (m && ['16', '32', '8'].includes(m[2])) {
+      const b = +m[2]; const bf = /^BF/i.test(t);
+      return { text: t, kind: 'quant', title: `${t.toUpperCase()}: ${b}-bit floating point`, body: b === 8 ? '8-bit floating-point weights. Half the memory of 16-bit with little loss, on hardware that handles FP8 well.' : bf ? '16-bit brain float, the format most modern models are trained in. Unquantized: the reference quality, and the most memory.' : `${b}-bit floating point, unquantized. Full quality and the most memory.`, bits: b };
+    }
+    if (/^mxfp4$/i.test(t)) return { text: t, kind: 'quant', title: 'MXFP4', body: 'A 4-bit floating-point format from the open microscaling standard, with one shared scale per block of 32 weights. Some labs release models in it directly.', bits: 4.25 };
+    if (/^dwq$/i.test(t)) return { text: t, kind: 'quant', title: 'DWQ: distilled weight quantization', body: 'An MLX technique that tunes the quantized model against the full-precision one, so it keeps more quality at the same number of bits.' };
+    if (/^(awq|gptq|exl2)$/i.test(t)) return { text: t, kind: 'quant', title: t.toUpperCase(), body: 'A GPU quantization method, usually 4-bit, made for NVIDIA inference servers rather than for a Mac.', bits: 4.5 };
+    return null;
+  }
+
+  function classify(t: string, i: number, seenCore: boolean): Part | null {
+    const q = quantPart(t); if (q) return q;
+    let m: RegExpMatchArray | null;
+    if ((m = t.match(/^(\d+(?:\.\d+)?)([BMT])$/i))) { const n = sizeOf(t); return { text: t, kind: 'size', title: `${fmtB(n)} parameters`, body: `The model has ${fmtB(n)} weights in all. At 16 bits each takes 2 bytes, so the full-precision weights alone would take about ${Math.round(n * 2)} GB; quantizing to 4 bits cuts that to roughly a quarter.`, total: n }; }
+    if ((m = t.match(/^A(\d+(?:\.\d+)?)B$/i))) { const n = num(m[1]); return { text: t, kind: 'active', title: `${fmtB(n)} active parameters`, body: `A mixture-of-experts model: each token is routed through only about ${fmtB(n)} of the weights. All of the weights still have to fit in memory, but each token reads only the active ones, which is why these models run fast for their size.`, active: n }; }
+    if ((m = t.match(/^(\d+)x(\d+(?:\.\d+)?)B$/i))) { const e = +m[1], s = num(m[2]); return { text: t, kind: 'experts', title: `${e} experts of about ${s}B`, body: `An older way to name a mixture of experts: ${e} expert networks of about ${s} billion parameters each. The experts share some layers, so the real total is less than ${e} × ${s}B.`, total: e * s * 0.83 }; }
+    const v = VARIANTS[t.toLowerCase()]; if (v) return { text: t, kind: 'variant', title: v[0], body: v[1] };
+    if (/^\d{4}$/.test(t) && seenCore) { const yy = t.slice(0, 2), mm = +t.slice(2); if (mm >= 1 && mm <= 12) return { text: t, kind: 'date', title: `Released ${new Date(2000 + +yy, mm - 1).toLocaleString('en', { month: 'long', year: 'numeric' })}`, body: 'A date code, year then month. Labs add it when they update a model without changing its name, so you can tell the checkpoints apart.' }; }
+    if (/^v\d+(\.\d+)*$/i.test(t)) return { text: t, kind: 'ver', title: `Release ${t}`, body: 'The release number of this particular checkpoint, separate from the family\'s version.' };
+    if (/^ud$/i.test(t)) return { text: t, kind: 'ud', title: 'Unsloth Dynamic', body: 'Unsloth\'s quantization method picks a precision for each layer, keeping the most sensitive ones at more bits, so it loses less quality than a uniform quant of the same size.' };
+    if (/^qat$/i.test(t)) return { text: t, kind: 'qat', title: 'Quantization-aware training', body: 'The lab kept training the model while simulating low-bit weights, so the quantized version loses much less quality than one squeezed after training.' };
+    if (/^(gguf|mlx)$/i.test(t) && i > 0) return { text: t, kind: 'fmt', title: t.toUpperCase(), body: t.toLowerCase() === 'mlx' ? 'Converted for MLX, Apple\'s machine-learning framework. This is the kind of model file FML runs.' : 'Packed as GGUF, llama.cpp\'s single-file format.' };
+    return null;
+  }
+
+  function parse(raw: string): Part[] {
+    let name = raw.trim().replace(/^https?:\/\/huggingface\.co\//, '');
+    const parts: Part[] = [];
+    let ext: Part | null = null;
+    const e = name.match(/\.(gguf|safetensors|bin)$/i);
+    if (e) {
+      name = name.slice(0, -e[0].length);
+      ext = { text: e[0], kind: 'fmt', title: e[1].toLowerCase() === 'gguf' ? 'GGUF file' : e[1].toLowerCase() === 'safetensors' ? 'Safetensors file' : 'PyTorch file',
+        body: e[1].toLowerCase() === 'gguf' ? 'llama.cpp\'s single-file format: weights, tokenizer and settings together in one file. llama.cpp, Ollama and LM Studio read it. FML runs MLX model files instead.' : e[1].toLowerCase() === 'safetensors' ? 'Hugging Face\'s format for storing weights safely. MLX models, the kind FML runs, come as a folder of these plus a config file.' : 'An older PyTorch format that can run code when it loads. Prefer safetensors.' };
+    }
+    const slash = name.lastIndexOf('/');
+    if (slash > 0) {
+      const pub = name.slice(0, slash);
+      parts.push({ text: pub + '/', kind: 'pub', title: pub, body: pub.toLowerCase() === 'mlx-community' ? 'A community group that converts popular open models to MLX, the format FML runs, usually within days of a release.' : pub.toLowerCase() === 'unsloth' ? 'Unsloth publishes GGUF quantizations of popular models, including its own Dynamic quants.' : 'Who published these files on Hugging Face. The lab\'s own repository is the reference; others publish converted or quantized copies.' });
+      name = name.slice(slash + 1);
+    }
+    const toks = name.split(/[-\s]+/).filter(Boolean);
+    let fam: string[] = [];
+    let seenCore = false;
+    const flushFam = () => {
+      if (!fam.length) return;
+      const text = fam.join('-');
+      const m = text.match(/^([A-Za-z][A-Za-z]*?)[-]?(\d+(?:\.\d+)*)?$/);
+      parts.push({ text, kind: 'fam', title: m && m[2] ? `${m[1]}, version ${m[2]}` : text, body: m && m[2] ? `The ${m[1]} family, version ${m[2]}. A family shares a design and a training recipe; within it, a higher version is newer and usually better at the same size.` : 'The model family. Its version, if it has one, usually follows right after.' });
+      fam = [];
+    };
+    toks.forEach((t, i) => {
+      const p = classify(t, i, seenCore);
+      if (p) { flushFam(); seenCore = true; parts.push(p); return; }
+      if (!seenCore) { fam.push(t); return; }
+      // Underscored quant-like pieces such as "q4_0" stay whole; anything else is unknown.
+      parts.push({ text: t, kind: 'other', title: t, body: 'This part isn\'t one this page knows. It may be a project name, a fine-tune\'s label or the publisher\'s own tag; the model card on Hugging Face will say.' });
+    });
+    flushFam();
+    if (ext) parts.push(ext);
+    return parts;
+  }
+
+  const input = document.getElementById('mname') as HTMLInputElement;
+  const partsEl = document.getElementById('mparts')!;
+  const detail = document.getElementById('mdetail')!;
+  const mem = document.getElementById('mmem')!;
+  let parts: Part[] = [];
+  let sel = 0;
+
+  function render() {
+    parts = parse(input.value);
+    if (sel >= parts.length) sel = 0;
+    partsEl.innerHTML = '';
+    parts.forEach((p, i) => {
+      if (i > 0 && p.kind !== 'fmt' && parts[i - 1].kind !== 'pub') partsEl.insertAdjacentHTML('beforeend', '<span class="msep" aria-hidden="true">-</span>');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `mpart k-${p.kind}${i === sel ? ' on' : ''}`;
+      b.innerHTML = `<span class="mtag">${LABEL[p.kind]}</span><span class="mtxt"></span>`;
+      b.querySelector('.mtxt')!.textContent = p.text;
+      b.setAttribute('aria-pressed', String(i === sel));
+      b.addEventListener('click', () => { sel = i; render(); });
+      b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { sel = i; show(); mark(); } });
+      partsEl.appendChild(b);
+    });
+    if (!parts.length) partsEl.innerHTML = '<p class="mempty">Type a model name above.</p>';
+    show();
+    memory();
+  }
+  function mark() { partsEl.querySelectorAll('.mpart').forEach((b, i) => { b.classList.toggle('on', i === sel); b.setAttribute('aria-pressed', String(i === sel)); }); }
+  function show() {
+    const p = parts[sel];
+    if (!p) { detail.innerHTML = ''; return; }
+    detail.className = `mdetail k-${p.kind}`;
+    detail.innerHTML = `<p class="mdk">${LABEL[p.kind]}</p><h2></h2><p class="mdb">${p.body}</p>`;
+    detail.querySelector('h2')!.textContent = p.title;
+  }
+  function memory() {
+    const total = parts.find((p) => p.total)?.total;
+    const active = parts.find((p) => p.active)?.active;
+    const q = parts.find((p) => p.bits);
+    const bits = q?.bits ?? 16;
+    if (!total) { mem.innerHTML = '<p class="mdk">Memory</p><p class="mdb">Add a size, like 27B, to see roughly how much memory the weights need.</p>'; return; }
+    const gb = (total * bits) / 8;
+    const row = (k: string, v: string) => `<div class="mrow"><span>${k}</span><b>${v}</b></div>`;
+    mem.innerHTML = `<p class="mdk">Memory, roughly</p>`
+      + row('Weights on disk and in memory', `${gb < 10 ? gb.toFixed(1) : Math.round(gb)} GB`)
+      + (active ? row('Weights read per token', `${((active * bits) / 8).toFixed(1)} GB`) : '')
+      + `<p class="mdb">${total.toFixed(total < 10 ? 1 : 0)}B parameters × ${bits} bits ÷ 8${q ? '' : ' (no quantization in the name, so 16-bit is assumed)'}. Leave room on top for the conversation's context and for macOS. <a href="/fml/work-on-my-mac/">Will it run on my Mac? →</a></p>`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.mex').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.mex').forEach((x) => x.classList.toggle('on', x === b));
+    input.value = b.dataset.name!; sel = 0; render();
+  }));
+  input.addEventListener('input', () => { document.querySelectorAll('.mex').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.name === input.value)); sel = 0; render(); });
+  render();
+</script>
+
+<style is:global>
+  .mhead{padding:clamp(56px,11vh,120px) 0 0;max-width:900px}
+  .mhead .hh1{font-size:clamp(44px,6vw,90px)}
+  .decoder{margin-top:56px;padding:clamp(20px,3vw,34px);border:1px solid #232320;border-radius:20px;background:rgba(10,10,9,.8)}
+  .mexamples{display:flex;flex-wrap:wrap;gap:8px}
+  .mex{padding:7px 12px;border:1px solid #2a2a27;border-radius:999px;background:transparent;color:var(--dim);font:500 12px var(--mono);cursor:pointer;transition:color .2s,border-color .2s}
+  .mex:hover{color:var(--ink)}
+  .mex.on{color:#000;background:var(--lime);border-color:var(--lime)}
+  .minput{display:grid;gap:8px;margin-top:22px}
+  .minput span{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .minput input{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #2a2a27;border-radius:12px;background:#050505;color:var(--ink);font:500 16px var(--mono);outline:none}
+  .minput input:focus{border-color:var(--vio)}
+
+  .mparts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 6px;margin:34px 0 28px;min-height:84px}
+  .msep{padding-bottom:16px;color:var(--faint);font:500 22px var(--mono)}
+  .mpart{--c:var(--dim);display:grid;gap:8px;justify-items:center;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+  .mtag{font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c);white-space:nowrap;opacity:.75;transition:opacity .2s}
+  .mtxt{padding:10px 14px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 8%,#0a0a09);font:500 clamp(17px,2.2vw,26px) var(--mono);letter-spacing:-.02em;transition:border-color .2s,background .2s,transform .2s}
+  .mpart:hover .mtxt,.mpart.on .mtxt{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#0a0a09)}
+  .mpart.on .mtxt{transform:translateY(-3px)}
+  .mpart.on .mtag,.mpart:hover .mtag{opacity:1}
+  .mempty{color:var(--dim)}
+
+  .k-pub{--c:#9a998f}
+  .k-fam{--c:#c6ff3d}
+  .k-size,.k-experts{--c:#7fd7ff}
+  .k-active{--c:#5ff0c8}
+  .k-variant,.k-ver,.k-date{--c:#b4a8ff}
+  .k-ud,.k-qat{--c:#ff8fb0}
+  .k-quant{--c:#ffc757}
+  .k-fmt{--c:#8ef08e}
+  .k-other{--c:#6a6964}
+
+  .mgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+  .mdetail,.mmem{--c:var(--dim);padding:22px 24px;border:1px solid #232320;border-radius:14px;background:#0c0c0b}
+  .mdetail{border-left:3px solid var(--c)}
+  .mdk{margin:0;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .mmem .mdk{color:var(--dim)}
+  .mdetail h2{margin:8px 0 10px;font:700 clamp(22px,2.4vw,30px)/1.1 var(--sans);letter-spacing:-.03em}
+  .mdb{margin:0;color:#bcbbb5;font-size:15.5px;line-height:1.6}
+  .mdb b{color:var(--ink)}
+  .mdb a{color:var(--lime);text-decoration:none}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #1c1c1a}
+  .mrow span{color:var(--dim);font-size:14px}
+  .mrow b{font:700 24px var(--sans);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .mmem .mdb{margin-top:14px;font-size:13.5px}
+
+  .mgloss{max-width:820px;margin:90px 0 120px}
+  .mgloss h2{margin:0 0 20px;font:700 clamp(26px,3vw,36px) var(--sans);letter-spacing:-.03em}
+  .mgloss dl{margin:0;border-top:1px solid #1f1f1d}
+  .mgloss dl div{padding:18px 0;border-bottom:1px solid #1f1f1d}
+  .mgloss dt{font:700 17px var(--sans)}
+  .mgloss dt code{margin-left:10px;font:500 13px var(--mono);color:var(--lime)}
+  .mgloss dd{margin:6px 0 0;color:#bcbbb5;line-height:1.6}
+  .mnext{margin-top:28px;color:var(--dim)}
+  .mnext a{color:var(--lime);text-decoration:none}
+
+  @media (max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}.msep{display:none}}
+</style>
