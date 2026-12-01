@@ -18,7 +18,7 @@ const written = AUTHORSHIP[d.authorship];
 ---
 <Stealth title={`${d.title} · Mokira`} description={d.summary} current="blog">
   <article class="bpost">
-    <p class="kicker bback"><a href="/blog/">← Field notes</a>{KINDS[d.kind] && <span>· {KINDS[d.kind]}</span>}{d.sample && <span class="bsample">Sample</span>}</p>
+    <p class="kicker bback"><a href="/blog/">← Blog</a>{KINDS[d.kind] && <span>· {KINDS[d.kind]}</span>}{d.sample && <span class="bsample">Sample</span>}</p>
     <header class="bpost-head">
       <h1>{d.title}</h1>
       <p class="bpost-lede" set:html={inlineMarkdown(d.summary)} />

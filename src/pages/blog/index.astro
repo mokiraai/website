@@ -8,9 +8,9 @@ import { AUTHORSHIP, formatDay, KINDS } from "../../lib/authorship";
 const posts = (await getCollection("blog")).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = posts;
 ---
-<Stealth title="Field notes · Mokira" description="Notes from the Mokira team." current="blog">
+<Stealth title="Blog · Mokira" description="Notes from the Mokira team." current="blog">
   <section class="bhead">
-    <p class="kicker"><span class="dot" aria-hidden="true"></span>Field notes</p>
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Blog</p>
     <h1 class="hh1">Notes from <em>the workshop.</em></h1>
     <p class="hlede">What we're thinking about while we build.</p>
   </section>
