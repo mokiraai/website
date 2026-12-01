@@ -6,6 +6,19 @@
 // carries the same content for readers without JavaScript.
 import Stealth from '../../../layouts/Stealth.astro';
 
+// The decoder ring: one segment per kind of part, clockwise from the top.
+const SEGS: [string, string][] = [
+  ['fam', 'FAMILY'], ['size', 'SIZE'], ['active', 'ACTIVE'], ['variant', 'VARIANT'],
+  ['date', 'DATE'], ['quant', 'QUANT'], ['fmt', 'FORMAT'], ['pub', 'SOURCE'],
+];
+const STEP = 360 / SEGS.length;
+const arc = (i: number) => {
+  const pt = (deg: number, r: number) => { const a = (deg - 90) * Math.PI / 180; return `${(110 + r * Math.cos(a)).toFixed(2)} ${(110 + r * Math.sin(a)).toFixed(2)}`; };
+  const a0 = i * STEP - STEP / 2 + 1.5, a1 = i * STEP + STEP / 2 - 1.5;
+  return `M${pt(a0, 94)} A94 94 0 0 1 ${pt(a1, 94)} L${pt(a1, 60)} A60 60 0 0 0 ${pt(a0, 60)} Z`;
+};
+const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
+
 const EXAMPLES = [
   'Qwen3.8-27B-Instruct-UD-Q4_K_M.gguf',
   'mlx-community/Qwen3.8-27B-Instruct-4bit',
@@ -28,11 +41,28 @@ const GLOSSARY: [string, string, string, string][] = [
   ['fmt', 'File format', '.gguf · .safetensors', 'GGUF is llama.cpp\'s single-file format. MLX models, the kind FML runs, come as a folder of safetensors files.'],
 ];
 ---
-<Stealth title="How to interpret a model's name · Mokira" description="Paste an open model's name and see what each part means: family, size, active parameters, variant, quantization and format, and roughly how much memory it needs." current="/learn/model-names/">
+<Stealth title="The Model Name Decoder Ring · Mokira" description="Paste an open model's name and see what each part means: family, size, active parameters, variant, quantization and format, and roughly how much memory it needs." current="/learn/model-names/">
   <section class="mhead">
-    <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn</p>
-    <h1 class="hh1">How to interpret <em>a model's name.</em></h1>
-    <p class="hlede">An open model's name tells you what it is, how big it is, what it was tuned for and how it was compressed. Pick an example or paste one, then click any part.</p>
+    <div class="mhead-text">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn · Secret decoder ring</p>
+      <h1 class="hh1">The model name <em>decoder ring.</em></h1>
+      <p class="hlede">Model names look like someone sat on the keyboard. They're a code, and every part means something. Pick a name or paste one, then click a part to crack it.</p>
+    </div>
+    <svg class="ring" id="ring" viewBox="0 0 220 220" aria-hidden="true">
+      <g class="ring-dial" id="ring-dial">
+        <circle cx="110" cy="110" r="96" class="ring-rim" />
+        {SEGS.map(([kind, label], i) => (
+          <g class={`ring-seg k-${kind}`} data-kind={kind}>
+            <path d={arc(i)} />
+            <text transform={`rotate(${i * STEP} 110 110)`} x="110" y="30" text-anchor="middle">{label}</text>
+          </g>
+        ))}
+        {SEGS.map((_, i) => <line class="ring-tick" x1="110" y1="16" x2="110" y2="44" transform={`rotate(${i * STEP + STEP / 2} 110 110)`} />)}
+        <circle cx="110" cy="110" r="58" class="ring-hub" />
+      </g>
+      <g class="ring-crane" transform="translate(80 86) scale(0.105)"><g transform="translate(-140 -240)" set:html={CRANE} /></g>
+      <path class="ring-ptr" id="ring-ptr" d="M100 2h20l-10 14z" />
+    </svg>
   </section>
 
   <section class="decoder" aria-label="Model name decoder">
@@ -41,7 +71,7 @@ const GLOSSARY: [string, string, string, string][] = [
     </div>
 
     <label class="minput">
-      <span>Or paste a model name</span>
+      <span>Or paste a name to crack</span>
       <input id="mname" type="text" value={EXAMPLES[0]} spellcheck="false" autocomplete="off" autocapitalize="off" />
     </label>
 
@@ -54,7 +84,7 @@ const GLOSSARY: [string, string, string, string][] = [
   </section>
 
   <section class="mgloss">
-    <h2>The parts, in order</h2>
+    <h2>The code book</h2>
     <p class="mglead" id="mglead" hidden>Lit rows are the parts of the name above. Click one to look at it.</p>
     <dl id="mglist">
       {GLOSSARY.map(([kinds, k, ex, d]) => <div class="mgrow" data-kinds={kinds} data-ex={ex}><dt>{k} <code>{ex}</code></dt><dd>{d}</dd></div>)}
@@ -74,6 +104,23 @@ const GLOSSARY: [string, string, string, string][] = [
   };
 
   const num = (s: string) => parseFloat(s);
+  // The ring's segments, in order clockwise from the top; each kind turns the dial to its segment.
+  const SEG_OF: Record<string, string> = { pub: 'pub', fam: 'fam', size: 'size', experts: 'size', active: 'active', variant: 'variant', ver: 'variant', date: 'date', quant: 'quant', ud: 'quant', qat: 'quant', fmt: 'fmt' };
+  const segKinds = [...document.querySelectorAll<SVGGElement>('.ring-seg')].map((g) => g.dataset.kind!);
+  const dial = document.getElementById('ring-dial')!;
+  const ring = document.getElementById('ring')!;
+  let turn = 0;
+  function spin(kind: string) {
+    const i = segKinds.indexOf(SEG_OF[kind] ?? '');
+    ring.setAttribute('class', `ring k-${i < 0 ? 'other' : segKinds[i]}`);
+    document.querySelectorAll('.ring-seg').forEach((g, j) => g.classList.toggle('on', j === i));
+    if (i < 0) return;
+    const target = -i * (360 / segKinds.length);
+    const delta = ((target - turn) % 360 + 540) % 360 - 180;
+    turn += delta;
+    dial.style.transform = `rotate(${turn}deg)`;
+  }
+
   const sizeOf = (s: string) => { const u = s.slice(-1).toUpperCase(); const n = num(s); return u === 'T' ? n * 1000 : u === 'M' ? n / 1000 : n; };
   const fmtB = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(2)} trillion` : n < 1 ? `${Math.round(n * 1000)} million` : `${+n.toFixed(1)} billion`);
 
@@ -166,7 +213,7 @@ const GLOSSARY: [string, string, string, string][] = [
       if (p) { flushFam(); seenCore = true; parts.push(p); return; }
       if (!seenCore) { fam.push(t); return; }
       // Underscored quant-like pieces such as "q4_0" stay whole; anything else is unknown.
-      parts.push({ text: t, kind: 'other', title: t, body: 'This part isn\'t one this page knows. It may be a project name, a fine-tune\'s label or the publisher\'s own tag; the model card on Hugging Face will say.' });
+      parts.push({ text: t, kind: 'other', title: 'Not in our code book', body: 'This part isn\'t one this page knows. It may be a project name, a fine-tune\'s label or the publisher\'s own tag; the model card on Hugging Face will say.' });
     });
     flushFam();
     if (ext) parts.push(ext);
@@ -228,6 +275,7 @@ const GLOSSARY: [string, string, string, string][] = [
     const p = parts[sel];
     if (!p) { detail.innerHTML = ''; return; }
     detail.className = `mdetail k-${p.kind}`;
+    spin(p.kind);
     detail.innerHTML = `<p class="mdk">${LABEL[p.kind]}</p><h2></h2><p class="mdb">${p.body}</p>`;
     detail.querySelector('h2')!.textContent = p.title;
   }
@@ -254,7 +302,22 @@ const GLOSSARY: [string, string, string, string][] = [
 </script>
 
 <style is:global>
-  .mhead{padding:clamp(56px,11vh,120px) 0 0;max-width:900px}
+  .mhead{padding:clamp(56px,11vh,120px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
+  .mhead-text{max-width:860px}
+  .ring{width:clamp(180px,20vw,240px);height:auto;overflow:visible}
+  .ring-dial{transform-origin:110px 110px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+  .ring-rim{fill:none;stroke:#2a2a27;stroke-width:1}
+  .ring-seg path{fill:color-mix(in srgb,var(--c) 10%,#0b0b0a);stroke:color-mix(in srgb,var(--c) 35%,transparent);stroke-width:1;transition:fill .3s}
+  .ring-seg text{fill:color-mix(in srgb,var(--c) 70%,#555);font:600 9.5px var(--mono);letter-spacing:.14em}
+  .ring-seg.on path{fill:color-mix(in srgb,var(--c) 32%,#0b0b0a);stroke:var(--c)}
+  .ring-seg.on text{fill:var(--c)}
+  .ring-tick{stroke:#050505;stroke-width:3}
+  .ring-hub{fill:#0a0a09;stroke:#2a2a27}
+  .ring-crane polygon{fill:var(--ink)}
+  .ring-crane .f{fill:var(--vio)}
+  .ring-ptr{fill:var(--c,var(--dim));transition:fill .3s;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 60%,transparent))}
+  @media (prefers-reduced-motion:reduce){.ring-dial{transition:none}}
+  @media (max-width:800px){.mhead{grid-template-columns:minmax(0,1fr);gap:24px}.ring{order:-1;width:130px}}
   .mhead .hh1{font-size:clamp(44px,6vw,90px)}
   .decoder{margin-top:56px;padding:clamp(20px,3vw,34px);border:1px solid #232320;border-radius:20px;background:rgba(10,10,9,.8)}
   .mexamples{display:flex;flex-wrap:wrap;gap:8px}
