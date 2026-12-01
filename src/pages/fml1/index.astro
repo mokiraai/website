@@ -47,7 +47,8 @@ const STATS: [string, string, string][] = [
   <header class="bar">
     <span>FML<b>/</b>v1.0</span>
     <nav class="bar-links" aria-label="Site">
-      <a class="bar-gh" href="/blog/why-we-created-fml/">Launch notes</a>
+      <a class="bar-gh bar-notes" href="/blog/why-we-created-fml/">Launch notes</a>
+      <a class="bar-gh" href="/company/">About</a>
       <a class="bar-gh" href={FML_GITHUB}>Star on GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -183,5 +184,9 @@ const STATS: [string, string, string][] = [
     } finally { if (btn) btn.disabled = false; }
   });
 </script>
+<style>
+  /* On a phone the bar has room for two links: About and GitHub. */
+  @media (max-width: 520px) { .bar-notes { display: none; } }
+</style>
 </body>
 </html>
