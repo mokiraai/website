@@ -1,0 +1,68 @@
+---
+import Platform from '../../../layouts/Platform.astro';
+import PageHead from '../../../components/platform/PageHead.astro';
+---
+<Platform title="Mokira Mesh — Mokira" description="Mokira Mesh is the model runtime under every Mokira app: it keeps models loaded on hardware you already own, answers at one standard endpoint, and joins machines into hubs." current="/mesh/" next={{ href: '/conductor/', label: 'Mokira Conductor' }}>
+  <PageHead label="Platform layer · L1">
+    <Fragment slot="title">Mokira Mesh</Fragment>
+    <Fragment slot="lede">The model runtime: a process that keeps running and holds a loaded model. It hides the hardware beneath it and gives everything above it one standard model endpoint to call.</Fragment>
+  </PageHead>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">The hardware you own</div>
+        <h2>Built for the machines already on your desk.</h2>
+        <p class="lede">Mokira Mesh runs on hardware people already own: Apple silicon Macs, AMD GPUs and NVIDIA GPUs.</p>
+      </div>
+      <ul class="facts">
+        <li><b>One pool of memory</b><span>Apple gives the CPU and GPU one shared pool of memory, so a model doesn't have to be copied into separate graphics memory.</span></li>
+        <li><b>An engine for Apple silicon</b><span>We're building an inference engine over MLX, Apple's machine-learning framework, to make local models fast on Apple silicon.</span></li>
+        <li><b>Your GPU servers too</b><span>Every node is the same, on a laptop or a server, so a larger model can answer from the team's GPU server.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">One endpoint</div>
+        <h2>Change the model, keep the app.</h2>
+        <p class="lede">Mokira Mesh exposes a standard model endpoint, so Mokira Conductor calls it the way it would call any other model provider. What answers behind it is your choice.</p>
+      </div>
+      <div class="bundle-grid">
+        <div><span class="num">Your Mac</span><h3>A small open model</h3><p>An open model answering on your own MacBook, with your data on the same machine.</p></div>
+        <div><span class="num">Your team</span><h3>A shared model on a hub</h3><p>A larger model on the team's GPU server, reached through the same endpoint.</p></div>
+        <div><span class="num">Later</span><h3>Whatever gets good enough</h3><p>The day a local model can do a job on its own, every app built on the stack can switch to it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-head">
+        <div class="label">Where state lives</div>
+        <h2>The part of the stack that holds on to things.</h2>
+        <p class="lede">Mokira Mesh is the stateful piece, which is why it sits low and changes slowly.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Loaded models</b><span>It keeps running and holds models loaded, exposing their endpoints to anything above it.</span></li>
+        <li><b>Long sessions</b><span>A long session cached on a server is already state that lives in Mokira Mesh. That doesn't mean the data is stored on a server where everyone can see it.</span></li>
+        <li><b>Local and remote at once</b><span>One session can run locally with your own data while another runs on a remote machine.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Who it's for</div>
+        <h2>Use it under Mokira, or on its own.</h2>
+      </div>
+      <div class="bundle-grid g2">
+        <div><span class="num">Running your own models</span><h3>Install it by itself</h3><p>If all you want is to run your own models, install Mokira Mesh and stop there. Nothing above it is required.</p></div>
+        <div><span class="num">Shipping an app that uses AI</span><h3>No API key to hand over</h3><p>Your app calls Mokira Mesh on the user's own machine, so your users get a model without giving you an API key.</p></div>
+      </div>
+    </div>
+  </section>
+</Platform>

@@ -3,14 +3,8 @@
 // earlier page (now at /classic/stack/), which was written from the vault;
 // the layers are numbered as in the nav and the homepage diagram.
 import Stealth from '../../layouts/Stealth.astro';
-
-const LAYERS: [string, string, string, string][] = [
-  ['04', 'Apps', 'The apps you use every day', '/apps/'],
-  ['03', 'Mokira Conductor', 'Runs your agents', '/conductor/'],
-  ['02', 'Mokira Mesh', 'Keeps models running across your machines', '/mesh/'],
-  ['01', 'FML', 'Loads and runs the models', '/fml/'],
-  ['00', 'Your Mac', 'Hardware you already own', ''],
-];
+import StackLayers from '../../components/StackLayers.astro';
+import '../../styles/stack-pages.css';
 
 const ORDER: [string, string][] = [
   ['Apps change fastest', 'Each app is a choice of shared pieces plus the thinnest interface that gets one job done, so most of what changes in an app is its interface.'],
@@ -40,15 +34,7 @@ const ENDPOINT: [string, string, string][] = [
       <h1 class="hh1">The lower a piece sits, <em>the slower it should change.</em></h1>
       <p class="hlede">Mokira runs from the hardware you already own up to the apps you use. The order of the layers isn't arbitrary. The pieces at the bottom keep the most state, so they change the least, and that lets everything above them move quickly.</p>
     </div>
-    <ol class="slayers" aria-label="The layers, top to bottom">
-      {LAYERS.map(([n, name, job, href]) => (
-        <li>
-          {href
-            ? <a href={href}><span class="sn">{n}</span><b>{name}</b><small>{job}</small><span class="sgo" aria-hidden="true">→</span></a>
-            : <div><span class="sn">{n}</span><b>{name}</b><small>{job}</small></div>}
-        </li>
-      ))}
-    </ol>
+    <StackLayers current="/stack/" />
   </section>
 
   <section class="hsec in ssplit">
@@ -94,35 +80,3 @@ const ENDPOINT: [string, string, string][] = [
 
   <a class="snext" href="/mesh/"><span>Next</span><b>Mokira Mesh <span aria-hidden="true">→</span></b></a>
 </Stealth>
-
-<style>
-  .shead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end;padding:clamp(56px,11vh,120px) 0 0}
-  .shead .hh1{font-size:clamp(40px,5.4vw,80px)}
-  .slayers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .slayers a,.slayers div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"n b g" "n s g";column-gap:12px;row-gap:2px;align-items:center;padding:13px 16px;border:1px solid #232320;border-radius:12px;background:rgba(12,12,11,.8);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
-  .slayers a:hover{border-color:var(--lime);transform:translateX(-4px)}
-  .slayers li:last-child div{background:transparent;border-style:dashed}
-  .sn{grid-area:n;font:600 12px var(--mono);color:var(--lime)}
-  .slayers li:last-child .sn{color:var(--dim)}
-  .slayers b{grid-area:b;font:700 16px var(--sans);letter-spacing:-.01em}
-  .slayers small{grid-area:s;color:var(--dim);font-size:13px}
-  .sgo{grid-area:g;color:var(--dim);transition:color .2s}
-  .slayers a:hover .sgo{color:var(--lime)}
-
-  .ssplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
-  .ssplit .h2x{font-size:clamp(32px,4vw,56px)}
-  .sfacts{margin:6px 0 0;border-top:1px solid #1f1f1d}
-  .sfacts div{padding:22px 0;border-bottom:1px solid #1f1f1d}
-  .sfacts dt{font:700 18px var(--sans);letter-spacing:-.01em}
-  .sfacts dt::before{content:"";display:inline-block;width:7px;height:7px;margin:0 12px 2px 0;border-radius:50%;background:var(--lime)}
-  .sfacts dd{margin:8px 0 0 19px;color:#bcbbb5;line-height:1.6}
-  .snote{margin-top:36px}
-
-  .snext{display:flex;justify-content:space-between;align-items:center;margin:140px 0 120px;padding:28px 32px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.85) 50%,rgba(198,255,61,.08));color:var(--ink);text-decoration:none;transition:border-color .2s}
-  .snext:hover{border-color:var(--lime)}
-  .snext span{font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-  .snext b{font:700 clamp(24px,3vw,36px) var(--sans);letter-spacing:-.03em}
-  .snext b span{font:inherit;color:var(--lime);letter-spacing:0}
-
-  @media (max-width:860px){.shead,.ssplit{grid-template-columns:minmax(0,1fr)}}
-</style>
