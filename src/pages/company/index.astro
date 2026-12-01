@@ -21,6 +21,10 @@ const PROBLEMS: [string, string][] = [
   ['Upgrade without breaking anything.', 'Shared services install once per machine and several apps lean on them. Installing one app must leave every other app working.'],
   ['Make the right path the lazy one.', 'Coding agents will build most of the apps that run on what we make, and an agent takes the easiest path in front of it. Our interfaces have to be easier than writing your own.'],
 ];
+// The About page doesn't point to FML yet; set this to true to bring back
+// its "See FML" button. Stealth.astro gives this page an Early access button
+// in the header where the other pages have FML.
+const SHOW_FML = false;
 ---
 <Stealth current="company" title="About Mokira" description="Mokira is building AI that runs on the machines you already own, in parts, in the open. This is who we are and what we're working on.">
   <article class="ab">
@@ -52,7 +56,7 @@ const PROBLEMS: [string, string][] = [
       <p class="ab-close">So, can intelligence set you free? We think it can, once it runs on machines you own, works with whichever model is best this month, and keeps what it learns where you can take it anywhere. That's what we're building, and we'd like you to build it with us.</p>
       <div class="ab-cta">
         <a class="btn-dl" href="mailto:support@mokira.ai?subject=Building%20Mokira">Write to us <span aria-hidden="true">→</span></a>
-        <a class="btn-gh" href="/fml/">See FML, the first part <span aria-hidden="true">→</span></a>
+        {SHOW_FML && <a class="btn-gh" href="/fml/">See FML, the first part <span aria-hidden="true">→</span></a>}
       </div>
       <p class="ab-sign"><svg aria-hidden="true" viewBox="140 240 575 430"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg><span>Mokira</span><i>Intelligence should set you free.</i></p>
     </section>
