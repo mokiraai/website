@@ -9,7 +9,7 @@ interface Props {
 const { current, cta } = Astro.props;
 
 const BEFORE: [string, string][] = [['/', 'Home'], ['/apps/', 'Apps']];
-const AFTER: [string, string][] = [['/fml2/', 'Resources'], ['/blog/', 'Blog'], ['/company/', 'About']];
+const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company/', 'About']];
 // "The stack" opens a menu of the layers in the homepage diagram
 // (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
 // up as the diagram's FML slab is "01". Every layer but the Mac has a page.
@@ -21,7 +21,18 @@ const STACK: [string, string, string, string][] = [
   ['/fml/', '01', 'FML', 'Loads and runs the models'],
   ['', '00', 'Your Mac', 'Hardware you already own'],
 ];
-const inStack = STACK.some(([href]) => href === current);
+// "Learn" opens a menu of the pages that explain things.
+const LEARN: [string, string, string, string][] = [
+  ['/fml2/', '', 'What FML is', 'What it does today, in plain terms'],
+  ['/fml/work-on-my-mac/', '', 'Will FML run on my Mac?', 'Pick your Mac and see which models fit'],
+  ['/fml/', '', 'The FML technical note', 'Loading and running open models on the Mac'],
+  ['/blog/why-we-created-fml/', '', 'Why we created FML', 'The Mac on your desk was built to run models'],
+  ['/composability/', '', 'Composability', 'How the parts of the stack fit together'],
+];
+const MENUS: { id: string; label: string; items: typeof STACK }[] = [
+  { id: 'sn-stack', label: 'The stack', items: STACK },
+  { id: 'sn-learn', label: 'Learn', items: LEARN },
+];
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
 const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>';
 ---
@@ -29,14 +40,16 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
   <a class="sn-brand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
   <nav class="sn-links" aria-label="Site">
     {BEFORE.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
-    <div class="sn-group">
-      <button class:list={['sn-group-btn', { current: inStack }]} type="button" aria-expanded="false" aria-controls="sn-stack">The stack<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="sn-sub" id="sn-stack">
-        {STACK.map(([href, lv, label, line]) => href
-          ? <a class="sn-row" href={href} aria-current={current === href ? 'page' : undefined}><span class="sn-lv">{lv}</span><b>{label}</b><small>{line}</small></a>
-          : <div class="sn-row sn-base"><span class="sn-lv">{lv}</span><b>{label}</b><small>{line}</small></div>)}
+    {MENUS.map(({ id, label, items }) => (
+      <div class="sn-group">
+        <button class:list={['sn-group-btn', { current: items.some(([href]) => href === current) }]} type="button" aria-expanded="false" aria-controls={id}>{label}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class:list={['sn-sub', { 'sn-nolv': items.every(([, lv]) => !lv) }]} id={id}>
+          {items.map(([href, lv, name, line]) => href
+            ? <a class="sn-row" href={href} aria-current={current === href ? 'page' : undefined}><span class="sn-lv">{lv}</span><b>{name}</b><small>{line}</small></a>
+            : <div class="sn-row sn-base"><span class="sn-lv">{lv}</span><b>{name}</b><small>{line}</small></div>)}
+        </div>
       </div>
-    </div>
+    ))}
     {AFTER.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
     <a class="sn-gh" href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={GH}></svg></a>
   </nav>
@@ -68,6 +81,9 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
   .sn-lv{grid-row:span 2;align-self:start;padding-top:2px;color:var(--lime);font:600 11px var(--mono)}
   .sn-sub b{color:var(--ink);font:700 14px var(--sans)}
   .sn-sub small{grid-column:2;color:var(--dim);font:400 12.5px var(--sans)}
+  .sn-links .sn-nolv .sn-row{grid-template-columns:1fr}
+  .sn-nolv .sn-lv{display:none}
+  .sn-nolv small{grid-column:1}
   .sn-base{margin-top:4px;border-top:1px solid #1c1c1a;border-radius:0 0 8px 8px}
   .sn-base .sn-lv{color:var(--dim)}
   @media (max-width:820px){
