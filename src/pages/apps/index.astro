@@ -1,80 +1,85 @@
 ---
-import Platform from '../../layouts/Platform.astro';
-import PageHead from '../../components/platform/PageHead.astro';
+// /apps/: a very simple app store with Mokira's three apps, in FML's look.
+// The fuller apps page (how apps, agents and permissions work) is at
+// /classic/apps/. Descriptions are shortened from that page, which was
+// written from the vault.
+import Stealth from '../../layouts/Stealth.astro';
+
+interface App { name: string; where: string; blurb: string; status: string; href?: string; icon: string; tint: string }
+const APPS: App[] = [
+  {
+    name: 'Mokira Code',
+    where: 'In your terminal',
+    blurb: "A command-line coding agent whose cost doesn't climb with every attempt, so you can run the second review and the extra experiment.",
+    status: 'Early build',
+    href: '/download/',
+    tint: 'code',
+    icon: '<path d="M7 9l4 3-4 3" /><path d="M13 16h5" />',
+  },
+  {
+    name: 'Mokira Desktop',
+    where: 'For your projects',
+    blurb: 'Threads organized into projects, each one an agent with its own memory and history that can talk to the others.',
+    status: 'In development',
+    tint: 'desktop',
+    icon: '<rect x="4" y="5" width="16" height="14" rx="2" /><path d="M9 5v14" /><path d="M12 9h5M12 12h5" />',
+  },
+  {
+    name: 'Mokira Assistant',
+    where: 'On your Mac',
+    blurb: 'Reads your Gmail and Google Calendar and lays out your day as a personal morning paper, kept on your own Mac.',
+    status: 'In development',
+    tint: 'assistant',
+    icon: '<path d="M5 6h11v12H7a2 2 0 0 1-2-2z" /><path d="M16 9h3v7a2 2 0 0 1-2 2" /><path d="M8 9h5M8 12h5M8 15h3" />',
+  },
+];
 ---
-<Platform title="Apps — Mokira" description="Mokira Code, Mokira Assistant and Mokira Desktop, and how Mokira apps work: a frontend on shared parts, with your agents keeping what they learn." current="/apps/" next={{ href: '/composability/', label: 'Composability' }}>
-  <PageHead label="Apps">
-    <Fragment slot="title">Three apps on one motor.</Fragment>
-    <Fragment slot="lede">Each Mokira app is a choice of shared pieces plus the thinnest interface that gets one job done. Mokira Mesh and Mokira Conductor come with every app, installed once and shared. Mokira Code is out as an early build; Assistant and Desktop are in development.</Fragment>
-  </PageHead>
+<Stealth title="Apps · Mokira" description="Mokira Code, Mokira Desktop and Mokira Assistant: apps that run on your own machine." current="apps">
+  <section class="ahead">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Apps</p>
+    <h1 class="hh1">Apps that run <em>at home.</em></h1>
+  </section>
 
-  <section>
-    <div class="wrap">
-      <div class="bundle-grid">
-        <div>
-          <span class="num">In your terminal</span><h3>Mokira Code</h3>
-          <p>A command-line coding agent that works in one linear thread, and the first app built on the stack. It uses Mokira Conductor and Mokira Mesh, and it's for engineers who want a coding agent whose cost doesn't climb with every attempt, so they can run the second review and the extra experiment.</p>
+  <ul class="agrid">
+    {APPS.map((a) => (
+      <li class="acard">
+        <span class:list={['aicon', a.tint]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={a.icon}></svg></span>
+        <div class="atext">
+          <h2>{a.name}</h2>
+          <p class="awhere">{a.where}</p>
         </div>
-        <div>
-          <span class="num">On your Mac</span><h3>Mokira Assistant</h3>
-          <p>A native Mac app that reads your Gmail and Google Calendar and lays your day out as a personal morning paper, with everything kept on your own Mac. You can ask it about your day from any page, and everything it proposes is checked before it happens.</p>
+        <p class="ablurb">{a.blurb}</p>
+        <div class="afoot">
+          <span class:list={['astatus', { live: a.href }]}>{a.status}</span>
+          {a.href
+            ? <a class="aget" href={a.href} aria-label={`Get ${a.name}`}>Get</a>
+            : <span class="aget soon">Soon</span>}
         </div>
-        <div>
-          <span class="num">For your projects</span><h3>Mokira Desktop</h3>
-          <p>Many threads organized into projects, each one an agent with its own memory and history that can talk to the others. A chat window, a list of agents down the side, and a details panel showing which model is running and which folders the agent can see. It uses every module.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </li>
+    ))}
+  </ul>
+</Stealth>
 
-  <section>
-    <div class="wrap two">
-      <div class="sec-head">
-        <div class="label">Mokira Assistant</div>
-        <h2>Four agents, one morning paper.</h2>
-        <p class="lede">It has no server of its own, never sends mail and never deletes anything for good. It always says what is sent and where.</p>
-      </div>
-      <ul class="facts">
-        <li><b>A mail filer</b><span>Sorts by rules you write and learns from your corrections.</span></li>
-        <li><b>A to-do agent</b><span>Suggests tasks from your mail and meetings.</span></li>
-        <li><b>A newsletter reader</b><span>Writes a daily digest.</span></li>
-        <li><b>A planner</b><span>Protects focus time on your calendar.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap two">
-      <div class="sec-head">
-        <div class="label">How apps will work</div>
-        <h2>Apps own code and settings. Agents own knowledge.</h2>
-        <p class="lede">Anything an app learns about you goes into your agent's memory, where you can open it, and never into the app's own folder.</p>
-      </div>
-      <ul class="facts">
-        <li><b>Delete an app, keep what it learned</b><span>That rule is what lets you remove an app without losing anything your agent knows, and it's what makes a new app safe to try.</span></li>
-        <li><b>A new Mac, the same apps</b><span>Open your agent on a new Mac and Mokira offers to install the apps it uses, with the same permissions. App code doesn't sync between machines; each one installs from the catalog.</span></li>
-        <li><b>The logic stays below</b><span>Everything on top, the views and the buttons, stays as simple as possible, and the logic lives in the libraries and the runtime underneath.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label">Before you install</div>
-        <h2>One screen says what an app will touch.</h2>
-        <p class="lede">Before an app installs, a preview will show six things on one screen. Every item comes straight from the app's manifest, so a developer can't describe the app one way and ship it another.</p>
-      </div>
-      <div class="bundle-grid short">
-        <div><span class="num">01</span><h3>Agents</h3><p>Which of your agents it works on.</p></div>
-        <div><span class="num">02</span><h3>Connections</h3><p>Which accounts it reaches, like Gmail or Calendar.</p></div>
-        <div><span class="num">03</span><h3>Models</h3><p>Which models it calls.</p></div>
-        <div><span class="num">04</span><h3>Where it runs</h3><p>On your machine or on a hub.</p></div>
-        <div><span class="num">05</span><h3>Network</h3><p>What it reaches over the network.</p></div>
-        <div><span class="num">06</span><h3>What changes on disk</h3><p>What it writes, and where.</p></div>
-      </div>
-      <p class="lede" style="margin-top:36px">An update shows the same screen with only the differences highlighted, and Mokira Conductor will check every tool call an app makes against its permission list.</p>
-      <a class="section-link" href="/store/">Preview the App Store →</a>
-    </div>
-  </section>
-</Platform>
+<style>
+  .ahead{padding:clamp(56px,11vh,120px) 0 0}
+  .ahead .hh1{font-size:clamp(46px,6.4vw,96px)}
+  .agrid{list-style:none;margin:64px 0 120px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .acard{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:18px;padding:24px;border:1px solid #232320;border-radius:18px;background:rgba(12,12,11,.78);transition:border-color .2s}
+  .acard:hover{border-color:#3a3a37}
+  .aicon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px}
+  .aicon svg{width:30px;height:30px;fill:none;stroke:#0a0a09;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .aicon.code{background:linear-gradient(140deg,#e4ff9e,var(--lime))}
+  .aicon.desktop{background:linear-gradient(140deg,#d9d3ff,var(--vio))}
+  .aicon.assistant{background:linear-gradient(140deg,var(--vio),var(--lime))}
+  .atext{align-self:center}
+  .atext h2{margin:0;font:700 20px/1.15 var(--sans);letter-spacing:-.02em}
+  .awhere{margin:4px 0 0;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ablurb{grid-column:1/-1;margin:0;color:#bcbbb5;font-size:15px;line-height:1.55}
+  .afoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #1c1c1a}
+  .astatus{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .astatus.live{color:var(--lime)}
+  .aget{padding:7px 18px;border-radius:999px;background:var(--lime);color:#000;text-decoration:none;font:700 13px var(--sans);transition:transform .15s}
+  .aget:hover{transform:translateY(-1px)}
+  .aget.soon{background:#1c1c1a;color:var(--dim)}
+  @media (max-width:900px){.agrid{grid-template-columns:minmax(0,1fr);max-width:560px}}
+</style>
