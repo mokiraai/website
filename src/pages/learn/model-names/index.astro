@@ -14,15 +14,18 @@ const EXAMPLES = [
   'Mixtral-8x7B-Instruct-v0.1',
 ];
 
-const GLOSSARY: [string, string, string][] = [
-  ['Publisher', 'mlx-community/', 'Who uploaded the files. The lab that made the model publishes the reference copy; groups like mlx-community and Unsloth publish converted and quantized versions of it.'],
-  ['Family and version', 'Qwen3.8', 'The model family and its version. A family shares a design and a training recipe, and higher version numbers are newer.'],
-  ['Total parameters', '27B', 'How many weights the model has. B is billions, T trillions. This sets how much memory the model needs.'],
-  ['Active parameters', 'A3B', 'In a mixture-of-experts model, how many of those weights each token actually uses. All of them have to fit in memory, but speed depends mostly on the active part.'],
-  ['Variant', 'Instruct', 'What the model was tuned for. Instruct, Chat and it (instruction-tuned) answer questions; Base only continues text; Thinking reasons before it answers.'],
-  ['Date code', '2507', 'When this checkpoint was released, as year and month: 2507 is July 2025. Labs use it to tell updated versions of the same model apart.'],
-  ['Quantization', 'Q4_K_M · 4bit · q4_0', 'How many bits each weight was squeezed into, and how. Fewer bits mean less memory and faster tokens, with some loss of quality.'],
-  ['File format', '.gguf · .safetensors', 'GGUF is llama.cpp\'s single-file format. MLX models, the kind FML runs, come as a folder of safetensors files.'],
+// Each row: the kinds of part it covers (as the script names them), the
+// title, a generic example and the explanation. The script swaps in the
+// current name's own text and dims the rows the name doesn't have.
+const GLOSSARY: [string, string, string, string][] = [
+  ['pub', 'Publisher', 'mlx-community/', 'Who uploaded the files. The lab that made the model publishes the reference copy; groups like mlx-community and Unsloth publish converted and quantized versions of it.'],
+  ['fam', 'Family and version', 'Qwen3.8', 'The model family and its version. A family shares a design and a training recipe, and higher version numbers are newer.'],
+  ['size experts', 'Total parameters', '27B', 'How many weights the model has. B is billions, T trillions. This sets how much memory the model needs.'],
+  ['active', 'Active parameters', 'A3B', 'In a mixture-of-experts model, how many of those weights each token actually uses. All of them have to fit in memory, but speed depends mostly on the active part.'],
+  ['variant', 'Variant', 'Instruct', 'What the model was tuned for. Instruct, Chat and it (instruction-tuned) answer questions; Base only continues text; Thinking reasons before it answers.'],
+  ['date ver', 'Date code', '2507', 'When this checkpoint was released, as year and month: 2507 is July 2025. Labs use it to tell updated versions of the same model apart.'],
+  ['quant ud qat', 'Quantization', 'Q4_K_M · 4bit · q4_0', 'How many bits each weight was squeezed into, and how. Fewer bits mean less memory and faster tokens, with some loss of quality.'],
+  ['fmt', 'File format', '.gguf · .safetensors', 'GGUF is llama.cpp\'s single-file format. MLX models, the kind FML runs, come as a folder of safetensors files.'],
 ];
 ---
 <Stealth title="How to read a model's name · Mokira" description="Paste an open model's name and see what each part means: family, size, active parameters, variant, quantization and format, and roughly how much memory it needs." current="/learn/model-names/">
@@ -52,8 +55,9 @@ const GLOSSARY: [string, string, string][] = [
 
   <section class="mgloss">
     <h2>The parts, in order</h2>
-    <dl>
-      {GLOSSARY.map(([k, ex, d]) => <div><dt>{k} <code>{ex}</code></dt><dd>{d}</dd></div>)}
+    <p class="mglead" id="mglead" hidden>Lit rows are the parts of the name above. Click one to look at it.</p>
+    <dl id="mglist">
+      {GLOSSARY.map(([kinds, k, ex, d]) => <div class="mgrow" data-kinds={kinds} data-ex={ex}><dt>{k} <code>{ex}</code></dt><dd>{d}</dd></div>)}
     </dl>
     <p class="mnext">Want to know which of these fits your machine? <a href="/fml/work-on-my-mac/">Will FML run on my Mac? →</a></p>
   </section>
@@ -189,13 +193,36 @@ const GLOSSARY: [string, string, string][] = [
       b.querySelector('.mtxt')!.textContent = p.text;
       b.setAttribute('aria-pressed', String(i === sel));
       b.addEventListener('click', () => { sel = i; render(); });
-      b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { sel = i; show(); mark(); } });
+      b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { sel = i; show(); mark(); glossary(); } });
       partsEl.appendChild(b);
     });
     if (!parts.length) partsEl.innerHTML = '<p class="mempty">Type a model name above.</p>';
     show();
     memory();
+    glossary();
   }
+  const rows = [...document.querySelectorAll<HTMLElement>('.mgrow')];
+  document.getElementById('mglead')!.hidden = false;
+  function glossary() {
+    for (const row of rows) {
+      const kinds = row.dataset.kinds!.split(' ');
+      const hits = parts.map((p, i) => [p, i] as const).filter(([p]) => kinds.includes(p.kind));
+      const code = row.querySelector('code')!;
+      row.className = 'mgrow' + (hits.length ? ` has k-${(hits.find(([p]) => p.kind === kinds[0]) ?? hits[0])[0].kind}` : ' miss') + (hits.some(([, i]) => i === sel) ? ' on' : '');
+      code.textContent = hits.length ? hits.map(([p]) => p.text).join(' · ') : row.dataset.ex!;
+      row.dataset.idx = hits.length ? String(hits[0][1]) : '';
+      if (hits.length) { row.tabIndex = 0; row.setAttribute('role', 'button'); } else { row.removeAttribute('tabindex'); row.removeAttribute('role'); }
+    }
+  }
+  const pick = (row: HTMLElement) => {
+    if (!row.dataset.idx) return;
+    sel = +row.dataset.idx; render();
+    document.getElementById('mparts')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  rows.forEach((row) => {
+    row.addEventListener('click', () => pick(row));
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(row); } });
+  });
   function mark() { partsEl.querySelectorAll('.mpart').forEach((b, i) => { b.classList.toggle('on', i === sel); b.setAttribute('aria-pressed', String(i === sel)); }); }
   function show() {
     const p = parts[sel];
@@ -277,6 +304,14 @@ const GLOSSARY: [string, string, string][] = [
   .mgloss h2{margin:0 0 20px;font:700 clamp(26px,3vw,36px) var(--sans);letter-spacing:-.03em}
   .mgloss dl{margin:0;border-top:1px solid #1f1f1d}
   .mgloss dl div{padding:18px 0;border-bottom:1px solid #1f1f1d}
+  .mglead{margin:-8px 0 20px;color:var(--dim)}
+  .mgrow{transition:opacity .25s,background .2s}
+  .mgrow.has{cursor:pointer;border-left:3px solid transparent;padding-left:14px!important;margin-left:-17px}
+  .mgrow.has:hover,.mgrow.on{background:rgba(255,255,255,.025)}
+  .mgrow.on{border-left-color:var(--c)}
+  .mgrow.miss{opacity:.38}
+  .mgrow.has dt code{color:var(--c)}
+  .mgrow:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
   .mgloss dt{font:700 17px var(--sans)}
   .mgloss dt code{margin-left:10px;font:500 13px var(--mono);color:var(--lime)}
   .mgloss dd{margin:6px 0 0;color:#bcbbb5;line-height:1.6}
