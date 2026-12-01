@@ -16,7 +16,7 @@ const isPublic = (path) => path === '/' || path === '/blog/' || /^\/blog\/[^/]+\
 const mdPath = (path) => (path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`);
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
-const meta = (html, re) => decode(html.match(re)?.[1]?.trim() ?? '');
+const meta = (html, re) => { const m = html.match(re); return decode((m?.[1] ?? m?.[2] ?? '').trim()); };
 
 function converter() {
   const td = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced', emDelimiter: '*' });
@@ -72,7 +72,7 @@ export default function agentMarkdown() {
           if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) continue;
 
           const title = meta(html, /<title>([^<]*)<\/title>/i);
-          const description = meta(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
+          const description = meta(html, /<meta[^>]+name=["']description["'][^>]+content=(?:"([^"]*)"|'([^']*)')/i);
           const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
           // Inline pieces set side by side by CSS (a label, then its status) would run
           // together as text; a space between adjacent tags keeps them apart.

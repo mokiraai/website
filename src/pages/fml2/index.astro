@@ -1,0 +1,369 @@
+---
+// /fml2/: an alternative to /fml/. The same research-note look (fml.css's
+// black, lime and violet, the figures and the tables), but the words are the
+// plain-English explainer of what FML is, and every number comes from the
+// engine repo's own evidence: bench/runtime/FIVE-MODEL-RESULTS-2026-11-30.md
+// in mokiraai/engines (GuideLLM, one Apple silicon Mac, FML against MLX-LM
+// on the same MLX model files). Nothing here is a stand-in, so there's no
+// install command, license or repo link until those exist.
+import '../../styles/fml.css';
+
+// Interactive-long: three requests, 256 output tokens, one at a time.
+// Median output tokens per second for each engine.
+const LONG: [string, number, number][] = [
+  ['SmolLM2 135M', 38.12, 19.99],
+  ['Qwen3 0.6B', 34.42, 19.94],
+  ['Llama 3.2 1B', 48.69, 24.95],
+  ['Qwen3 4B', 19.57, 12.77],
+];
+const MAXL = Math.max(...LONG.map(([, f]) => f));
+
+// Aggregate-four: four requests at once, 128 output tokens each.
+const AGG: [string, number, number][] = [
+  ['SmolLM2 135M', 29.50, 19.60],
+  ['Qwen3 0.6B', 23.93, 16.48],
+  ['Llama 3.2 1B', 49.71, 27.99],
+  ['Qwen3 4B', 18.51, 12.96],
+];
+
+const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>What FML is, and what it does today · Mokira</title>
+<meta name="description" content="FML runs AI models on your own Mac and lets any app talk to them the way it would talk to OpenAI. How it works, how fast it is, and what isn't done yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="rnote">
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="bar-left">
+      <a class="bar-logo" href="/" aria-label="Mokira home"><svg viewBox="140 240 575 430" aria-hidden="true"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg>Mokira</a>
+    </div>
+    <nav class="bar-links" aria-label="Site">
+      <a class="bar-gh" href="/blog/">Blog</a>
+      <a class="bar-gh" href="/company/">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="head">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Technical note · Inference on Apple silicon</p>
+        <p class="mark mini" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></p>
+        <h1>What FML is, and <em>what it does today.</em></h1>
+        <p class="meta"><span>The Mokira team</span><span>December 1, 2026</span><span>Early build</span></p>
+      </header>
+
+      <div class="prose">
+        <p class="lede">FML is a native inference engine written in Rust. It runs language models on Apple silicon Macs through MLX, Apple's machine-learning framework, and answers with the same API OpenAI uses.</p>
+        <p>Put more simply, FML is a program that runs AI models on the Mac in front of you rather than on someone else's servers. You give it a model you've downloaded, and it gives your other software a way to ask that model questions and get answers back.</p>
+      </div>
+
+      <section class="prose" id="inference">
+        <h2>What an inference engine does</h2>
+        <p>A downloaded language model is a large set of numbers in files. On its own it does nothing. To get an answer out of it, you need an inference engine: a program that loads those numbers into memory, reads the text you send, and works out the reply one token at a time. To do that quickly on a Mac, the engine has to use the Apple silicon chip, which is what MLX is built for.</p>
+        <p>Engines like this already exist. MLX-LM, Ollama and LM Studio are all widely used. FML is ours, and we built it to be faster.</p>
+      </section>
+
+      <section class="prose" id="use">
+        <h2>How you use it</h2>
+        <p>You start it with one command. FML loads the model and waits on your machine for requests.</p>
+      </section>
+
+      <figure class="fig" id="figure-1">
+        <div class="term">
+          <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
+          <pre><span class="p">$</span> fml serve --model <span class="cl">&lt;model-folder&gt;</span> --port 8080</pre>
+        </div>
+        <figcaption><b>Figure 1:</b> Starting FML. It listens on your own machine and nowhere else.</figcaption>
+      </figure>
+
+      <section class="prose">
+        <p>It accepts requests in the same format as OpenAI's API, so any app that already knows how to talk to ChatGPT can talk to your local model instead. All you change is the address the app sends to. Answers can stream back word by word, the way they do in ChatGPT.</p>
+      </section>
+
+      <section class="prose" id="around">
+        <h2>What it does around the model</h2>
+        <p>Running the model is only part of the job. FML also:</p>
+        <ul class="links">
+          <li><b>Checks a model before loading it.</b> It reads the model's files and settings first, and turns away broken or half-finished downloads instead of failing partway through.</li>
+          <li><b>Directs traffic.</b> When several requests arrive together, it decides how many to run at once, queues the rest, and can cancel one cleanly. A client that reads answers slowly gets slowed down, not cut off.</li>
+          <li><b>Keeps a memory budget.</b> It tracks how much of the Mac's memory its models are using, so it doesn't starve everything else on the machine.</li>
+          <li><b>Reuses repeated work.</b> Many requests start with the same text, such as a long set of instructions. FML can keep the work it already did on that shared beginning and skip redoing it.</li>
+          <li><b>Gives coding agents context.</b> It can take a snapshot of a code repository and search it, so a coding assistant can pull in the files that matter.</li>
+        </ul>
+      </section>
+
+      <section class="prose" id="speed">
+        <h2>How fast it is</h2>
+        <p>We measured FML against MLX-LM on one Mac, with both engines loading the same model files. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second (<a href="#figure-2">Figure 2</a>). With four requests running together, it got through 1.4 to 1.8 times as much total work (<a href="#table-2">Table 2</a>).</p>
+      </section>
+
+      <figure class="fig panel wide" id="figure-2">
+        <div class="fig-head">
+          <h3>Long answers, one request at a time</h3>
+          <p>Output tokens per second · 256 output tokens · median of 3 requests</p>
+        </div>
+        {LONG.map(([model, fml, mlx]) => (
+          <div class="pair">
+            <p class="pair-name">{model} <span>{x(fml, mlx)}</span></p>
+            <ol class="bars" aria-label={`${model}, tokens per second`}>
+              <li class="us" style={`--w:${(fml / MAXL) * 100}%`}><span class="who">FML</span><span class="track"><i></i></span><span class="val">{fml.toFixed(1)}</span></li>
+              <li style={`--w:${(mlx / MAXL) * 100}%`}><span class="who">MLX-LM</span><span class="track"><i></i></span><span class="val">{mlx.toFixed(1)}</span></li>
+            </ol>
+          </div>
+        ))}
+        <figcaption><b>Figure 2:</b> Higher is better. Same Mac, same model files and same prompts for both engines. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
+      </figure>
+
+      <figure class="fig tbl" id="table-2">
+        <table class="cmp">
+          <thead><tr><th scope="col">Model</th><th scope="col">FML</th><th scope="col">MLX-LM</th><th scope="col">FML ahead</th></tr></thead>
+          <tbody>
+            {AGG.map(([model, fml, mlx]) => (
+              <tr><th scope="row">{model}</th><td>{fml.toFixed(1)} tok/s</td><td>{mlx.toFixed(1)} tok/s</td><td class="lead">{x(fml, mlx)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <figcaption><b>Table 2:</b> Total output tokens per second with four requests running at once, 128 output tokens each. Higher is better.</figcaption>
+      </figure>
+
+      <section class="prose" id="slower">
+        <h2>Where it's slower</h2>
+        <p>On short answers, FML can be slower to start. For two of the models it took noticeably longer than MLX-LM to return the first token, even though it then generated as fast or faster (<a href="#table-3">Table 3</a>).</p>
+      </section>
+
+      <figure class="fig tbl" id="table-3">
+        <table class="cmp">
+          <thead><tr><th scope="col">Model</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SmolLM2 135M</th><td>125 ms</td><td>66 ms</td></tr>
+            <tr><th scope="row">Llama 3.2 1B</th><td>213 ms</td><td>22 ms</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 3:</b> Time to the first token on short answers (128 output tokens, median of 5 requests). Lower is better.</figcaption>
+      </figure>
+
+      <section class="prose" id="setup">
+        <h2>How we measured it</h2>
+        <p>Every number here comes from one run of our benchmark harness, which drives each engine through GuideLLM and keeps the raw record of every request. These are small samples on one machine, not a promise about yours.</p>
+      </section>
+
+      <figure class="fig tbl" id="table-1">
+        <table>
+          <tbody>
+            <tr><th scope="row">Machine</th><td>One Apple silicon Mac, models already on disk, no network</td></tr>
+            <tr><th scope="row">Models</th><td>SmolLM2 135M (8-bit) · Qwen3 0.6B (8-bit) · Llama 3.2 1B (4-bit) · Qwen3 4B (4-bit)</td></tr>
+            <tr><th scope="row">Engines</th><td>FML, early build · MLX-LM, on the same MLX model files</td></tr>
+            <tr><th scope="row">Harness</th><td>GuideLLM 0.8.1, streaming requests, temperature 0, seed 42, one warm-up request per test</td></tr>
+            <tr><th scope="row">Run date</th><td>November 30, 2026</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 1:</b> Benchmark conditions for every number in this note.</figcaption>
+      </figure>
+
+      <section class="prose" id="not-done">
+        <h2>What isn't done yet</h2>
+        <p>FML works, but it's early, and we'd rather say so plainly.</p>
+        <ul class="links">
+          <li>It mostly supports the Llama and Qwen families of models, and some models don't load yet. A fifth model in the same run, Inkling 2 Mini, failed to load.</li>
+          <li>Reusing shared prompt work inside the core engine, speculative decoding and attention compression are all still to come.</li>
+          <li>We haven't yet qualified it on specific models and Macs, which is the testing we want done before we call it ready.</li>
+        </ul>
+        <p>Our own release plan puts the rule in one line: the engine must not overclaim. This note tries to hold to it too.</p>
+      </section>
+
+      <section class="prose" id="on-top">
+        <h2>What runs on top</h2>
+        <p>FML is the bottom of the Mokira stack. The apps above it are built to send their requests straight to it, and they're only as fast as the model underneath them.</p>
+      </section>
+
+      <figure class="fig wide" id="figure-3">
+        <ul class="next">
+          <li><span>First</span><b>FML</b><small>The engine</small></li>
+          <li><span>Next</span><b class="rd">████████</b><small>Models on every machine you own</small></li>
+          <li><span>Then</span><b class="rd">█████████</b><small>Agents that belong to you</small></li>
+          <li><span>Later</span><b class="rd">██████</b><small>Classified</small></li>
+        </ul>
+        <figcaption><b>Figure 3:</b> The Mokira stack, bottom first. Names stay redacted until each part ships.</figcaption>
+      </figure>
+
+      <section class="prose" id="contact">
+        <h2>Ask us</h2>
+        <p>Questions, or a model you want it to run? Write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+      </section>
+    </article>
+
+    <section class="join" id="join">
+      <h2>Be first to see <em>what's next.</em></h2>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note-line" id="join-note" role="status" aria-live="polite">One list, for the next transmission.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
+    <span>2041 East St PMB 167, Concord, California 94520, US</span>
+    <span>© 2026 DYI AI Systems Inc.</span>
+    <a href="mailto:support@mokira.ai">support@mokira.ai</a>
+  </footer>
+
+<script>
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+  }, { passive: true });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mark = document.querySelector('.mark');
+  // As on /fml: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const glitch = () => {
+    mark?.classList.add('glitch');
+    setTimeout(() => mark?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (mark && !reduce) setTimeout(glitch, 3200 + Math.random() * 2000);
+
+  // The bars grow once they scroll into view.
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('go'); io.unobserve(en.target); }
+  }), { threshold: 0.4 });
+  document.querySelectorAll('.bars, .fit').forEach((el) => reduce ? el.classList.add('go') : io.observe(el));
+
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note-line err'; note.textContent = "That email address doesn't look right."; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note-line'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'mokira-next' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note-line ok'; note.textContent = "You're on the list. The next transmission comes to you first.";
+    } catch (err) {
+      note.className = 'note-line err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
+
+<style is:global>
+  /* The research-note layer on top of fml.css: a reading column, numbered
+     sections, figure panels with captions, tables, and the draft markers. */
+  .rnote main{max-width:1060px}
+
+  .rnote .head{max-width:760px;margin:0 auto;padding:clamp(48px,9vh,100px) 0 36px;border-bottom:1px solid #2a2a27}
+  .mark.mini{margin:26px 0 0;font-size:clamp(84px,15vw,170px);color:var(--ink)}
+  .rnote h1{margin:26px 0 0;font:700 clamp(32px,4.6vw,54px)/1.06 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .rnote h1 em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em;color:#fff}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 0;margin:28px 0 0;font:500 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+  .meta span+span::before{content:"/";margin:0 14px;color:var(--lime)}
+
+  .prose{max-width:680px;margin:0 auto;font-size:17.5px;line-height:1.72;color:#d9d8d2}
+  .prose p{margin:0 0 1.1em}
+  .lede{margin-top:44px!important;font-size:22px;line-height:1.55;color:var(--ink)}
+  .rnote article{counter-reset:sec}
+  .prose h2{margin:2.6em 0 .7em;font:700 28px/1.2 var(--sans);letter-spacing:-.025em;color:var(--ink);counter-increment:sec}
+  .prose h2::before{content:counter(sec,decimal-leading-zero);display:block;margin-bottom:8px;font:600 11px var(--mono);letter-spacing:.2em;color:var(--lime)}
+  .prose a,figcaption a{color:var(--ink);text-decoration-color:var(--vio);text-underline-offset:3px}
+  .prose a:hover,figcaption a:hover{color:var(--lime)}
+  .prose .term{margin:1.4em 0;max-width:none}
+  .links{list-style:none;margin:0;padding:0}
+  .links li{padding:13px 0;border-top:1px solid #1f1f1d}
+  .links li:last-child{border-bottom:1px solid #1f1f1d}
+  .links a{font-weight:700;text-decoration:none}
+
+
+  /* Figures: the data, then a caption that carries the conditions. */
+  .fig{max-width:760px;margin:46px auto}
+  .fig.wide{max-width:1060px}
+  .fig > .term{margin:0;max-width:none}
+  .panel{padding:28px clamp(18px,3vw,34px) 22px;border:1px solid #1f1f1d;border-radius:14px;background:rgba(12,12,11,.72);backdrop-filter:blur(8px)}
+  .fig-head h3{margin:0;font:700 18px var(--sans);letter-spacing:-.01em}
+  .fig-head p{margin:4px 0 0;font:400 12px var(--mono);color:var(--dim)}
+  .panel .bars{margin-top:26px}
+  figcaption{margin-top:16px;font:400 14px/1.6 var(--sans);color:var(--dim)}
+  .panel figcaption{padding-top:14px;border-top:1px solid #1f1f1d}
+  figcaption b{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+  .fig .next{margin:0}
+
+  .fit{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+  .fit li{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr) 96px;align-items:center;gap:18px;font:13px var(--mono)}
+  .fit .who{color:var(--dim)}
+  .fit .track{position:relative;height:30px;border-radius:6px;background:#0f0f0e}
+  .fit .track i{display:block;height:100%;width:0;border-radius:6px;background:#2c2c29;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .fit.go .track i{width:var(--w)}
+  .fit li.ok .track i{background:linear-gradient(90deg,var(--vio),var(--lime));box-shadow:0 0 24px rgba(198,255,61,.3)}
+  .fit .track s{position:absolute;top:-6px;bottom:-6px;left:var(--need);border-left:2px dashed #ff7a85}
+  .fit .val{text-align:right}
+  .fit li.ok .val{color:var(--lime);font-weight:600} .fit li.no .val{color:#ff7a85}
+  .axis{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr) 96px;gap:18px;margin:10px 0 0;font:11px var(--mono);color:var(--faint)}
+  .axis span{grid-column:2;grid-row:1;white-space:nowrap}
+  .axis span:nth-child(1){justify-self:start} .axis span:nth-child(2){justify-self:center} .axis span:nth-child(3){justify-self:end}
+
+  table{width:100%;border-collapse:collapse;font:13.5px var(--mono)}
+  th,td{text-align:left;padding:12px 12px;border-bottom:1px solid #1f1f1d;vertical-align:top}
+  tbody tr:first-child th,tbody tr:first-child td{border-top:1px solid var(--lime)}
+  thead th{border-bottom:1px solid var(--lime);font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  thead + tbody tr:first-child th,thead + tbody tr:first-child td{border-top:0}
+  tbody th{font-weight:400;color:var(--dim);width:36%}
+  td{color:var(--ink)}
+  table.num td:nth-child(2){color:var(--lime);font-weight:600;font-size:16px}
+  table.num td:nth-child(3){color:var(--faint)}
+
+  .rnote .join{max-width:760px;margin:110px auto 0}
+  .note-line{margin:16px 0 0;font:12px var(--mono);color:var(--dim)}
+  .note-line.ok{color:var(--lime)} .note-line.err{color:#ff7a85}
+
+  @media (max-width:700px){
+    .prose{font-size:16.5px}
+    .lede{font-size:19px}
+    .fit li{grid-template-columns:minmax(0,1fr) 84px;gap:8px 12px}
+    .fit li .who{grid-column:1/-1}
+    .axis{display:none}
+    .fig .next{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ .fit .track i{transition:none;width:var(--w)} }
+
+  /* Top left: the Mokira logo (the crane and the wordmark, as on the
+     homepage), kept quiet and dark so FML leads; it lifts on hover. */
+  .bar-left{display:flex;align-items:center}
+  .bar-logo{display:inline-flex;align-items:center;gap:8px;color:#5f5e5a;text-decoration:none;font:700 15px var(--sans);letter-spacing:-.02em;text-transform:none;transition:color .2s}
+  .bar-logo svg{width:23px;height:18px;fill:currentColor}
+  .bar-logo svg .f{fill:#4a4380;transition:fill .2s}
+  .bar-logo:hover{color:var(--ink)} .bar-logo:hover svg .f{fill:var(--vio)}
+  .bar{align-items:center}
+
+  /* /fml2: paired bars per model, the lead column, bold list leads. */
+  .pair+.pair{margin-top:22px}
+  .pair-name{margin:22px 0 0;font:600 13px var(--mono);color:var(--ink)}
+  .pair-name span{margin-left:8px;color:var(--lime)}
+  .pair .bars{margin-top:10px;gap:8px}
+  .pair .bars .track{height:22px}
+  table.cmp td.lead{color:var(--lime);font-weight:600}
+  .links li b{color:var(--ink)}
+</style>
+</body>
+</html>
