@@ -9,23 +9,28 @@
 // glow, the grain, the glitching mark, the terminal and the bars. Copy comes
 // from the vault (the launch post draft and the FML launch plan).
 //
-// This is a MOCKUP. Everything the vault leaves open has a plausible
-// stand-in, and none of it is fact: the install command, the license, the
-// macOS and engine versions, the run date, the note on memory bandwidth (the
-// mixture-of-experts explanation), how FML works, the rows where it's
-// slower, the other Macs, the network calls, and the answers to the
-// questions. Replace each with the real thing before anything ships.
+// This is a MOCKUP. The benchmark numbers are real (see below); the rest
+// that the vault leaves open has a plausible stand-in, and none of it is
+// fact: the install and benchmark commands, the license, how FML works, and
+// the GitHub links. Replace each with the real thing before anything ships.
 import '../../styles/fml.css';
 
 const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
 const LAUNCH_POST = '/blog/why-we-created-fml/';
 
-// The benchmark on /fml: one model on one Mac, generating.
-const MACHINE = 'MacBook Pro, M4 Max, 128 GB';
-const MODEL = 'Qwen 3.8 27B, 4-bit';
-const PROMPT = '512-token prompt';
-const DECODE: [string, number][] = [['FML', 142], ['MLX-LM', 41], ['llama.cpp', 33], ['Ollama', 29]];
-const MAXD = Math.max(...DECODE.map(([, v]) => v));
+// The benchmark: the engines repo's own run of 30 November 2026
+// (bench/runtime/FIVE-MODEL-RESULTS-2026-11-30.md in mokiraai/engines),
+// FML against MLX-LM on the same MLX model files, one Apple silicon Mac.
+// Long answers: 256 output tokens, one request at a time, median tok/s.
+const MACHINE = 'one Apple silicon Mac';
+const LONG: [string, number, number][] = [
+  ['Llama 3.2 1B', 48.69, 24.95],
+  ['SmolLM2 135M', 38.12, 19.99],
+  ['Qwen3 0.6B', 34.42, 19.94],
+  ['Qwen3 4B', 19.57, 12.77],
+];
+const MAXL = Math.max(...LONG.map(([, f]) => f));
+const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 
 // Figure 3: will a 70B model at 4 bits (about 40 GB) fit?
 const FIT: [string, number][] = [['Graphics card, 24 GB', 24], ['Mac, 128 GB unified memory', 128]];
@@ -77,27 +82,31 @@ const MAXGB = 128;
       <figure class="fig" id="figure-1">
         <div class="term">
           <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
-          <pre><span class="p">$</span> fml run qwen3.8-27b
-<span class="dim">  loading weights into unified memory</span> <span class="ok">done</span> <span class="hi">0.84 s</span>
-<span class="dim">  first token</span>  <span class="hi">31 ms</span>
-<span class="dim">  throughput </span>  <span class="hi">142 tok/s</span></pre>
+          <pre><span class="p">$</span> fml benchmark --against mlx-lm
+<span class="dim">  model           FML      MLX-LM   tok/s, long answers</span>
+  Llama 3.2 1B    <span class="hi">48.7</span>     25.0     <span class="ok">1.95×</span>
+  SmolLM2 135M    <span class="hi">38.1</span>     20.0     <span class="ok">1.91×</span>
+  Qwen3 0.6B      <span class="hi">34.4</span>     19.9     <span class="ok">1.73×</span>
+  Qwen3 4B        <span class="hi">19.6</span>     12.8     <span class="ok">1.53×</span></pre>
         </div>
-        <figcaption><b>Figure 1:</b> A cold start of {MODEL} on a {MACHINE}. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
+        <figcaption><b>Figure 1:</b> FML against MLX-LM on the same model files, on {MACHINE}. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
       </figure>
 
       <figure class="fig panel wide" id="figure-2">
         <div class="fig-head">
-          <h3>Decode speed</h3>
-          <p>{MODEL} · {MACHINE} · {PROMPT}</p>
+          <h3>Long answers, one request at a time</h3>
+          <p>Output tokens per second · 256 output tokens · median of 3 requests</p>
         </div>
-        <ol class="bars" aria-label="Tokens per second, generating">
-          {DECODE.map(([name, v], k) => (
-            <li class={k === 0 ? 'us' : ''} style={`--w:${(v / MAXD) * 100}%`}>
-              <span class="who">{name}</span><span class="track"><i></i></span><span class="val">{v}</span>
-            </li>
-          ))}
-        </ol>
-        <figcaption><b>Figure 2:</b> Tokens per second while generating, one request at a time. Higher is better. Same model, same machine, same prompt for every engine. Run date, macOS version and each engine's version are in <a href="#table-1">Table 1</a>.</figcaption>
+        {LONG.map(([model, fml, mlx]) => (
+          <div class="pair">
+            <p class="pair-name">{model} <span>{x(fml, mlx)}</span></p>
+            <ol class="bars" aria-label={`${model}, tokens per second`}>
+              <li class="us" style={`--w:${(fml / MAXL) * 100}%`}><span class="who">FML</span><span class="track"><i></i></span><span class="val">{fml.toFixed(1)}</span></li>
+              <li style={`--w:${(mlx / MAXL) * 100}%`}><span class="who">MLX-LM</span><span class="track"><i></i></span><span class="val">{mlx.toFixed(1)}</span></li>
+            </ol>
+          </div>
+        ))}
+        <figcaption><b>Figure 2:</b> Tokens per second while generating. Higher is better. Same Mac, same model files and same prompts for both engines. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
       </figure>
 
       <section class="prose" id="why-the-mac">
@@ -130,60 +139,57 @@ const MAXGB = 128;
 
       <section class="prose" id="setup">
         <h2>How we measured it</h2>
-        <p>We ran every engine on one machine, with one model at one quantization and one prompt, and measured FML's cold-load time, its time to the first token, and its sustained generation speed. <a href="#table-1">Table 1</a> lists the conditions.</p>
+        <p>We ran FML and MLX-LM on one Mac, on the same model files, through GuideLLM, and kept the raw record of every request. We measured generation speed on long answers, total throughput with four requests at once, and the time to the first token. These are small samples on one machine, not a promise about yours. <a href="#table-1">Table 1</a> lists the conditions.</p>
       </section>
 
       <figure class="fig tbl" id="table-1">
         <table>
           <tbody>
-            <tr><th scope="row">Machine</th><td>{MACHINE}</td></tr>
-            <tr><th scope="row">macOS</th><td>15.2</td></tr>
-            <tr><th scope="row">Model</th><td>{MODEL}</td></tr>
-            <tr><th scope="row">Prompt</th><td>512 tokens</td></tr>
-            <tr><th scope="row">Engines</th><td>FML 1.0 · MLX-LM 0.31.2 · llama.cpp b6120 · Ollama 0.12.3</td></tr>
-            <tr><th scope="row">Run date</th><td>November 24, 2026</td></tr>
+            <tr><th scope="row">Machine</th><td>One Apple silicon Mac, models already on disk, no network</td></tr>
+            <tr><th scope="row">Models</th><td>SmolLM2 135M (8-bit) · Qwen3 0.6B (8-bit) · Llama 3.2 1B (4-bit) · Qwen3 4B (4-bit)</td></tr>
+            <tr><th scope="row">Engines</th><td>FML · MLX-LM, on the same MLX model files</td></tr>
+            <tr><th scope="row">Harness</th><td>GuideLLM 0.8.1, streaming requests, temperature 0, seed 42, one warm-up request per test</td></tr>
+            <tr><th scope="row">Run date</th><td>November 30, 2026</td></tr>
           </tbody>
         </table>
         <figcaption><b>Table 1:</b> Benchmark conditions for every number in this note.</figcaption>
       </figure>
 
       <section class="prose" id="results">
-        <h2>142 tokens a second on a laptop</h2>
-        <p>FML loads the model from a cold start in under a second and generates about 3.5 times as many tokens per second as stock MLX-LM on the same machine (<a href="#table-2">Table 2</a>, <a href="#figure-2">Figure 2</a>).</p>
+        <h2>Up to 1.95 times as fast as MLX-LM</h2>
+        <p>On long answers, FML generated 1.5 to 1.95 times as many tokens per second as MLX-LM on the same model files. With four requests running at once, it got through 1.4 to 1.8 times as much total work (<a href="#table-2">Table 2</a>, <a href="#figure-2">Figure 2</a>).</p>
       </section>
 
       <figure class="fig tbl" id="table-2">
         <table class="num">
-          <thead><tr><th scope="col">Measure</th><th scope="col">FML</th><th scope="col">Better</th></tr></thead>
+          <thead><tr><th scope="col">Model</th><th scope="col">Long answers</th><th scope="col">Four at once</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Load the model, cold</th><td>0.84 s</td><td>lower</td></tr>
-            <tr><th scope="row">Time to first token</th><td>31 ms</td><td>lower</td></tr>
-            <tr><th scope="row">Generation, sustained</th><td>142 tok/s</td><td>higher</td></tr>
-            <tr><th scope="row">Against MLX-LM, generating</th><td>3.5×</td><td>higher</td></tr>
+            <tr><th scope="row">Llama 3.2 1B</th><td>1.95×</td><td>1.78×</td></tr>
+            <tr><th scope="row">SmolLM2 135M</th><td>1.91×</td><td>1.50×</td></tr>
+            <tr><th scope="row">Qwen3 0.6B</th><td>1.73×</td><td>1.45×</td></tr>
+            <tr><th scope="row">Qwen3 4B</th><td>1.53×</td><td>1.43×</td></tr>
           </tbody>
         </table>
-        <figcaption><b>Table 2:</b> FML on {MODEL}, {MACHINE}, {PROMPT}. Conditions in Table 1.</figcaption>
+        <figcaption><b>Table 2:</b> FML's speed as a multiple of MLX-LM's. Long answers: output tokens per second, one request at a time. Four at once: total output tokens per second with four requests running together. Higher is better. Conditions in Table 1.</figcaption>
       </figure>
-
-      <div class="prose"><p>Qwen 3.8 27B is a mixture-of-experts model that activates about 4B of its 27B parameters for each token, so each token reads about 2.3 GB of weights from memory. At the M4 Max's 546 GB/s, that puts the ceiling above 200 tokens per second, which is how these numbers clear the 36 tokens per second a dense model of this size would top out at. Every engine here runs under the ceiling, and the gap between them is how much of it each one reaches.</p></div>
 
       <section class="prose" id="what-fml-does">
         <h2>What FML does differently</h2>
         <p>FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load mostly consists of macOS setting up page tables over files already on disk. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX still does the array math and talks to Metal, and FML replaces only the loader and those kernels.</p>
-        <p>The first sub-second cold load came the night we stopped copying weights and started mapping them. The same 27B model went from 9.6 seconds to 0.84, and we reran it about forty times before anyone believed it.</p>
       </section>
 
       <section class="prose" id="where-fml-is-slower">
         <h2>Where FML is slower</h2>
         <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
-        <p>FML's lead comes from mixture-of-experts layers at 4 bits, and it shrinks or reverses outside them. On long prompts, MLX-LM processes the prompt slightly faster. On small models there's too little to fuse. At 8 bits the lead drops to about 1.4 times. FML is faster on smaller Macs too. On an M2 Pro Mac mini with 32 GB, running the same 27B model, it generates 52 tokens per second against MLX-LM's 15.</p>      </section>
+        <p>On short answers, FML can be slower to start. For two of the models it took much longer than MLX-LM to return the first token, even though it then generated as fast or faster (<a href="#table-3">Table 3</a>). And one model in the same run, Inkling 2 Mini, didn't load in FML at all.</p>
+      </section>
 
       <figure class="fig tbl" id="table-3">
           <table class="cmp">
-            <thead><tr><th scope="col">Case</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
-            <tbody><tr><th scope="row">Prompt processing, 32,768-token prompt</th><td>1,180 tok/s</td><td>1,240 tok/s</td></tr><tr><th scope="row">Small model, Qwen 3.8 1.7B, generating</th><td>410 tok/s</td><td>430 tok/s</td></tr><tr><th scope="row">8-bit weights, generating</th><td>74 tok/s</td><td>52 tok/s</td></tr></tbody>
+            <thead><tr><th scope="col">Time to first token, short answers</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
+            <tbody><tr><th scope="row">SmolLM2 135M</th><td>125 ms</td><td>66 ms</td></tr><tr><th scope="row">Llama 3.2 1B</th><td>213 ms</td><td>22 ms</td></tr><tr><th scope="row">Inkling 2 Mini</th><td>didn't load</td><td>2,957 ms</td></tr></tbody>
           </table>
-          <figcaption><b>Table 3:</b> Where FML is slower, or barely faster. Qwen 3.8 27B unless noted, {MACHINE}. Higher is better.</figcaption>
+          <figcaption><b>Table 3:</b> Where FML is slower. Short answers: 128 output tokens, median of 5 requests. Lower is better. Conditions in Table 1.</figcaption>
         </figure>
 
       <section class="prose" id="rerun">
@@ -192,8 +198,8 @@ const MAXGB = 128;
         <div class="term">
           <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
           <pre><span class="p">$</span> brew install mokiraai/tap/fml
-<span class="p">$</span> fml run qwen3.8-27b
-<span class="p">$</span> fml benchmark   <span class="dim"># rerun Table 2 on your Mac</span></pre>
+<span class="p">$</span> fml serve --model qwen3-4b-4bit
+<span class="p">$</span> fml benchmark --against mlx-lm   <span class="dim"># rerun Table 2 on your Mac</span></pre>
         </div>
         <p>A stranger's benchmark is worth more than ours. If you rerun it, post your numbers in <a href={`${FML_GITHUB}/discussions`}>Discussions</a>, including the ones where FML looks worse.</p>
       </section>
@@ -298,6 +304,12 @@ const MAXGB = 128;
   /* The research-note layer on top of fml.css: a reading column, numbered
      sections, figure panels with captions, tables, and the draft markers. */
   .rnote main{max-width:1060px}
+  .pair+.pair{margin-top:22px}
+  .pair-name{margin:22px 0 0;font:600 13px var(--mono);color:var(--ink)}
+  .pair-name span{margin-left:8px;color:var(--lime)}
+  .pair .bars{margin-top:10px;gap:8px}
+  .pair .bars .track{height:22px}
+  .rnote table.num td:nth-child(3){color:var(--lime);font-weight:600;font-size:16px}
 
   .rnote .head{max-width:760px;margin:0 auto;padding:clamp(48px,9vh,100px) 0 36px;border-bottom:1px solid #2a2a27}
   .mark.mini{margin:26px 0 0;font-size:clamp(84px,15vw,170px);color:var(--ink)}

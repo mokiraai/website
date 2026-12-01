@@ -15,11 +15,11 @@ Most teams building with AI rent it from a lab. Every call is billed by the toke
 
 We started with that Mac.
 
-FML, the Fast Model Loader, is a native inference engine written in Rust. It runs language models on Apple silicon Macs through MLX, Apple's machine-learning framework, and answers with the same API OpenAI uses. On a MacBook Pro with an M4 Max and 128 GB of memory, it loads Qwen 3.8 27B in 0.84 seconds from a cold start, returns the first token in 31 milliseconds, and generates 142 tokens per second. It runs on macOS 14 or later:
+FML, the Fast Model Loader, is a native inference engine written in Rust. It runs language models on Apple silicon Macs through MLX, Apple's machine-learning framework, and answers with the same API OpenAI uses. On long answers it generates 1.5 to 1.95 times as many tokens per second as MLX-LM, Apple's own engine, running the same model files on the same Mac. It runs on macOS 14 or later:
 
 ```
 $ [NEED: install command]
-$ fml run qwen3.8-27b
+$ fml serve --model qwen3-4b-4bit
 ```
 
 ## The hardware was ready first
@@ -28,9 +28,9 @@ On a Mac, models run through MLX, Apple's open-source framework for machine lear
 
 Training is a different job, one that needs far more arithmetic, plus memory for gradients and optimizer state on top of the weights, and NVIDIA's data-center GPUs win that work easily. Apple's design is weak for training and strong for inference, and inference is the work people do every day.
 
-## 142 tokens a second on a laptop
+## Up to 1.95 times as fast as MLX-LM
 
-Mac inference fell behind in the software. MLX-LM, llama.cpp, and Ollama all run open models on Apple silicon, and plenty of people use them every day. On the same MacBook Pro, running the same Qwen 3.8 27B at 4 bits with a 512-token prompt, they generate 41, 33, and 29 tokens per second. FML generates 142, about 3.5 times stock MLX. [NEED: benchmark date, the MLX-LM, llama.cpp, and Ollama versions tested, and a link to the benchmark script so readers can rerun it.]
+Mac inference fell behind in the software. MLX-LM, llama.cpp, and Ollama all run open models on Apple silicon, and plenty of people use them every day. We measured FML against MLX-LM on one Mac on 30 November 2026, with both engines loading the same model files: SmolLM2 135M, Qwen3 0.6B, Llama 3.2 1B and Qwen3 4B. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second. With four requests running at once, it got through 1.4 to 1.8 times as much total work. It isn't faster everywhere: on short answers it can take longer than MLX-LM to return the first token. [NEED: the MLX-LM version tested, and a link to the benchmark script so readers can rerun it.]
 
 The gap comes from [NEED: what FML does differently, in one or two plain sentences, such as how it loads weights into unified memory or schedules work on the GPU]. [NEED: one detail from building it that only the team could supply, such as the first time a cold load came in under a second, or a model that wouldn't fit until it did.]
 
