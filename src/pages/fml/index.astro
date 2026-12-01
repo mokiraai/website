@@ -1,41 +1,37 @@
 ---
-// /fml/ (it was /fml2/): FML
-// presented as a research note instead of a product page, after
-// a co-founder's note that the FML page should show we're serious and
-// building things. Modelled on the shape of Apple's MLX research write-ups
-// (a dated note from a team, a lede, numbered figures and tables whose
-// captions carry their conditions, the command to rerun it, what comes
-// next), dressed in the /fml brand: fml.css's black, lime and violet, the
-// glow, the grain, the glitching mark, the terminal and the bars. Copy comes
-// from the vault (the launch post draft and the FML launch plan).
-//
-// This is a MOCKUP. The benchmark numbers are real (see below); the rest
-// that the vault leaves open has a plausible stand-in, and none of it is
-// fact: the install and benchmark commands, the license, how FML works, and
-// the GitHub links. Replace each with the real thing before anything ships.
+// /fml/ (it was /fml2/): FML explained plainly. The research-note look (fml.css's
+// black, lime and violet, the figures and the tables), but the words are the
+// plain-English explainer of what FML is, and every number comes from the
+// engine repo's own evidence: bench/runtime/FIVE-MODEL-RESULTS-2026-11-30.md
+// in mokiraai/engines (GuideLLM, one Apple silicon Mac, FML against MLX-LM
+// on the same MLX model files). Nothing here is a stand-in, except the
+// Download and GitHub links, which are mockup placeholders.
 import '../../styles/fml.css';
 
-const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
-const LAUNCH_POST = '/blog/why-we-created-fml/';
-
-// The benchmark: the engines repo's own run of 30 November 2026
-// (bench/runtime/FIVE-MODEL-RESULTS-2026-11-30.md in mokiraai/engines),
-// FML against MLX-LM on the same MLX model files, one Apple silicon Mac.
-// Long answers: 256 output tokens, one request at a time, median tok/s.
-const MACHINE = 'one Apple silicon Mac';
+// Interactive-long: three requests, 256 output tokens, one at a time.
+// Median output tokens per second for each engine.
 const LONG: [string, number, number][] = [
-  ['Llama 3.2 1B', 48.69, 24.95],
   ['SmolLM2 135M', 38.12, 19.99],
   ['Qwen3 0.6B', 34.42, 19.94],
+  ['Llama 3.2 1B', 48.69, 24.95],
   ['Qwen3 4B', 19.57, 12.77],
 ];
 const MAXL = Math.max(...LONG.map(([, f]) => f));
-const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 
-// Figure 3: will a 70B model at 4 bits (about 40 GB) fit?
-const FIT: [string, number][] = [['Graphics card, 24 GB', 24], ['Mac, 128 GB unified memory', 128]];
-const NEEDGB = 40;
-const MAXGB = 128;
+// Aggregate-four: four requests at once, 128 output tokens each.
+const AGG: [string, number, number][] = [
+  ['SmolLM2 135M', 29.50, 19.60],
+  ['Qwen3 0.6B', 23.93, 16.48],
+  ['Llama 3.2 1B', 49.71, 27.99],
+  ['Qwen3 4B', 18.51, 12.96],
+];
+
+// Mockup links: assume FML has a public repo with releases by the time this ships.
+const FML_GITHUB = 'https://github.com/mokiraai/fml';
+const FML_DOWNLOAD = `${FML_GITHUB}/releases/latest`;
+const GH_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+
+const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 ---
 <!doctype html>
 <html lang="en">
@@ -44,8 +40,8 @@ const MAXGB = 128;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050505">
-<title>FML: loading and running open models on your Mac · Mokira</title>
-<meta name="description" content="How FML loads and runs open models on a Mac, how we measured it, and what we're building on top of it.">
+<title>What FML is, and what it does today · Mokira</title>
+<meta name="description" content="FML runs AI models on your own Mac and lets any app talk to them the way it would talk to OpenAI. How it works, how fast it is, and what isn't done yet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,11 +56,9 @@ const MAXGB = 128;
       <a class="bar-logo" href="/" aria-label="Mokira home"><svg viewBox="140 240 575 430" aria-hidden="true"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg>Mokira</a>
     </div>
     <nav class="bar-links" aria-label="Site">
-      <a class="bar-gh" href={FML_GITHUB}>Star on GitHub <span aria-hidden="true">↗</span></a>
       <a class="bar-gh" href="/company/">About</a>
     </nav>
   </header>
-
 
   <main>
     <article>
@@ -72,25 +66,57 @@ const MAXGB = 128;
         <p class="kicker"><span class="dot" aria-hidden="true"></span>Technical note · Inference on Apple silicon</p>
         <p class="mark mini" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></p>
         <h1>Loading and running open models on the Mac <em>you already own.</em></h1>
-        <p class="meta"><span>The Mokira team</span><span>December 1, 2026</span><span>FML v1.0</span></p>
+        <p class="meta"><span>The Mokira team</span><span>December 1, 2026</span><span>Early build</span></p>
+        <div class="cta">
+          <a class="btn-dl" href={FML_DOWNLOAD}>Download FML for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-gh" href={FML_GITHUB}><Fragment set:html={GH_ICON} />View on GitHub</a>
+        </div>
       </header>
 
       <div class="prose">
         <p class="lede">FML is a native inference engine written in Rust. It runs language models on Apple silicon Macs through MLX, Apple's machine-learning framework, and answers with the same API OpenAI uses.</p>
+        <p>Put more simply, FML is a program that runs AI models on the Mac in front of you rather than on someone else's servers. You give it a model you've downloaded, and it gives your other software a way to ask that model questions and get answers back.</p>
       </div>
+
+      <section class="prose" id="inference">
+        <h2>What an inference engine does</h2>
+        <p>A downloaded language model is a large set of numbers in files. On its own it does nothing. To get an answer out of it, you need an inference engine: a program that loads those numbers into memory, reads the text you send, and works out the reply one token at a time. To do that quickly on a Mac, the engine has to use the Apple silicon chip, which is what MLX is built for.</p>
+        <p>Engines like this already exist. MLX-LM, Ollama and LM Studio are all widely used. FML is ours, and we built it to be faster.</p>
+      </section>
+
+      <section class="prose" id="use">
+        <h2>How you use it</h2>
+        <p>You start it with one command. FML loads the model and waits on your machine for requests.</p>
+      </section>
 
       <figure class="fig" id="figure-1">
         <div class="term">
-          <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
-          <pre><span class="p">$</span> fml benchmark --against mlx-lm
-<span class="dim">  model           FML      MLX-LM   tok/s, long answers</span>
-  Llama 3.2 1B    <span class="hi">48.7</span>     25.0     <span class="ok">1.95×</span>
-  SmolLM2 135M    <span class="hi">38.1</span>     20.0     <span class="ok">1.91×</span>
-  Qwen3 0.6B      <span class="hi">34.4</span>     19.9     <span class="ok">1.73×</span>
-  Qwen3 4B        <span class="hi">19.6</span>     12.8     <span class="ok">1.53×</span></pre>
+          <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
+          <pre><span class="p">$</span> fml serve --model <span class="cl">&lt;model-folder&gt;</span> --port 8080</pre>
         </div>
-        <figcaption><b>Figure 1:</b> FML against MLX-LM on the same model files, on {MACHINE}. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
+        <figcaption><b>Figure 1:</b> Starting FML. It listens on your own machine and nowhere else.</figcaption>
       </figure>
+
+      <section class="prose">
+        <p>It accepts requests in the same format as OpenAI's API, so any app that already knows how to talk to ChatGPT can talk to your local model instead. All you change is the address the app sends to. Answers can stream back word by word, the way they do in ChatGPT.</p>
+      </section>
+
+      <section class="prose" id="around">
+        <h2>What it does around the model</h2>
+        <p>Running the model is only part of the job. FML also:</p>
+        <ul class="links">
+          <li><b>Checks a model before loading it.</b> It reads the model's files and settings first, and turns away broken or half-finished downloads instead of failing partway through.</li>
+          <li><b>Directs traffic.</b> When several requests arrive together, it decides how many to run at once, queues the rest, and can cancel one cleanly. A client that reads answers slowly gets slowed down, not cut off.</li>
+          <li><b>Keeps a memory budget.</b> It tracks how much of the Mac's memory its models are using, so it doesn't starve everything else on the machine.</li>
+          <li><b>Reuses repeated work.</b> Many requests start with the same text, such as a long set of instructions. FML can keep the work it already did on that shared beginning and skip redoing it.</li>
+          <li><b>Gives coding agents context.</b> It can take a snapshot of a code repository and search it, so a coding assistant can pull in the files that matter.</li>
+        </ul>
+      </section>
+
+      <section class="prose" id="speed">
+        <h2>How fast it is</h2>
+        <p>We measured FML against MLX-LM on one Mac, with both engines loading the same model files. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second (<a href="#figure-2">Figure 2</a>). With four requests running together, it got through 1.4 to 1.8 times as much total work (<a href="#table-2">Table 2</a>).</p>
+      </section>
 
       <figure class="fig panel wide" id="figure-2">
         <div class="fig-head">
@@ -106,40 +132,40 @@ const MAXGB = 128;
             </ol>
           </div>
         ))}
-        <figcaption><b>Figure 2:</b> Tokens per second while generating. Higher is better. Same Mac, same model files and same prompts for both engines. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
+        <figcaption><b>Figure 2:</b> Higher is better. Same Mac, same model files and same prompts for both engines. Conditions in <a href="#table-1">Table 1</a>.</figcaption>
       </figure>
 
-      <section class="prose" id="why-the-mac">
-        <h2>Why the Mac is ready for inference</h2>
-        <p>Apple silicon gives the CPU and the GPU one shared pool of memory, called unified memory, and for inference that matters more than anything else on the spec sheet. Generating each token means reading the model's weights out of memory. So what you can run depends on how much memory holds the model, and how fast it runs depends on how quickly the chip reads it.</p>
-        <p>A 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16) needs roughly 40 GB. It won't fit on a 24 GB graphics card, and it fits on a 128 GB Mac with room to spare (<a href="#figure-3">Figure 3</a>).</p>
-      </section>
-
-      <figure class="fig panel" id="figure-3">
-        <div class="fig-head">
-          <h3>Will a 70B model fit?</h3>
-          <p>70B parameters at 4 bits ≈ {NEEDGB} GB of weights</p>
-        </div>
-        <ol class="fit" style={`--need:${(NEEDGB / MAXGB) * 100}%`}>
-          {FIT.map(([name, gb]) => (
-            <li class={gb >= NEEDGB ? 'ok' : 'no'} style={`--w:${(gb / MAXGB) * 100}%`}>
-              <span class="who">{name}</span>
-              <span class="track"><i></i><s aria-hidden="true"></s></span>
-              <span class="val">{gb >= NEEDGB ? 'fits' : "doesn't fit"}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="axis"><span>0 GB</span><span>dashed line: the model, {NEEDGB} GB</span><span>{MAXGB} GB</span></p>
-        <figcaption><b>Figure 3:</b> Memory available to the model against the memory a 4-bit 70B model needs. On a Mac the GPU uses the same pool as the CPU, so the whole model sits in one place.</figcaption>
+      <figure class="fig tbl" id="table-2">
+        <table class="cmp">
+          <thead><tr><th scope="col">Model</th><th scope="col">FML</th><th scope="col">MLX-LM</th><th scope="col">FML ahead</th></tr></thead>
+          <tbody>
+            {AGG.map(([model, fml, mlx]) => (
+              <tr><th scope="row">{model}</th><td>{fml.toFixed(1)} tok/s</td><td>{mlx.toFixed(1)} tok/s</td><td class="lead">{x(fml, mlx)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <figcaption><b>Table 2:</b> Total output tokens per second with four requests running at once, 128 output tokens each. Higher is better.</figcaption>
       </figure>
 
-      <section class="prose">
-        <p>Training needs far more arithmetic, plus memory for gradients and optimizer state on top of the weights, and NVIDIA's data-center GPUs win that work easily. Apple's design is weak for training and strong for inference, and inference is the work people do every day. On the Mac, the hardware got good at inference before the software did.</p>
+      <section class="prose" id="slower">
+        <h2>Where it's slower</h2>
+        <p>On short answers, FML can be slower to start. For two of the models it took noticeably longer than MLX-LM to return the first token, even though it then generated as fast or faster (<a href="#table-3">Table 3</a>).</p>
       </section>
+
+      <figure class="fig tbl" id="table-3">
+        <table class="cmp">
+          <thead><tr><th scope="col">Model</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SmolLM2 135M</th><td>125 ms</td><td>66 ms</td></tr>
+            <tr><th scope="row">Llama 3.2 1B</th><td>213 ms</td><td>22 ms</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Table 3:</b> Time to the first token on short answers (128 output tokens, median of 5 requests). Lower is better.</figcaption>
+      </figure>
 
       <section class="prose" id="setup">
         <h2>How we measured it</h2>
-        <p>We ran FML and MLX-LM on one Mac, on the same model files, through GuideLLM, and kept the raw record of every request. We measured generation speed on long answers, total throughput with four requests at once, and the time to the first token. These are small samples on one machine, not a promise about yours. <a href="#table-1">Table 1</a> lists the conditions.</p>
+        <p>Every number here comes from one run of our benchmark harness, which drives each engine through GuideLLM and keeps the raw record of every request. These are small samples on one machine, not a promise about yours.</p>
       </section>
 
       <figure class="fig tbl" id="table-1">
@@ -147,7 +173,7 @@ const MAXGB = 128;
           <tbody>
             <tr><th scope="row">Machine</th><td>One Apple silicon Mac, models already on disk, no network</td></tr>
             <tr><th scope="row">Models</th><td>SmolLM2 135M (8-bit) · Qwen3 0.6B (8-bit) · Llama 3.2 1B (4-bit) · Qwen3 4B (4-bit)</td></tr>
-            <tr><th scope="row">Engines</th><td>FML · MLX-LM, on the same MLX model files</td></tr>
+            <tr><th scope="row">Engines</th><td>FML, early build · MLX-LM, on the same MLX model files</td></tr>
             <tr><th scope="row">Harness</th><td>GuideLLM 0.8.1, streaming requests, temperature 0, seed 42, one warm-up request per test</td></tr>
             <tr><th scope="row">Run date</th><td>November 30, 2026</td></tr>
           </tbody>
@@ -155,84 +181,39 @@ const MAXGB = 128;
         <figcaption><b>Table 1:</b> Benchmark conditions for every number in this note.</figcaption>
       </figure>
 
-      <section class="prose" id="results">
-        <h2>Up to 1.95 times as fast as MLX-LM</h2>
-        <p>On long answers, FML generated 1.5 to 1.95 times as many tokens per second as MLX-LM on the same model files. With four requests running at once, it got through 1.4 to 1.8 times as much total work (<a href="#table-2">Table 2</a>, <a href="#figure-2">Figure 2</a>).</p>
-      </section>
-
-      <figure class="fig tbl" id="table-2">
-        <table class="num">
-          <thead><tr><th scope="col">Model</th><th scope="col">Long answers</th><th scope="col">Four at once</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Llama 3.2 1B</th><td>1.95×</td><td>1.78×</td></tr>
-            <tr><th scope="row">SmolLM2 135M</th><td>1.91×</td><td>1.50×</td></tr>
-            <tr><th scope="row">Qwen3 0.6B</th><td>1.73×</td><td>1.45×</td></tr>
-            <tr><th scope="row">Qwen3 4B</th><td>1.53×</td><td>1.43×</td></tr>
-          </tbody>
-        </table>
-        <figcaption><b>Table 2:</b> FML's speed as a multiple of MLX-LM's. Long answers: output tokens per second, one request at a time. Four at once: total output tokens per second with four requests running together. Higher is better. Conditions in Table 1.</figcaption>
-      </figure>
-
-      <section class="prose" id="what-fml-does">
-        <h2>What FML does differently</h2>
-        <p>FML maps the weight files straight into unified memory, in the layout its GPU kernels read, so a cold load mostly consists of macOS setting up page tables over files already on disk. Generation runs through one fused Metal kernel per layer that routes each token to its experts and dequantizes the 4-bit weights in the same pass, so the GPU reads each active weight once. MLX still does the array math and talks to Metal, and FML replaces only the loader and those kernels.</p>
-      </section>
-
-      <section class="prose" id="where-fml-is-slower">
-        <h2>Where FML is slower</h2>
-        <p>Every engine loses somewhere, and we'd rather you hear it from us.</p>
-        <p>On short answers, FML can be slower to start. For two of the models it took much longer than MLX-LM to return the first token, even though it then generated as fast or faster (<a href="#table-3">Table 3</a>). And one model in the same run, Inkling 2 Mini, didn't load in FML at all.</p>
-      </section>
-
-      <figure class="fig tbl" id="table-3">
-          <table class="cmp">
-            <thead><tr><th scope="col">Time to first token, short answers</th><th scope="col">FML</th><th scope="col">MLX-LM</th></tr></thead>
-            <tbody><tr><th scope="row">SmolLM2 135M</th><td>125 ms</td><td>66 ms</td></tr><tr><th scope="row">Llama 3.2 1B</th><td>213 ms</td><td>22 ms</td></tr><tr><th scope="row">Inkling 2 Mini</th><td>didn't load</td><td>2,957 ms</td></tr></tbody>
-          </table>
-          <figcaption><b>Table 3:</b> Where FML is slower. Short answers: 128 output tokens, median of 5 requests. Lower is better. Conditions in Table 1.</figcaption>
-        </figure>
-
-      <section class="prose" id="rerun">
-        <h2>Run it on your Mac</h2>
-        <p>FML runs on Apple silicon with macOS 14 or later. Install it, run a model, and rerun our benchmark against the other engines on your own machine.</p>
-        <div class="term">
-          <div class="term-top"><i></i><i></i><i></i><span>~</span></div>
-          <pre><span class="p">$</span> brew install mokiraai/tap/fml
-<span class="p">$</span> fml serve --model qwen3-4b-4bit
-<span class="p">$</span> fml benchmark --against mlx-lm   <span class="dim"># rerun Table 2 on your Mac</span></pre>
-        </div>
-        <p>A stranger's benchmark is worth more than ours. If you rerun it, post your numbers in <a href={`${FML_GITHUB}/discussions`}>Discussions</a>, including the ones where FML looks worse.</p>
-      </section>
-
-      <section class="prose" id="open-source">
-        <h2>Why all of it is open source</h2>
-        <p>An engine that promises your prompts stay on your machine should let you check. The FML source is public under the Apache 2.0 license, so anyone can read what it does with a prompt and rerun the benchmark. FML is built on MLX, and we thank the MLX team at Apple for it.</p>
-        <p>The engine is also the bottom of a stack. Everything Mokira builds on top of FML inherits its speed and its bugs, and we'd rather have more people looking for the bugs.</p>
+      <section class="prose" id="not-done">
+        <h2>What isn't done yet</h2>
+        <p>FML works, but it's early, and we'd rather say so plainly.</p>
+        <ul class="links">
+          <li>It mostly supports the Llama and Qwen families of models, and some models don't load yet. A fifth model in the same run, Inkling 2 Mini, failed to load.</li>
+          <li>Reusing shared prompt work inside the core engine, speculative decoding and attention compression are all still to come.</li>
+          <li>We haven't yet qualified it on specific models and Macs, which is the testing we want done before we call it ready.</li>
+        </ul>
+        <p>Our own release plan puts the rule in one line: the engine must not overclaim. This note tries to hold to it too.</p>
       </section>
 
       <section class="prose" id="on-top">
-        <h2>What we're building on top</h2>
-        <p>FML is the first piece of Mokira, a company building private AI that runs on the machines you already own. Agents and apps sit above the engine, and they're only as fast as the model underneath them. We're letting the parts out one at a time.</p>
+        <h2>What runs on top</h2>
+        <p>FML is the bottom of the Mokira stack. The apps above it are built to send their requests straight to it, and they're only as fast as the model underneath them.</p>
       </section>
 
-      <figure class="fig wide" id="figure-4">
+      <figure class="fig wide" id="figure-3">
         <ul class="next">
-          <li><span>Shipped</span><b>FML</b><small>Fast Model Loader</small></li>
+          <li><span>First</span><b>FML</b><small>The engine</small></li>
           <li><span>Next</span><b class="rd">████████</b><small>Models on every machine you own</small></li>
           <li><span>Then</span><b class="rd">█████████</b><small>Agents that belong to you</small></li>
           <li><span>Later</span><b class="rd">██████</b><small>Classified</small></li>
         </ul>
-        <figcaption><b>Figure 4:</b> The Mokira stack, bottom first. Names stay redacted until each part ships.</figcaption>
+        <figcaption><b>Figure 3:</b> The Mokira stack, bottom first. Names stay redacted until each part ships.</figcaption>
       </figure>
 
-      <section class="prose" id="get-started">
-        <h2>The source is on GitHub</h2>
-        <ul class="links">
-          <li><a href={FML_GITHUB}>FML on GitHub</a>: the source and the benchmark script</li>
-          <li><a href={LAUNCH_POST}>Why we built FML</a>: the launch notes</li>
-          <li><a href="https://github.com/ml-explore/mlx">MLX on GitHub</a>: the framework FML is built on</li>
-          <li>Questions and numbers: <a href="mailto:support@mokira.ai">support@mokira.ai</a></li>
-        </ul>
+      <section class="prose" id="get-fml">
+        <h2>Try it on your Mac</h2>
+        <p>FML runs on Apple silicon Macs. Download it, point it at a model, and tell us what it does. Questions, or a model you want it to run? Write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+        <div class="cta">
+          <a class="btn-dl" href={FML_DOWNLOAD}>Download FML for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-gh" href={FML_GITHUB}><Fragment set:html={GH_ICON} />View on GitHub</a>
+        </div>
       </section>
     </article>
 
@@ -304,12 +285,6 @@ const MAXGB = 128;
   /* The research-note layer on top of fml.css: a reading column, numbered
      sections, figure panels with captions, tables, and the draft markers. */
   .rnote main{max-width:1060px}
-  .pair+.pair{margin-top:22px}
-  .pair-name{margin:22px 0 0;font:600 13px var(--mono);color:var(--ink)}
-  .pair-name span{margin-left:8px;color:var(--lime)}
-  .pair .bars{margin-top:10px;gap:8px}
-  .pair .bars .track{height:22px}
-  .rnote table.num td:nth-child(3){color:var(--lime);font-weight:600;font-size:16px}
 
   .rnote .head{max-width:760px;margin:0 auto;padding:clamp(48px,9vh,100px) 0 36px;border-bottom:1px solid #2a2a27}
   .mark.mini{margin:26px 0 0;font-size:clamp(84px,15vw,170px);color:var(--ink)}
@@ -392,6 +367,19 @@ const MAXGB = 128;
   .bar-logo svg .f{fill:#4a4380;transition:fill .2s}
   .bar-logo:hover{color:var(--ink)} .bar-logo:hover svg .f{fill:var(--vio)}
   .bar{align-items:center}
+
+  /* /fml2: paired bars per model, the lead column, bold list leads. */
+  .pair+.pair{margin-top:22px}
+  .pair-name{margin:22px 0 0;font:600 13px var(--mono);color:var(--ink)}
+  .pair-name span{margin-left:8px;color:var(--lime)}
+  .pair .bars{margin-top:10px;gap:8px}
+  .pair .bars .track{height:22px}
+  table.cmp td.lead{color:var(--lime);font-weight:600}
+  .links li b{color:var(--ink)}
+  .rnote .head .cta{margin-top:32px}
+  .prose .cta{margin-top:26px}
+  .prose .cta a{text-decoration:none}
+  .prose .cta .btn-dl,.prose .cta .btn-dl:hover{color:#000}
 </style>
 </body>
 </html>
