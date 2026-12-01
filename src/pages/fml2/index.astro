@@ -4,8 +4,8 @@
 // plain-English explainer of what FML is, and every number comes from the
 // engine repo's own evidence: bench/runtime/FIVE-MODEL-RESULTS-2026-11-30.md
 // in mokiraai/engines (GuideLLM, one Apple silicon Mac, FML against MLX-LM
-// on the same MLX model files). Nothing here is a stand-in, so there's no
-// install command, license or repo link until those exist.
+// on the same MLX model files). Nothing here is a stand-in, except the
+// Download and GitHub links, which are mockup placeholders.
 import '../../styles/fml.css';
 
 // Interactive-long: three requests, 256 output tokens, one at a time.
@@ -25,6 +25,11 @@ const AGG: [string, number, number][] = [
   ['Llama 3.2 1B', 49.71, 27.99],
   ['Qwen3 4B', 18.51, 12.96],
 ];
+
+// Mockup links: assume FML has a public repo with releases by the time this ships.
+const FML_GITHUB = 'https://github.com/mokiraai/fml';
+const FML_DOWNLOAD = `${FML_GITHUB}/releases/latest`;
+const GH_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
 const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 ---
@@ -62,6 +67,10 @@ const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
         <p class="mark mini" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></p>
         <h1>Loading and running open models on the Mac <em>you already own.</em></h1>
         <p class="meta"><span>The Mokira team</span><span>December 1, 2026</span><span>Early build</span></p>
+        <div class="cta">
+          <a class="btn-dl" href={FML_DOWNLOAD}>Download FML for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-gh" href={FML_GITHUB}><Fragment set:html={GH_ICON} />View on GitHub</a>
+        </div>
       </header>
 
       <div class="prose">
@@ -198,9 +207,13 @@ const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
         <figcaption><b>Figure 3:</b> The Mokira stack, bottom first. Names stay redacted until each part ships.</figcaption>
       </figure>
 
-      <section class="prose" id="contact">
-        <h2>Ask us</h2>
-        <p>Questions, or a model you want it to run? Write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+      <section class="prose" id="get-fml">
+        <h2>Try it on your Mac</h2>
+        <p>FML runs on Apple silicon Macs. Download it, point it at a model, and tell us what it does. Questions, or a model you want it to run? Write to <a href="mailto:support@mokira.ai">support@mokira.ai</a>.</p>
+        <div class="cta">
+          <a class="btn-dl" href={FML_DOWNLOAD}>Download FML for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-gh" href={FML_GITHUB}><Fragment set:html={GH_ICON} />View on GitHub</a>
+        </div>
       </section>
     </article>
 
@@ -363,6 +376,10 @@ const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
   .pair .bars .track{height:22px}
   table.cmp td.lead{color:var(--lime);font-weight:600}
   .links li b{color:var(--ink)}
+  .rnote .head .cta{margin-top:32px}
+  .prose .cta{margin-top:26px}
+  .prose .cta a{text-decoration:none}
+  .prose .cta .btn-dl,.prose .cta .btn-dl:hover{color:#000}
 </style>
 </body>
 </html>
