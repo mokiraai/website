@@ -10,13 +10,16 @@ const { current, cta } = Astro.props;
 
 const BEFORE: [string, string][] = [['/', 'Home'], ['/apps/', 'Apps']];
 const AFTER: [string, string][] = [['/fml2/', 'Resources'], ['/blog/', 'Blog'], ['/company/', 'About']];
-// "The stack" opens a menu with a page for each layer, top to bottom.
+// "The stack" opens a menu of the layers in the homepage diagram
+// (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
+// up as the diagram's FML slab is "01". Every layer but the Mac has a page.
 const STACK: [string, string, string, string][] = [
   ['/stack/', '', 'Overview', 'How the layers fit together'],
-  ['/apps/', 'L4', 'Apps', 'Mokira Code, Assistant and Desktop'],
-  ['/composability/', 'L3', 'Composability', 'App modules that compose'],
-  ['/conductor/', 'L2', 'Mokira Conductor', 'The agent harness'],
-  ['/mesh/', 'L1', 'Mokira Mesh', 'The model runtime'],
+  ['/apps/', '04', 'Apps', 'The apps you use every day'],
+  ['/conductor/', '03', 'Mokira Conductor', 'Runs your agents'],
+  ['/mesh/', '02', 'Mokira Mesh', 'Keeps models running across your machines'],
+  ['/fml/', '01', 'FML', 'Loads and runs the models'],
+  ['', '00', 'Your Mac', 'Hardware you already own'],
 ];
 const inStack = STACK.some(([href]) => href === current);
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
@@ -29,7 +32,9 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
     <div class="sn-group">
       <button class:list={['sn-group-btn', { current: inStack }]} type="button" aria-expanded="false" aria-controls="sn-stack">The stack<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="sn-sub" id="sn-stack">
-        {STACK.map(([href, lv, label, line]) => <a href={href} aria-current={current === href ? 'page' : undefined}><span class="sn-lv">{lv}</span><b>{label}</b><small>{line}</small></a>)}
+        {STACK.map(([href, lv, label, line]) => href
+          ? <a class="sn-row" href={href} aria-current={current === href ? 'page' : undefined}><span class="sn-lv">{lv}</span><b>{label}</b><small>{line}</small></a>
+          : <div class="sn-row sn-base"><span class="sn-lv">{lv}</span><b>{label}</b><small>{line}</small></div>)}
       </div>
     </div>
     {AFTER.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
@@ -58,11 +63,13 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
   .sn-sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
   .sn-group.open .sn-sub{opacity:1;visibility:visible}
   @media (hover:hover){.sn-group:hover .sn-sub{opacity:1;visibility:visible}.sn-group:hover .sn-group-btn svg{transform:rotate(180deg)}}
-  .sn-links .sn-sub a{display:grid;grid-template-columns:26px 1fr;column-gap:10px;padding:10px 12px;border-radius:8px;text-transform:none;letter-spacing:0;white-space:normal}
+  .sn-links .sn-sub .sn-row{display:grid;grid-template-columns:26px 1fr;column-gap:10px;padding:10px 12px;border-radius:8px;text-transform:none;letter-spacing:0;white-space:normal}
   .sn-links .sn-sub a:hover,.sn-links .sn-sub a[aria-current="page"]{background:#161614}
   .sn-lv{grid-row:span 2;align-self:start;padding-top:2px;color:var(--lime);font:600 11px var(--mono)}
   .sn-sub b{color:var(--ink);font:700 14px var(--sans)}
   .sn-sub small{grid-column:2;color:var(--dim);font:400 12.5px var(--sans)}
+  .sn-base{margin-top:4px;border-top:1px solid #1c1c1a;border-radius:0 0 8px 8px}
+  .sn-base .sn-lv{color:var(--dim)}
   @media (max-width:820px){
     .sn-group{position:static}
     .sn-sub{left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);translate:none;width:auto;top:100%}
