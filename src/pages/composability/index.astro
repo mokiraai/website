@@ -1,76 +1,79 @@
 ---
-import Platform from '../../layouts/Platform.astro';
-import PageHead from '../../components/platform/PageHead.astro';
+// /composability/: the four conditions every Mokira component is held to,
+// in FML's look. Same copy as the earlier page (now at
+// /classic/composability/), which was written from the vault.
+import Stealth from '../../layouts/Stealth.astro';
+import StackLayers from '../../components/StackLayers.astro';
+import '../../styles/stack-pages.css';
+
+const CONDITIONS: [string, string, string][] = [
+  ['01 · It works alone', 'Without it, you have a bundle.', "A platform whose pieces don't work alone is a bundle, whatever it calls itself."],
+  ['02 · It has a published interface', 'Without it, changes break things.', 'Without published interfaces, pieces couple in ways nobody wrote down, and a change in one breaks another.'],
+  ['03 · It can be replaced', "Without it, you're stuck.", "If a piece can't be replaced, you're stuck with whichever model or harness came first."],
+  ['04 · It declares its dependencies', 'Without it, one install breaks another.', 'Mokira Mesh and Mokira Conductor install once per machine as one shared copy. Apps declare the versions they work with, so installing Mokira Code must preserve a working Mokira Desktop.'],
+];
+const INTERFACES: [string, string][] = [
+  ['The model endpoint', "Mokira Mesh exposes a standard model endpoint, so Mokira Conductor calls it the way it would call any other model provider, and neither package depends on the other. The same endpoint lets you swap a local model for a shared one, or send an app's hardest step to a stronger model, without changing the app."],
+  ['The SDK', "Mokira Conductor's SDK is the second interface, and it's the one apps program against."],
+  ['MCP', 'Tools and connectors come in through MCP, a standard Mokira takes from outside.'],
+];
+const SWAP: [string, string][] = [
+  ["Use our harness with someone else's model", 'Mokira Conductor can call a model endpoint someone else runs.'],
+  ['Use our harness in your app', 'Any app can embed Mokira Conductor without taking on the rest of the stack.'],
+  ["Keep what you've built", "Switching models should preserve the apps and knowledge you've already invested in."],
+];
+const THIN: [string, string][] = [
+  ['Ask first', 'Before adding logic to an app, we ask whether another app will need it too.'],
+  ['No private shortcuts', 'If our own apps need a private shortcut, we improve the interface instead.'],
+  ['Every app is evidence', 'A second app reusing the same pieces unchanged shows that they compose.'],
+];
 ---
-<Platform title="Composability — Mokira" description="What each of Mokira's four conditions prevents, the two interfaces that do the composing, and why every Mokira app is evidence that the parts fit." current="/composability/" next={{ href: '/', label: 'Back to the start' }}>
-  <PageHead label="Composability">
-    <Fragment slot="title">What each condition prevents.</Fragment>
-    <Fragment slot="lede">Every Mokira component is held to four conditions. Each one exists because of what goes wrong without it, and missing any of them means there's more work to do.</Fragment>
-  </PageHead>
-
-  <section>
-    <div class="wrap">
-      <div class="bundle-grid g2">
-        <div><span class="num">01 · It works alone</span><h3>Without it, you have a bundle.</h3><p>A platform whose pieces don't work alone is a bundle, whatever it calls itself.</p></div>
-        <div><span class="num">02 · It has a published interface</span><h3>Without it, changes break things.</h3><p>Without published interfaces, pieces couple in ways nobody wrote down, and a change in one breaks another.</p></div>
-        <div><span class="num">03 · It can be replaced</span><h3>Without it, you're stuck.</h3><p>If a piece can't be replaced, you're stuck with whichever model or harness came first.</p></div>
-        <div><span class="num">04 · It declares its dependencies</span><h3>Without it, one install breaks another.</h3><p>Mokira Mesh and Mokira Conductor install once per machine as one shared copy. Apps declare the versions they work with, so installing Mokira Code must preserve a working Mokira Desktop.</p></div>
-      </div>
+<Stealth title="Composability · Mokira" description="What each of Mokira's four conditions prevents, the two interfaces that do the composing, and why every Mokira app is evidence that the parts fit." current="/composability/">
+  <section class="shead">
+    <div>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn · Composability</p>
+      <h1 class="hh1">What each condition <em>prevents.</em></h1>
+      <p class="hlede">Every Mokira component is held to four conditions. Each one exists because of what goes wrong without it, and missing any of them means there's more work to do.</p>
     </div>
+    <StackLayers />
   </section>
 
-  <section>
-    <div class="wrap two">
-      <div class="sec-head">
-        <div class="label">Where the composing happens</div>
-        <h2>Two interfaces hold the stack together.</h2>
-        <p class="lede">Everything else connects through one of these two, plus the outside standard for tools.</p>
-      </div>
-      <ul class="facts">
-        <li><b>The model endpoint</b><span>Mokira Mesh exposes a standard model endpoint, so Mokira Conductor calls it the way it would call any other model provider, and neither package depends on the other. The same endpoint lets you swap a local model for a shared one, or send an app's hardest step to a stronger model, without changing the app.</span></li>
-        <li><b>The SDK</b><span>Mokira Conductor's SDK is the second interface, and it's the one apps program against.</span></li>
-        <li><b>MCP</b><span>Tools and connectors come in through MCP, a standard Mokira takes from outside.</span></li>
-      </ul>
-    </div>
+  <section class="hsec in">
+    <p class="kicker">Four conditions</p>
+    <div class="tease two">{CONDITIONS.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
   </section>
 
-  <section>
-    <div class="wrap two">
-      <div class="sec-head">
-        <div class="label">Swapping goes both ways</div>
-        <h2>Our parts have to fit your choices, including other people's parts.</h2>
-      </div>
-      <ul class="facts">
-        <li><b>Use our harness with someone else's model</b><span>Mokira Conductor can call a model endpoint someone else runs.</span></li>
-        <li><b>Use our harness in your app</b><span>Any app can embed Mokira Conductor without taking on the rest of the stack.</span></li>
-        <li><b>Keep what you've built</b><span>Switching models should preserve the apps and knowledge you've already invested in.</span></li>
-      </ul>
+  <section class="hsec in ssplit">
+    <div>
+      <p class="kicker">Where the composing happens</p>
+      <h2 class="h2x">Two interfaces <em>hold the stack together.</em></h2>
+      <p class="hlede">Everything else connects through one of these two, plus the outside standard for tools.</p>
     </div>
+    <dl class="sfacts">{INTERFACES.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
 
-  <section>
-    <div class="wrap two">
-      <div class="sec-head">
-        <div class="label">Thin apps</div>
-        <h2>Shared work goes in shared parts.</h2>
-        <p class="lede">Memory that one app keeps to itself can't help a second app.</p>
-      </div>
-      <ul class="facts">
-        <li><b>Ask first</b><span>Before adding logic to an app, we ask whether another app will need it too.</span></li>
-        <li><b>No private shortcuts</b><span>If our own apps need a private shortcut, we improve the interface instead.</span></li>
-        <li><b>Every app is evidence</b><span>A second app reusing the same pieces unchanged shows that they compose.</span></li>
-      </ul>
+  <section class="hsec in ssplit">
+    <div>
+      <p class="kicker">Swapping goes both ways</p>
+      <h2 class="h2x">Our parts have to fit your choices, <em>including other people's parts.</em></h2>
     </div>
+    <dl class="sfacts">{SWAP.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label">If composable sounds like work</div>
-        <h2>You don't have to assemble anything.</h2>
-        <p class="lede">Each Mokira app is the stack already assembled for a job. Composability is what you reach for when you want to change one piece.</p>
-        <a class="section-link" href="/apps/">See the apps →</a>
-      </div>
+  <section class="hsec in ssplit">
+    <div>
+      <p class="kicker">Thin apps</p>
+      <h2 class="h2x">Shared work goes <em>in shared parts.</em></h2>
+      <p class="hlede">Memory that one app keeps to itself can't help a second app.</p>
     </div>
+    <dl class="sfacts">{THIN.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
-</Platform>
+
+  <section class="hsec in">
+    <p class="kicker">If composable sounds like work</p>
+    <h2 class="h2x">You don't have to <em>assemble anything.</em></h2>
+    <p class="hlede">Each Mokira app is the stack already assembled for a job. Composability is what you reach for when you want to change one piece.</p>
+  </section>
+
+  <a class="snext" href="/apps/"><span>See the apps</span><b>Apps <span aria-hidden="true">→</span></b></a>
+</Stealth>
