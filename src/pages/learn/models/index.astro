@@ -566,8 +566,8 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   .obfit b,.obok{color:var(--lime);font-weight:700}
   .obno{color:#ff7a85;font-weight:700}
   .oblinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0}
-  .oblinks a{color:var(--lime);text-decoration:none;font:600 13px var(--sans)}
-  .oblinks a:hover{text-decoration:underline}
+  .oblinks a{color:var(--lime);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;font:600 13px var(--sans);transition:color .15s,text-decoration-color .15s}
+  .oblinks a:hover,.oblinks a:focus-visible{color:var(--ink);text-decoration-color:currentColor}
 
   .oblegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .obfam{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #2a2a27;border-radius:999px;background:transparent;color:var(--dim);font:600 13px var(--sans);cursor:pointer;transition:color .2s,border-color .2s,opacity .2s;opacity:.5}
