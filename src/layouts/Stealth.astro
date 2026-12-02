@@ -46,7 +46,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     </header>
   ) : (
     <SiteNav current={current === 'company' ? '/company/' : current === 'blog' ? '/blog/' : current === 'apps' ? '/apps/' : current?.startsWith('/') ? current : undefined}
-      cta={current === 'company' ? { href: '/#join', label: 'Early access' } : { href: '/fml/', label: 'FML' }} />
+      cta={current === '/company2/' ? { href: '/home2/#join', label: 'Early access' } : { href: '/fml/', label: 'FML' }} />
   )}
 
   <main>

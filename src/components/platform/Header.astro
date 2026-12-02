@@ -14,9 +14,9 @@ const inStack = STACK.some(([href]) => href === current);
 ---
 <div class="topline">An AI stack that's yours</div>
 <header class="nav site-nav">
-  <a class="brand" href="/" aria-label="Mokira platform home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira<span class="tag">PLATFORM</span></a>
+  <a class="brand" href="/home2/" aria-label="Mokira platform home"><svg aria-hidden="true" viewBox="140 240 575 430" class="crane"><polygon class="crane-part crane-body" points="228,606 375,484 540,612 392,657" fill="#e9e9f6"/><g class="crane-part crane-flap-wing"><polygon class="crane-part crane-wing" points="155,262 372,470 228,603" fill="#ffffff"/></g><polygon class="crane-part crane-neck" points="489,556 560,424 612,403 553,607" fill="#f4f4fb"/><g class="crane-part crane-flap-head"><polygon class="crane-part crane-head" points="628,400 698,442 615,452" fill="#ffffff"/></g><g class="crane-part crane-flap-facet"><polygon class="crane-part crane-facet" points="376,472 582,257 528,455 485,553" fill="#b3b4f7"/></g></svg>Mokira<span class="tag">PLATFORM</span></a>
   <nav class="nav-menu" id="site-menu" aria-label="Sections">
-    <a href="/" aria-current={current === "/" ? "page" : undefined}>Home</a>
+    <a href="/home2/" aria-current={current === "/home2/" ? "page" : undefined}>Home</a>
     <div class="nav-group">
       <button class={`nav-group-btn${inStack ? ' current' : ''}`} type="button" aria-expanded="false" aria-controls="stack-menu">The stack<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-sub" id="stack-menu">

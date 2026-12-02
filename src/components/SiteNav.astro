@@ -13,7 +13,8 @@ const { current, cta } = Astro.props;
 // Home goes to /home2/, where the demo starts.
 const HOME = '/home2/';
 const BEFORE: [string, string][] = [[HOME, 'Home']];
-const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company/', 'About']];
+// About goes to /company2/, the copy of /company/ with this nav.
+const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company2/', 'About']];
 // "The stack" opens a menu of the layers in the homepage diagram
 // (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
 // up as the diagram's FML slab is "01". Every layer but the Mac has a page.

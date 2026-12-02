@@ -1,0 +1,107 @@
+---
+// /company2/: the about page for the demo pages, the same copy as /company/
+// with the full site nav. /company/ keeps the public header for visitors
+// who come from /.
+//
+// /company/: Mokira's about page, written for the engineers we want to work
+// with. Its shape borrows from Electronic Arts' 1983 "Can a computer make
+// you cry?" advertisement: a question big enough to be a mission (ours is
+// the brand line, "Intelligence should set you free," asked as a question), then
+// long, plain copy about the medium and the work. (The founders' portrait
+// is out for now.) It stays inside the stealth rules: it names FML and no other
+// product, and it describes the rest of the stack only by what it does.
+//
+// Copy comes from the vault: "Mokira pitch for hires and first customers"
+// and "Mokira manifesto (one-pager)" (both in 01 Company/Defining Mokira/
+// _Archive), "Mokira - Operating Principles (Draft)", and the meeting notes
+// for the Mesosphere history.
+import Stealth from '../../layouts/Stealth.astro';
+
+const PROBLEMS: [string, string][] = [
+  ['Make local inference fast.', "Apple's chips share one pool of memory between the CPU and the GPU, which makes them poor for training and very good for inference. FML is our first answer. There's more speed left in the hardware than anyone is using."],
+  ['Decide where memory lives.', 'Memory sits somewhere physical. Once an agent works across several machines, moving what it knows between them becomes a data-operations problem that nobody has worked out.'],
+  ['Stop models going in circles.', 'We watched a model spend an hour choosing option A, then B, then A again. An agent needs end conditions that stop the loop, surface the problem, and tell the model what to do next.'],
+  ['Pick the right model for each task.', 'Describe the task, attach evals, run them against every model you can reach, and recommend one. Then do it again the day a better open model ships.'],
+  ['Upgrade without breaking anything.', 'Shared services install once per machine and several apps lean on them. Installing one app must leave every other app working.'],
+  ['Make the right path the lazy one.', 'Coding agents will build most of the apps that run on what we make, and an agent takes the easiest path in front of it. Our interfaces have to be easier than writing your own.'],
+];
+// The About page doesn't point to FML yet; set this to true to bring back
+// its "See FML" button. Stealth.astro gives this page an Early access button
+// in the header where the other pages have FML.
+const SHOW_FML = false;
+---
+<Stealth current="/company2/" title="About Mokira" description="Mokira is building AI that runs on the machines you already own, in parts, in the open. This is who we are and what we're working on.">
+  <article class="ab">
+    <header class="ab-head">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>About Mokira</p>
+      <h1>Can intelligence <em>set you free?</em></h1>
+    </header>
+
+
+    <div class="ab-copy">
+      <p class="ab-first">Right now, the honest answer is no. The most capable intelligence anyone can buy comes as a bundle: one lab's model, run by one lab's software, on that lab's servers, billed by the token. Your data goes wherever the bundle goes. A better model doesn't help you until the vendor decides to ship it, and the work you build on top belongs to their roadmap. People accept those terms because the intelligence is worth it.</p>
+      <p>We think the terms are about to change. A capable open model now runs on the Mac on your desk, and the hardware underneath it is better suited to the work than most people realize. The software that makes a machine you own feel like the frontier mostly doesn't exist yet. Writing it is the job.</p>
+      <p>Renting changes what people try. When every token is metered, teams try the safest idea, skip the second review, and stop an agent before it finishes exploring. When the compute is yours, you run agents as hard as a problem needs. We build Mokira that way. We run agents without rationing, so we can build an idea, throw it away and build another. It's like having infinite engineering teams.</p>
+      <p>Every change we make gets two or three independent agent reviews. In six or seven months of building this way, traditional CI hasn't caught a problem those reviews missed, so we replaced it with something that learns from earlier builds and checks whether each one got faster or noisier.</p>
+      <p>We're building the stack in parts, the way Unix was built: small programs that each do one job and connect to the others. A part has to do useful work alone. Other parts reach it only through a published interface. You can replace it without rewriting what sits above it, and it declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of.</p>
+      <p>Each part ships as open source, on its own schedule, with its own launch. Some of us did this before at Mesosphere, letting infrastructure out one component at a time. FML, our inference engine for Apple silicon, is the first. The rest runs models on every machine you own, then agents that belong to you, and we'll talk about each one when it ships.</p>
+    </div>
+
+    <section class="ab-problems" aria-labelledby="ab-problems-h">
+      <h2 id="ab-problems-h">What's unsolved, <em>as of today.</em></h2>
+      <ol>
+        {PROBLEMS.map(([t, d], k) => (
+          <li><span class="ab-n">{String(k + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="ab-end">
+      <p class="ab-close">So, can intelligence set you free? We think it can, once it runs on machines you own, works with whichever model is best this month, and keeps what it learns where you can take it anywhere. That's what we're building, and we'd like you to build it with us.</p>
+      <div class="ab-cta">
+        <a class="btn-dl" href="mailto:support@mokira.ai?subject=Building%20Mokira">Write to us <span aria-hidden="true">→</span></a>
+        {SHOW_FML && <a class="btn-gh" href="/fml/">See FML, the first part <span aria-hidden="true">→</span></a>}
+      </div>
+      <p class="ab-sign"><svg aria-hidden="true" viewBox="140 240 575 430"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg><span>Mokira</span><i>Intelligence should set you free.</i></p>
+    </section>
+  </article>
+</Stealth>
+
+<style is:global>
+  .ab{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+  /* The question, set big, as the ad set its headline. */
+  .ab-head{padding:clamp(64px,12vh,140px) 0 0}
+  .ab-head h1{margin:22px 0 0;max-width:11em;font:700 clamp(54px,9.4vw,138px)/.92 var(--sans);letter-spacing:-.055em;text-wrap:balance}
+  .ab-head h1 em{display:block;font:italic 400 1.08em/.95 var(--serif);letter-spacing:-.02em;color:#fff}
+
+
+  /* The long copy, in columns, the way the ad ran it. */
+  .ab-copy{margin:clamp(64px,9vw,110px) 0 0;padding-top:40px;border-top:1px solid #2a2a27;columns:2 340px;column-gap:56px;font-size:17.5px;line-height:1.72;color:#d4d3cd}
+  .ab-copy p{margin:0 0 1.15em;break-inside:avoid-column}
+  .ab-first{font-size:20px;line-height:1.6;color:var(--ink)}
+  .ab-first::first-letter{float:left;margin:.06em .1em 0 0;font:italic 400 4.1em/.8 var(--serif);color:var(--lime)}
+
+  /* The open problems: the job description. */
+  .ab-problems{margin:clamp(80px,11vw,140px) 0 0}
+  .ab-problems h2{margin:0 0 34px;font:700 clamp(34px,5vw,64px)/1 var(--sans);letter-spacing:-.045em}
+  .ab-problems h2 em{font:italic 400 1.08em var(--serif);color:#fff;letter-spacing:-.01em}
+  .ab-problems ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid #1f1f1d}
+  .ab-problems li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:24px 0;border-bottom:1px solid #1f1f1d}
+  .ab-n{font:600 12px var(--mono);color:var(--lime);padding-top:5px}
+  .ab-problems h3{margin:0;font:700 20px/1.25 var(--sans);letter-spacing:-.02em}
+  .ab-problems p{margin:8px 0 0;font-size:15.5px;line-height:1.65;color:var(--dim)}
+
+  /* The close, and the sign-off line where the ad put its own. */
+  .ab-end{margin:clamp(90px,12vw,150px) 0 0;max-width:820px}
+  .ab-close{margin:0;font:500 clamp(24px,3vw,34px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+  .ab-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .ab-sign{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:80px 0 0;font:700 20px var(--sans);letter-spacing:-.02em}
+  .ab-sign svg{width:34px;height:26px;fill:var(--ink)} .ab-sign svg .f{fill:var(--vio)}
+  .ab-sign i{font:italic 400 24px var(--serif);color:var(--dim);letter-spacing:0;padding-left:14px;border-left:1px solid #2a2a27}
+
+  @media (max-width:760px){
+    .ab-problems ol{grid-template-columns:1fr}
+    .ab-copy{font-size:16.5px}
+  }
+</style>
