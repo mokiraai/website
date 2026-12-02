@@ -4,7 +4,7 @@
 // engines; the only clue to who made it is the crane in the corner.
 // Copy rule: tease, no speed numbers until the launch publishes real ones.
 import '../../../styles/fml.css';
-const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
+const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
 ---
 <!doctype html>
 <html lang="en">
@@ -14,9 +14,9 @@ const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050505">
 <title>FML</title>
-<meta name="description" content="Fast Model Loader. Open source. Tuesday.">
+<meta name="description" content="Fast Model Loader. Open source. Friday.">
 <meta property="og:title" content="FML">
-<meta property="og:description" content="Fast Model Loader. Open source. Tuesday.">
+<meta property="og:description" content="Fast Model Loader. Open source. Friday.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@ const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
   <div class="grain" aria-hidden="true"></div>
 
   <header class="bar">
-    <span>FML<b>/</b>12.01</span>
-    <span class="count" id="count" data-launch={LAUNCH} aria-live="off">Tuesday</span>
+    <span>FML<b>/</b>12.04</span>
+    <span class="count" id="count" data-launch={LAUNCH} aria-live="off">Friday</span>
   </header>
 
   <main>
@@ -54,7 +54,7 @@ const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
     <section class="tease">
       <div><span>01</span><h2>Built on MLX.</h2><p>Apple's own machine-learning framework, taken somewhere it doesn't usually go.</p></div>
       <div><span>02</span><h2>One pool of memory.</h2><p>On Apple silicon the CPU and GPU share it. FML stops acting like they don't.</p></div>
-      <div><span>03</span><h2>Open source.</h2><p>All of it. On your machine, on Tuesday.</p></div>
+      <div><span>03</span><h2>Open source.</h2><p>All of it. On your machine, on Friday.</p></div>
     </section>
 
     <section class="join" id="join">
@@ -118,7 +118,7 @@ const LAUNCH = '2026-12-01T00:00:00-06:00'; // Tuesday, Central time
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re in. Watch your inbox Tuesday.';
+      note.className = 'note ok'; note.textContent = 'You’re in. Watch your inbox Friday.';
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
