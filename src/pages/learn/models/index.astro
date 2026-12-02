@@ -26,7 +26,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
 
   <section class="obapp" aria-label="3D model browser">
     <div class="obstage">
-      <canvas id="ob-canvas" tabindex="0" aria-label="3D chart of open models. Use the arrow keys to turn it, plus and minus to zoom, and Tab to the list below to pick a model." role="img"></canvas>
+      <canvas id="ob-canvas" tabindex="0" aria-label="3D chart of open models. Use the arrow keys to turn it and plus and minus to zoom. Once a model is picked, the arrow keys move to the next one and Escape lets go. Tab to the list below to pick a model." role="img"></canvas>
       <p class="obhint" id="ob-hint">Drag to turn · scroll or pinch to zoom · tap a sphere</p>
       <div class="obtools" role="group" aria-label="View">
         <button type="button" id="ob-spin" aria-pressed="true" title="Turn slowly">Spin</button>
@@ -49,7 +49,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       </div>
       <article class="obcard" id="ob-card" aria-live="polite">
         <p class="obk">Pick a model</p>
-        <p class="obempty">Tap any sphere, or choose a name from the list below the chart.</p>
+        <p class="obempty">Tap any sphere, or choose a name from the list below the chart. Then use the arrow keys to step to the next one.</p>
       </article>
     </aside>
   </section>
@@ -451,7 +451,34 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     e.preventDefault();
     goal.dist = clampDist(goal.dist * Math.exp(e.deltaY * 0.0012));
   }, { passive: false });
-  canvas.addEventListener('keydown', (e) => {
+  // Arrow keys. With a model picked, they move to the next sphere in that
+  // direction on screen, whichever way the chart is turned; Escape lets go of
+  // the model. With none picked, they turn the chart while it has focus.
+  const DIRS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  function step(dir: [number, number]) {
+    if (!selected) return;
+    let best: Node | null = null, bestScore = Infinity;
+    for (const n of nodes) {
+      if (!n.vis || n === selected || n.sx < 0 || n.sx > cw || n.sy < 0 || n.sy > ch) continue;
+      const dx = n.sx - selected.sx, dy = n.sy - selected.sy;
+      const along = dx * dir[0] + dy * dir[1];
+      if (along <= 2) continue;
+      // Prefer spheres straight ahead over ones off to the side.
+      const score = along + Math.abs(dx * dir[1] - dy * dir[0]) * 2.5;
+      if (score < bestScore) { best = n; bestScore = score; }
+    }
+    if (best) select(best, false);
+  }
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (selected && inView && (e.key in DIRS || e.key === 'Escape')) {
+      e.preventDefault();
+      if (e.key === 'Escape') deselect(); else step(DIRS[e.key]);
+      return;
+    }
+    if (t !== canvas) return;
     const k = e.key; let used = true;
     if (k === 'ArrowLeft') goal.yaw -= 0.15;
     else if (k === 'ArrowRight') goal.yaw += 0.15;
@@ -496,6 +523,12 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
 
   // ---- Selection and the card ---------------------------------------------
   const card = document.getElementById('ob-card')!;
+  const emptyCard = card.innerHTML;
+  function deselect() {
+    selected = null; dirty = true;
+    card.innerHTML = emptyCard;
+    document.querySelectorAll('.obtable tr.on').forEach((r) => r.classList.remove('on'));
+  }
   // The name to hand the decoder ring: the repository name on Hugging Face
   // when that's the source (it's the name people actually download, with the
   // publisher in front), otherwise the model's name with dashes for spaces.
