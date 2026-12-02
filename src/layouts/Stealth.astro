@@ -29,10 +29,10 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
-  {/* The public pages (/company/, /blog/) keep the public header, so a
-      visitor there can't wander into the demo pages; everything else
-      shows the demo nav. */}
-  {current === 'company' || current === 'blog' ? (
+  {/* /company/ is linked from the public homepage, so it keeps the public
+      header and a visitor there can't wander into the demo pages. The blog
+      is only reached from the demo pages, so it shows the demo nav. */}
+  {current === 'company' ? (
   <header class="hnav">
       <a class="hbrand" href="/" aria-label="Mokira home"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
       <nav class="hlinks open" aria-label="Site">
