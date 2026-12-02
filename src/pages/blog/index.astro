@@ -5,7 +5,7 @@ import Stealth from "../../layouts/Stealth.astro";
 import { inlineMarkdown } from "../../lib/inline-markdown";
 import { AUTHORSHIP, formatDay, KINDS } from "../../lib/authorship";
 
-const posts = (await getCollection("blog")).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = posts;
 ---
 <Stealth title="Blog · Mokira" description="Notes from the Mokira team." current="blog">
