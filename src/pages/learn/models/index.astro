@@ -496,6 +496,13 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
 
   // ---- Selection and the card ---------------------------------------------
   const card = document.getElementById('ob-card')!;
+  // The name to hand the decoder ring: the repository name on Hugging Face
+  // when that's the source (it's the name people actually download, with the
+  // publisher in front), otherwise the model's name with dashes for spaces.
+  function decodeName(m: Model) {
+    const hf = m.source.match(/^https:\/\/huggingface\.co\/([^/]+\/[^/?#]+)/);
+    return hf ? hf[1] : m.name.replace(/\s+/g, '-');
+  }
   function renderCard(n: Node) {
     const m = n.m, w = mem4(m.total), need = w + 4;
     const fitLine = memGB
@@ -515,7 +522,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
         <div class="obwide"><dt>Common 4-bit formats</dt><dd>${m.formats.map((f) => `<code>${esc(f)}</code>`).join(' ')}</dd></div>
       </dl>
       <p class="obfit">${fitLine}</p>
-      <p class="oblinks"><a href="/learn/model-names/">What the name means →</a><a href="${esc(m.source)}" rel="noopener" target="_blank">Model card ↗</a></p>`;
+      <p class="oblinks"><a href="/learn/model-names/?name=${encodeURIComponent(decodeName(m))}">What the name means →</a><a href="${esc(m.source)}" rel="noopener" target="_blank">Model card ↗</a></p>`;
   }
   function select(n: Node, fromList: boolean) {
     selected = n; dirty = true; setSpin(false);

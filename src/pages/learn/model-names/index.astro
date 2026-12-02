@@ -303,7 +303,12 @@ const GLOSSARY: [string, string, string, string][] = [
     document.querySelectorAll('.mex').forEach((x) => x.classList.toggle('on', x === b));
     input.value = b.dataset.name!; sel = 0; render();
   }));
-  input.addEventListener('input', () => { document.querySelectorAll('.mex').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.name === input.value)); sel = 0; render(); });
+  const markExample = () => document.querySelectorAll('.mex').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.name === input.value));
+  input.addEventListener('input', () => { markExample(); sel = 0; render(); });
+  // A name passed in the address (?name=…, as the model browser links here)
+  // starts the decoder on that name instead of the first example.
+  const passed = new URLSearchParams(location.search).get('name')?.trim();
+  if (passed) { input.value = passed.slice(0, 200); markExample(); }
   render();
 </script>
 
