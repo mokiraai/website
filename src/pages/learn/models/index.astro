@@ -139,7 +139,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   }
 
   // ---- Camera -------------------------------------------------------------
-  const HOME = { yaw: -0.32, pitch: 0.4, dist: 26 };
+  const HOME = { yaw: -0.32, pitch: 0.4, dist: 50 };
   const cam = { ...HOME, target: [0.3, H * 0.56, 0] as V3 };
   let goal = { ...HOME };
   const canvas = document.getElementById('ob-canvas') as HTMLCanvasElement;
@@ -151,9 +151,11 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     dpr = Math.min(devicePixelRatio || 1, 2);
     cw = r.width; ch = r.height;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
-    focal = Math.min(cw, ch * 1.5) * 1.55;
+    // A long lens from far away: the box keeps its shape as it turns, with
+    // only a little perspective, instead of the near corner ballooning.
+    focal = Math.min(cw, ch * 1.5) * 2.95;
     // Narrow screens see the scene from a bit further back.
-    HOME.dist = cw < 600 ? 25 : 26;
+    HOME.dist = cw < 600 ? 48 : 50;
     dirty = true;
   }
 
@@ -235,7 +237,12 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       ctx.fillStyle = '#8a8984'; ctx.textAlign = 'left';
       ctx.fillText(label, Math.max(6, lx - ctx.measureText(label).width), ly);
     }
-    line([x0, 0, z0], [x0, H, z0], 'rgba(255,255,255,.14)');
+    // The rest of the box's edges, so it reads as a box from any side.
+    const top = H, edge = 'rgba(255,255,255,.1)';
+    for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) line([x, 0, z], [x, top, z], edge);
+    line([x0, top, z0], [x1, top, z0], edge); line([x0, top, z1], [x1, top, z1], edge);
+    line([x0, top, z0], [x0, top, z1], edge); line([x1, top, z0], [x1, top, z1], edge);
+    line([x0, 0, z0], [x0, H, z0], 'rgba(255,255,255,.16)');
     // Family names at the newest end of each lane. They always stay at that
     // end and fade out together when the lanes get too close on screen to
     // read, rather than switching ends or popping in and out one by one.
@@ -323,7 +330,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   const TAU = Math.PI * 2;
   // Once the view is upside down, a sideways drag has to turn the other way to follow the pointer.
   const yawSign = () => (Math.cos(cam.pitch) >= 0 ? 1 : -1);
-  const clampDist = (d: number) => Math.max(11, Math.min(48, d));
+  const clampDist = (d: number) => Math.max(22, Math.min(92, d));
 
   function pick(x: number, y: number): Node | null {
     let best: Node | null = null, bestD = Infinity;
