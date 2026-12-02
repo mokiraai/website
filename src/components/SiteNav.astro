@@ -17,12 +17,14 @@ const BEFORE: [string, string][] = [[HOME, 'Home']];
 const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company2/', 'About']];
 // "The stack" opens a menu of the layers in the homepage diagram
 // (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
-// up as the diagram's FML slab is "01". Every layer but the Mac has a page.
+// up as the diagram's FML slab is "01". As in the diagram, only FML is out:
+// the layers above it have their names blacked out (an empty name) and link
+// nowhere until each one is announced.
 const STACK: [string, string, string, string][] = [
   ['/stack/', '', 'Overview', 'How the layers fit together'],
-  ['/apps/', '04', 'Apps', 'The apps you use every day'],
-  ['/conductor/', '03', 'Mokira Conductor', 'Runs your agents'],
-  ['/mesh/', '02', 'Mokira Mesh', 'Keeps models running across your machines'],
+  ['', '04', '', 'The apps you use every day'],
+  ['', '03', '', 'Runs your agents'],
+  ['', '02', '', 'Keeps models running across your machines'],
   ['/fml/', '01', 'FML', 'Loads and runs the models'],
   ['', '00', 'Your Mac', 'Hardware you already own'],
 ];
@@ -50,7 +52,9 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
         <div class:list={['sn-sub', { 'sn-nolv': items.every(([, lv]) => !lv) }]} id={id}>
           {items.map(([href, lv, name, line]) => href
             ? <a class="sn-row" href={href} aria-current={current === href ? 'page' : undefined}><span class="sn-lv">{lv}</span><b>{name}</b><small>{line}</small></a>
-            : <div class="sn-row sn-base"><span class="sn-lv">{lv}</span><b>{name}</b><small>{line}</small></div>)}
+            : name
+              ? <div class="sn-row sn-base"><span class="sn-lv">{lv}</span><b>{name}</b><small>{line}</small></div>
+              : <div class="sn-row sn-secret"><span class="sn-lv">{lv}</span><b class="sn-rd" aria-label="Not yet announced">████████</b><small>{line}</small></div>)}
         </div>
       </div>
     ))}
@@ -99,6 +103,9 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
   .sn-nolv small{grid-column:1}
   .sn-base{margin-top:4px;border-top:1px solid #1c1c1a;border-radius:0 0 8px 8px}
   .sn-base .sn-lv{color:var(--dim)}
+  /* Layers not yet announced: the name blacked out, as in the diagram. */
+  .sn-secret .sn-lv{color:var(--dim)}
+  .sn-sub b.sn-rd{width:max-content;color:#1d1d1b;background:#1d1d1b;border-radius:3px;box-shadow:0 0 0 1px #2a2a27;font:13px var(--mono);user-select:none}
   @media (max-width:820px){
     .sn-group{position:static}
     .sn-sub{left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);translate:none;width:auto;top:100%}
