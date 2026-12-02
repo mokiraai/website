@@ -1,0 +1,263 @@
+---
+// /learn/local-llm/: a plain guide to running a language model on your own
+// machine, in FML's look. Modeled on the shape of long-form "local LLM"
+// guides (summary, definition, comparison, why, hardware, models, runtimes,
+// FAQ) but written for Mokira's readers and the Mac. The memory picker
+// uses the same arithmetic as the decoder ring: parameters × bits ÷ 8.
+import Stealth from '../../../layouts/Stealth.astro';
+import '../../../styles/stack-pages.css';
+
+const TOC: [string, string][] = [
+  ['what', 'What it is'], ['where', 'Where models run'], ['why', 'Why run one'],
+  ['memory', 'How much memory'], ['models', 'Which models'], ['runtimes', 'What runs them'], ['faq', 'Questions'],
+];
+const TLDR = [
+  'A local LLM is a language model that runs on your own computer instead of a company\'s servers.',
+  'You download an open model once. After that, every answer is computed on your machine: nothing you type leaves it, it works offline, and there is no bill per word.',
+  'Memory is what decides which models you can run. At 4 bits per weight a model needs a little over half a gigabyte per billion parameters, plus room for the conversation.',
+  'On a Mac the CPU and GPU share one pool of memory, so a laptop with 32 GB can run models that would need a dedicated graphics card on a PC.',
+];
+const WHERE: [string, string, string, string][] = [
+  ['', 'On your machine', 'On your team\'s hub', 'In a lab\'s cloud'],
+  ['Where it runs', 'Your laptop or desktop', 'A server or Mac your team owns', 'The provider\'s data centers'],
+  ['Does your data leave?', 'No', 'Only to the hub, on your network', 'Yes, to the provider'],
+  ['Works offline?', 'Yes', 'On your network', 'No'],
+  ['How you pay', 'Hardware you already own', 'Hardware you share', 'Per token or per seat'],
+  ['Biggest models', 'Up to your memory', 'Up to the hub\'s memory', 'The largest there are'],
+  ['Good for', 'Private work, daily use', 'Shared models, bigger jobs', 'The hardest problems'],
+];
+const WHY: [string, string, string][] = [
+  ['01', 'It stays yours', 'Your prompts, files and answers never leave the machine. There is no log on someone else\'s server and nothing to train on.'],
+  ['02', 'No meter running', 'A cloud model charges for every token. A local one costs nothing more per answer once the hardware is on your desk, so you can run the extra attempt.'],
+  ['03', 'It works anywhere', 'On a plane, at a client site, behind a firewall that blocks everything. No network round trip either, so the first word comes back fast.'],
+  ['04', 'No one lab', 'Open models keep improving and you can switch between them freely. Nothing you build has to be tied to one provider\'s model or price list.'],
+];
+// Typical model sizes, in billions of parameters, with a familiar example of each.
+const SIZES: [number, string][] = [
+  [3, 'Small assistants and autocomplete'], [8, 'Everyday chat and drafting'], [14, 'Stronger reasoning'],
+  [27, 'Long documents, serious work'], [32, 'Coding and analysis'], [70, 'Strong all-rounders'],
+  [120, 'Large mixture-of-experts'], [235, 'Very large mixture-of-experts'], [480, 'Among the largest open models'],
+];
+const MEMS = [16, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512];
+const FAMILIES: [string, string, string][] = [
+  ['Qwen', 'Alibaba', 'A wide range of sizes, from under 2B to several hundred billion, including mixture-of-experts models. Strong at reasoning, code and many languages.'],
+  ['Llama', 'Meta', 'One of the most widely used open families, with a huge number of fine-tunes built on it.'],
+  ['Gemma', 'Google', 'Efficient models meant to run well on laptops, with builds trained to hold up at 4 bits.'],
+  ['Mistral', 'Mistral AI', 'Fast models under permissive licenses, including mixture-of-experts designs.'],
+  ['DeepSeek', 'DeepSeek', 'Very large reasoning models, plus smaller distilled versions that fit on a desk.'],
+  ['gpt-oss', 'OpenAI', 'Open-weight mixture-of-experts models released in a 4-bit format.'],
+];
+const RUNTIMES: [string, string][] = [
+  ['llama.cpp', 'The engine underneath much of local AI. Runs GGUF files on almost any hardware.'],
+  ['Ollama', 'A friendly command line and background service with its own engine, built on llama.cpp\'s ggml library. One command to pull and run a model.'],
+  ['LM Studio', 'A desktop app for finding, downloading and chatting with models, with a local server for other apps.'],
+  ['MLX-LM', 'Apple\'s reference tools for running models with MLX, its machine-learning framework for Apple silicon.'],
+  ['FML', 'Our engine for the Mac, built on MLX. It loads and runs MLX model files and is made to get the most out of unified memory.'],
+  ['vLLM', 'A server for NVIDIA and AMD GPUs, built to answer many people at once.'],
+];
+const FAQ: [string, string][] = [
+  ['Is a local model as good as ChatGPT or Claude?', 'Not at the very top end. The largest hosted models are still ahead on the hardest problems. But open models some months behind the frontier are very good, and for drafting, summarizing, coding help and questions about your own files, a model that fits on a well-equipped Mac does the job.'],
+  ['How much memory do I need?', 'For a useful everyday model, 16 GB is a start and 32 GB is comfortable. 64 GB and up runs the large models people compare to the hosted ones. Use the picker above to see what fits.'],
+  ['Does it need the internet?', 'Only to download the model. After that it runs with the network switched off.'],
+  ['Is it free?', 'Open models are free to download, and most runtimes are free. What you pay for is the hardware, which for many people is the computer they already have.'],
+  ['What does 4-bit mean?', 'Models are usually released with 16 bits per weight. Quantizing stores each weight in fewer bits, usually 4, which cuts the memory needed to about a quarter with a small loss in quality. The decoder ring explains the names these versions get.'],
+  ['Can apps use a local model?', 'Yes. Most runtimes serve a standard model endpoint on your machine, the same kind of interface the hosted providers offer, so an app can talk to a local model the way it would talk to a cloud one.'],
+];
+---
+<Stealth title="Local LLMs, explained · Mokira" description="What a local LLM is, why you'd run one, how much memory it needs, which models and runtimes to use, and what fits on your Mac." current="/learn/local-llm/">
+  <section class="lhead">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn · A plain guide</p>
+    <h1 class="hh1">Local LLMs, <em>explained.</em></h1>
+    <p class="hlede">What it means to run a language model on your own computer, what you need to do it, and which models are worth your memory.</p>
+    <p class="lmeta"><span>The Mokira team</span><span>December 2026</span><span>8 minute read</span></p>
+  </section>
+
+  <aside class="ltldr" aria-label="Summary">
+    <p class="kicker">The short version</p>
+    <ul>{TLDR.map((t) => <li>{t}</li>)}</ul>
+  </aside>
+
+  <nav class="ltoc" aria-label="On this page">
+    {TOC.map(([id, label], i) => <a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>)}
+  </nav>
+
+  <section class="hsec in ssplit" id="what">
+    <div>
+      <p class="kicker">What it is</p>
+      <h2 class="h2x">A model, a machine <em>and a runtime.</em></h2>
+    </div>
+    <div class="lprose">
+      <p>A large language model is a file of numbers, called weights, and the program that turns your text into answers using them. When you use a hosted assistant, both live on the provider's servers and your words travel there and back.</p>
+      <p>A local LLM is the same idea on your own hardware. You download an open model's weights once, and a program on your computer, called a runtime, does all the work. Nothing is sent anywhere.</p>
+      <p class="lformula"><b>Open model</b> + <b>your hardware</b> + <b>a runtime</b> = an assistant you own.</p>
+    </div>
+  </section>
+
+  <section class="hsec in" id="where">
+    <p class="kicker">Where models run</p>
+    <h2 class="h2x">Three places a model can answer from.</h2>
+    <p class="hlede">Most people end up using more than one: private work on their own machine, bigger shared models on a hub, and a hosted model for the hardest step.</p>
+    <div class="ltable" role="region" aria-label="Comparison" tabindex="0">
+      <table>
+        <thead><tr>{WHERE[0].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{WHERE.slice(1).map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hsec in" id="why">
+    <p class="kicker">Why run one</p>
+    <h2 class="h2x">Four reasons <em>to bring it home.</em></h2>
+    <div class="tease two">{WHY.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
+  </section>
+
+  <section class="hsec in" id="memory">
+    <p class="kicker">How much memory</p>
+    <h2 class="h2x">Memory decides <em>what you can run.</em></h2>
+    <div class="ssplit lmemtext">
+      <div class="lprose">
+        <p>A model has to fit in memory to run well. The rule of thumb: at 4 bits per weight, plan on a little over <b>half a gigabyte per billion parameters</b>, so an 8B model needs about 5 GB and a 70B model about 40 GB. Then leave a few gigabytes for the conversation itself.</p>
+        <p>On a PC, what counts is usually the graphics card's own memory. On a Mac the CPU and GPU share one pool, and macOS lets the GPU use most of it. Apple doesn't document the share, but people see about two-thirds on smaller Macs and three-quarters on larger ones. That is why a Mac with a lot of memory can run models a PC would need several graphics cards for.</p>
+      </div>
+      <div class="lpicker">
+        <p class="lpk">How much memory does your machine have?</p>
+        <div class="lmems" role="radiogroup" aria-label="Memory">
+          {MEMS.map((m) => <button type="button" role="radio" aria-checked={m === 32 ? 'true' : 'false'} class:list={['lmem', { on: m === 32 }]} data-gb={m}>{m}<small>GB</small></button>)}
+        </div>
+        <p class="lusable" id="lusable"></p>
+        <ul class="lfits" id="lfits">
+          {SIZES.map(([b, what]) => (
+            <li data-b={b}>
+              <span class="lsz">{b}B</span>
+              <span class="lwhat">{what}</span>
+              <span class="lbar"><i></i></span>
+              <span class="lverdict"></span>
+            </li>
+          ))}
+        </ul>
+        <p class="lnote">Rough guide for 4-bit models, with a few gigabytes kept for the conversation. <a href="/fml/work-on-my-mac/">Check a specific Mac →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hsec in" id="models">
+    <p class="kicker">Which models</p>
+    <h2 class="h2x">Six open families <em>cover almost everything.</em></h2>
+    <p class="hlede">Each family comes in several sizes, and new versions arrive every few months. Pick the largest size that fits your memory comfortably, then try two families on your own work: the best model is the one that's best at what you do.</p>
+    <div class="tease">{FAMILIES.map(([n, by, p]) => <div><span>{by}</span><h2>{n}</h2><p>{p}</p></div>)}</div>
+    <p class="hlede lafter">Model names pack in the family, size, tuning and compression. <a href="/learn/model-names/">The decoder ring reads them for you →</a></p>
+  </section>
+
+  <section class="hsec in ssplit" id="runtimes">
+    <div>
+      <p class="kicker">What runs them</p>
+      <h2 class="h2x">The runtime <em>does the work.</em></h2>
+      <p class="hlede">The runtime loads the weights into memory and generates the answer, one token at a time. Each reads certain file formats: GGUF for llama.cpp and the tools built on it, MLX files for Apple's framework.</p>
+    </div>
+    <dl class="sfacts">{RUNTIMES.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="hsec in" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="h2x">What people ask <em>first.</em></h2>
+    <div class="lfaq">
+      {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <a class="snext" href="/learn/model-names/"><span>Next</span><b>Model Name Decoder Ring <span aria-hidden="true">→</span></b></a>
+</Stealth>
+
+<script>
+  // The memory picker: for the chosen amount, how much the GPU can use and
+  // whether each model size fits at 4 bits (about 4.5 bits per weight once
+  // scales are counted), keeping 4 GB for the conversation.
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('.lmem')];
+  const rows = [...document.querySelectorAll<HTMLLIElement>('#lfits li')];
+  const usableEl = document.getElementById('lusable')!;
+  function update(gb: number) {
+    picks.forEach((p) => { const on = +p.dataset.gb! === gb; p.classList.toggle('on', on); p.setAttribute('aria-checked', String(on)); });
+    const usable = gb * (gb <= 36 ? 0.67 : 0.75);
+    usableEl.innerHTML = `About <b>${Math.round(usable)} GB</b> of that is usable by the GPU.`;
+    for (const r of rows) {
+      const need = (+r.dataset.b! * 4.5) / 8 + 4;
+      const ratio = need / usable;
+      const state = ratio <= 0.8 ? 'fits' : ratio <= 1 ? 'tight' : 'no';
+      r.className = state;
+      (r.querySelector('.lbar i') as HTMLElement).style.width = `${Math.min(ratio, 1) * 100}%`;
+      r.querySelector('.lverdict')!.textContent = state === 'fits' ? `~${Math.round(need)} GB · fits` : state === 'tight' ? `~${Math.round(need)} GB · tight` : `~${Math.round(need)} GB · too big`;
+    }
+  }
+  picks.forEach((p) => p.addEventListener('click', () => update(+p.dataset.gb!)));
+  update(32);
+</script>
+
+<style>
+  .lhead{padding:clamp(56px,11vh,120px) 0 0;max-width:900px}
+  .lhead .hh1{font-size:clamp(46px,6.4vw,96px)}
+  .lmeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+  .ltldr{margin:56px 0 0;padding:28px 32px;border:1px solid #2a2a27;border-left:3px solid var(--lime);border-radius:16px;background:rgba(12,12,11,.85)}
+  .ltldr ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  .ltldr li{position:relative;padding-left:22px;color:#d6d5cf;font-size:16.5px;line-height:1.6}
+  .ltldr li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+
+  .ltoc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+  .ltoc a{display:inline-flex;gap:8px;padding:8px 14px;border:1px solid #2a2a27;border-radius:999px;color:var(--dim);text-decoration:none;font:500 13px var(--sans);transition:color .2s,border-color .2s}
+  .ltoc a span{font:600 11px var(--mono);color:var(--lime)}
+  .ltoc a:hover{color:var(--ink);border-color:#3a3a37}
+  section[id]{scroll-margin-top:90px}
+
+  .lprose p{margin:0 0 16px;color:#bcbbb5;font-size:16.5px;line-height:1.7}
+  .lprose b{color:var(--ink)}
+  .lformula{margin-top:24px!important;padding:18px 20px;border:1px dashed #3a3a37;border-radius:12px;font:500 15px var(--mono)!important;color:var(--dim)!important}
+  .lformula b{color:var(--lime);font-weight:600}
+
+  .ltable{margin-top:44px;overflow-x:auto;border:1px solid #1f1f1d;border-radius:14px}
+  .ltable table{width:100%;min-width:640px;border-collapse:collapse}
+  .ltable th,.ltable td{padding:16px 20px;text-align:left;border-bottom:1px solid #1a1a18;font-size:15px}
+  .ltable thead th{font:700 16px var(--sans);color:var(--ink);background:#0c0c0b}
+  .ltable thead th:nth-child(2){color:var(--lime)}
+  .ltable tbody th{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .ltable td{color:#bcbbb5}
+  .ltable td:nth-child(2){color:var(--ink);background:rgba(198,255,61,.04)}
+  .ltable tr:last-child th,.ltable tr:last-child td{border-bottom:0}
+
+  .lmemtext{margin-top:44px}
+  .lpicker{padding:24px;border:1px solid #232320;border-radius:18px;background:rgba(10,10,9,.85)}
+  .lpk{margin:0 0 14px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .lmems{display:flex;flex-wrap:wrap;gap:6px}
+  .lmem{padding:7px 10px;border:1px solid #2a2a27;border-radius:8px;background:transparent;color:var(--dim);font:600 14px var(--sans);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+  .lmem small{margin-left:2px;font:500 10px var(--mono)}
+  .lmem:hover{color:var(--ink)}
+  .lmem.on{background:var(--lime);border-color:var(--lime);color:#000}
+  .lusable{margin:16px 0 6px;color:#bcbbb5;font-size:14.5px}
+  .lusable b{color:var(--ink)}
+  .lfits{list-style:none;margin:0;padding:0}
+  .lfits li{display:grid;grid-template-columns:52px minmax(0,1fr) 120px;grid-template-areas:"s w v" "s b b";column-gap:12px;row-gap:6px;padding:11px 0;border-bottom:1px solid #1a1a18;transition:opacity .25s}
+  .lsz{grid-area:s;font:700 17px var(--sans);letter-spacing:-.02em}
+  .lwhat{grid-area:w;color:var(--dim);font-size:13.5px}
+  .lverdict{grid-area:v;text-align:right;font:600 11px var(--mono);letter-spacing:.04em}
+  .lbar{grid-area:b;height:4px;border-radius:2px;background:#1c1c1a;overflow:hidden}
+  .lbar i{display:block;height:100%;border-radius:2px;transition:width .35s ease,background .25s}
+  .lfits li.fits .lbar i{background:var(--lime)}
+  .lfits li.fits .lverdict{color:var(--lime)}
+  .lfits li.tight .lbar i{background:#ffc757}
+  .lfits li.tight .lverdict{color:#ffc757}
+  .lfits li.no{opacity:.45}
+  .lfits li.no .lbar i{background:#ff7a85}
+  .lfits li.no .lverdict{color:#ff7a85}
+  .lnote{margin:14px 0 0;color:var(--dim);font-size:13px}
+  .lnote a,.lafter a{color:var(--lime);text-decoration:none}
+  .lafter{margin-top:30px}
+
+  .lfaq{margin-top:40px;border-top:1px solid #1f1f1d;max-width:860px}
+  .lfaq details{border-bottom:1px solid #1f1f1d}
+  .lfaq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font:700 19px var(--sans);letter-spacing:-.01em}
+  .lfaq summary::-webkit-details-marker{display:none}
+  .lfaq summary::after{content:"+";color:var(--lime);font:400 24px var(--mono);line-height:1;transition:transform .2s}
+  .lfaq details[open] summary::after{transform:rotate(45deg)}
+  .lfaq details p{margin:0 0 24px;max-width:46em;color:#bcbbb5;line-height:1.7}
+
+  @media (max-width:860px){.lfits li{grid-template-columns:44px minmax(0,1fr) 104px}.ltldr{padding:22px 20px}}
+</style>

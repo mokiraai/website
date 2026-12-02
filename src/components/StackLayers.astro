@@ -1,0 +1,22 @@
+---
+// The stack at a glance, top to bottom, as in the nav and the homepage
+// diagram. `current` marks the page being shown.
+interface Props { current?: string }
+const { current } = Astro.props;
+const LAYERS: [string, string, string, string][] = [
+  ['04', 'Apps', 'The apps you use every day', '/apps/'],
+  ['03', 'Mokira Conductor', 'Runs your agents', '/conductor/'],
+  ['02', 'Mokira Mesh', 'Keeps models running across your machines', '/mesh/'],
+  ['01', 'FML', 'Loads and runs the models', '/fml/'],
+  ['00', 'Your Mac', 'Hardware you already own', ''],
+];
+---
+<ol class="slayers" aria-label="The layers, top to bottom">
+  {LAYERS.map(([n, name, job, href]) => (
+    <li>
+      {href
+        ? <a href={href} aria-current={current === href ? 'page' : undefined}><span class="sn">{n}</span><b>{name}</b><small>{job}</small><span class="sgo" aria-hidden="true">→</span></a>
+        : <div><span class="sn">{n}</span><b>{name}</b><small>{job}</small></div>}
+    </li>
+  ))}
+</ol>
