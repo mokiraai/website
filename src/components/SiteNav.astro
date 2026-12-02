@@ -1,6 +1,7 @@
 ---
 // The common header for the dark-look pages: the crane, the site's sections,
-// a small GitHub mark, and an optional call to action on the right.
+// a small GitHub mark, the Apps icon set apart on its own, and an optional
+// call to action on the right.
 // `current` is the href of the page being shown, so its link is marked.
 interface Props {
   current?: string;
@@ -8,7 +9,7 @@ interface Props {
 }
 const { current, cta } = Astro.props;
 
-const BEFORE: [string, string][] = [['/', 'Home'], ['/apps/', 'Apps']];
+const BEFORE: [string, string][] = [['/', 'Home']];
 const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company/', 'About']];
 // "The stack" opens a menu of the layers in the homepage diagram
 // (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
@@ -52,6 +53,7 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
     {AFTER.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
     <a class="sn-gh" href="https://github.com/mokiraai/" aria-label="Mokira on GitHub" title="Mokira on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={GH}></svg></a>
   </nav>
+  <a class="sn-apps" href="/apps/" aria-label="Apps" title="Apps" aria-current={current === '/apps/' ? 'page' : undefined}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="4" height="4" rx="1.2"/><rect x="11" y="5" width="4" height="4" rx="1.2"/><rect x="5" y="11" width="4" height="4" rx="1.2"/><rect x="11" y="11" width="4" height="4" rx="1.2"/></svg></a>
   {cta
     ? <a class="sn-cta" href={cta.href}>{cta.label} <span aria-hidden="true">{cta.arrow ?? '→'}</span></a>
     : <span class="sn-cta sn-cta-empty" aria-hidden="true">&nbsp;</span>}
@@ -66,6 +68,11 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
   .sn-links a{color:var(--dim);text-decoration:none;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
   .sn-links a:hover,.sn-links a[aria-current="page"]{color:var(--ink)}
   .sn-gh svg{width:15px;height:15px;vertical-align:-3px}
+  /* Apps: an icon of its own, set apart from the text links by a rule. */
+  .sn-apps{flex:none;display:inline-flex;align-items:center;padding-left:22px;margin-left:-6px;border-left:1px solid #3a3a36;color:var(--dim);transition:color .2s}
+  .sn-apps svg{width:22px;height:22px;fill:currentColor;transition:transform .2s}
+  .sn-apps:hover,.sn-apps[aria-current="page"]{color:var(--lime)}
+  .sn-apps:hover svg{transform:translateY(-1px) scale(1.06)}
   .sn-cta{flex:none;box-sizing:border-box;width:138px;display:inline-flex;justify-content:center;gap:.35em;white-space:nowrap;padding:10px 0;border-radius:8px;background:var(--lime);color:#000;text-decoration:none;font:700 13px var(--sans);transition:transform .15s,box-shadow .2s}
   .sn-cta-empty{visibility:hidden}
   .sn-cta:hover{transform:translateY(-1px);box-shadow:0 10px 26px -10px rgba(198,255,61,.65)}
@@ -92,7 +99,8 @@ const GH = '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53
     .sn-group{position:static}
     .sn-sub{left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);translate:none;width:auto;top:100%}
     .sitenav{flex-wrap:wrap;row-gap:12px}
-    .sn-cta{margin-left:auto;width:124px;padding:9px 0}
+    .sn-apps{margin-left:auto;padding-left:0;border-left:0}
+    .sn-cta{margin-left:16px;width:124px;padding:9px 0}
     .sn-links{order:3;flex-basis:100%;margin-left:0;gap:clamp(8px,2.6vw,14px);overflow-x:auto;scrollbar-width:none}
     .sn-links a,.sn-group-btn{font-size:10.5px;letter-spacing:.04em}
   }
