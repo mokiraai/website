@@ -374,10 +374,12 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     return best;
   }
 
+  // A drag starts on the chart but is followed on the whole window, without
+  // pointer capture. Capture could outlive a lost button-up and keep the
+  // mouse from reaching the links beside the chart.
   const pointers = new Map<number, { x: number; y: number }>();
   let downAt = { x: 0, y: 0, t: 0 }, pinch0 = 0, moved = false;
   canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     interacting = true; moved = false;
     // Hold the view exactly where it is, so a click never lets it drift.
@@ -385,15 +387,19 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     downAt = { x: e.clientX, y: e.clientY, t: performance.now() };
     if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
   });
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
+  function release(id: number) {
+    pointers.delete(id);
+    if (pointers.size < 2) pinch0 = 0;
+    if (pointers.size === 0) interacting = false;
+  }
+  addEventListener('pointermove', (e) => {
     let prev = pointers.get(e.pointerId);
-    // A mouse moving with no button held means its button-up went missing
-    // (released outside the window, say). Let go of it, or the chart would
-    // keep the mouse and the links next to it would never see it.
+    // A mouse moving with no button held means its button-up went missing.
     if (prev && e.pointerType === 'mouse' && e.buttons === 0) { release(e.pointerId); prev = undefined; }
     if (!prev) {
-      if (e.pointerType !== 'mouse') return;
+      // Hovering: only over the chart itself.
+      if (e.pointerType !== 'mouse' || e.target !== canvas) return;
+      const r = canvas.getBoundingClientRect();
       const h = pick(e.clientX - r.left, e.clientY - r.top);
       if (h !== hovered) { hovered = h; dirty = true; canvas.style.cursor = h ? 'pointer' : 'grab'; }
       return;
@@ -412,20 +418,10 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     goal.pitch = cam.pitch = clampPitch(cam.pitch + dy * 0.006);
     hovered = null; dirty = true;
   });
-  function release(id: number) {
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    pointers.delete(id);
-    if (pointers.size < 2) pinch0 = 0;
-    if (pointers.size === 0) interacting = false;
-  }
-  canvas.addEventListener('lostpointercapture', (e) => { if (pointers.has(e.pointerId)) release(e.pointerId); });
   const up = (e: PointerEvent) => {
     if (!pointers.has(e.pointerId)) return;
-    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinch0 = 0;
-    if (pointers.size === 0) interacting = false;
-    if (e.type === 'pointerup' && !moved && performance.now() - downAt.t < 500) {
+    release(e.pointerId);
+    if (e.type === 'pointerup' && !moved && e.target === canvas && performance.now() - downAt.t < 500) {
       const r = canvas.getBoundingClientRect();
       const n = pick(e.clientX - r.left, e.clientY - r.top);
       if (n) {
@@ -438,8 +434,9 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   };
   // Stop a click on the chart from selecting page text.
   canvas.addEventListener('mousedown', (e) => e.preventDefault());
-  canvas.addEventListener('pointerup', up);
-  canvas.addEventListener('pointercancel', up);
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  addEventListener('blur', () => { for (const id of [...pointers.keys()]) release(id); });
   canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; dirty = true; } });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
