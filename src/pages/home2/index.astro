@@ -1,15 +1,15 @@
 ---
-// The homepage before FML is announced, built on where hardware is going. It
-// names no product and no date. The hero says bring the model to your data; a terminal types the first release's commands with its name blacked
-// out; Where hardware is going charts the most memory a
-// desktop can give a model, by announcement date, with each point sourced:
+// /home2/: the demo homepage, a copy of /day2/ (the launch-day homepage)
+// with the site nav. Like /day2/ it matches the pre-launch homepage with FML named: the same hero, intro and
+// Where hardware is going chart, then the FML card (with its glitch), a
+// terminal that types the real commands, the stack with FML lit, and the
+// launch-day sign-up. Chart sources, as on the homepage:
 // Apple Newsroom for M1 Max (Oct 18, 2021, 64 GB), M1 Ultra (Mar 8, 2022,
 // 128 GB), M2 Ultra (Jun 5, 2023, 192 GB), M3 Ultra (Mar 5, 2025, 512 GB) and
 // M5 Ultra (Aug 2026, 512 GB, 1.2 TB/s); AMD for Ryzen AI Max+ 395 (CES, Jan
 // 2025, 128 GB with up to 96 GB for graphics); NVIDIA for DGX Spark (CES, Jan
 // 2025, as Project DIGITS, 128 GB; on sale Oct 15, 2025). The 600-billion-parameter line is Apple's claim
-// for the 512 GB Mac Studio. On launch day /day2/ (or /1/, before the
-// numbers are measured) replaces this page.
+// for the 512 GB Mac Studio.
 import '../../styles/fml.css';
 import '../../styles/home.css';
 import SiteNav from '../../components/SiteNav.astro';
@@ -22,6 +22,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050505">
 <title>Mokira · Private Frontier Intelligence</title>
 <meta name="description" content="Intelligence should set you free.">
@@ -36,32 +37,40 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <SiteNav current="/home2/" cta={{ href: "#join", label: "Early access" }} />
+  <SiteNav current="/home2/" cta={{ href: "/fml/", label: "FML" }} />
 
   <main>
     <section class="shero">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
-      <h1 class="hh1">Bring the model <em>to your data.</em></h1>
+      <h1 class="hh1">Frontier AI is <em>coming home.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede">Desktop chips now put the CPU and the GPU on one pool of memory, and each generation gives that pool more room. Open models keep improving. Mokira builds the software that runs them, in small parts that each do one job. What you know stays on your machine.</p>
+      <p class="hlede">Desktop chips now put the CPU and the GPU on one pool of memory, and each generation gives that pool more room. Open models keep improving. Mokira builds the software that runs them, in small parts that each do one job. What you know stays on your machine. The first part, FML, is out.</p>
     </section>
 
-    <section class="run1" aria-label="The first layer, running">
+    <a class="sfml" href="/fml/">
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Out 12.01</span>
+      <span class="sfml-mark" aria-hidden="true"><span data-t="F">F</span><span data-t="M">M</span><span data-t="L">L</span></span>
+      <span class="sfml-name">Fast Model Loader.</span>
+      <span class="sfml-line">Open source. Runs models on your Mac <em>like you've never seen.</em></span>
+      <span class="sfml-go">See FML <span aria-hidden="true">→</span></span>
+    </a>
+
+    <section class="run1" aria-label="Running FML">
       <div class="r1-head">
-        <p class="t-k"><span class="dot" aria-hidden="true"></span>Layer one · Coming soon</p>
+        <p class="t-k"><span class="dot" aria-hidden="true"></span>Try it on your Mac</p>
         <p class="r1-title">One command to a running model.</p>
       </div>
       <div class="term r1-term">
         <div class="term-top"><i></i><i></i><i></i><span>~/models</span></div>
-        <pre><span class="p">$</span> <span class="rd">███</span> <span data-l="0">run qwen3.8-27b</span>
+        <pre><span class="p">$</span> <span data-l="0">fml run qwen3.8-27b</span>
 <span class="dim" data-l="1">  loading weights into unified memory</span> <span class="ok" data-l="2">done</span>
 <span class="p">&gt;</span> <span data-l="3">Unified memory lets the GPU read the weights where they already sit, so nothing has to be copied before the first token.</span>
-<span class="p">$</span> <span class="rd">███</span> <span data-l="4">benchmark</span>
+<span class="p">$</span> <span data-l="4">fml benchmark</span>
 <span class="dim" data-l="5">  # times the load, the first token and generation, against MLX-LM, on your Mac</span><span class="cur" aria-hidden="true">▍</span></pre>
       </div>
       <div class="r1-foot">
-        <p class="r1-line">Your Mac has been holding back. <em>We'll show you how much.</em></p>
-        <a class="r1-go" href="#join">Tell me when <span aria-hidden="true">→</span></a>
+        <p class="r1-line">We'll publish our numbers with the conditions beside them. <em>Run it and you'll have your own.</em></p>
+        <a class="r1-go" href="https://github.com/mokiraai/fml">Star on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -91,19 +100,19 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 
     <section class="hsec in">
       <p class="kicker">What we're building</p>
-      <h2 class="h2x">The first layer is almost ready. <em>There's more on top.</em></h2>
-      <IsoStack prelaunch />
+      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
+      <IsoStack />
     </section>
 
     <section class="join" id="join">
-      <h2>Be first to get <em>the first layer.</em></h2>
+      <h2>Be first to see <em>what goes on top.</em></h2>
       <form id="join-form" novalidate>
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit">Get early access <span aria-hidden="true">→</span></button>
       </form>
-      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when the first part ships, and when each one after it does.</p>
+      <p class="note" id="join-note" role="status" aria-live="polite">One list. We write when something ships.</p>
     </section>
   </main>
 
@@ -122,7 +131,14 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
   }, { passive: true });
 
-  // The card doesn't glitch before launch; /day2 brings the glitch back with FML.
+  const card = document.querySelector('.sfml');
+  // As on the FML page: a glitch at a random moment every 3.2 to 5.2 seconds.
+  const glitch = () => {
+    card?.classList.add('glitch');
+    setTimeout(() => card?.classList.remove('glitch'), 800);
+    setTimeout(glitch, 3200 + Math.random() * 2000);
+  };
+  if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
 
   // The terminal types its lines in order, pauses, and starts again while
   // it's on screen. Reduced motion shows every line at once.
@@ -158,7 +174,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     if (!note) return;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     const website = (form.elements.namedItem('website') as HTMLInputElement).value;
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = "That email address doesn't look right."; return; }
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
     const btn = form.querySelector('button');
     if (btn) btn.disabled = true;
     note.className = 'note'; note.textContent = 'Sending…';
@@ -167,7 +183,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = "You're on the list. We'll write when it ships.";
+      note.className = 'note ok'; note.textContent = 'You’re on the list. You’ll hear about the next layer first.';
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
@@ -195,6 +211,18 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   .wm-fit li.ok .val{color:var(--lime);font-weight:600} .wm-fit li.no .val{color:#ff7a85}
   .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
   @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
+
+  /* The terminal card: one command to a running model. */
+  .run1{display:grid;gap:22px;margin:20px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
+  .r1-head .t-k{margin:0}
+  .r1-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
+  .run1 .r1-term{margin:0;max-width:none}
+  .run1 .r1-term pre{white-space:pre-wrap;min-height:9.6em}
+  .r1-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .r1-line{margin:0;max-width:34em;font:500 clamp(17px,1.9vw,21px)/1.4 var(--sans)}
+  .r1-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .r1-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--sans)}
+  @media (max-width:640px){ .run1{padding:24px 20px} }
   .trend .wm-grid{grid-template-columns:1fr}
   .trend .wm-copy{max-width:46em}
   .tr-fig svg{display:block;width:100%;height:auto}
@@ -213,18 +241,6 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     .tr-fig svg.m{display:block}
     .tr-fig .lb{font-size:14px}
   }
-
-  /* The terminal card that takes the race's place. */
-  .run1{display:grid;gap:22px;margin:90px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
-  .r1-head .t-k{margin:0}
-  .r1-title{margin:14px 0 0;font:700 clamp(26px,3.4vw,42px)/1.08 var(--sans);letter-spacing:-.035em}
-  .run1 .r1-term{margin:0;max-width:none}
-  .run1 .r1-term pre{white-space:pre-wrap;min-height:9.6em}
-  .r1-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
-  .r1-line{margin:0;max-width:34em;font:500 clamp(17px,1.9vw,21px)/1.4 var(--sans)}
-  .r1-line em{font:italic 400 1.1em var(--serif);color:#fff}
-  .r1-go{padding:13px 20px;border-radius:10px;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--sans)}
-  @media (max-width:640px){ .run1{padding:24px 20px} }
 </style>
 </body>
 </html>
