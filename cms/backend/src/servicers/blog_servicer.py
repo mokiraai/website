@@ -2,7 +2,13 @@ import asyncio
 from uuid import uuid4
 
 from access import SITE_ID, caller_email, caller_name, is_editor
-from history import KIND_NAMES, post_subject, published_changes, record
+from history import (
+    ACTIVITY_ID,
+    KIND_NAMES,
+    post_subject,
+    published_changes,
+    record,
+)
 from mokira.v1.cms import (
     AddressTakenError,
     InvalidAddressError,
@@ -14,8 +20,9 @@ from mokira.v1.cms import (
     NotPublishedError,
     PostCard,
     PostText,
+    StillPublishedError,
 )
-from mokira.v1.cms_rbt import Blog, Post, Site
+from mokira.v1.cms_rbt import Activity, Blog, Post, Site
 from publishing import POST_KINDS, is_slug, page_limit, post_key
 from reboot.aio.auth.authorizers import allow_if, is_app_internal
 from reboot.aio.contexts import ReaderContext, TransactionContext
@@ -35,6 +42,7 @@ class BlogServicer(Blog.Servicer):
             new_post=editors,
             publish_post=editors,
             unpublish_post=editors,
+            delete_post=editors,
             assign_owner=editors,
             post_draft=editors,
             posts=editors,
@@ -79,7 +87,12 @@ class BlogServicer(Blog.Servicer):
         emails = {member.name.casefold(): member.email for member in team}
         for taken in request.posts:
             post = taken.post
-            if post is None or await self._address_taken(context, taken.slug):
+            # A deleted post's address is one the team chose to empty.
+            if (
+                post is None or
+                taken.slug in self.state.deleted_addresses or
+                await self._address_taken(context, taken.slug)
+            ):
                 continue
             text = post.text or PostText()
             await Post.take_in(
@@ -139,9 +152,7 @@ class BlogServicer(Blog.Servicer):
         member = await Site.ref(SITE_ID).role_for(context, email=email)
         name = member.name or await caller_name(context)
         text = request.text or PostText()
-        await Post.create(
-            context,
-            request.slug,
+        fields = dict(
             kind=request.kind,
             text=text,
             author=name,
@@ -151,6 +162,13 @@ class BlogServicer(Blog.Servicer):
             # starts it, as ticking the box would record.
             human_edited_by=name if text.human_edited else "",
         )
+        # A deleted post's emptied state is still at its address, and a
+        # state is made only once: the new post starts over in it.
+        if request.slug in self.state.deleted_addresses:
+            await Post.ref(request.slug).reopen(context, **fields)
+            self.state.deleted_addresses.remove(request.slug)
+        else:
+            await Post.create(context, request.slug, **fields)
         await record(
             context,
             subject=post_subject(request.slug),
@@ -241,6 +259,36 @@ class BlogServicer(Blog.Servicer):
             context,
             key=post_key(draft.first_published_at, request.slug),
         )
+
+    async def delete_post(
+        self,
+        context: TransactionContext,
+        request: Blog.DeletePostRequest,
+    ) -> None:
+        if not await self._address_taken(context, request.slug):
+            raise Blog.DeletePostAborted(NoSuchPostError(slug=request.slug))
+        post = Post.ref(request.slug)
+        draft = await post.draft(context)
+        # Readers never lose a page to a deletion: it is unpublished first.
+        if draft.is_published:
+            raise Blog.DeletePostAborted(StillPublishedError(slug=request.slug))
+        subject = post_subject(request.slug)
+        # The log across the blog keeps who deleted it; the post's own
+        # history goes with it.
+        await record(
+            context,
+            subject=subject,
+            action="deleted",
+            title=(draft.text or PostText()).title,
+        )
+        await Activity.ref(ACTIVITY_ID).forget(context, subject=subject)
+        # Off the website, so it is in the list of every post only.
+        await OrderedMap.ref(self.state.posts_index_id).remove(
+            context,
+            key=request.slug,
+        )
+        await post.clear(context)
+        self.state.deleted_addresses.append(request.slug)
 
     async def assign_owner(
         self,

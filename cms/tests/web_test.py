@@ -48,4 +48,5 @@ scenarios(
     'unpublishing.feature',
     'publish_dates.feature',
     'history.feature',
+    'deleting.feature',
 )

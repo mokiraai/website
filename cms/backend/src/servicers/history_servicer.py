@@ -56,6 +56,7 @@ class PostHistoryServicer(PostHistory.Servicer):
         return PostHistory.Authorizer(
             add=app_only,
             append=app_only,
+            clear=app_only,
             entries=app_only,
         )
 
@@ -94,6 +95,12 @@ class PostHistoryServicer(PostHistory.Servicer):
         entries.append(entry)
         return PostHistory.AppendResponse(entry=entry)
 
+    async def clear(
+        self,
+        context: WriterContext,
+    ) -> None:
+        self.state.entries = []
+
     async def entries(
         self,
         context: ReaderContext,
@@ -114,6 +121,7 @@ class ActivityServicer(Activity.Servicer):
         return Activity.Authorizer(
             create=app_only,
             record=app_only,
+            forget=app_only,
             history=editors,
             recent=editors,
         )
@@ -156,6 +164,18 @@ class ActivityServicer(Activity.Servicer):
             key=kept.log_key,
             bytes=logged.model_dump_json().encode(),
         )
+
+    async def forget(
+        self,
+        context: TransactionContext,
+        request: Activity.ForgetRequest,
+    ) -> None:
+        if request.subject not in self.state.subjects:
+            return
+        # The post's own history goes; the log across the blog keeps its
+        # entries. The subject stays known: its history's state is still
+        # there, emptied, and a new post at the address adds to it.
+        await PostHistory.ref(request.subject).clear(context)
 
     async def history(
         self,

@@ -26,6 +26,8 @@ export function friendlyError(aborted: {
         .join(" and ");
       return `It can't be published without ${what}.`;
     }
+    case "StillPublishedError":
+      return "That post is on the website. Unpublish it first, then delete it.";
     case "NotOnTeamError":
       return `${String(aborted.error.email)} isn't on the team, so they can't own a post.`;
     case "InvalidAuthorshipError":

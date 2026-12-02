@@ -10,6 +10,7 @@ from mokira.v1.cms import (
     NotPublishedError,
     PostCard,
     PostResponse,
+    PostState,
     PostText,
 )
 from mokira.v1.cms_rbt import Post
@@ -51,6 +52,10 @@ class PostServicer(Post.Servicer):
             discard_draft=editors,
             # Through `Blog.unpublish_post`, so the list changes with it.
             unpublish=app_only,
+            # Through `Blog.new_post`, at a deleted post's address.
+            reopen=app_only,
+            # Through `Blog.delete_post`, so the lists change with it.
+            clear=app_only,
             # Through `Blog.assign_owner`, which checks the team.
             set_owner=app_only,
             set_publish_date=editors,
@@ -63,6 +68,19 @@ class PostServicer(Post.Servicer):
     ) -> None:
         if not context.constructor:
             return
+        self._start(request)
+
+    async def reopen(
+        self,
+        context: WriterContext,
+        request: Post.ReopenRequest,
+    ) -> None:
+        # A deleted post's state stays behind, emptied: a new post at its
+        # address starts over in it, as `create` would have.
+        assert self.state.slug == "", "only a deleted post is reopened"
+        self._start(request)
+
+    def _start(self, request: Post.CreateRequest | Post.ReopenRequest) -> None:
         text = request.text or PostText()
         self.state.slug = self.ref().state_id
         self.state.kind = request.kind
@@ -102,6 +120,19 @@ class PostServicer(Post.Servicer):
         self.state.published_owner_name = request.owner_name
         self.state.human_edited_by = request.human_edited_by
         self.state.published_human_edited_by = request.human_edited_by
+
+    async def clear(
+        self,
+        context: WriterContext,
+    ) -> None:
+        # Reboot keeps a state once it exists, so deleting a post empties
+        # it: nothing of it is left to come back with a new post.
+        for name, field in PostState.model_fields.items():
+            setattr(
+                self.state,
+                name,
+                field.get_default(call_default_factory=True),
+            )
 
     def _response(self, text: PostText | None) -> PostResponse:
         return PostResponse(

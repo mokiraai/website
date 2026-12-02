@@ -1,6 +1,6 @@
 import { useActivity, useBlog, usePost, useSite, useWebsite } from "@api/mokira/v1/cms_rbt_react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { History } from "../components/History";
 import { Markdown } from "../components/Markdown";
 import { friendlyError } from "../errors";
@@ -47,6 +47,9 @@ function Editor({ slug }: { slug: string }) {
   const [text, setText] = useState<Text | null>(null);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
+  // Deleting asks first, in the page: the editor confirms or cancels.
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const navigate = useNavigate();
   // The save on its way, so publishing waits for it: a quick click on
   // Publish must publish what was just typed or ticked.
   const pending = useRef<Promise<unknown>>(Promise.resolve());
@@ -80,6 +83,16 @@ function Editor({ slug }: { slug: string }) {
     await pending.current;
     const { aborted } = await run();
     if (aborted !== undefined) setError(friendlyError(aborted));
+  }
+
+  async function deletePost() {
+    setError("");
+    await pending.current;
+    const { aborted } = await blog.deletePost({ slug });
+    if (aborted !== undefined) {
+      setConfirmingDelete(false);
+      setError(friendlyError(aborted));
+    } else navigate("/");
   }
 
   const field = (name: keyof Text) => ({
@@ -125,8 +138,29 @@ function Editor({ slug }: { slug: string }) {
               Unpublish
             </button>
           )}
+          {!draft.isPublished && !confirmingDelete && (
+            <button type="button" className="danger" onClick={() => setConfirmingDelete(true)}>
+              Delete post
+            </button>
+          )}
         </div>
       </div>
+      {confirmingDelete && (
+        <div className="alert confirm" role="alertdialog" aria-labelledby="delete-question" aria-describedby="delete-warning">
+          <span>
+            <strong id="delete-question">Delete "{text.title || slug}"?</strong>{" "}
+            <span id="delete-warning">Its draft and its history go with it, and its address is free for a new post. This can't be undone.</span>
+          </span>
+          <span className="actions">
+            <button type="button" className="danger" onClick={() => void deletePost()}>
+              Delete for good
+            </button>
+            <button type="button" onClick={() => setConfirmingDelete(false)}>
+              Cancel
+            </button>
+          </span>
+        </div>
+      )}
       {error && (
         <div className="alert" role="alert">
           <span>{error}</span>

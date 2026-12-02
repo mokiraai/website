@@ -71,3 +71,13 @@ def _sees_in_region(web_app: WebApp, user: str, text: str, name: str,
                     role: str, seconds: str) -> None:
     expect(_element(web_app, user, role, name)).to_contain_text(
         text, timeout=int(seconds) * 1000)
+
+
+# The same, for text that leaves a region: a post deleted elsewhere.
+@then(parsers.re(r'"(?P<user>[^"]+)" eventually no longer sees "(?P<text>[^"]+)" in the '
+                 r'"(?P<name>[^"]+)" (?P<role>region|listitem|list|group|menu|dialog|gridcell) '
+                 r'in the web app within (?P<seconds>\d+) seconds'))
+def _no_longer_sees_in_region(web_app: WebApp, user: str, text: str, name: str,
+                              role: str, seconds: str) -> None:
+    expect(_element(web_app, user, role, name)).not_to_contain_text(
+        text, timeout=int(seconds) * 1000)

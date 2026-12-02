@@ -133,6 +133,9 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--color-ac
   display: flex; justify-content: space-between; gap: var(--space-md); align-items: center;
 }
 .alert button { background: transparent; border: 0; color: inherit; padding: 4px; }
+/* A question the editor answers in the page, with real buttons. */
+.alert.confirm button { background: var(--color-surface); border: 1px solid var(--color-line); padding: 8px 14px; }
+.alert.confirm button.danger { color: var(--color-danger); border-color: var(--color-danger); }
 .notice {
   border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: var(--space-md);
   background: var(--color-action-soft); font-size: var(--text-sm);

@@ -705,6 +705,23 @@ PostMethods = Methods(
         "Called by the app, through `Blog.unpublish_post`.",
         mcp=None,
     ),
+    reopen=Writer(
+        request=CreatePostRequest,
+        response=None,
+        description="Start a new post as a draft at the address of a "
+        "deleted one, whose emptied state is still there. Called by the "
+        "app, through `Blog.new_post`.",
+        mcp=None,
+    ),
+    clear=Writer(
+        request=None,
+        response=None,
+        description="Forget everything about the post: its words, owner, "
+        "labels and dates. Called by the app, through `Blog.delete_post`, "
+        "which takes it out of the blog's lists in the same step; a new "
+        "post at its address then starts from nothing.",
+        mcp=None,
+    ),
     set_owner=Writer(
         request=SetOwnerRequest,
         response=None,
@@ -745,6 +762,14 @@ class BlogState(Model):
         description="The id of the `OrderedMap` of published posts, keyed "
         "by when each was first published, each entry holding the post's "
         "card, so the list reads newest first without opening every post.",
+    )
+    deleted_addresses: list[str] = Field(
+        tag=3,
+        default_factory=list,
+        description="The addresses of deleted posts whose emptied state is "
+        "still there. A new post at one of them starts over in that state, "
+        "since a state, once made, can't be made again. Short: posts are "
+        "seldom deleted, and an address leaves the list when it is reused.",
     )
 
 
@@ -878,6 +903,15 @@ class NoSuchPostError(Model):
     )
 
 
+class StillPublishedError(Model):
+    slug: str = Field(
+        tag=1,
+        default="",
+        description="The post that is on the website, so it must be "
+        "unpublished before it can be deleted.",
+    )
+
+
 class NotOnTeamError(Model):
     email: str = Field(
         tag=1,
@@ -971,6 +1005,19 @@ BlogMethods = Methods(
         "publishing it again puts it back under its first date. Raises "
         "`NoSuchPostError` for an address no post has and "
         "`NotPublishedError` when it isn't published. Editors only.",
+        mcp=None,
+    ),
+    delete_post=Transaction(
+        mode=Exclusive(),
+        request=PostSlugRequest,
+        response=None,
+        errors=[NoSuchPostError, StillPublishedError],
+        description="Delete a post that isn't on the website, for good: it "
+        "leaves the blog's list of posts with its draft and its history, "
+        "its address is free again, and the log across the blog records "
+        "who deleted it. Raises `NoSuchPostError` for an address no post "
+        "has and `StillPublishedError` for a post on the website, which is "
+        "unpublished first. Editors only.",
         mcp=None,
     ),
     assign_owner=Transaction(
@@ -1357,6 +1404,13 @@ PostHistoryMethods = Methods(
         "`Activity.record`.",
         mcp=None,
     ),
+    clear=Writer(
+        request=None,
+        response=None,
+        description="Forget everything that happened to the post. Called "
+        "by the app, through `Activity.forget`, when the post is deleted.",
+        mcp=None,
+    ),
     entries=Reader(
         request=None,
         response=EntriesResponse,
@@ -1382,6 +1436,15 @@ ActivityMethods = Methods(
         response=None,
         description="Record a change in its post's history and in the log "
         "of every change, in the same step as the change. The app only.",
+        mcp=None,
+    ),
+    forget=Transaction(
+        mode=Exclusive(),
+        request=HistoryRequest,
+        response=None,
+        description="Forget a deleted post's own history, so a new post at "
+        "its address starts with none. The log across the blog keeps its "
+        "entries. The app only, through `Blog.delete_post`.",
         mcp=None,
     ),
     history=Reader(
