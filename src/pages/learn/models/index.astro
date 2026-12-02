@@ -148,7 +148,10 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    // Resizing a canvas wipes it, so do nothing unless the size really changed.
+    if (r.width === cw && r.height === ch && ratio === dpr) return;
+    dpr = ratio;
     cw = r.width; ch = r.height;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     // A long lens from far away: the box keeps its shape as it turns, with
@@ -372,6 +375,8 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     interacting = true; moved = false;
+    // Hold the view exactly where it is, so a click never lets it drift.
+    goal.yaw = cam.yaw; goal.pitch = cam.pitch;
     downAt = { x: e.clientX, y: e.clientY, t: performance.now() };
     if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
   });
@@ -384,9 +389,11 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       if (h !== hovered) { hovered = h; dirty = true; canvas.style.cursor = h ? 'pointer' : 'grab'; }
       return;
     }
+    // Small wobble during a click doesn't turn the chart; only a real drag does.
+    if (!moved && pointers.size === 1 && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) <= 5) return;
     const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 5) moved = true;
+    moved = true;
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinch0) { goal.dist = cam.dist = clampDist(cam.dist * (pinch0 / d)); pinch0 = d; dirty = true; }
@@ -412,6 +419,8 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       }
     }
   };
+  // Stop a click on the chart from selecting page text.
+  canvas.addEventListener('mousedown', (e) => e.preventDefault());
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; dirty = true; } });
@@ -515,8 +524,8 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   .obhead{padding:clamp(56px,11vh,120px) 0 0;max-width:920px}
   .obhead .hh1{font-size:clamp(44px,6.2vw,92px)}
 
-  .obapp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:48px;align-items:stretch}
-  .obstage{position:relative;min-height:600px;border:1px solid #232320;border-radius:18px;background:radial-gradient(120% 90% at 50% 20%,rgba(139,123,255,.08),rgba(8,8,7,.92) 60%);overflow:hidden}
+  .obapp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:48px;align-items:start}
+  .obstage{position:relative;height:700px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border:1px solid #232320;border-radius:18px;background:radial-gradient(120% 90% at 50% 20%,rgba(139,123,255,.08),rgba(8,8,7,.92) 60%);overflow:hidden}
   #ob-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
   #ob-canvas:active{cursor:grabbing}
   #ob-canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--lime);border-radius:18px}
@@ -538,7 +547,6 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   .obmem.on{background:var(--lime);border-color:var(--lime);color:#000}
   .obfitnote{margin:12px 0 0;color:var(--dim);font-size:13px;line-height:1.5}
   .obfitnote b{color:var(--ink)}
-  .obcard{flex:1}
   .obempty{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
   .obcard h3{margin:0;font:700 24px/1.1 var(--sans);letter-spacing:-.03em;overflow-wrap:anywhere}
   .obnote{margin:10px 0 0;color:#bcbbb5;font-size:14px;line-height:1.55}
@@ -580,10 +588,10 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   @media (max-width:980px){
     .obapp{grid-template-columns:minmax(0,1fr)}
     .obcard{order:-1}
-    .obstage{min-height:440px}
+    .obstage{height:460px}
   }
   @media (max-width:600px){
-    .obstage{min-height:400px;margin:0 -6px}
+    .obstage{height:420px;margin:0 -6px}
     .obhint{left:12px;right:12px;font-size:9.5px}
     .obtools{left:8px;right:8px;bottom:8px;justify-content:space-between}
     .obtools button{padding:0 6px;font-size:10px}
