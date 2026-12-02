@@ -567,7 +567,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
         <div class="obwide"><dt>Common 4-bit formats</dt><dd>${m.formats.map((f) => `<code>${esc(f)}</code>`).join(' ')}</dd></div>
       </dl>
       <p class="obfit">${fitLine}</p>
-      <p class="oblinks"><a href="/learn/model-names/?name=${encodeURIComponent(decodeName(m))}">What the name means →</a><a href="${esc(m.source)}" rel="noopener" target="_blank">Model card ↗</a></p>`;
+      <p class="oblinks"><a href="/learn/model-names/?name=${encodeURIComponent(decodeName(m))}" target="_blank" rel="noopener">What the name means ↗</a><a href="${esc(m.source)}" rel="noopener" target="_blank">Model card ↗</a></p>`;
   }
   function select(n: Node, fromList: boolean) {
     selected = n; dirty = true; setSpin(false);
