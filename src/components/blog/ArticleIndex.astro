@@ -33,7 +33,7 @@ const sorted = [...entries].sort((a, b) => a.data.order - b.data.order);
               <p class="post-summary" set:html={inlineMarkdown(entry.data.summary)} />
               <Byline
                 class="byline-card"
-                owner={entry.data.owner}
+                owner={entry.data.author || entry.data.owner}
                 authorship={entry.data.authorship}
                 humanEdited={entry.data.human_edited}
                 publishedAt={entry.data.published_at}

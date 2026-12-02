@@ -24,13 +24,13 @@ Feature: Editors preview a draft as the blog will show it
   Scenario: Ben's edit shows up in Alice's open preview
     When "alice" opens the web app at "/posts/hello/preview" in light mode
     Then "alice" eventually sees "Getting started" in the web app within 10 seconds
-    When "ben" does an `edit` with `text={title: "Hello, Mokira", summary: "A first post.", body: "## Getting going\n\nHi there.", authorship: "human"}` on `Post` of "hello"
+    When "ben" does an `edit` with `text={title: "Hello, Mokira", summary: "A first post.", body: "## Getting going\n\nHi there.", authorship: "human", byline: "Alice"}` on `Post` of "hello"
     Then "alice" eventually sees "Getting going" in the web app within 10 seconds
     And "alice" sees "Hello, Mokira" in the web app
 
   Scenario: A live post's preview shows its changes, not what's on the website
     Given "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
-    And "alice" does an `edit` with `text={title: "Hello", summary: "A first post.", body: "## Not out yet\n\nHi there.", authorship: "human"}` on `Post` of "hello"
+    And "alice" does an `edit` with `text={title: "Hello", summary: "A first post.", body: "## Not out yet\n\nHi there.", authorship: "human", byline: "Alice"}` on `Post` of "hello"
     When "alice" opens the web app at "/posts/hello/preview" in light mode
     Then "alice" eventually sees "Not out yet" in the web app within 10 seconds
 

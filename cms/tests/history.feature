@@ -22,13 +22,13 @@ Feature: The CMS keeps a history of every change to a post
     would otherwise be dozens of entries.
 
     Scenario: Alice changes the title, then the body
-      When "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "b", authorship: "human"}` on `Post` of "hello"
-      And "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "A longer body.", authorship: "human"}` on `Post` of "hello"
+      When "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "b", authorship: "human", byline: "Alice"}` on `Post` of "hello"
+      And "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "A longer body.", authorship: "human", byline: "Alice"}` on `Post` of "hello"
       Then as "alice", `history` with `subject="post-hello"` on the `Activity` for "mokira" has `entries` of length `2` and `entries[0].action="edited"` and `entries[0].detail="title, body"` and `entries[0].who="Alice"`
 
     Scenario: Two people's edits are two entries
-      When "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "b", authorship: "human"}` on `Post` of "hello"
-      And "ben" does an `edit` with `text={title: "Hello there", summary: "A better summary.", body: "b", authorship: "human"}` on `Post` of "hello"
+      When "alice" does an `edit` with `text={title: "Hello there", summary: "s", body: "b", authorship: "human", byline: "Alice"}` on `Post` of "hello"
+      And "ben" does an `edit` with `text={title: "Hello there", summary: "A better summary.", body: "b", authorship: "human", byline: "Alice"}` on `Post` of "hello"
       Then as "alice", `history` with `subject="post-hello"` on the `Activity` for "mokira" has `entries` of length `3` and `entries[0].who="Ben"` and `entries[0].detail="summary"` and `entries[1].who="Alice"`
 
   @wip
@@ -37,7 +37,7 @@ Feature: The CMS keeps a history of every change to a post
     Scenario: The first publish, and one after an edit
       When "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then as "alice", `history` with `subject="post-hello"` on the `Activity` for "mokira" has `entries[0].action="published"` and `entries[0].detail="for the first time"`
-      When "ben" does an `edit` with `text={title: "Hello", summary: "A new summary.", body: "b", authorship: "human"}` on `Post` of "hello"
+      When "ben" does an `edit` with `text={title: "Hello", summary: "A new summary.", body: "b", authorship: "human", byline: "Alice"}` on `Post` of "hello"
       And "ben" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then as "alice", `history` with `subject="post-hello"` on the `Activity` for "mokira" has `entries[0].action="published"` and `entries[0].detail="summary changed"` and `entries[0].who="Ben"`
 

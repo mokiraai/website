@@ -36,12 +36,12 @@ Feature: Publishing updates the website
 
     Scenario: A taken-in post is edited and published like any other
       Then as "alice", `status` on the `Website` for "site" eventually has `message="The website already has everything published here."` within 15 seconds
-      When "alice" does an `edit` with `text={title: "A better title", summary: "Still a sample.", body: "## Better\n\nHello.", authorship: "human"}` on `Post` of "sample-post"
+      When "alice" does an `edit` with `text={title: "A better title", summary: "Still a sample.", body: "## Better\n\nHello.", authorship: "human", byline: "Alice"}` on `Post` of "sample-post"
       And "alice" does a `publish_post` with `slug="sample-post"` on `Blog` of "mokira"
       Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 1 changed file written."` within 15 seconds
       And the website has "src/content/blog/sample-post.md" with "title: \"A better title\""
       And the website has "src/content/blog/sample-post.md" with "published_at: \"2026-11-01T09:00:00-06:00\""
-      And the website has "src/content/blog/sample-post.md" with "owner: \"Alice\""
+      And the website has "src/content/blog/sample-post.md" with "author: \"Alice\""
 
     @unreadable_post
     Scenario: A post file the CMS can't read stops it before it writes anything
@@ -52,9 +52,9 @@ Feature: Publishing updates the website
       And the website has had 0 commits from the CMS
 
     @team_post
-    Scenario: A post bylined to Mokira Team is taken in as the team's
-      Then as "alice", `draft` on the `Post` for "team-post" eventually has `owner_name="Mokira Team"` and `owner_email="mokira-team"` within 15 seconds
-      And the website has "src/content/blog/team-post.md" with "owner: \"Mokira Team\""
+    Scenario: A post bylined to Mokira Team keeps its author, and has no owner yet
+      Then as "alice", `draft` on the `Post` for "team-post" eventually has `text.byline="Mokira Team"` and `owner_name=""` within 15 seconds
+      And as "alice", `draft` on the `Post` for "sample-post" has `text.byline="Alice"` and `owner_name="Alice"`
 
   @wip
   Rule: The website has exactly the posts that are published, and no draft
@@ -67,7 +67,7 @@ Feature: Publishing updates the website
       And "alice" does a `publish_post` with `slug="running-a-model-on-your-mac"` on `Blog` of "mokira"
       Then as "alice", `status` on the `Website` for "site" eventually has `message="Website updated: 2 changed files written."` within 15 seconds
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "title: \"Running a model: on your Mac\""
-      And the website has "src/content/blog/running-a-model-on-your-mac.md" with "owner: \"Alice\""
+      And the website has "src/content/blog/running-a-model-on-your-mac.md" with "author: \"Alice\""
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "kind: \"how_to\""
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "order: 1"
       And the website has "src/content/blog/running-a-model-on-your-mac.md" with "human_edited: true"

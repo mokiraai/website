@@ -23,7 +23,7 @@ const [lead, ...rest] = posts;
       <span class="bfeat-t">{lead.data.title}</span>
       <span class="bfeat-s" set:html={inlineMarkdown(lead.data.summary)} />
       <span class="bmeta">
-        {lead.data.owner && <span>{lead.data.owner}</span>}
+        {(lead.data.author || lead.data.owner) && <span>{lead.data.author || lead.data.owner}</span>}
         {AUTHORSHIP[lead.data.authorship] && <span>{AUTHORSHIP[lead.data.authorship].label}</span>}
         {lead.data.published_at && <time datetime={lead.data.published_at}>{formatDay(lead.data.published_at)}</time>}
       </span>

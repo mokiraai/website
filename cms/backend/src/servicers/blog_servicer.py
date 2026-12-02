@@ -27,7 +27,6 @@ from publishing import POST_KINDS, is_slug, page_limit, post_key
 from reboot.aio.auth.authorizers import allow_if, is_app_internal
 from reboot.aio.contexts import ReaderContext, TransactionContext
 from reboot.std.collections.ordered_map.v1.ordered_map import OrderedMap
-from team import TEAM_OWNER_EMAIL, TEAM_OWNER_NAME
 
 BLOG_ID = "mokira"
 
@@ -39,6 +38,7 @@ class BlogServicer(Blog.Servicer):
         editors = allow_if(all=[is_editor])
         return Blog.Authorizer(
             take_in_posts=app_only,
+            fill_in_bylines=app_only,
             create=app_only,
             new_post=editors,
             publish_post=editors,
@@ -83,10 +83,10 @@ class BlogServicer(Blog.Servicer):
     ) -> Blog.TakeInPostsResponse:
         taken_in = 0
         # A byline that names someone on the team makes them the owner,
-        # so they can publish it again; any other byline is kept as it is.
+        # so they can publish it again; any other byline (Mokira Team, a
+        # guest) is kept as the author, with no owner until one is chosen.
         team = (await Site.ref(SITE_ID).team(context)).team
-        emails = {member.name.casefold(): member.email for member in team}
-        emails[TEAM_OWNER_NAME.casefold()] = TEAM_OWNER_EMAIL
+        members = {member.name.casefold(): member for member in team}
         for taken in request.posts:
             post = taken.post
             # A deleted post's address is one the team chose to empty.
@@ -97,13 +97,14 @@ class BlogServicer(Blog.Servicer):
             ):
                 continue
             text = post.text or PostText()
+            owner = members.get(text.byline.casefold())
             await Post.take_in(
                 context,
                 taken.slug,
                 kind=post.kind,
                 text=text,
-                owner_email=emails.get(post.owner_name.casefold(), ""),
-                owner_name=post.owner_name,
+                owner_email=owner.email if owner is not None else "",
+                owner_name=owner.name if owner is not None else "",
                 human_edited_by=post.human_edited_by,
                 first_published_at=post.first_published_at,
                 published_at=post.published_at,
@@ -119,7 +120,7 @@ class BlogServicer(Blog.Servicer):
                 title=text.title,
                 summary=text.summary,
                 published_at=post.first_published_at,
-                owner_name=post.owner_name,
+                owner_name=owner.name if owner is not None else "",
                 authorship=text.authorship,
                 human_edited=text.human_edited,
             )
@@ -138,6 +139,25 @@ class BlogServicer(Blog.Servicer):
             taken_in += 1
         return Blog.TakeInPostsResponse(taken_in=taken_in)
 
+    async def fill_in_bylines(
+        self,
+        context: TransactionContext,
+    ) -> None:
+        index = OrderedMap.ref(self.state.posts_index_id)
+        start = ""
+        while True:
+            page = (
+                await index.range(context, limit=100) if start == "" else
+                await index.range(context, start_key=start, limit=100)
+            )
+            entries = list(page.entries)
+            for entry in entries:
+                if entry.key != start:
+                    await Post.ref(entry.bytes.decode()).fill_in_byline(context)
+            if len(entries) < 100:
+                return
+            start = entries[-1].key
+
     async def new_post(
         self,
         context: TransactionContext,
@@ -153,7 +173,9 @@ class BlogServicer(Blog.Servicer):
         email = await caller_email(context)
         member = await Site.ref(SITE_ID).role_for(context, email=email)
         name = member.name or await caller_name(context)
-        text = request.text or PostText()
+        text = (request.text or PostText()).model_copy(deep=True)
+        # A new post's author is whoever starts it, unless they name one.
+        text.byline = text.byline.strip() or name
         fields = dict(
             kind=request.kind,
             text=text,
@@ -300,14 +322,11 @@ class BlogServicer(Blog.Servicer):
         if not await self._address_taken(context, request.slug):
             raise Blog.AssignOwnerAborted(NoSuchPostError(slug=request.slug))
         email = request.email.strip().lower()
-        if email == TEAM_OWNER_EMAIL:
-            # The team as a whole, which no one signs in as.
-            name = TEAM_OWNER_NAME
-        else:
-            member = await Site.ref(SITE_ID).role_for(context, email=email)
-            if member.role == "":
-                raise Blog.AssignOwnerAborted(NotOnTeamError(email=email))
-            name = member.name
+        # Only someone on the team, who can sign in, owns a post.
+        member = await Site.ref(SITE_ID).role_for(context, email=email)
+        if member.role == "":
+            raise Blog.AssignOwnerAborted(NotOnTeamError(email=email))
+        name = member.name
         post = Post.ref(request.slug)
         await post.set_owner(context, email=email, name=name)
         draft = await post.draft(context)

@@ -23,7 +23,7 @@ const written = AUTHORSHIP[d.authorship];
       <h1>{d.title}</h1>
       <p class="bpost-lede" set:html={inlineMarkdown(d.summary)} />
       <p class="bmeta">
-        {d.owner && <span>Published by {d.owner}</span>}
+        {(d.author || d.owner) && <span>Published by {d.author || d.owner}</span>}
         {written && <LabelTag label={written.label} meaning={written.meaning} />}
         {d.human_edited && <LabelTag label={HUMAN_EDITED.label} meaning={HUMAN_EDITED.meaning} />}
         {d.published_at && <time datetime={d.published_at}>{formatDay(d.published_at)}</time>}

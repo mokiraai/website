@@ -79,7 +79,7 @@ Feature: Editors write and publish blog posts
       Given "alice" does a `new_post` with `slug="a-draft"` and `kind="how_to"` and `text={title: "A draft", authorship: "human"}` on `Blog` of "mokira"
       Then as "carlos", `draft` on the `Post` for "a-draft" aborts with `PermissionDenied`
       And as "carlos", `posts` on the `Blog` for "mokira" aborts with `PermissionDenied`
-      When "carlos" attempts an `edit` with `text={title: "Carlos was here"}` on `Post` of "a-draft"
+      When "carlos" attempts an `edit` with `text={title: "Carlos was here", byline: "Alice"}` on `Post` of "a-draft"
       Then the attempt aborts with `PermissionDenied`
       When "carlos" attempts a `publish_post` with `slug="a-draft"` on `Blog` of "mokira"
       Then the attempt aborts with `PermissionDenied`
@@ -108,8 +108,8 @@ Feature: Editors write and publish blog posts
 
   @wip
   Rule: A post isn't published without an owner and an authorship label
-    The owner is someone on the team, named as "Published by" on the
-    blog. The authorship label says who wrote the words: Human written,
+    The owner is someone on the team, responsible for the post inside
+    the CMS; the blog names its author (see authors.feature). The authorship label says who wrote the words: Human written,
     Human and AI written, or AI written. "Human edited" is optional,
     and shown only when an editor confirms a person edited the post;
     the CMS records who confirmed it.
@@ -119,27 +119,28 @@ Feature: Editors write and publish blog posts
       When "alice" attempts a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then the attempt aborts with `MissingBylineError` with `slug="hello"` and `missing=["authorship"]`
       And as "alice", `published_posts` on the `Blog` for "mokira" has `posts` of length `0`
-      When "alice" does an `edit` with `text={title: "Hello", summary: "s", body: "b", authorship: "human_and_ai"}` on `Post` of "hello"
+      When "alice" does an `edit` with `text={title: "Hello", summary: "s", body: "b", authorship: "human_and_ai", byline: "Alice"}` on `Post` of "hello"
       And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then as "alice", `published` on the `Post` for "hello" has `text.authorship="human_and_ai"` and `text.human_edited=false` and `owner_name="Alice"`
 
     Scenario: A label that isn't one of the three is refused
       Given "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello"}` on `Blog` of "mokira"
-      When "alice" attempts an `edit` with `text={title: "Hello", authorship: "robot"}` on `Post` of "hello"
+      When "alice" attempts an `edit` with `text={title: "Hello", authorship: "robot", byline: "Alice"}` on `Post` of "hello"
       Then the attempt aborts with `InvalidAuthorshipError` with `authorship="robot"`
 
     Scenario: Ticking "Human edited" records who confirmed it
       Given "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello", authorship: "ai"}` on `Blog` of "mokira"
-      When "ben" does an `edit` with `text={title: "Hello", authorship: "ai", human_edited: true}` on `Post` of "hello"
+      When "ben" does an `edit` with `text={title: "Hello", authorship: "ai", human_edited: true, byline: "Alice"}` on `Post` of "hello"
       Then as "alice", `draft` on the `Post` for "hello" has `human_edited_by="Ben"`
       When "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then as "alice", `published` on the `Post` for "hello" has `text.human_edited=true` and `human_edited_by="Ben"`
 
-    Scenario: A post handed to Ben is published by Ben
+    Scenario: A post handed to Ben is Ben's, still under Alice's name
       Given "alice" does a `new_post` with `slug="hello"` and `kind="perspective"` and `text={title: "Hello", authorship: "human"}` on `Blog` of "mokira"
       When "alice" does an `assign_owner` with `slug="hello"` and `email="ben@example.com"` on `Blog` of "mokira"
       And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
       Then as "alice", `published_posts` on the `Blog` for "mokira" has `posts[0].owner_name="Ben"`
+      And as "alice", `published` on the `Post` for "hello" has `text.byline="Alice"`
 
     Scenario: A post can't be handed to someone not on the team
       Given "alice" does a `new_post` with `slug="hello"` and `kind="perspective"` and `text={title: "Hello"}` on `Blog` of "mokira"
@@ -163,7 +164,7 @@ Feature: Editors write and publish blog posts
     Scenario: An edit to a published post stays out until it's published again
       Given "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello", authorship: "human"}` on `Blog` of "mokira"
       And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
-      When "ben" does an `edit` with `text={title: "Hello again", authorship: "human"}` on `Post` of "hello"
+      When "ben" does an `edit` with `text={title: "Hello again", authorship: "human", byline: "Alice"}` on `Post` of "hello"
       Then as "alice", `published` on the `Post` for "hello" has `text.title="Hello"`
       And as "alice", `published_posts` on the `Blog` for "mokira" has `posts[0].title="Hello"`
       And as "alice", `draft` on the `Post` for "hello" has `text.title="Hello again"` and `draft_changed=true`
@@ -189,7 +190,7 @@ Feature: Editors write and publish blog posts
     Scenario: Ben throws away an edit to a published post
       Given "alice" does a `new_post` with `slug="hello"` and `kind="how_to"` and `text={title: "Hello", authorship: "human"}` on `Blog` of "mokira"
       And "alice" does a `publish_post` with `slug="hello"` on `Blog` of "mokira"
-      And "ben" does an `edit` with `text={title: "Something else", authorship: "ai"}` on `Post` of "hello"
+      And "ben" does an `edit` with `text={title: "Something else", authorship: "ai", byline: "Alice"}` on `Post` of "hello"
       When "ben" does a `discard_draft` on `Post` of "hello"
       Then as "alice", `draft` on the `Post` for "hello" has `text.title="Hello"` and `text.authorship="human"` and `draft_changed=false`
 

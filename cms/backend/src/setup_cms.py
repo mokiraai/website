@@ -28,5 +28,8 @@ async def set_up_cms(context: ExternalContext, team: list[TeamMember]) -> None:
     await site.idempotently(
         f"Set team {fingerprint([member.model_dump() for member in team])}"
     ).set_team(context, team=team)
-    await Blog.create(context, BLOG_ID)
+    blog, _ = await Blog.create(context, BLOG_ID)
+    # Posts from before they had an author of their own get the one they
+    # were published under, once.
+    await blog.idempotently("Fill in bylines").fill_in_bylines(context)
     await Website.start(context, WEBSITE_ID)

@@ -52,6 +52,8 @@ class PostServicer(Post.Servicer):
             discard_draft=editors,
             # Through `Blog.unpublish_post`, so the list changes with it.
             unpublish=app_only,
+            # Through `Blog.fill_in_bylines`, once, as the app starts.
+            fill_in_byline=app_only,
             # Through `Blog.new_post`, at a deleted post's address.
             reopen=app_only,
             # Through `Blog.delete_post`, so the lists change with it.
@@ -176,7 +178,8 @@ class PostServicer(Post.Servicer):
         context: TransactionContext,
         request: Post.EditRequest,
     ) -> None:
-        text = request.text or PostText()
+        text = (request.text or PostText()).model_copy(deep=True)
+        text.byline = text.byline.strip()
         if text.authorship not in ["", *AUTHORSHIP_LABELS]:
             raise Post.EditAborted(
                 InvalidAuthorshipError(authorship=text.authorship)
@@ -206,12 +209,12 @@ class PostServicer(Post.Servicer):
     def _note_draft_changed(self) -> None:
         # Words put back the way they were, and no new day waiting, leave
         # nothing to publish; a post not on the website always has
-        # something.
+        # something. The owner isn't on the website, so a new one is
+        # nothing to publish; the author, in the words, is.
         self.state.draft_changed = (
             not self.state.is_published or
             self.state.draft != self.state.published_text or
-            self.state.draft_publish_date != "" or
-            self.state.published_owner_name != self.state.owner_name
+            self.state.draft_publish_date != ""
         )
 
     async def publish(
@@ -224,6 +227,8 @@ class PostServicer(Post.Servicer):
             missing.append("owner")
         if text.authorship == "":
             missing.append("authorship")
+        if text.byline == "":
+            missing.append("author")
         if missing:
             raise Post.PublishAborted(
                 MissingBylineError(slug=self.state.slug, missing=missing)
@@ -295,6 +300,21 @@ class PostServicer(Post.Servicer):
         # always has something to publish, and the first-published date.
         self.state.is_published = False
         self.state.draft_changed = True
+
+    async def fill_in_byline(
+        self,
+        context: WriterContext,
+    ) -> None:
+        # Before posts had an author of their own, the blog named the
+        # owner: the draft's author is the owner now, and the published
+        # one the owner it was published under. Only an empty one is
+        # filled, so a post given an author since keeps it.
+        if self.state.draft is not None and self.state.draft.byline == "":
+            self.state.draft.byline = self.state.owner_name
+        published = self.state.published_text
+        if published is not None and published.byline == "":
+            published.byline = self.state.published_owner_name
+        self._note_draft_changed()
 
     async def set_owner(
         self,

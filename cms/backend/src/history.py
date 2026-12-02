@@ -19,6 +19,7 @@ POST_FIELDS = [
     ("body", "body"),
     ("authorship", "authorship"),
     ("human_edited", "Human edited"),
+    ("byline", "author"),
 ]
 
 KIND_NAMES = {

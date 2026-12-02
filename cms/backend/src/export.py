@@ -68,7 +68,7 @@ async def published_files(context: TransactionContext) -> list[ContentFile]:
                         "summary": text.summary,
                         "order": order,
                         "kind": post.kind,
-                        "owner": post.owner_name,
+                        "author": text.byline,
                         "authorship": text.authorship,
                         "human_edited": text.human_edited,
                         "human_edited_by": post.human_edited_by,

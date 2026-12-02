@@ -5,11 +5,14 @@ import { History } from "../components/History";
 import { Markdown } from "../components/Markdown";
 import { friendlyError } from "../errors";
 import { AUTHORSHIP, formatDay, KINDS, statusOf, STATUS_WORDS } from "../format";
-import { ACTIVITY_ID, BLOG_ID, SITE_ID, TEAM_OWNER, WEBSITE_ID } from "../ids";
+import { ACTIVITY_ID, BLOG_ID, SITE_ID, TEAM_AUTHOR, WEBSITE_ID } from "../ids";
 
-type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean };
+type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean; byline: string };
 
-const EMPTY: Text = { title: "", summary: "", body: "", authorship: "", humanEdited: false };
+const EMPTY: Text = { title: "", summary: "", body: "", authorship: "", humanEdited: false, byline: "" };
+
+// The Author menu's choice for a name typed in a box of its own.
+const GUEST = "guest";
 
 // A post's own page: found by its address first, so an address no post
 // has says so rather than failing.
@@ -49,6 +52,9 @@ function Editor({ slug }: { slug: string }) {
   const [saved, setSaved] = useState("");
   // Deleting asks first, in the page: the editor confirms or cancels.
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  // Guest… once chosen stays chosen, even while the name typed in its box
+  // happens to match someone on the team.
+  const [guestChosen, setGuestChosen] = useState(false);
   const navigate = useNavigate();
   // The save on its way, so publishing waits for it: a quick click on
   // Publish must publish what was just typed or ticked.
@@ -94,6 +100,13 @@ function Editor({ slug }: { slug: string }) {
       setError(friendlyError(aborted));
     } else navigate("/");
   }
+
+  // The author as the menu shows it: someone on the team, Mokira Team,
+  // or a guest, whose name is in the box beside it.
+  const teamNames = (team.response?.team ?? []).map((member) => member.name);
+  // Until the team loads, no one is taken for a guest.
+  const named = team.response === undefined || teamNames.includes(text.byline) || text.byline === TEAM_AUTHOR;
+  const authorChoice = guestChosen || !named ? GUEST : text.byline;
 
   const field = (name: keyof Text) => ({
     value: String(text[name]),
@@ -205,27 +218,34 @@ function Editor({ slug }: { slug: string }) {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="owner">Owner</label>
+              <label htmlFor="author">Author</label>
               <select
-                id="owner"
-                value={draft.ownerEmail}
+                id="author"
+                value={authorChoice}
                 onChange={(e) => {
-                  // Read now: by the time a pending save is done, React has
-                  // put the menu back to the current owner.
-                  const email = e.target.value;
-                  void act(() => blog.assignOwner({ slug, email }));
+                  const choice = e.target.value;
+                  setGuestChosen(choice === GUEST);
+                  // A guest starts with an empty name, typed in the box.
+                  void save({ ...text, byline: choice === GUEST ? "" : choice });
                 }}
               >
-                {draft.ownerEmail === "" && <option value="">Choose…</option>}
-                {(team.response?.team ?? []).map((member) => (
-                  <option key={member.email} value={member.email}>
-                    {member.name}
+                {teamNames.map((member) => (
+                  <option key={member} value={member}>
+                    {member}
                   </option>
                 ))}
-                <option value={TEAM_OWNER.email}>{TEAM_OWNER.name}</option>
+                <option value={TEAM_AUTHOR}>{TEAM_AUTHOR}</option>
+                <option value={GUEST}>Guest…</option>
               </select>
+              <span className="hint">Shown on the blog as "Published by".</span>
             </div>
           </div>
+          {authorChoice === GUEST && (
+            <div className="field">
+              <label htmlFor="guest-name">Guest name</label>
+              <input id="guest-name" type="text" {...field("byline")} />
+            </div>
+          )}
           <label className="check" htmlFor="human-edited">
             <input
               id="human-edited"
@@ -261,13 +281,34 @@ function Editor({ slug }: { slug: string }) {
               <p style={{ padding: "var(--space-sm) 0" }}>{KINDS[draft.kind] ?? draft.kind}</p>
             </div>
           </div>
+          <div className="field">
+            <label htmlFor="owner">Owner</label>
+            <select
+              id="owner"
+              value={draft.ownerEmail}
+              onChange={(e) => {
+                // Read now: by the time a pending save is done, React has
+                // put the menu back to the current owner.
+                const email = e.target.value;
+                void act(() => blog.assignOwner({ slug, email }));
+              }}
+            >
+              {draft.ownerEmail === "" && <option value="">Choose…</option>}
+              {(team.response?.team ?? []).map((member) => (
+                <option key={member.email} value={member.email}>
+                  {member.name}
+                </option>
+              ))}
+            </select>
+            <span className="hint">Who's responsible for it. Not shown on the blog.</span>
+          </div>
         </section>
         <section className="panel preview" aria-label="Preview">
           <p className="preview-label">As the blog will show it</p>
           <h1>{text.title || "Untitled"}</h1>
           {text.summary && <p className="lede">{text.summary}</p>}
           <p className="byline">
-            {draft.ownerName && <span>Published by {draft.ownerName}</span>}
+            {text.byline && <span>Published by {text.byline}</span>}
             {text.authorship && <span className="pill neutral">{AUTHORSHIP[text.authorship]}</span>}
             {text.humanEdited && <span className="pill neutral">Human edited</span>}
             <span>{formatDay(draft.publishDate ? `${draft.publishDate}T12:00:00Z` : draft.firstPublishedAt) || "Not dated yet"}</span>

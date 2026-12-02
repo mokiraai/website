@@ -11,7 +11,10 @@ const post = z.object({
   order: z.number(),
   // `how_to` or `perspective`; shown as a small label.
   kind: z.string().default(""),
-  // Who stands behind the post.
+  // The byline, "Published by ...": someone on the team, Mokira Team or
+  // a guest. Who owns the post inside the CMS is never written here.
+  author: z.string().default(""),
+  // What files from before posts had an author of their own call it.
   owner: z.string().default(""),
   // `human`, `human_and_ai` or `ai`: who wrote the words.
   authorship: z.string().default(""),

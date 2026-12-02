@@ -95,8 +95,10 @@ def read_post(path: str, content: str) -> TakenInPost:
                 body=body,
                 authorship=_text(fields, "authorship"),
                 human_edited=edited is True,
+                # `owner` is what files from before posts had an author
+                # of their own call it.
+                byline=_text(fields, "author") or _text(fields, "owner"),
             ),
-            owner_name=_text(fields, "owner"),
             human_edited_by=_text(fields, "human_edited_by"),
             first_published_at=first,
             published_at=updated,

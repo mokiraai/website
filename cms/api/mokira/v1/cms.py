@@ -241,6 +241,14 @@ class PostText(Model):
         description="Whether an editor confirmed that a person edited this "
         "text. Optional; the blog shows \"Human edited\" when it's set.",
     )
+    byline: str = Field(
+        tag=6,
+        default="",
+        description="The author the blog names, \"Published by ...\": "
+        "someone on the team, `Mokira Team`, or a guest's name. Free text; "
+        "a new post starts with its owner's name, and a post isn't "
+        "published with it empty.",
+    )
 
 
 class PostState(Model):
@@ -316,8 +324,9 @@ class PostState(Model):
     published_owner_name: str = Field(
         tag=13,
         default="",
-        description="The byline the website shows, \"Published by ...\": "
-        "the owner's name when the post was last published.",
+        description="The owner's name when the post was last published. "
+        "Before posts had an author of their own, the byline the website "
+        "showed; the byline is now the published text's `byline`.",
     )
     human_edited_by: str = Field(
         tag=14,
@@ -494,8 +503,8 @@ class PostResponse(Model):
     published_owner_name: str = Field(
         tag=14,
         default="",
-        description="The byline as last published, so an editor can see an "
-        "owner change that isn't published yet.",
+        description="The owner's name when the post was last published. "
+        "The byline readers see is the text's `byline`.",
     )
 
 
@@ -572,7 +581,8 @@ class MissingBylineError(Model):
     missing: list[str] = Field(
         tag=2,
         default_factory=list,
-        description="What it lacks: `owner`, `authorship`, or both.",
+        description="What it lacks: any of `owner`, `authorship` and "
+        "`author`.",
     )
 
 
@@ -601,12 +611,14 @@ class TakeInPostRequest(Model):
         tag=3,
         default="",
         description="The verified address of the team member the byline "
-        "names; empty when the byline names no one on the team.",
+        "names, who owns the post; empty when it names no one on the team.",
     )
     owner_name: str = Field(
         tag=4,
         default="",
-        description="The byline's name, as the website shows it.",
+        description="The owner's name as the team knows them; empty when "
+        "the byline names no one on the team. The byline itself is in the "
+        "text.",
     )
     human_edited_by: str = Field(
         tag=5,
@@ -711,6 +723,14 @@ PostMethods = Methods(
         description="Start a new post as a draft at the address of a "
         "deleted one, whose emptied state is still there. Called by the "
         "app, through `Blog.new_post`.",
+        mcp=None,
+    ),
+    fill_in_byline=Writer(
+        request=None,
+        response=None,
+        description="Give a post from before posts had an author of their "
+        "own the author it was published under: its owner then. Called by "
+        "the app, once, through `Blog.fill_in_bylines`.",
         mcp=None,
     ),
     clear=Writer(
@@ -971,6 +991,15 @@ BlogMethods = Methods(
         factory=True,
         description="Open the blog with its two empty indexes. Called once, "
         "by the app, when it starts.",
+        mcp=None,
+    ),
+    fill_in_bylines=Transaction(
+        mode=Exclusive(),
+        request=None,
+        response=None,
+        description="Give every post from before posts had an author of "
+        "their own the author it was published under. The app only, once, "
+        "as it starts.",
         mcp=None,
     ),
     new_post=Transaction(

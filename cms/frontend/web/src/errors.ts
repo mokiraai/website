@@ -22,7 +22,7 @@ export function friendlyError(aborted: {
     case "MissingBylineError": {
       const missing = (aborted.error.missing as string[] | undefined) ?? [];
       const what = missing
-        .map((m) => (m === "owner" ? "an owner" : m === "authorship" ? "an authorship label" : m))
+        .map((m) => (m === "owner" ? "an owner" : m === "authorship" ? "an authorship label" : m === "author" ? "an author" : m))
         .join(" and ");
       return `It can't be published without ${what}.`;
     }

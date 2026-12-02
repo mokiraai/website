@@ -23,7 +23,7 @@ const data = entry.data;
     <header class="article-head">
       <h1>{data.title}</h1>
       <p class="lede" set:html={inlineMarkdown(data.summary)} />
-      <Byline owner={data.owner} authorship={data.authorship} humanEdited={data.human_edited} publishedAt={data.published_at} />
+      <Byline owner={data.author || data.owner} authorship={data.authorship} humanEdited={data.human_edited} publishedAt={data.published_at} />
     </header>
     <div class="article-body">
       <Content />

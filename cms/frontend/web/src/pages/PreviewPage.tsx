@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { Link } from "react-router-dom";
 import remarkGfm from "remark-gfm";
+import remarkSmartypants from "remark-smartypants";
 import { AUTHORSHIP, formatDay, KINDS } from "../format";
 import { BLOG_ID } from "../ids";
 import "../site-look.css";
@@ -56,7 +57,7 @@ function Preview({ slug }: { slug: string }) {
   }, [title, slug]);
 
   if (draft === undefined) return <p className="calm">Loading the preview…</p>;
-  const text = draft.text ?? { title: "", summary: "", body: "", authorship: "", humanEdited: false };
+  const text = draft.text ?? { title: "", summary: "", body: "", authorship: "", humanEdited: false, byline: "" };
   const day = draft.publishDate ? `${draft.publishDate}T12:00:00Z` : draft.firstPublishedAt;
   const written = AUTHORSHIP[text.authorship];
 
@@ -93,14 +94,14 @@ function Preview({ slug }: { slug: string }) {
             <h1>{text.title || "Untitled"}</h1>
             {text.summary && <p className="bpost-lede">{text.summary}</p>}
             <p className="bmeta">
-              {draft.ownerName && <span>Published by {draft.ownerName}</span>}
+              {text.byline && <span>Published by {text.byline}</span>}
               {written && <span className="label-tag">{written}</span>}
               {text.humanEdited && <span className="label-tag">Human edited</span>}
               <span>{formatDay(day) || "The day it's first published"}</span>
             </p>
           </header>
           <div className="bbody">
-            {text.body ? <ReactMarkdown remarkPlugins={[remarkGfm]}>{text.body}</ReactMarkdown> : <p>The body is empty.</p>}
+            {text.body ? <ReactMarkdown remarkPlugins={[remarkGfm, remarkSmartypants]}>{text.body}</ReactMarkdown> : <p>The body is empty.</p>}
           </div>
           <footer className="bpost-end">
             <span className="hlink">← All notes</span>
