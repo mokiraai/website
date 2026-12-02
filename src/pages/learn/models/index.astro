@@ -139,7 +139,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   }
 
   // ---- Camera -------------------------------------------------------------
-  const HOME = { yaw: -0.32, pitch: 0.4, dist: 50 };
+  const HOME = { yaw: -0.32, pitch: 0.42, dist: 50 };
   const cam = { ...HOME, target: [0.3, H * 0.56, 0] as V3 };
   let goal = { ...HOME };
   const canvas = document.getElementById('ob-canvas') as HTMLCanvasElement;
@@ -163,7 +163,9 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     const x = p[0] - cam.target[0], y = p[1] - cam.target[1], z = p[2] - cam.target[2];
     const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
-    const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    // Positive pitch lifts the camera above the floor, so the far side of the
+    // floor sits higher on screen, the way the eye expects a floor to look.
+    const y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp;
     const depth = cam.dist + z2;
     const k = focal / Math.max(depth, 0.1);
     return [cw / 2 + x1 * k, ch / 2 - y2 * k, depth];
@@ -190,9 +192,23 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   }
 
   // ---- Drawing ------------------------------------------------------------
+  // Depth haze: things further away are drawn fainter, so near and far
+  // can't be mistaken for each other.
+  const fog = (d: number) => 1 - 0.6 * Math.max(0, Math.min(1, (d - (cam.dist - 8)) / 16));
   function line(a: V3, b: V3, stroke: string, w = 1) {
-    const [ax, ay] = project(a), [bx, by] = project(b);
+    const [ax, ay, ad] = project(a), [bx, by, bd] = project(b);
+    ctx.globalAlpha = fog((ad + bd) / 2);
     ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  function floor(x0: number, x1: number, z0: number, z1: number, alpha: number) {
+    const pts = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => project([x, 0, z]));
+    const near = pts.reduce((a, b) => (b[2] < a[2] ? b : a)), far = pts.reduce((a, b) => (b[2] > a[2] ? b : a));
+    const g = ctx.createLinearGradient(near[0], near[1], far[0], far[1]);
+    g.addColorStop(0, `rgba(139,123,255,${alpha})`); g.addColorStop(1, `rgba(139,123,255,${alpha * 0.25})`);
+    ctx.fillStyle = g; ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath(); ctx.fill();
   }
   function text(p: V3, s: string, fill: string, font: string, align: CanvasTextAlign = 'center') {
     const [x, y, d] = project(p); if (d < 0.5) return;
@@ -209,6 +225,10 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     const small = cw < 600;
     const x0 = -W / 2, x1 = W / 2, z0 = -D / 2, z1 = D / 2;
 
+    // Seen from below, the floor is drawn over the spheres instead, as a
+    // translucent sheet, so it's clear which side of it you're on.
+    const above = Math.sin(cam.pitch) > 0;
+    if (above) floor(x0, x1, z0, z1, 0.13);
     // Floor: one lane per family, year lines across.
     families.forEach((f, i) => {
       const z = Z(f.name);
@@ -222,27 +242,22 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       const x = ((y * 12 - m0) / (m1 - m0) - 0.5) * W;
       if (x < x0 || x > x1) continue;
       line([x, 0, z0], [x, 0, z1], 'rgba(255,255,255,.08)');
-      line([x, 0, z0], [x, H, z0], 'rgba(255,255,255,.05)');
-      text([x, -0.05, z1 + 0.55], String(y), '#8a8984', `600 ${small ? 10 : 11}px "JetBrains Mono", monospace`);
+      line([x, 0, z1], [x, H, z1], 'rgba(255,255,255,.05)');
+      text([x, -0.05, z0 - 0.55], String(y), '#8a8984', `600 ${small ? 10 : 11}px "JetBrains Mono", monospace`);
     }
-    // Back wall: parameter grid.
+    // Back wall (the far side from the starting view): parameter grid.
     for (const [b, label] of [[1, '1B'], [10, '10B'], [100, '100B'], [1000, '1T']] as [number, string][]) {
       const y = Y(b);
-      line([x0, y, z0], [x1, y, z0], 'rgba(255,255,255,.09)');
+      line([x0, y, z1], [x1, y, z1], 'rgba(255,255,255,.09)');
       line([x0, y, z0], [x0, y, z1], 'rgba(255,255,255,.05)');
       // Right of the axis normally; pushed inside the frame when the axis is near the left edge.
-      const [lx, ly, d] = project([x0 - 0.25, y, z0]);
+      const [lx, ly, d] = project([x0 - 0.25, y, z1]);
       if (d < 0.5) continue;
       ctx.font = `600 ${small ? 10 : 11}px "JetBrains Mono", monospace`;
       ctx.fillStyle = '#8a8984'; ctx.textAlign = 'left';
       ctx.fillText(label, Math.max(6, lx - ctx.measureText(label).width), ly);
     }
-    // The rest of the box's edges, so it reads as a box from any side.
-    const top = H, edge = 'rgba(255,255,255,.1)';
-    for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) line([x, 0, z], [x, top, z], edge);
-    line([x0, top, z0], [x1, top, z0], edge); line([x0, top, z1], [x1, top, z1], edge);
-    line([x0, top, z0], [x0, top, z1], edge); line([x1, top, z0], [x1, top, z1], edge);
-    line([x0, 0, z0], [x0, H, z0], 'rgba(255,255,255,.16)');
+    line([x0, 0, z1], [x0, H, z1], 'rgba(255,255,255,.16)');
     // Family names at the newest end of each lane. They always stay at that
     // end and fade out together when the lanes get too close on screen to
     // read, rather than switching ends or popping in and out one by one.
@@ -272,8 +287,17 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       const [fx, fy] = project([n.p[0], 0, n.p[2]]);
       ctx.strokeStyle = hexA(n.c, on ? 0.28 : 0.08); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(n.sx, n.sy); ctx.lineTo(fx, fy); ctx.stroke();
-      ctx.fillStyle = hexA(n.c, on ? 0.35 : 0.1);
-      ctx.beginPath(); ctx.ellipse(fx, fy, 2.2, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      // Its footprint on the floor, a circle the sphere's size laid flat.
+      if (above) {
+        ctx.fillStyle = hexA(n.c, on ? 0.15 : 0.05); ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const [px, py] = project([n.p[0] + Math.cos(a) * n.r, 0, n.p[2] + Math.sin(a) * n.r]);
+          if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.globalAlpha = fog(n.depth) * 0.35 + 0.65;
 
       const g = ctx.createRadialGradient(n.sx - n.sr * 0.35, n.sy - n.sr * 0.4, n.sr * 0.1, n.sx, n.sy, n.sr);
       if (on) { g.addColorStop(0, mix(n.c, '#ffffff', 0.55)); g.addColorStop(0.55, n.c); g.addColorStop(1, mix(n.c, '#000000', 0.55)); }
@@ -281,11 +305,13 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(n.sx, n.sy, n.sr, 0, Math.PI * 2); ctx.fill();
       if (!on) { ctx.strokeStyle = hexA(n.c, 0.35); ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.globalAlpha = 1;
       if (n === selected || n === hovered) {
         ctx.strokeStyle = n === selected ? '#ecebe6' : 'rgba(236,235,230,.6)'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(n.sx, n.sy, n.sr + 4, 0, Math.PI * 2); ctx.stroke();
       }
     }
+    if (!above) floor(x0, x1, z0, z1, 0.32);
     // Labels for the selected and hovered models, drawn last so nothing covers them.
     for (const n of [selected, hovered]) {
       if (!n || !n.vis) continue;
