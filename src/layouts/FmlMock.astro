@@ -1,15 +1,13 @@
 ---
 // The frame for /fml/work-on-my-mac/ (the other FML mockups that shared it
 // are gone): the /fml brand from fml.css (black, lime, violet,
-// the glow and the grain), the quiet Mokira
-// logo at top left, the page's own links at right ending in About, and the
-// footer. A `.mark` anywhere on the page glitches on /fml's timing. Pages
+// the glow and the grain), the site nav, and the footer. A `.mark` anywhere on the page glitches on /fml's timing. Pages
 // put their own content in the slot and their own styles beside it.
 import '../styles/fml.css';
+import SiteNav from '../components/SiteNav.astro';
 
-interface Props { title: string; description: string; links?: [string, string][]; bodyClass?: string }
-const { title, description, links = [], bodyClass = '' } = Astro.props;
-const GH = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
+interface Props { title: string; description: string; bodyClass?: string }
+const { title, description, bodyClass = '' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -29,14 +27,7 @@ const GH = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <header class="bar">
-    <a class="bar-logo" href="/" aria-label="Mokira home"><svg viewBox="140 240 575 430" aria-hidden="true"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg>Mokira</a>
-    <nav class="bar-links" aria-label="Site">
-      {links.map(([label, href]) => <a class="bar-gh in" href={href}>{label}</a>)}
-      <a class="bar-gh" href={GH}>GitHub <span aria-hidden="true">↗</span></a>
-      <a class="bar-gh" href="/company/">About</a>
-    </nav>
-  </header>
+  <SiteNav current="/fml/" />
 
   <main><slot /></main>
 
@@ -63,12 +54,6 @@ const GH = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
 </script>
 
 <style is:global>
-  .fm .bar{align-items:center}
-  .bar-logo{display:inline-flex;align-items:center;gap:8px;color:#5f5e5a;text-decoration:none;font:700 15px var(--sans);letter-spacing:-.02em;text-transform:none;transition:color .2s}
-  .bar-logo svg{width:23px;height:18px;fill:currentColor}
-  .bar-logo svg .f{fill:#4a4380;transition:fill .2s}
-  .bar-logo:hover{color:var(--ink)} .bar-logo:hover svg .f{fill:var(--vio)}
-  @media (max-width:700px){ .bar-links a.in{display:none} }
 </style>
 </body>
 </html>
