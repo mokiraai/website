@@ -136,10 +136,13 @@ const GLOSSARY: [string, string, string, string][] = [
 
   // Bits per weight, counting the shared scales each format stores with its blocks. Approximate.
   const GGUF_BITS: Record<string, number> = {
-    Q2_K: 2.6, Q3_K_S: 3.5, Q3_K_M: 3.9, Q3_K_L: 4.3, Q4_0: 4.5, Q4_1: 5, Q4_K_S: 4.6, Q4_K_M: 4.8, Q4_K_L: 5, Q4_K_XL: 5,
+    Q2_K: 3.0, Q3_K_S: 3.5, Q3_K_M: 3.9, Q3_K_L: 4.3, Q4_0: 4.5, Q4_1: 5, Q4_K_S: 4.6, Q4_K_M: 4.8, Q4_K_L: 5, Q4_K_XL: 5,
     Q5_0: 5.5, Q5_1: 6, Q5_K_S: 5.5, Q5_K_M: 5.7, Q6_K: 6.6, Q8_0: 8.5,
     IQ1_S: 1.6, IQ1_M: 1.8, IQ2_XXS: 2.1, IQ2_XS: 2.3, IQ2_S: 2.5, IQ2_M: 2.7, IQ3_XXS: 3.1, IQ3_XS: 3.3, IQ3_S: 3.4, IQ3_M: 3.7, IQ4_XS: 4.3, IQ4_NL: 4.5,
   };
+
+  // Published totals for the experts-style names, which the name alone overstates.
+  const MOE_TOTALS: Record<string, number> = { '8x7': 46.7, '8x22': 141 };
 
   function quantPart(t: string): Part | null {
     const u = t.toUpperCase();
@@ -147,11 +150,13 @@ const GLOSSARY: [string, string, string, string][] = [
       const m = u.match(/^(I?Q)(\d)(?:_(K|0|1|NL))?(?:_(XXS|XS|S|M|L|XL))?$/)!;
       const [, fam, b, kind, mix] = m;
       const bits = GGUF_BITS[u];
-      const lines = [`<b>${fam === 'IQ' ? 'IQ' : 'Q'}${b}</b>: about ${b} bits per weight before overhead, ${bits} once each block's scale is counted.`];
-      if (fam === 'IQ') lines.push('<b>IQ</b>: llama.cpp\'s i-quants, which keep more quality at 1 to 4 bits by fitting each block to a codebook. They can be slower on some hardware.');
+      const lines = [`<b>${fam === 'IQ' ? 'IQ' : 'Q'}${b}</b>: built on ${b}-bit weights. Counting each block's scale${kind === 'K' || fam === 'IQ' ? ', and the tensors the mix keeps at more bits,' : ''} the file averages about ${bits} bits per weight.`];
+      if (fam === 'IQ') lines.push(b === '4' ? '<b>Non-linear</b>: each weight is mapped through a small non-linear table of values instead of evenly spaced steps, which keeps more quality than Q4_0 at the same size or smaller.' : '<b>IQ</b>: llama.cpp\'s i-quants, which keep more quality at 1 to 3 bits by fitting groups of weights to a codebook. They can be slower on some hardware.');
       if (kind === 'K') lines.push('<b>K</b>: llama.cpp\'s k-quants. Weights are stored in small blocks that share a scale, and blocks are grouped into super-blocks.');
       if (kind === '0' || kind === '1') lines.push(`<b>_${kind}</b>: the original llama.cpp format, blocks of 32 weights with one scale${kind === '1' ? ' and one offset' : ''}.`);
-      if (mix) lines.push({ S: '<b>S</b>: the small mix, keeping nearly every tensor at the base size.', M: '<b>M</b>: the medium mix, giving a few sensitive tensors more bits than the rest.', L: '<b>L</b>: the large mix, giving more tensors extra bits.', XL: '<b>XL</b>: an extra-large mix that keeps the most sensitive tensors near 8 bits.', XS: '<b>XS</b>: an extra-small variant.', XXS: '<b>XXS</b>: the smallest variant at this bit count.' }[mix]!);
+      const publisherMix = mix === 'XL' || (mix === 'L' && !(b === '3' && kind === 'K'));
+      if (publisherMix) lines.push(`<b>${mix}</b>: not a llama.cpp type but a publisher's label. Bartowski's _L files keep the embedding and output weights at 8 bits; Unsloth's _XL files keep more of the sensitive tensors at higher precision.`);
+      else if (mix) lines.push({ S: '<b>S</b>: the small mix, keeping nearly every tensor at the base size.', M: '<b>M</b>: the medium mix, giving a few sensitive tensors more bits than the rest.', L: '<b>L</b>: the large mix, giving more tensors extra bits.', XL: '<b>XL</b>: an extra-large mix that keeps the most sensitive tensors near 8 bits.', XS: '<b>XS</b>: an extra-small variant.', XXS: '<b>XXS</b>: the smallest variant at this bit count.' }[mix]!);
       return { text: t, kind: 'quant', title: `${u}: a GGUF quantization`, body: lines.join('<br>'), bits };
     }
     let m = t.match(/^(\d+)[-_]?bits?$/i);
@@ -162,17 +167,18 @@ const GLOSSARY: [string, string, string, string][] = [
       return { text: t, kind: 'quant', title: `${t.toUpperCase()}: ${b}-bit floating point`, body: b === 8 ? '8-bit floating-point weights. Half the memory of 16-bit with little loss, on hardware that handles FP8 well.' : bf ? '16-bit brain float, the format most modern models are trained in. Unquantized: the reference quality, and the most memory.' : `${b}-bit floating point, unquantized. Full quality and the most memory.`, bits: b };
     }
     if (/^mxfp4$/i.test(t)) return { text: t, kind: 'quant', title: 'MXFP4', body: 'A 4-bit floating-point format from the open microscaling standard, with one shared scale per block of 32 weights. Some labs release models in it directly.', bits: 4.25 };
-    if (/^dwq$/i.test(t)) return { text: t, kind: 'quant', title: 'DWQ: distilled weight quantization', body: 'An MLX technique that tunes the quantized model against the full-precision one, so it keeps more quality at the same number of bits.' };
-    if (/^(awq|gptq|exl2)$/i.test(t)) return { text: t, kind: 'quant', title: t.toUpperCase(), body: 'A GPU quantization method, usually 4-bit, made for NVIDIA inference servers rather than for a Mac.', bits: 4.5 };
+    if (/^dwq$/i.test(t)) return { text: t, kind: 'quant', title: 'DWQ: distilled weight quantization', body: 'An MLX technique that tunes the quantized model against the unquantized 16-bit one, so it keeps more quality at the same number of bits.' };
+    if (/^(awq|gptq)$/i.test(t)) return { text: t, kind: 'quant', title: t.toUpperCase(), body: 'A GPU quantization method, usually 4-bit, used mostly on NVIDIA inference servers rather than on a Mac. With its group scales it comes to about 4.25 bits per weight.', bits: 4.25 };
+    if (/^exl2$/i.test(t)) return { text: t, kind: 'quant', title: 'EXL2', body: 'ExLlamaV2\'s format for NVIDIA GPUs. It mixes bit widths across the model to hit a chosen average, often between 2.5 and 6 bits per weight.' };
     return null;
   }
 
   function classify(t: string, i: number, seenCore: boolean): Part | null {
     const q = quantPart(t); if (q) return q;
     let m: RegExpMatchArray | null;
-    if ((m = t.match(/^(\d+(?:\.\d+)?)([BMT])$/i))) { const n = sizeOf(t); return { text: t, kind: 'size', title: `${fmtB(n)} parameters`, body: `The model has ${fmtB(n)} weights in all. At 16 bits each takes 2 bytes, so the full-precision weights alone would take about ${Math.round(n * 2)} GB; quantizing to 4 bits cuts that to roughly a quarter.`, total: n }; }
+    if ((m = t.match(/^(\d+(?:\.\d+)?)([BMT])$/i))) { const n = sizeOf(t); return { text: t, kind: 'size', title: `${fmtB(n)} parameters`, body: `The model has ${fmtB(n)} weights in all. At 16 bits each takes 2 bytes, so the unquantized 16-bit weights alone would take about ${Math.round(n * 2)} GB; quantizing to 4 bits cuts that to roughly a quarter.`, total: n }; }
     if ((m = t.match(/^A(\d+(?:\.\d+)?)B$/i))) { const n = num(m[1]); return { text: t, kind: 'active', title: `${fmtB(n)} active parameters`, body: `A mixture-of-experts model: each token is routed through only about ${fmtB(n)} of the weights. All of the weights still have to fit in memory, but each token reads only the active ones, which is why these models run fast for their size.`, active: n }; }
-    if ((m = t.match(/^(\d+)x(\d+(?:\.\d+)?)B$/i))) { const e = +m[1], s = num(m[2]); return { text: t, kind: 'experts', title: `${e} experts of about ${s}B`, body: `An older way to name a mixture of experts: ${e} expert networks of about ${s} billion parameters each. The experts share some layers, so the real total is less than ${e} × ${s}B.`, total: e * s * 0.83 }; }
+    if ((m = t.match(/^(\d+)x(\d+(?:\.\d+)?)B$/i))) { const e = +m[1], s = num(m[2]); return { text: t, kind: 'experts', title: `${e} experts of about ${s}B`, body: `An older way to name a mixture of experts: ${e} expert networks of about ${s} billion parameters each. The experts share the attention layers, so ${MOE_TOTALS[`${e}x${s}`] ? `the real total is ${MOE_TOTALS[`${e}x${s}`]}B, not ${e * s}B` : `the real total is less than ${e} × ${s}B`}.`, total: MOE_TOTALS[`${e}x${s}`] ?? e * s * 0.83 }; }
     const v = VARIANTS[t.toLowerCase()]; if (v) return { text: t, kind: 'variant', title: v[0], body: v[1] };
     if (/^\d{4}$/.test(t) && seenCore) { const yy = t.slice(0, 2), mm = +t.slice(2); if (mm >= 1 && mm <= 12) return { text: t, kind: 'date', title: `Released ${new Date(2000 + +yy, mm - 1).toLocaleString('en', { month: 'long', year: 'numeric' })}`, body: 'A date code, year then month. Labs add it when they update a model without changing its name, so you can tell the checkpoints apart.' }; }
     if (/^v\d+(\.\d+)*$/i.test(t)) return { text: t, kind: 'ver', title: `Release ${t}`, body: 'The release number of this particular checkpoint, separate from the family\'s version.' };

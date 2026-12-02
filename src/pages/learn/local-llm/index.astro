@@ -35,13 +35,13 @@ const WHY: [string, string, string][] = [
 // Typical model sizes, in billions of parameters, with a familiar example of each.
 const SIZES: [number, string][] = [
   [3, 'Small assistants and autocomplete'], [8, 'Everyday chat and drafting'], [14, 'Stronger reasoning'],
-  [27, 'Long documents, serious work'], [32, 'Coding and analysis'], [70, 'Close to the frontier'],
-  [120, 'Large mixture-of-experts'], [235, 'Very large mixture-of-experts'], [480, 'The biggest open models'],
+  [27, 'Long documents, serious work'], [32, 'Coding and analysis'], [70, 'Strong all-rounders'],
+  [120, 'Large mixture-of-experts'], [235, 'Very large mixture-of-experts'], [480, 'Among the largest open models'],
 ];
 const MEMS = [16, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512];
 const FAMILIES: [string, string, string][] = [
   ['Qwen', 'Alibaba', 'A wide range of sizes, from under 2B to several hundred billion, including mixture-of-experts models. Strong at reasoning, code and many languages.'],
-  ['Llama', 'Meta', 'The most widely used open family, with a huge number of fine-tunes built on it.'],
+  ['Llama', 'Meta', 'One of the most widely used open families, with a huge number of fine-tunes built on it.'],
   ['Gemma', 'Google', 'Efficient models meant to run well on laptops, with builds trained to hold up at 4 bits.'],
   ['Mistral', 'Mistral AI', 'Fast models under permissive licenses, including mixture-of-experts designs.'],
   ['DeepSeek', 'DeepSeek', 'Very large reasoning models, plus smaller distilled versions that fit on a desk.'],
@@ -49,18 +49,18 @@ const FAMILIES: [string, string, string][] = [
 ];
 const RUNTIMES: [string, string][] = [
   ['llama.cpp', 'The engine underneath much of local AI. Runs GGUF files on almost any hardware.'],
-  ['Ollama', 'A friendly command line and background service built on llama.cpp. One command to pull and run a model.'],
+  ['Ollama', 'A friendly command line and background service with its own engine, built on llama.cpp\'s ggml library. One command to pull and run a model.'],
   ['LM Studio', 'A desktop app for finding, downloading and chatting with models, with a local server for other apps.'],
   ['MLX-LM', 'Apple\'s reference tools for running models with MLX, its machine-learning framework for Apple silicon.'],
   ['FML', 'Our engine for the Mac, built on MLX. It loads and runs MLX model files and is made to get the most out of unified memory.'],
   ['vLLM', 'A server for NVIDIA and AMD GPUs, built to answer many people at once.'],
 ];
 const FAQ: [string, string][] = [
-  ['Is a local model as good as ChatGPT or Claude?', 'Not at the very top end. The largest hosted models are still ahead on the hardest problems. But open models a year or two behind the frontier are very good, and for drafting, summarizing, coding help and questions about your own files, a model that fits on a well-equipped Mac does the job.'],
+  ['Is a local model as good as ChatGPT or Claude?', 'Not at the very top end. The largest hosted models are still ahead on the hardest problems. But open models some months behind the frontier are very good, and for drafting, summarizing, coding help and questions about your own files, a model that fits on a well-equipped Mac does the job.'],
   ['How much memory do I need?', 'For a useful everyday model, 16 GB is a start and 32 GB is comfortable. 64 GB and up runs the large models people compare to the hosted ones. Use the picker above to see what fits.'],
   ['Does it need the internet?', 'Only to download the model. After that it runs with the network switched off.'],
   ['Is it free?', 'Open models are free to download, and most runtimes are free. What you pay for is the hardware, which for many people is the computer they already have.'],
-  ['What does 4-bit mean?', 'Models are trained with 16 bits per weight. Quantizing stores each weight in fewer bits, usually 4, which cuts the memory needed to about a quarter with a small loss in quality. The decoder ring explains the names these versions get.'],
+  ['What does 4-bit mean?', 'Models are usually released with 16 bits per weight. Quantizing stores each weight in fewer bits, usually 4, which cuts the memory needed to about a quarter with a small loss in quality. The decoder ring explains the names these versions get.'],
   ['Can apps use a local model?', 'Yes. Most runtimes serve a standard model endpoint on your machine, the same kind of interface the hosted providers offer, so an app can talk to a local model the way it would talk to a cloud one.'],
 ];
 ---
@@ -117,7 +117,7 @@ const FAQ: [string, string][] = [
     <div class="ssplit lmemtext">
       <div class="lprose">
         <p>A model has to fit in memory to run well. The rule of thumb: at 4 bits per weight, plan on a little over <b>half a gigabyte per billion parameters</b>, so an 8B model needs about 5 GB and a 70B model about 40 GB. Then leave a few gigabytes for the conversation itself.</p>
-        <p>On a PC, what counts is usually the graphics card's own memory. On a Mac the CPU and GPU share one pool, and macOS lets the GPU use most of it, about two-thirds to three-quarters by default. That is why a Mac with a lot of memory can run models a PC would need several graphics cards for.</p>
+        <p>On a PC, what counts is usually the graphics card's own memory. On a Mac the CPU and GPU share one pool, and macOS lets the GPU use most of it. Apple doesn't document the share, but people see about two-thirds on smaller Macs and three-quarters on larger ones. That is why a Mac with a lot of memory can run models a PC would need several graphics cards for.</p>
       </div>
       <div class="lpicker">
         <p class="lpk">How much memory does your machine have?</p>
