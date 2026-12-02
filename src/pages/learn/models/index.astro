@@ -26,7 +26,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
 
   <section class="obapp" aria-label="3D model browser">
     <div class="obstage">
-      <canvas id="ob-canvas" tabindex="0" aria-label="3D chart of open models. Use the arrow keys to turn it and plus and minus to zoom. Once a model is picked, the arrow keys move to the next one and Escape lets go. Tab to the list below to pick a model." role="img"></canvas>
+      <canvas id="ob-canvas" tabindex="0" aria-label="3D chart of open models. Use the arrow keys to turn it and plus and minus to zoom. Once a model is picked, left and right step through its family by date, up and down move between families, both wrapping around, and Escape lets go. Tab to the list below to pick a model." role="img"></canvas>
       <p class="obhint" id="ob-hint">Drag to turn · scroll or pinch to zoom · tap a sphere</p>
       <div class="obtools" role="group" aria-label="View">
         <button type="button" id="ob-spin" aria-pressed="true" title="Turn slowly">Spin</button>
@@ -49,7 +49,7 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       </div>
       <article class="obcard" id="ob-card" aria-live="polite">
         <p class="obk">Pick a model</p>
-        <p class="obempty">Tap any sphere, or choose a name from the list below the chart. Then use the arrow keys to step to the next one.</p>
+        <p class="obempty">Tap any sphere, or choose a name from the list below the chart. Then use the arrow keys: left and right step through a family by date, up and down move between families.</p>
       </article>
     </aside>
   </section>
@@ -451,20 +451,32 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     e.preventDefault();
     goal.dist = clampDist(goal.dist * Math.exp(e.deltaY * 0.0012));
   }, { passive: false });
-  // Arrow keys. With a model picked, they move to the next sphere in that
-  // direction on screen, whichever way the chart is turned; Escape lets go of
-  // the model. With none picked, they turn the chart while it has focus.
-  const DIRS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-  function step(dir: [number, number]) {
+  // Arrow keys. With a model picked, they walk the chart's axes and wrap
+  // around, so every model can be reached:
+  //   Left/Right  earlier/later model in the same family (newest wraps to oldest)
+  //   Up/Down     the next family lane back/forward, landing on the model
+  //               closest in date (the last lane wraps to the first)
+  // Escape lets go of the model. With none picked, the arrows turn the chart
+  // while it has focus.
+  const DIRS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+  const byTime = (a: Node, b: Node) => a.m.released.localeCompare(b.m.released) || a.m.total - b.m.total;
+  function step([dt, dl]: [number, number]) {
     if (!selected) return;
+    const cur = selected;
+    if (dt) {
+      const lane = nodes.filter((n) => n.m.family === cur.m.family).sort(byTime);
+      const i = lane.indexOf(cur);
+      select(lane[(i + dt + lane.length) % lane.length], false);
+      return;
+    }
+    const shown = families.filter((f) => !hidden.has(f.name)).map((f) => f.name);
+    const j = shown.indexOf(cur.m.family);
+    const fam = shown[(j + dl + shown.length) % shown.length];
+    const t = monthIdx(cur.m.released), size = Math.log10(cur.m.total);
     let best: Node | null = null, bestScore = Infinity;
     for (const n of nodes) {
-      if (!n.vis || n === selected || n.sx < 0 || n.sx > cw || n.sy < 0 || n.sy > ch) continue;
-      const dx = n.sx - selected.sx, dy = n.sy - selected.sy;
-      const along = dx * dir[0] + dy * dir[1];
-      if (along <= 2) continue;
-      // Prefer spheres straight ahead over ones off to the side.
-      const score = along + Math.abs(dx * dir[1] - dy * dir[0]) * 2.5;
+      if (n.m.family !== fam) continue;
+      const score = Math.abs(monthIdx(n.m.released) - t) + Math.abs(Math.log10(n.m.total) - size) * 0.01;
       if (score < bestScore) { best = n; bestScore = score; }
     }
     if (best) select(best, false);
