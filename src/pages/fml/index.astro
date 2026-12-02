@@ -17,9 +17,12 @@
 // questions. Replace each with the real thing before anything ships.
 import '../../styles/fml.css';
 import SiteNav from '../../components/SiteNav.astro';
+import { getEntry } from 'astro:content';
 
 const FML_GITHUB = 'https://github.com/mokiraai/fml'; // placeholder, as on /fml
 const LAUNCH_POST = '/blog/why-we-created-fml/';
+// The post is a draft for now; the link comes back when it's published.
+const launchPostLive = !(await getEntry('blog', 'why-we-created-fml'))?.data.draft;
 
 // The benchmark on /fml: one model on one Mac, generating.
 const MACHINE = 'MacBook Pro, M4 Max, 128 GB';
@@ -216,7 +219,7 @@ const MAXGB = 128;
         <h2>The source is on GitHub</h2>
         <ul class="links">
           <li><a href={FML_GITHUB}>FML on GitHub</a>: the source and the benchmark script</li>
-          <li><a href={LAUNCH_POST}>Why we built FML</a>: the launch notes</li>
+          {launchPostLive && <li><a href={LAUNCH_POST}>Why we built FML</a>: the launch notes</li>}
           <li><a href="https://github.com/ml-explore/mlx">MLX on GitHub</a>: the framework FML is built on</li>
           <li>Questions and numbers: <a href="mailto:support@mokira.ai">support@mokira.ai</a></li>
         </ul>

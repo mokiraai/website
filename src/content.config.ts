@@ -22,6 +22,8 @@ const post = z.object({
   // A placeholder to show the layout; the list marks it, and it is
   // never one the CMS writes.
   sample: z.boolean().default(false),
+  // Kept out of the site: no page, no listing, no links.
+  draft: z.boolean().default(false),
 });
 
 export const collections = {

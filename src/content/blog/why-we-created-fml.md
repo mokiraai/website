@@ -9,6 +9,7 @@ human_edited: true
 human_edited_by: "Matt Trifiro"
 published_at: "2026-11-29T09:04:38.966-06:00"
 updated_at: "2026-12-01T11:23:28.305-06:00"
+draft: true
 ---
 
 Most teams building with AI rent it from a lab. Every call is billed by the token and sent to the lab's servers, so teams ration experiments: they try the safest idea, skip the second review, and stop an agent before it finishes exploring. Meanwhile the Mac on the desk, a machine that can run a capable open model, spends most of the day drawing browser tabs.

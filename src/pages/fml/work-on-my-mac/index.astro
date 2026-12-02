@@ -12,13 +12,17 @@
 // and every row of the community table. Replace them before anything ships.
 import FmlMock from '../../../layouts/FmlMock.astro';
 
-// Chip, memory bandwidth in GB/s, memory sizes in GB.
-const CHIPS: [string, number, number[]][] = [
-  ['M1', 68, [8, 16]], ['M1 Pro', 200, [16, 32]], ['M1 Max', 400, [32, 64]],
-  ['M2', 100, [8, 16, 24]], ['M2 Pro', 200, [16, 32]], ['M2 Max', 400, [32, 64, 96]],
-  ['M3', 100, [8, 16, 24]], ['M3 Pro', 150, [18, 36]], ['M3 Max', 400, [36, 48, 64, 96, 128]],
-  ['M4', 120, [16, 24, 32]], ['M4 Pro', 273, [24, 48, 64]], ['M4 Max', 546, [36, 48, 64, 128]],
+// Chip, memory bandwidth in GB/s, memory sizes in GB, and the sizes that
+// come only with a cut-down chip and its lower bandwidth (the 14-core M3 Max
+// and M4 Max, the 32-core-GPU M5 Max).
+const CHIPS: [string, number, number[], Record<number, number>?][] = [
+  ['M1', 68, [8, 16]], ['M1 Pro', 200, [16, 32]], ['M1 Max', 400, [32, 64]], ['M1 Ultra', 800, [64, 128]],
+  ['M2', 100, [8, 16, 24]], ['M2 Pro', 200, [16, 32]], ['M2 Max', 400, [32, 64, 96]], ['M2 Ultra', 800, [64, 128, 192]],
+  ['M3', 100, [8, 16, 24]], ['M3 Pro', 150, [18, 36]], ['M3 Max', 400, [36, 48, 64, 96, 128], { 36: 300, 96: 300 }], ['M3 Ultra', 819, [96, 256, 512]],
+  ['M4', 120, [16, 24, 32]], ['M4 Pro', 273, [24, 48, 64]], ['M4 Max', 546, [36, 48, 64, 128], { 36: 410 }],
+  ['M5', 153, [16, 24, 32]], ['M5 Pro', 307, [24, 48, 64]], ['M5 Max', 614, [36, 48, 64, 128], { 36: 460 }], ['M5 Ultra', 1200, [96, 256, 512]],
 ];
+const DEFAULT_CHIP = CHIPS.findIndex(([c]) => c === 'M4 Max');
 // Model, its tag for `fml run`, GB on disk at 4 bits, GB each token reads, mixture of experts?
 const MODELS: [string, string, number, number, boolean][] = [
   ['Qwen 3.8 1.7B', 'qwen3.8-1.7b', 1.1, 1.1, false],
@@ -34,7 +38,7 @@ const SHARED: [string, number, string, number, number][] = [
   ['M2 Max', 96, 'Qwen 3.8 70B', 7.4, 58], ['M3 Pro', 36, 'Qwen 3.8 27B', 38, 97], ['M1 Max', 64, 'Qwen 3.8 27B', 101, 44],
   ['M2 Pro', 32, 'Qwen 3.8 27B', 51, 77], ['M4', 24, 'Qwen 3.8 14B', 10, 69], ['M1', 16, 'Qwen 3.8 8B', 10, 121],
 ];
-const DATA = JSON.stringify({ CHIPS, MODELS });
+const DATA = JSON.stringify({ CHIPS, MODELS, DEFAULT_CHIP });
 ---
 <FmlMock title="Will FML run on my Mac?" description="Pick your Mac and see which models fit, how fast FML runs them, and the command to start." links={[['Your Mac', '#pick'], ['Shared results', '#shared']]} bodyClass="wr">
   <section class="wr-hero">
@@ -47,7 +51,7 @@ const DATA = JSON.stringify({ CHIPS, MODELS });
     <div class="wr-row">
       <p class="wr-label">Chip</p>
       <div class="wr-seg" id="chips" role="radiogroup" aria-label="Chip">
-        {CHIPS.map(([c], k) => <button type="button" role="radio" aria-checked={k === 11 ? 'true' : 'false'} data-chip={k}>{c}</button>)}
+        {CHIPS.map(([c], k) => <button type="button" role="radio" aria-checked={k === DEFAULT_CHIP ? 'true' : 'false'} data-chip={k}>{c}</button>)}
       </div>
     </div>
     <div class="wr-row">
@@ -84,16 +88,16 @@ const DATA = JSON.stringify({ CHIPS, MODELS });
 </FmlMock>
 
 <script>
-  type Chip = [string, number, number[]];
+  type Chip = [string, number, number[], Record<number, number>?];
   type Model = [string, string, number, number, boolean];
-  const { CHIPS, MODELS } = JSON.parse(document.getElementById('wr-data')!.textContent!) as { CHIPS: Chip[]; MODELS: Model[] };
+  const { CHIPS, MODELS, DEFAULT_CHIP } = JSON.parse(document.getElementById('wr-data')!.textContent!) as { CHIPS: Chip[]; MODELS: Model[]; DEFAULT_CHIP: number };
   const chipsEl = document.getElementById('chips')!;
   const memsEl = document.getElementById('mems')!;
   const modelsEl = document.getElementById('models')!;
   const verdict = document.getElementById('verdict')!;
   const note = document.getElementById('note')!;
   const cmd = document.getElementById('cmd')!;
-  let chip = 11, mem = 128;
+  let chip = DEFAULT_CHIP, mem = 128;
 
   // macOS lets the GPU use about 75% of unified memory.
   const usable = (gb: number) => gb * 0.75;
@@ -111,7 +115,8 @@ const DATA = JSON.stringify({ CHIPS, MODELS });
   }
 
   function render() {
-    const [name, bw] = CHIPS[chip];
+    const [name, top, , cut] = CHIPS[chip];
+    const bw = cut?.[mem] ?? top;
     const room = usable(mem);
     const rows = MODELS.map((m) => ({ m, fits: m[2] <= room, f: speed(bw, m, true), x: speed(bw, m, false) }));
     const max = Math.max(...rows.filter((r) => r.fits).map((r) => r.f), 1);
