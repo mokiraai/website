@@ -387,7 +387,11 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   });
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
-    const prev = pointers.get(e.pointerId);
+    let prev = pointers.get(e.pointerId);
+    // A mouse moving with no button held means its button-up went missing
+    // (released outside the window, say). Let go of it, or the chart would
+    // keep the mouse and the links next to it would never see it.
+    if (prev && e.pointerType === 'mouse' && e.buttons === 0) { release(e.pointerId); prev = undefined; }
     if (!prev) {
       if (e.pointerType !== 'mouse') return;
       const h = pick(e.clientX - r.left, e.clientY - r.top);
@@ -408,8 +412,16 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
     goal.pitch = cam.pitch = clampPitch(cam.pitch + dy * 0.006);
     hovered = null; dirty = true;
   });
+  function release(id: number) {
+    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    pointers.delete(id);
+    if (pointers.size < 2) pinch0 = 0;
+    if (pointers.size === 0) interacting = false;
+  }
+  canvas.addEventListener('lostpointercapture', (e) => { if (pointers.has(e.pointerId)) release(e.pointerId); });
   const up = (e: PointerEvent) => {
     if (!pointers.has(e.pointerId)) return;
+    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch0 = 0;
     if (pointers.size === 0) interacting = false;
