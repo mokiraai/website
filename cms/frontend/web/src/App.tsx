@@ -1,12 +1,13 @@
 import { useBlog, useSite, useUser, useWebsite } from "@api/mokira/v1/cms_rbt_react";
 import { useSignIn, useSignOut } from "@reboot-dev/reboot-react";
-import { NavLink, Route, Routes } from "react-router-dom";
+import { NavLink, Route, Routes, useMatch } from "react-router-dom";
 import { Crane } from "./components/Crane";
 import { BLOG_ID, SITE_ID, WEBSITE_ID } from "./ids";
 import { ActivityPage } from "./pages/ActivityPage";
 import { NewPostPage } from "./pages/NewPostPage";
 import { PostPage } from "./pages/PostPage";
 import { PostsPage } from "./pages/PostsPage";
+import { PreviewPage } from "./pages/PreviewPage";
 import { WebsitePage } from "./pages/WebsitePage";
 
 // The root gates on sign-in before it renders the shell, so a
@@ -61,6 +62,9 @@ function TeamGate() {
 }
 
 function Shell({ name }: { name: string }) {
+  // A preview is the website's page, not the CMS's: no masthead.
+  const previewing = useMatch("/posts/:slug/preview");
+  if (previewing) return <PreviewPage slug={previewing.params.slug ?? ""} />;
   return (
     <>
       <Masthead name={name} />

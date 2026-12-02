@@ -13,6 +13,12 @@ from mokira.v1.cms import TeamMember
 
 EDITOR = "editor"
 
+# The Mokira team as a whole, as a post's owner: not a person, so never
+# on the team list and never someone who signs in. Its key isn't an
+# address, so no verified sign-in can ever match it.
+TEAM_OWNER_EMAIL = "mokira-team"
+TEAM_OWNER_NAME = "Mokira Team"
+
 _ENTRY = re.compile(r"^\s*(?P<name>[^<]+?)\s*<(?P<email>[^>]+)>\s*$")
 
 

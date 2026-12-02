@@ -49,4 +49,6 @@ scenarios(
     'publish_dates.feature',
     'history.feature',
     'deleting.feature',
+    'team_owner.feature',
+    'previewing.feature',
 )

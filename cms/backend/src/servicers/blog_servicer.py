@@ -27,6 +27,7 @@ from publishing import POST_KINDS, is_slug, page_limit, post_key
 from reboot.aio.auth.authorizers import allow_if, is_app_internal
 from reboot.aio.contexts import ReaderContext, TransactionContext
 from reboot.std.collections.ordered_map.v1.ordered_map import OrderedMap
+from team import TEAM_OWNER_EMAIL, TEAM_OWNER_NAME
 
 BLOG_ID = "mokira"
 
@@ -85,6 +86,7 @@ class BlogServicer(Blog.Servicer):
         # so they can publish it again; any other byline is kept as it is.
         team = (await Site.ref(SITE_ID).team(context)).team
         emails = {member.name.casefold(): member.email for member in team}
+        emails[TEAM_OWNER_NAME.casefold()] = TEAM_OWNER_EMAIL
         for taken in request.posts:
             post = taken.post
             # A deleted post's address is one the team chose to empty.
@@ -298,18 +300,23 @@ class BlogServicer(Blog.Servicer):
         if not await self._address_taken(context, request.slug):
             raise Blog.AssignOwnerAborted(NoSuchPostError(slug=request.slug))
         email = request.email.strip().lower()
-        member = await Site.ref(SITE_ID).role_for(context, email=email)
-        if member.role == "":
-            raise Blog.AssignOwnerAborted(NotOnTeamError(email=email))
+        if email == TEAM_OWNER_EMAIL:
+            # The team as a whole, which no one signs in as.
+            name = TEAM_OWNER_NAME
+        else:
+            member = await Site.ref(SITE_ID).role_for(context, email=email)
+            if member.role == "":
+                raise Blog.AssignOwnerAborted(NotOnTeamError(email=email))
+            name = member.name
         post = Post.ref(request.slug)
-        await post.set_owner(context, email=email, name=member.name)
+        await post.set_owner(context, email=email, name=name)
         draft = await post.draft(context)
         await record(
             context,
             subject=post_subject(request.slug),
             action="changed the owner",
             title=(draft.text or PostText()).title,
-            detail=f"to {member.name}",
+            detail=f"to {name}",
         )
 
     async def post_draft(

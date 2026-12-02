@@ -30,12 +30,30 @@ SAMPLE_POST = post_markdown(
 )
 
 
+# A post the website had, bylined to the Mokira team as a whole.
+TEAM_POST = post_markdown(
+    {
+        "title": "A post from the team",
+        "summary": "Written by all of us.",
+        "order": 2,
+        "kind": "perspective",
+        "owner": "Mokira Team",
+        "authorship": "human",
+        "human_edited": False,
+        "human_edited_by": "",
+        "published_at": "2026-11-02T09:00:00-06:00",
+        "updated_at": "2026-11-02T09:00:00-06:00",
+    },
+    "From the whole team.",
+)
+
+
 class FakeRepository:
     """The website's repository: the site's code, a post the website had
     before the CMS did, and the branch Vercel builds from. With
     `unreadable`, also a post file the CMS can't read."""
 
-    def __init__(self, unreadable: bool = False) -> None:
+    def __init__(self, unreadable: bool = False, team_post: bool = False) -> None:
         self.files: dict[str, str] = {
             "README.md": "# Mokira platform site\n",
             "src/pages/index.astro": "---\n---\n",
@@ -43,6 +61,8 @@ class FakeRepository:
         }
         if unreadable:
             self.files[f"{BLOG}/broken.md"] = "No front matter here.\n"
+        if team_post:
+            self.files[f"{BLOG}/team-post.md"] = TEAM_POST
         self.commits = 0
         # How many of the next commits fail as if GitHub were down.
         self.failures = 0

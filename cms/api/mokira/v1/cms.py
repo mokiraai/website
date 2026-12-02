@@ -865,7 +865,9 @@ class AssignOwnerRequest(Model):
     email: str = Field(
         tag=2,
         default="",
-        description="The verified address of the team member to own it.",
+        description="The verified address of the team member to own it, "
+        "or `mokira-team` for the Mokira team as a whole, which the blog "
+        "names as Mokira Team.",
     )
 
 

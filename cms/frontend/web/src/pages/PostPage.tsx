@@ -5,7 +5,7 @@ import { History } from "../components/History";
 import { Markdown } from "../components/Markdown";
 import { friendlyError } from "../errors";
 import { AUTHORSHIP, formatDay, KINDS, statusOf, STATUS_WORDS } from "../format";
-import { ACTIVITY_ID, BLOG_ID, SITE_ID, WEBSITE_ID } from "../ids";
+import { ACTIVITY_ID, BLOG_ID, SITE_ID, TEAM_OWNER, WEBSITE_ID } from "../ids";
 
 type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean };
 
@@ -118,6 +118,9 @@ function Editor({ slug }: { slug: string }) {
             {status === "draft" ? (draft.firstPublishedAt ? "Off the website" : "Not published yet") : status === "live" ? "Live · matches the website" : STATUS_WORDS[status]}
           </span>
           {saved && <span className="hint">{saved}</span>}
+          <Link className="button" to={`/posts/${slug}/preview`} target="_blank" rel="noopener">
+            Preview <span aria-hidden="true">↗</span>
+          </Link>
           {liveUrl && (
             <a className="button" href={liveUrl} target="_blank" rel="noopener">
               View on the website <span aria-hidden="true">↗</span>
@@ -206,7 +209,12 @@ function Editor({ slug }: { slug: string }) {
               <select
                 id="owner"
                 value={draft.ownerEmail}
-                onChange={(e) => void act(() => blog.assignOwner({ slug, email: e.target.value }))}
+                onChange={(e) => {
+                  // Read now: by the time a pending save is done, React has
+                  // put the menu back to the current owner.
+                  const email = e.target.value;
+                  void act(() => blog.assignOwner({ slug, email }));
+                }}
               >
                 {draft.ownerEmail === "" && <option value="">Choose…</option>}
                 {(team.response?.team ?? []).map((member) => (
@@ -214,6 +222,7 @@ function Editor({ slug }: { slug: string }) {
                     {member.name}
                   </option>
                 ))}
+                <option value={TEAM_OWNER.email}>{TEAM_OWNER.name}</option>
               </select>
             </div>
           </div>
@@ -234,7 +243,10 @@ function Editor({ slug }: { slug: string }) {
                 id="publish-date"
                 type="date"
                 value={draft.publishDate || (draft.firstPublishedAt ? draft.firstPublishedAt.slice(0, 10) : "")}
-                onChange={(e) => e.target.value && void act(() => post.setPublishDate({ date: e.target.value }))}
+                onChange={(e) => {
+                  const date = e.target.value;
+                  if (date) void act(() => post.setPublishDate({ date }));
+                }}
               />
               <span className="hint">
                 {draft.publishDate

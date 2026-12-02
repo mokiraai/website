@@ -24,6 +24,7 @@ def website(
     # CMS can't read.
     repository = FakeRepository(
         unreadable=request.node.get_closest_marker("unreadable_post") is not None,
+        team_post=request.node.get_closest_marker("team_post") is not None,
     )
     monkeypatch.setenv("SITE_REPOSITORY", "mokiraai/website")
     monkeypatch.setenv("SITE_BRANCH", "main")

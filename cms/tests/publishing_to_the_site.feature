@@ -51,6 +51,11 @@ Feature: Publishing updates the website
       And the website still has "src/content/blog/sample-post.md"
       And the website has had 0 commits from the CMS
 
+    @team_post
+    Scenario: A post bylined to Mokira Team is taken in as the team's
+      Then as "alice", `draft` on the `Post` for "team-post" eventually has `owner_name="Mokira Team"` and `owner_email="mokira-team"` within 15 seconds
+      And the website has "src/content/blog/team-post.md" with "owner: \"Mokira Team\""
+
   @wip
   Rule: The website has exactly the posts that are published, and no draft
     The blog folder holds one file per published post, in the format
