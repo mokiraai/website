@@ -206,7 +206,12 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
   }
   function floor(x0: number, x1: number, z0: number, z1: number, alpha: number) {
     const pts = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => project([x, 0, z]));
-    const near = pts.reduce((a, b) => (b[2] < a[2] ? b : a)), far = pts.reduce((a, b) => (b[2] > a[2] ? b : a));
+    // Shade from near to far along the way the camera faces. Taking the
+    // nearest corner instead made the light jump whenever a new corner
+    // became the nearest; this direction turns smoothly with the camera.
+    const R = Math.hypot(x1 - x0, z1 - z0) / 2, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const fx = Math.sin(cam.yaw) * R, fz = Math.cos(cam.yaw) * R;
+    const near = project([cx - fx, 0, cz - fz]), far = project([cx + fx, 0, cz + fz]);
     const g = ctx.createLinearGradient(near[0], near[1], far[0], far[1]);
     g.addColorStop(0, `rgba(139,123,255,${alpha})`); g.addColorStop(1, `rgba(139,123,255,${alpha * 0.25})`);
     ctx.fillStyle = g; ctx.beginPath();
