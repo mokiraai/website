@@ -236,21 +236,20 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       ctx.fillText(label, Math.max(6, lx - ctx.measureText(label).width), ly);
     }
     line([x0, 0, z0], [x0, H, z0], 'rgba(255,255,255,.14)');
-    // Family names at the end of each lane nearer the viewer, skipping any
-    // that would overlap a name already drawn.
+    // Family names at the newest end of each lane. They always stay at that
+    // end and fade out together when the lanes get too close on screen to
+    // read, rather than switching ends or popping in and out one by one.
     if (!small) {
-      const right = project([x1, 0, 0])[2] < project([x0, 0, 0])[2];
-      const placed: [number, number][] = [];
-      ctx.font = '600 11px "Space Grotesk", sans-serif';
-      for (const f of families) {
-        if (hidden.has(f.name)) continue;
-        const [lx, ly, d] = project([right ? x1 + 0.3 : x0 - 0.3, 0, Z(f.name)]);
-        if (d < 0.5) continue;
-        const w = ctx.measureText(f.name).width;
-        const left = right ? lx : lx - w;
-        if (placed.some(([px, py]) => Math.abs(py - ly) < 12 && Math.abs(px - left) < w + 40)) continue;
-        placed.push([left, ly]);
-        ctx.fillStyle = hexA(f.color, 0.85); ctx.textAlign = 'left'; ctx.fillText(f.name, left, ly);
+      const pts = families.filter((f) => !hidden.has(f.name)).map((f) => ({ f, p: project([x1 + 0.3, 0, Z(f.name)]) }));
+      let gap = Infinity;
+      for (let i = 1; i < pts.length; i++) gap = Math.min(gap, Math.abs(pts[i].p[1] - pts[i - 1].p[1]));
+      const alpha = Math.max(0, Math.min(1, (gap - 5) / 5)) * 0.85;
+      if (alpha > 0.02) {
+        ctx.font = '600 11px "Space Grotesk", sans-serif'; ctx.textAlign = 'left';
+        for (const { f, p } of pts) {
+          if (p[2] < 0.5) continue;
+          ctx.fillStyle = hexA(f.color, alpha); ctx.fillText(f.name, p[0], p[1]);
+        }
       }
     }
 
@@ -285,9 +284,10 @@ const fmtDate = (d: string) => new Date(`${d}-15`).toLocaleDateString('en-US', {
       if (!n || !n.vis) continue;
       ctx.font = '700 13px "Space Grotesk", sans-serif';
       const w = ctx.measureText(n.m.name).width + 16;
-      let lx = n.sx + n.sr + 8, ly = n.sy - n.sr - 8;
-      if (lx + w > cw - 8) lx = n.sx - n.sr - 8 - w;
-      ly = Math.max(14, ly);
+      // Always up and to the right of the sphere, sliding along the edges of
+      // the frame rather than flipping to the other side.
+      const lx = Math.max(8, Math.min(n.sx + n.sr + 8, cw - 8 - w));
+      const ly = Math.max(14, Math.min(n.sy - n.sr - 8, ch - 14));
       ctx.fillStyle = 'rgba(10,10,9,.88)'; ctx.strokeStyle = hexA(n.c, 0.7); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(lx, ly - 12, w, 24, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#ecebe6'; ctx.textAlign = 'left'; ctx.fillText(n.m.name, lx + 8, ly);
