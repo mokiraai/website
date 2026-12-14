@@ -10,6 +10,7 @@ import { waitUntil } from '@vercel/functions';
 export const prerender = false;
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+const CHAT_APPS = new Set(['whatsapp', 'slack', 'discord', 'telegram', 'signal', 'other']);
 const reply = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const env = (name: string): string | undefined => import.meta.env[name] ?? process.env[name];
@@ -65,6 +66,9 @@ export const POST: APIRoute = async ({ request }) => {
   const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
   if (email.length > 320 || !EMAIL.test(email)) return reply(400, { ok: false, error: 'That email address doesn’t look right.' });
   const list = typeof data.list === 'string' && /^[a-z0-9-]{1,32}$/.test(data.list) ? data.list : 'fml';
+  // /yc/ asks which chat app the team runs the company from; anything not on
+  // this list is dropped rather than refused.
+  const chat = typeof data.chat === 'string' && CHAT_APPS.has(data.chat) ? data.chat : null;
 
   const url = env('DATABASE_URL');
   if (!url) return reply(503, { ok: false, error: 'Sign-ups aren’t open yet. Try again soon.' });
@@ -81,11 +85,13 @@ export const POST: APIRoute = async ({ request }) => {
       )`;
       // When utobo accepted the address; empty means it still needs sending.
       await sql`ALTER TABLE early_access ADD COLUMN IF NOT EXISTS utobo_at timestamptz`;
+      // The chat app a /yc/ sign-up named, if any.
+      await sql`ALTER TABLE early_access ADD COLUMN IF NOT EXISTS chat text`;
     })();
     await tableReady;
     // Signing up twice is fine and says the same thing, so the reply never
     // reveals whether an address is already on the list.
-    const rows = await sql`INSERT INTO early_access (email, list) VALUES (${email}, ${list}) ON CONFLICT DO NOTHING RETURNING email`;
+    const rows = await sql`INSERT INTO early_access (email, list, chat) VALUES (${email}, ${list}, ${chat}) ON CONFLICT DO NOTHING RETURNING email`;
     isNew = rows.length > 0;
   } catch (err) {
     tableReady = undefined;
