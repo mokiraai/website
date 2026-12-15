@@ -17,6 +17,7 @@
 // settle before launch; /api/early-access stores it with the address on the
 // "yc" list.
 import Stealth from '../../layouts/Stealth.astro';
+import '../../styles/assistant.css';
 
 const WHY: [string, string][] = [
   ['It lives where you already talk.', 'Nobody has to remember to open another app. It’s in the chat the founders read all day.'],
@@ -172,81 +173,3 @@ const CHATS: [string, string][] = [
     } finally { if (btn) btn.disabled = false; }
   });
 </script>
-
-<style is:global>
-  .yc{max-width:1200px;margin:0 auto}
-
-  /* The pitch beside an example of the agent at work in a founders' chat. */
-  .yc-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(56px,11vh,120px) 0 0}
-  .yc-hero .hh1{font-size:clamp(44px,5.2vw,80px);line-height:.96;max-width:10em;text-wrap:balance}
-  .yc-hero .hh1 em{display:block}
-  .yc-hero .hlede{max-width:34em}
-  .yc-go{margin-top:32px}
-
-  .yc-chat{margin:0;border:1px solid #2a2a27;border-radius:20px;background:rgba(12,12,11,.88);box-shadow:0 40px 90px -40px rgba(139,123,255,.45);overflow:hidden}
-  .yc-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #1f1f1d;background:rgba(20,20,19,.9)}
-  .yc-top b{display:block;font:700 15px var(--sans)}
-  .yc-top small{font:11.5px var(--mono);color:var(--dim)}
-  .yc-av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--lime));color:#000;font:700 14px var(--sans)}
-  /* Chat bubbles, in the hero's chat and on each card below. */
-  .yc-msgs{list-style:none;margin:0;padding:18px 16px 8px;display:grid;gap:10px}
-  .yc-msgs > li{position:relative;max-width:86%;padding:10px 13px 12px;border-radius:14px;font-size:14px;line-height:1.5}
-  .yc-msgs > li:has(time){padding-bottom:18px}
-  .yc-msgs > li p{margin:0}
-  .yc-msgs ul{margin:6px 0 0;padding-left:18px}
-  .yc-msgs ul li{margin:3px 0}
-  .yc-msgs .who{display:block;margin-bottom:3px;font:600 11px var(--mono);letter-spacing:.06em}
-  .yc-msgs time{position:absolute;right:11px;bottom:4px;font:10px var(--mono);color:#6d6c66}
-  .yc-msgs .bot{background:#1b1a26;border:1px solid rgba(139,123,255,.35);border-top-left-radius:4px}
-  .yc-msgs .bot .who{color:#a99cff}
-  .yc-msgs .them{background:#171716;border:1px solid #262624;border-top-left-radius:4px}
-  .yc-msgs .them .who{color:var(--lime)}
-  .yc-msgs .me{justify-self:end;background:#24301a;border:1px solid rgba(198,255,61,.25);border-top-right-radius:4px}
-  .yc-msgs .vn{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--dim)}
-  .yc-msgs .play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#000;font-size:10px}
-  .yc-msgs .wave{width:110px;height:16px;background:repeating-linear-gradient(90deg,#55544f 0 2px,transparent 2px 5px);-webkit-mask:radial-gradient(60% 100% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(60% 100% at 50% 50%,#000 55%,transparent 100%)}
-  .yc-msgs .tx{margin-top:6px!important;font-size:13px;font-style:italic;color:#bcbbb5}
-  .yc-chat figcaption{padding:10px 18px 14px;font:11px var(--mono);color:#6d6c66;border-top:1px solid #1a1a18}
-
-  /* What it does: each thing it does, shown as a short exchange. */
-  .yc-moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
-  .yc-moments article{display:flex;flex-direction:column;padding:26px 24px 10px;border:1px solid #1f1f1d;border-radius:16px;background:rgba(10,10,9,.78)}
-  .yc-ml{margin:0;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
-  .yc-moments h3{margin:14px 0 8px;font:700 24px/1.15 var(--sans);letter-spacing:-.03em}
-  .yc-md{margin:0;color:var(--dim);font-size:14.5px;line-height:1.6}
-  .yc-moments .yc-msgs{margin-top:auto;padding:22px 0 16px}
-  .yc-cap{margin:16px 0 0;font:11px var(--mono);color:#6d6c66}
-  .yc-priv .hsub{max-width:44em}
-
-  /* How it starts. */
-  .yc-steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .yc-steps li{padding:28px 26px 30px;border:1px solid #1f1f1d;border-radius:14px;background:linear-gradient(160deg,rgba(139,123,255,.1),rgba(10,10,9,.8) 55%)}
-  .yc-steps span{font:600 11px var(--mono);letter-spacing:.14em;color:var(--lime)}
-  .yc-steps h3{margin:16px 0 10px;font:700 22px/1.15 var(--sans);letter-spacing:-.03em}
-  .yc-steps p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.65}
-
-  /* The sign-up, with the chat-app question above the address. */
-  .yc .join{scroll-margin-top:130px}
-  .yc .join form{display:block;max-width:720px}
-  .yc-apps{margin:0 0 18px;padding:0;border:0}
-  .yc-apps legend{margin-bottom:14px;padding:0;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .yc-apps div{display:flex;flex-wrap:wrap;gap:8px}
-  .yc-apps label{position:relative;cursor:pointer}
-  .yc-apps input{position:absolute;opacity:0;width:1px;height:1px}
-  .yc-apps span{display:inline-block;padding:9px 14px;border:1px solid #2a2a27;border-radius:999px;background:rgba(10,10,9,.85);font:600 13px var(--sans);color:#bcbbb5;transition:border-color .2s,color .2s,background .2s}
-  .yc-apps label:hover span{border-color:#55544f;color:var(--ink)}
-  .yc-apps input:checked + span{border-color:var(--lime);background:rgba(198,255,61,.1);color:var(--ink)}
-  .yc-apps input:focus-visible + span{box-shadow:0 0 0 4px rgba(198,255,61,.2)}
-  .yc-row{display:flex;gap:10px}
-  .yc .join .yc-row input{flex:1}
-
-  @media (max-width:980px){
-    .yc-hero{grid-template-columns:minmax(0,1fr)}
-    .yc-chat{max-width:560px}
-  }
-  @media (max-width:760px){
-    .yc-steps,.yc-moments{grid-template-columns:minmax(0,1fr)}
-    .yc-row{flex-direction:column}
-    .yc .join .yc-row button{padding:16px}
-  }
-</style>

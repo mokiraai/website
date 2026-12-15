@@ -19,10 +19,12 @@ const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company2/', 'About']];
 // (components/stealth/IsoStack.astro), top to bottom, numbered from the Mac
 // up as the diagram's FML slab is "01". As in the diagram, only FML is out:
 // the layers above it have their names blacked out (an empty name) and link
-// nowhere until each one is announced.
+// nowhere until each one is announced. On the experiment/team-assistant
+// branch the top layer is named: the agent that joins your team's chat,
+// which the homepage leads with.
 const STACK: [string, string, string, string][] = [
   ['/stack/', '', 'Overview', 'How the layers fit together'],
-  ['', '04', '', 'The apps you use every day'],
+  ['/home2/', '04', 'The agent', 'Joins your team’s chat'],
   ['', '03', '', 'Runs your agents'],
   ['', '02', '', 'Keeps models running across your machines'],
   ['/fml/', '01', 'FML', 'Loads and runs the models'],
