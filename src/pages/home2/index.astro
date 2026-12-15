@@ -6,7 +6,11 @@
 // a batch. The stack follows as what the agent runs on, with FML as the
 // piece that's out. The chats are examples, and their captions say so.
 // Ownership language follows the site's ownership brief: the agent runs on
-// open models on Mokira's hub, and nothing here calls rented hardware owned.
+// open models on your servers and Mokira's hub, and nothing here calls rented
+// hardware owned. The OpenClaw and Hermes Agent comparison: both are open-source,
+// self-hosted personal assistants that live in chat apps (openclaw.ai,
+// hermes-agent.nousresearch.com, checked 2026-12-15); Mokira's agent is the same
+// kind of thing for a team.
 import Stealth from '../../layouts/Stealth.astro';
 import IsoStack from '../../components/stealth/IsoStack.astro';
 import '../../styles/assistant.css';
@@ -69,6 +73,12 @@ const CHATS: [string, string][] = [
         </ol>
         <figcaption>An example. The names and numbers are made up.</figcaption>
       </figure>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">If you’ve used OpenClaw or Hermes</p>
+      <h2 class="h2x" style="max-width: 13em; text-wrap: balance">It’s that kind of assistant, <em>built for a team.</em></h2>
+      <p class="hsub">OpenClaw and Hermes Agent put an open-source assistant in the chat apps you already use, running on machines you control, for one person at a time. Mokira’s agent works the same way for a whole team. It joins the group chat everyone already reads, knows who’s talking and what each person can ask, and keeps one memory of the company, on open models on your servers and Mokira’s hub.</p>
     </section>
 
     <section class="hsec in">
