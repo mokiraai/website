@@ -14,18 +14,20 @@
 // keeps its glow, but its name is blacked out, it links nowhere, its face
 // reads 01, and its status says it's coming soon.
 //
-// `top` names the top layer in place of its redaction, for a page that leads
-// with an app on that layer (the experimental team-assistant homepage). It is
-// drawn like the Mac: plain, not lit, so FML stays the one glowing slab.
+// On the experiment/team-assistant branch every layer is named and linked,
+// because the whole stack launches at once: nothing is classified any more.
+// `top` replaces the top layer's name, job and status for a page that leads
+// with one app on it. Named layers are drawn like the Mac, plain, so FML
+// stays the one glowing slab.
 interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret'; href?: string; status: string }
 interface Props { prelaunch?: boolean; top?: Omit<Layer, 'kind'> }
 const { prelaunch = false, top } = Astro.props;
 const ALL: Layer[] = [
   { name: 'Your Mac', job: 'Hardware you already own', kind: 'base', status: 'Already on your desk' },
-  { name: 'FML', job: 'Loads and runs the models', kind: 'live', href: '/fml/', status: 'Out 12.04 →' },
-  { name: '', job: 'Keeps models running across your machines', kind: 'secret', status: 'Classified' },
-  { name: '', job: 'Runs your agents', kind: 'secret', status: 'Classified' },
-  top ? { ...top, kind: 'base' } : { name: '', job: 'The apps you use every day', kind: 'secret', status: 'Classified' },
+  { name: 'FML', job: 'Loads and runs the models', kind: 'live', href: '/fml/', status: 'At launch →' },
+  { name: 'Mokira Mesh', job: 'Keeps models running across your machines', kind: 'base', href: '/mesh/', status: 'At launch →' },
+  { name: 'Mokira Conductor', job: 'Runs your agents', kind: 'base', href: '/conductor/', status: 'At launch →' },
+  top ? { ...top, kind: 'base' } : { name: 'Apps', job: 'The apps you use every day', kind: 'base', href: '/apps/', status: 'At launch →' },
 ];
 const LAYERS = ALL.map((l) => (prelaunch && l.kind === 'live' ? { ...l, name: '█████', href: undefined, status: 'Coming soon' } : l));
 const CX = 210, W = 170, H = W / 2, T = 14, GAP = 122, BASE = 560, LX = 470;
@@ -42,7 +44,7 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
 <div class="iso">
   <div class="iso-stage">
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
-    <title id="iso-title">{prelaunch ? 'The Mokira stack: your Mac, then a layer coming soon, then three layers still unnamed' : top ? `The Mokira stack: your Mac, then FML, then two layers still classified, then ${top.name} on top` : 'The Mokira stack: your Mac, then FML, then three layers still classified'}</title>
+    <title id="iso-title">{prelaunch ? 'The Mokira stack: your Mac, then a layer coming soon, then three layers still unnamed' : `The Mokira stack, bottom up: your Mac, FML, Mokira Mesh, Mokira Conductor, then ${top ? top.name : 'the apps'} on top`}</title>
     <defs>
       <linearGradient id="iso-live" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#8b7bff"/></linearGradient>
       <linearGradient id="iso-live-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa82a"/><stop offset="1" stop-color="#3d3a78"/></linearGradient>

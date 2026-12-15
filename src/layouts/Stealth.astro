@@ -6,8 +6,8 @@ import '../styles/home.css';
 import '../styles/stealth-blog.css';
 import SiteNav from '../components/SiteNav.astro';
 
-// `cta` replaces the header's call to action (FML, or Early access on
-// /company2/) for a page that has its own, such as /yc/'s sign-up.
+// `cta` replaces the header's call to action (Early access, which goes to
+// the homepage's sign-up) for a page that has its own, such as /yc/'s.
 interface Props { title: string; description: string; current?: string; cta?: { href: string; label: string } }
 const { title, description, current, cta } = Astro.props;
 const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/>';
@@ -48,7 +48,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
     </header>
   ) : (
     <SiteNav current={current === 'company' ? '/company/' : current === 'blog' ? '/blog/' : current === 'apps' ? '/apps/' : current?.startsWith('/') ? current : undefined}
-      cta={cta ?? (current === '/company2/' ? { href: '/home2/#join', label: 'Early access' } : { href: '/fml/', label: 'FML' })} />
+      cta={cta ?? { href: '/home2/#join', label: 'Early access' }} />
   )}
 
   <main>

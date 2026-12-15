@@ -1,18 +1,29 @@
 ---
-// /apps/: a very simple app store with Mokira's three apps, in FML's look.
+// /apps/: a very simple app store with Mokira's apps, in FML's look. On the
+// experiment/team-assistant branch it leads with the agent that joins your
+// team's chat, and every app says At launch: the whole stack launches at once.
 // The fuller apps page (how apps, agents and permissions work) is at
 // /classic/apps/. Descriptions are shortened from that page, which was
 // written from the vault.
 import Stealth from '../../layouts/Stealth.astro';
 
-interface App { name: string; where: string; blurb: string; status: string; href?: string; icon: string; tint: string }
+interface App { name: string; where: string; blurb: string; status: string; href?: string; cta?: string; icon: string; tint: string }
 const APPS: App[] = [
+  {
+    name: 'The team agent',
+    where: 'In your team’s chat',
+    blurb: 'Joins your group chat, keeps track of what’s due, and answers questions about your GitHub, Linear and calendar, by message or voice note.',
+    status: 'Early access',
+    href: '/home2/#join',
+    cta: 'Join',
+    tint: 'agent',
+    icon: '<path d="M5 6h14v9H10l-4 3v-3H5z" /><path d="M9 10h6M9 13h3" />',
+  },
   {
     name: 'Mokira Code',
     where: 'In your terminal',
     blurb: "A command-line coding agent whose cost doesn't climb with every attempt, so you can run the second review and the extra experiment.",
-    status: 'Early build',
-    href: '/download/',
+    status: 'At launch',
     tint: 'code',
     icon: '<path d="M7 9l4 3-4 3" /><path d="M13 16h5" />',
   },
@@ -20,7 +31,7 @@ const APPS: App[] = [
     name: 'Mokira Desktop',
     where: 'For your projects',
     blurb: 'Threads organized into projects, each one an agent with its own memory and history that can talk to the others.',
-    status: 'In development',
+    status: 'At launch',
     tint: 'desktop',
     icon: '<rect x="4" y="5" width="16" height="14" rx="2" /><path d="M9 5v14" /><path d="M12 9h5M12 12h5" />',
   },
@@ -28,16 +39,16 @@ const APPS: App[] = [
     name: 'Mokira Assistant',
     where: 'On your Mac',
     blurb: 'Reads your Gmail and Google Calendar and lays out your day as a personal morning paper, kept on your own Mac.',
-    status: 'In development',
+    status: 'At launch',
     tint: 'assistant',
     icon: '<path d="M5 6h11v12H7a2 2 0 0 1-2-2z" /><path d="M16 9h3v7a2 2 0 0 1-2 2" /><path d="M8 9h5M8 12h5M8 15h3" />',
   },
 ];
 ---
-<Stealth title="Apps · Mokira" description="Mokira Code, Mokira Desktop and Mokira Assistant: apps that run on your own machine." current="apps">
+<Stealth title="Apps · Mokira" description="The agent that joins your team’s chat, Mokira Code, Mokira Desktop and Mokira Assistant: Mokira’s apps, all launching at once." current="apps">
   <section class="ahead">
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Apps</p>
-    <h1 class="hh1">Apps that run <em>at home.</em></h1>
+    <h1 class="hh1">Apps that run <em>on machines you choose.</em></h1>
   </section>
 
   <ul class="agrid">
@@ -52,7 +63,7 @@ const APPS: App[] = [
         <div class="afoot">
           <span class:list={['astatus', { live: a.href }]}>{a.status}</span>
           {a.href
-            ? <a class="aget" href={a.href} aria-label={`Get ${a.name}`}>Get</a>
+            ? <a class="aget" href={a.href} aria-label={`${a.cta ?? 'Get'} ${a.name}`}>{a.cta ?? 'Get'}</a>
             : <span class="aget soon">Soon</span>}
         </div>
       </li>
@@ -63,7 +74,7 @@ const APPS: App[] = [
 <style>
   .ahead{padding:clamp(56px,11vh,120px) 0 0}
   .ahead .hh1{font-size:clamp(46px,6.4vw,96px)}
-  .agrid{list-style:none;margin:64px 0 120px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .agrid{list-style:none;margin:64px 0 120px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .acard{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:18px;padding:24px;border:1px solid #232320;border-radius:18px;background:rgba(12,12,11,.78);transition:border-color .2s}
   .acard:hover{border-color:#3a3a37}
   .aicon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px}
@@ -71,6 +82,7 @@ const APPS: App[] = [
   .aicon.code{background:linear-gradient(140deg,#e4ff9e,var(--lime))}
   .aicon.desktop{background:linear-gradient(140deg,#d9d3ff,var(--vio))}
   .aicon.assistant{background:linear-gradient(140deg,var(--vio),var(--lime))}
+  .aicon.agent{background:linear-gradient(140deg,var(--lime),var(--vio))}
   .atext{align-self:center}
   .atext h2{margin:0;font:700 20px/1.15 var(--sans);letter-spacing:-.02em}
   .awhere{margin:4px 0 0;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}

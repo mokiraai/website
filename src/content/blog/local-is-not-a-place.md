@@ -19,7 +19,7 @@ Mokira builds for that boundary: models you run, on machines you choose. Most te
 
 We started with the Mac on the desk, which can run a capable open model, but spends its day drawing browser tabs.
 
-## **What runs on your Mac today**
+## **What runs on your Mac**
 
 FML, the Fast Model Loader, is our inference engine for Apple Silicon. On November 30 we ran it against stock MLX-LM on one Apple silicon Mac, with both engines loading the same model files and GuideLLM 0.8.1 sending the requests. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second across four models from 135M to 4B parameters. On short answers it can be slower to return the first token. The numbers and the conditions behind them are in [the FML note](/fml/).
 
@@ -100,4 +100,4 @@ Leaving has to stay cheap. A mesh that lets you add machines in minutes and then
 
 A Mokira setup starts on a single laptop and should grow without changing how you think about it. Adding a rented GPU server should feel like adding memory to a machine you already have. When a machine goes offline, work slows down and keeps going, and a new generation of models becomes routine maintenance. Local, in the sense we're building for, is the set of machines you hold the keys to, including the laptop you carry, the workstation in the office, and the server you rented for the release and will hand back when it ships.
 
-The first piece runs today. Install FML, run a model, and tell us what your Mac does with it, in [GitHub issues](https://github.com/mokiraai/fml/issues) or at support@mokira.ai. If your numbers beat ours, we want to see the machine.
+Every part launches at the same time, FML included. When it does, install FML, run a model, and tell us what your Mac does with it, in [GitHub issues](https://github.com/mokiraai/fml/issues) or at support@mokira.ai. If your numbers beat ours, we want to see the machine.

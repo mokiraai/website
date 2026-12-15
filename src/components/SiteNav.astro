@@ -20,13 +20,12 @@ const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company2/', 'About']];
 // up as the diagram's FML slab is "01". As in the diagram, only FML is out:
 // the layers above it have their names blacked out (an empty name) and link
 // nowhere until each one is announced. On the experiment/team-assistant
-// branch the top layer is named: the agent that joins your team's chat,
-// which the homepage leads with.
+// branch every layer is named and linked: the whole stack launches at once.
 const STACK: [string, string, string, string][] = [
   ['/stack/', '', 'Overview', 'How the layers fit together'],
-  ['/home2/', '04', 'The agent', 'Joins your team’s chat'],
-  ['', '03', '', 'Runs your agents'],
-  ['', '02', '', 'Keeps models running across your machines'],
+  ['/apps/', '04', 'Apps', 'Starting with the agent in your team’s chat'],
+  ['/conductor/', '03', 'Mokira Conductor', 'Runs your agents'],
+  ['/mesh/', '02', 'Mokira Mesh', 'Keeps models running across your machines'],
   ['/fml/', '01', 'FML', 'Loads and runs the models'],
   ['', '00', 'Your Mac', 'Hardware you already own'],
 ];

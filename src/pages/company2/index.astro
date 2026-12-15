@@ -9,7 +9,8 @@
 // the brand line, "Intelligence should set you free," asked as a question), a
 // portrait of the people asking it, then long, plain copy about the medium
 // and the work. (/company/ still leaves the founders out.) It stays inside the
-// stealth rules: it names FML and no other product, and it describes the rest
+// stealth rules on astro; on the experiment/team-assistant branch it names the
+// whole stack, which launches at once, and it describes the rest
 // of the stack only by what it does.
 //
 // Copy comes from the vault: "Mokira pitch for hires and first customers"
@@ -39,7 +40,7 @@ const PROBLEMS: [string, string][] = [
 // The About page doesn't point to FML yet; set this to true to bring back
 // its "See FML" button. Stealth.astro gives this page an Early access button
 // in the header where the other pages have FML.
-const SHOW_FML = false;
+const SHOW_FML = true;
 ---
 <Stealth current="/company2/" title="About Mokira" description="Mokira is building AI that runs your models on machines you choose, in parts, in the open. This is who we are and what we're working on.">
   <article class="ab">
@@ -69,7 +70,7 @@ const SHOW_FML = false;
       <p>Renting changes what people try. When every token is metered, teams try the safest idea, skip the second review, and stop an agent before it finishes exploring. When the compute is yours, you run agents as hard as a problem needs. We build Mokira that way. We run agents without rationing, so we can build an idea, throw it away and build another. Flo calls it having infinite engineering teams.</p>
       <p>Every change we make gets two or three independent agent reviews. In six or seven months of building this way, traditional CI hasn't caught a problem those reviews missed, so we replaced it with something that learns from earlier builds and checks whether each one got faster or noisier.</p>
       <p>We're building the stack in parts, the way Unix was built: small programs that each do one job and connect to the others. A part has to do useful work alone. Other parts reach it only through a published interface. You can replace it without rewriting what sits above it, and it declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of.</p>
-      <p>Each part ships as open source, on its own schedule, with its own launch. Flo and Matt did this before at Mesosphere, letting infrastructure out one component at a time. FML, our inference engine for Apple silicon, is the first. The rest runs your models on every machine you choose, then agents you run yourself, and we'll talk about each one when it ships.</p>
+      <p>Every part ships as open source, and they all launch at the same time. Flo and Matt have done this before at Mesosphere, where they let infrastructure out one component at a time; this time the whole stack goes out at once. FML, our inference engine for Apple silicon, runs the models. Mokira Mesh keeps your models running on every machine you choose, Mokira Conductor runs your agents, and the apps on top, starting with an agent that joins your team's chat, are where you'll meet them.</p>
     </div>
 
     <section class="ab-problems" aria-labelledby="ab-problems-h">
@@ -85,7 +86,7 @@ const SHOW_FML = false;
       <p class="ab-close">So, can intelligence set you free? We think it can, once it runs on machines you choose, works with whichever model is best this month, and keeps what it learns where you can take it anywhere. That's what we're building, and we'd like you to build it with us.</p>
       <div class="ab-cta">
         <a class="btn-dl" href="mailto:support@mokira.ai?subject=Building%20Mokira">Write to us <span aria-hidden="true">→</span></a>
-        {SHOW_FML && <a class="btn-gh" href="/fml/">See FML, the first part <span aria-hidden="true">→</span></a>}
+        {SHOW_FML && <a class="btn-gh" href="/stack/">See the whole stack <span aria-hidden="true">→</span></a>}
       </div>
       <p class="ab-sign"><svg aria-hidden="true" viewBox="140 240 575 430"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg><span>Mokira</span><i>Intelligence should set you free.</i></p>
     </section>
