@@ -8,27 +8,26 @@ authorship: "human_and_ai"
 human_edited: true
 human_edited_by: "Matt Trifiro"
 published_at: "2026-12-02T13:09:36.672-06:00"
-updated_at: "2026-12-02T13:09:36.672-06:00"
+updated_at: "2026-12-14T16:00:00.000-06:00"
 ---
 
 "Local AI" sounds like a location, a model running on your laptop instead of on someone else's server. 
 
 That definition is too small for what people want from it. They run models locally because nobody bills them by the token and their prompts stay on hardware they control. Both of those survive a second machine. The workstation under your desk can keep them, and so can a GPU server you rent in a data center, as long as you decide which models run on it, where your data can go, and when an outside service gets involved. A server in someone else's building can still behave like one of your own machines.
 
-Mokira builds private AI for that boundary. Most teams building with AI rent it from one lab instead, call by call, and every prompt is billed by the token and read on the lab's servers. We think per-token billing is the worst default in the business, because it makes teams ration their experiments. They try the safest idea, skip the second review, and stop an agent before it finishes exploring.
+Mokira builds for that boundary: models you run, on machines you choose. Most teams building with AI rent it from one lab instead, call by call, and every prompt is billed by the token and read on the lab's servers. We think per-token billing is the worst default in the business, because it makes teams ration their experiments. They try the safest idea, skip the second review, and stop an agent before it finishes exploring.
 
 We started with the Mac on the desk, which can run a capable open model, but spends its day drawing browser tabs.
 
 ## **What runs on your Mac today**
 
-FML, the Fast Model Loader, is our inference engine for Apple Silicon. On a MacBook Pro with an M4 Max and 128 GB of memory, it loads Qwen 3.8 27B in 0.84 seconds from a cold start, returns the first token in 31 milliseconds, and generates 142 tokens per second. On the same machine and model, stock MLX-LM generates 41\. \[NEED: benchmark date, tool versions, and the script link, as in the FML launch post.\]
+FML, the Fast Model Loader, is our inference engine for Apple Silicon. On November 30 we ran it against stock MLX-LM on one Apple silicon Mac, with both engines loading the same model files and GuideLLM 0.8.1 sending the requests. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second across four models from 135M to 4B parameters. On short answers it can be slower to return the first token. The numbers and the conditions behind them are in [the FML note](/fml/).
 
 ```
-$ [NEED: install command]
-$ fml run qwen3.8-27b
+$ fml serve --model <model-folder> --port 8080
 ```
 
-Nothing you type leaves the machine, and the source is public so you can check that \[NEED: repo link and license\]. A Mac can do this work because Apple silicon gives the CPU and GPU one shared pool of memory. Generating each token means reading the model's weights out of memory, so a 128 GB Mac fits a 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16\) with room to spare, and a 24 GB graphics card can't fit it at all.
+Nothing you type leaves the machine, and [the source is on GitHub](https://github.com/mokiraai/fml) so you can check that. A Mac can do this work because Apple silicon gives the CPU and GPU one shared pool of memory. Generating each token means reading the model's weights out of memory, so a 128 GB Mac fits a 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16\) with room to spare, and a 24 GB graphics card can't fit it at all.
 
 ## **Add the machines you already own**
 
@@ -79,7 +78,7 @@ Most AI software today is built around one model. Prompts, tool schemas, and app
 
 Swapping one model for another still breaks things, and anyone who has shipped a production agent knows how. Tokenizers split text differently, models follow structured-output formats with different reliability, tool-calling conventions differ, and a new embedding model makes every existing vector index useless until you rebuild it. On a mesh, an application asks for a tested capability, such as fast local autocomplete, strict schema extraction, or repository-scale code review, and evaluation checks confirm that new weights still meet it before they roll out. On the five-person team, a small model on each laptop interprets shell commands, the office workstation runs a mid-sized coding model that drafts routine edits, and a frontier-class open-weights model on the rented GPUs looks for subtle concurrency bugs.
 
-When better weights ship next quarter, upgrading is a staged rollout inside your own infrastructure. You test the new model against existing workloads, rebuild indexes where the embeddings changed, and shift traffic over. On a Mac, FML loads a 27B model in under a second, so trying new weights against yesterday's prompts takes about as long as typing the command.
+When better weights ship next quarter, upgrading is a staged rollout inside your own infrastructure. You test the new model against existing workloads, rebuild indexes where the embeddings changed, and shift traffic over. On a Mac, trying new weights against yesterday's prompts is one FML command, and FML checks the model's files before it loads them, so a broken download fails at the start instead of halfway through a run.
 
 ## **Control without owning every machine**
 
@@ -101,4 +100,4 @@ Leaving has to stay cheap. A mesh that lets you add machines in minutes and then
 
 A Mokira setup starts on a single laptop and should grow without changing how you think about it. Adding a rented GPU server should feel like adding memory to a machine you already have. When a machine goes offline, work slows down and keeps going, and a new generation of models becomes routine maintenance. Local, in the sense we're building for, is the set of machines you hold the keys to, including the laptop you carry, the workstation in the office, and the server you rented for the release and will hand back when it ships.
 
-The first piece runs today. Install FML, run a model, and tell us what your Mac does with it, in \[NEED: GitHub issues link\] or at support@mokira.ai. If your numbers beat ours, we want to see the machine.
+The first piece runs today. Install FML, run a model, and tell us what your Mac does with it, in [GitHub issues](https://github.com/mokiraai/fml/issues) or at support@mokira.ai. If your numbers beat ours, we want to see the machine.

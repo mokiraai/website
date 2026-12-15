@@ -20,7 +20,7 @@ const TLDR = [
 const WHERE: [string, string, string, string][] = [
   ['', 'On your machine', 'On your team\'s hub', 'In a lab\'s cloud'],
   ['Where it runs', 'Your laptop or desktop', 'A server or Mac your team owns', 'The provider\'s data centers'],
-  ['Does your data leave?', 'No', 'Only to the hub, on your network', 'Yes, to the provider'],
+  ['Does your data leave?', 'No', 'Only to the hub your team runs', 'Yes, to the provider'],
   ['Works offline?', 'Yes', 'On your network', 'No'],
   ['How you pay', 'Hardware you already own', 'Hardware you share', 'Per token or per seat'],
   ['Biggest models', 'Up to your memory', 'Up to the hub\'s memory', 'The largest there are'],
@@ -89,14 +89,14 @@ const FAQ: [string, string][] = [
     <div class="lprose">
       <p>A large language model is a file of numbers, called weights, and the program that turns your text into answers using them. When you use a hosted assistant, both live on the provider's servers and your words travel there and back.</p>
       <p>A local LLM is the same idea on your own hardware. You download an open model's weights once, and a program on your computer, called a runtime, does all the work. Nothing is sent anywhere.</p>
-      <p class="lformula"><b>Open model</b> + <b>your hardware</b> + <b>a runtime</b> = an assistant you own.</p>
+      <p class="lformula"><b>Open model</b> + <b>your hardware</b> + <b>a runtime</b> = an assistant that's yours.</p>
     </div>
   </section>
 
   <section class="hsec in" id="where">
     <p class="kicker">Where models run</p>
     <h2 class="h2x">Three places a model can answer from.</h2>
-    <p class="hlede">Most people end up using more than one: private work on their own machine, bigger shared models on a hub, and a hosted model for the hardest step.</p>
+    <p class="hlede">Most people end up using more than one: private work on their own machine, bigger shared models on a hub, and a hosted model for the hardest step. Only the first is local, but a model on a hub your team runs can be yours too: you pick it, you decide which machines run it and where its answers go, and you can move it.</p>
     <div class="ltable" role="region" aria-label="Comparison" tabindex="0">
       <table>
         <thead><tr>{WHERE[0].map((h) => <th scope="col">{h}</th>)}</tr></thead>

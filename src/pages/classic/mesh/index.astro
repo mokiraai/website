@@ -2,7 +2,7 @@
 import Platform from '../../../layouts/Platform.astro';
 import PageHead from '../../../components/platform/PageHead.astro';
 ---
-<Platform title="Mokira Mesh — Mokira" description="Mokira Mesh is the model runtime under every Mokira app: it keeps models loaded on hardware you already own, answers at one standard endpoint, and joins machines into hubs." current="/mesh/" next={{ href: '/conductor/', label: 'Mokira Conductor' }}>
+<Platform title="Mokira Mesh · Mokira" description="Mokira Mesh is the model runtime under every Mokira app: it keeps your models loaded on machines you choose, answers at one standard endpoint, and joins machines into hubs." current="/mesh/" next={{ href: '/conductor/', label: 'Mokira Conductor' }}>
   <PageHead label="Platform layer · L1">
     <Fragment slot="title">Mokira Mesh</Fragment>
     <Fragment slot="lede">The model runtime: a process that keeps running and holds a loaded model. It hides the hardware beneath it and gives everything above it one standard model endpoint to call.</Fragment>
@@ -33,7 +33,7 @@ import PageHead from '../../../components/platform/PageHead.astro';
       <div class="bundle-grid">
         <div><span class="num">Your Mac</span><h3>A small open model</h3><p>An open model answering on your own MacBook, with your data on the same machine.</p></div>
         <div><span class="num">Your team</span><h3>A shared model on a hub</h3><p>A larger model on the team's GPU server, reached through the same endpoint.</p></div>
-        <div><span class="num">Later</span><h3>Whatever gets good enough</h3><p>The day a local model can do a job on its own, every app built on the stack can switch to it.</p></div>
+        <div><span class="num">Later</span><h3>Whatever gets good enough</h3><p>The day a model you run yourself can do a job on its own, every app built on the stack can switch to it.</p></div>
       </div>
     </div>
   </section>
