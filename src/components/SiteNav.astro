@@ -7,6 +7,7 @@ interface Props {
   current?: string;
   cta?: { href: string; label: string; arrow?: string };
 }
+import { REVEAL_STACK, UPPER } from '../launch';
 const { current, cta } = Astro.props;
 
 // The demo homepage. On the live site / stays the public page, so the nav's
@@ -22,9 +23,10 @@ const AFTER: [string, string][] = [['/blog/', 'Blog'], ['/company2/', 'About']];
 // nowhere until each one is announced.
 const STACK: [string, string, string, string][] = [
   ['/stack/', '', 'Overview', 'How the layers fit together'],
-  ['', '04', '', 'The apps you use every day'],
-  ['', '03', '', 'Runs your agents'],
-  ['', '02', '', 'Keeps models running across your machines'],
+  // At launch the three layers above FML take their names (src/launch.ts).
+  ...(REVEAL_STACK
+    ? UPPER.map(([name, job, href], i): [string, string, string, string] => [href, `0${4 - i}`, name, job])
+    : [['', '04', '', 'The apps you use every day'], ['', '03', '', 'Runs your agents'], ['', '02', '', 'Keeps models running across your machines']] as [string, string, string, string][]),
   ['/fml/', '01', 'FML', 'Loads and runs the models'],
   ['', '00', 'Your Mac', 'Hardware you already own'],
 ];

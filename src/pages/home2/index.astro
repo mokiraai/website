@@ -74,6 +74,15 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       </div>
     </section>
 
+    <a class="sassist" href="/assistant/">
+      <span class="t-k"><span class="dot" aria-hidden="true"></span>The top layer · Early access</span>
+      <span class="sa-name">Mokira Assistant.</span>
+      <span class="sa-line">Run your company on open models, <em>on your own Mac.</em></span>
+      <span class="sa-sub">Ask about your files, code and issues in the app. Mokira Agent keeps working and talks with you over WhatsApp, and Mokira Mesh lets your team's Macs share bigger models.</span>
+      <span class="sa-receipt" aria-hidden="true">Answered on this Mac · open model · nothing sent</span>
+      <span class="sfml-go">Meet Mokira Assistant <span aria-hidden="true">→</span></span>
+    </a>
+
     <section class="hsec in">
       <p class="kicker">What we believe</p>
       <div class="tease">
@@ -100,12 +109,12 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 
     <section class="hsec in">
       <p class="kicker">What we're building</p>
-      <h2 class="h2x">FML is the first layer. <em>There's more on top.</em></h2>
+      <h2 class="h2x">FML is the first layer. <em>Here's what goes on top.</em></h2>
       <IsoStack />
     </section>
 
     <section class="join" id="join">
-      <h2>Be first to see <em>what goes on top.</em></h2>
+      <h2>Be first to try <em>what goes on top.</em></h2>
       <form id="join-form" novalidate>
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dev" required>
@@ -211,6 +220,20 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
   .wm-fit li.ok .val{color:var(--lime);font-weight:600} .wm-fit li.no .val{color:#ff7a85}
   .wm-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #1f1f1d;font-size:13.5px;line-height:1.55;color:var(--dim)}
   @media (max-width:760px){ .wm-grid{grid-template-columns:1fr} }
+
+  /* Mokira Assistant: the top of the stack, after FML. */
+  .sassist{display:grid;gap:12px;margin:20px 0 0;padding:34px 38px;border:1px solid #2f2b4a;border-radius:18px;color:var(--ink);text-decoration:none;background:linear-gradient(120deg,rgba(139,123,255,.2),rgba(10,10,9,.9) 55%);transition:border-color .2s,transform .2s}
+  .sassist:hover{border-color:var(--vio);transform:translateY(-2px)}
+  .sassist .t-k{margin:0}
+  .sa-name{font:700 clamp(34px,4.6vw,58px)/1 var(--sans);letter-spacing:-.05em}
+  .sa-line{font:500 clamp(19px,2.2vw,26px)/1.25 var(--sans);letter-spacing:-.02em}
+  .sa-line em{font:italic 400 1.1em var(--serif);color:#fff}
+  .sa-sub{max-width:40em;color:#bcbbb5;font-size:16px;line-height:1.6}
+  .sassist,.sassist > *{min-width:0}
+  .sa-receipt{display:inline-flex;align-items:center;gap:8px;justify-self:start;max-width:100%;margin-top:6px;padding:8px 12px;border:1px solid rgba(198,255,61,.5);border-radius:6px;color:var(--lime);font:600 12px var(--mono)}
+  .sa-receipt::before{content:"";width:7px;height:7px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .sassist .sfml-go{grid-area:auto;justify-self:start;margin-top:8px}
+  @media (max-width:640px){ .sassist{padding:24px 20px} }
 
   /* The terminal card: one command to a running model. */
   .run1{display:grid;gap:22px;margin:20px 0 0;padding:34px 38px;border:1px solid #2a2a27;border-radius:18px;background:linear-gradient(120deg,rgba(139,123,255,.14),rgba(10,10,9,.88) 45%,rgba(198,255,61,.07))}
