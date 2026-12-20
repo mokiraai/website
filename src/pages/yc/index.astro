@@ -1,152 +1,151 @@
 ---
-// /yc/: the landing page for YC founders, about one thing: Mokira's first
-// product, an assistant that joins a team's group chat and gets the founders
-// through the batch. Every section shows it at work in the chat. Not in the
-// nav; it's the link the Bookface post, the teaser email and the launch
-// articles point to.
+// /yc/: the landing page for YC founders. Built on the /assistant/ model
+// (src/styles/product.css): Mokira Chief of Staff, Mokira Agent set up for
+// the batch, which starts in WhatsApp on Mokira's YC hub and moves to the
+// founder's Mac. Not in the nav; it's the link the Bookface posts, the shirts
+// and the launch articles point to.
 //
-// Copy comes from the vault: "Mokira ICP - Y Combinator companies (revised
-// 4)" in 05 Go-to-Market/ICP. The hero's lede is the pitch the ICP meeting
-// settled on. The page leaves out what the note keeps internal: the team's
-// names, the risks, the open [NEED]s and anything that depends on YC's
-// permission (reading Bookface). It stays inside the stealth rules, naming
-// no product: the agent is "Mokira's agent".
-//
-// The chats on the page are examples, and their captions say so. The sign-up
-// asks which chat app the team uses, which is the question the ICP says to
-// settle before launch; /api/early-access stores it with the address on the
-// "yc" list.
+// Copy comes from the vault: "Mokira Helper for YC and Mokira Chief of Staff
+// plan" in 05 Go-to-Market/Launches, "YC agent day one (simplified)" and
+// "Self promo" in _New/YC Chief of Staff, and "Mokira vocabulary" (the YC
+// agent is Mokira Agent configured for the batch). The page leaves out what
+// the plan keeps open or internal: prices after the batch, the minimum Mac,
+// the index time, how long messages wait for a sleeping Mac, what the hub
+// keeps, the deletion of the hub's copy at the move, YC's deals and dates,
+// and the "Helper for YC" name, which needs YC's go-ahead. Every privacy
+// claim names its place. The chats are examples, and the captions say so.
 import Stealth from '../../layouts/Stealth.astro';
+import '../../styles/product.css';
 
 const WHY: [string, string][] = [
-  ['It lives where you already talk.', 'Nobody has to remember to open another app. It’s in the chat the founders read all day.'],
-  ['The whole team sees the answer.', 'Ask in the thread where the question came up, and everyone reads the same reply.'],
-  ['You talk to it like a teammate.', 'Type, or send a voice note. It answers from your GitHub, Linear, Gmail, Drive and calendar.'],
+  ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It logs both as you go, from a 30-second voice note.'],
+  ['It knows the batch.', 'It builds your checklist from what your company has already done, and reminds you before what’s still ahead.'],
+  ['It knows your company.', 'On your Mac it reads your Gmail, GitHub, Linear and files, and answers questions only your records can answer.'],
 ];
 
-// What it does, each shown as a short exchange in the chat: [label, heading,
-// what it does, messages]. A message is [who, text]; who is 'bot' (Mokira),
-// 'me' (the reader), a teammate's name, or 'vn:<name>' for a voice note,
-// whose text is what was said.
+// A week with it, each moment a short exchange: [when, heading, what it does, messages].
+// A message is [who, text]; who is 'bot', 'me', or 'vn' for the founder's voice note.
 type Msg = [string, string];
-const MOMENTS: [string, string, string, Msg[]][] = [
-  ['Every deadline', 'It gets you through the batch.', 'It knows what the batch asks of you each week, reminds you before every check-in and deadline, and walks you through each one.', [
-    ['bot', 'The weekly check-in closes tonight. Want to go through it together now?'],
-    ['me', 'yes, after standup'],
+const WEEK: [string, string, string, Msg[]][] = [
+  ['Day zero · two minutes', 'One voice note to start.', 'Tell it what you build and what’s already set up. It crosses those off your checklist and asks for your target for the week.', [
+    ['vn', 'Two-person infra team. Delaware C-Corp, EIN, bank account and lawyer are done.'],
+    ['bot', 'Marked four items done. I won’t ask about them again. How many users will you talk to this week?'],
   ]],
-  ['Any question', 'It answers from your tools.', 'What shipped, who’s reviewing what, what’s due, when the next meeting is, where that doc went.', [
-    ['me', 'who’s reviewing the billing PR?'],
-    ['bot', 'Nobody yet. It’s been open two days, and Sam last worked on those files.'],
+  ['Monday to Thursday', 'Thirty seconds after every call.', 'After a user call or office hours, send a voice note. It confirms what it logged in two lines.', [
+    ['vn', 'Talked to the security lead at a prospect. They block agents that send data to outside model providers. Also merged the auth PR.'],
+    ['bot', 'Logged user call 3 of 10 (security lead, needs self-hosted). Shipped: the auth PR.'],
   ]],
-  ['Any request', 'It takes them typed or spoken.', 'Ask it to move a meeting or add an event, the way you’d ask a teammate.', [
-    ['vn:Priya', 'Move my 3pm with the investor to Thursday.'],
-    ['bot', 'Moved to Thursday at 3, and the invite is updated.'],
+  ['Friday', 'Your partner update, drafted.', 'It combines the week’s notes with merged pull requests and closed Linear issues, quotes your own words, and waits for your thumbs-up.', [
+    ['me', 'draft my update'],
+    ['bot', 'Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed issues. Thumbs-up and I’ll post the draft.'],
   ]],
-  ['Anyone asking', 'It knows who’s talking.', 'Roles decide whom it answers and which tools it uses for each person, so the founders agree on what it can touch.', [
-    ['Alex', 'how much runway do we have?'],
-    ['bot', 'That’s one for the founders, so I’ll leave it to Priya.'],
+  ['On your Mac', 'Questions about the whole company.', 'Once it runs on your Mac, it answers from your records, and you still ask from the same chat.', [
+    ['me', 'find the email where the investor asked about our churn'],
+    ['bot', 'It’s from Tuesday, in your thread with her about the seed round. She asked for monthly churn since launch.'],
   ]],
 ];
 
-const STEPS: [string, string][] = [
-  ['Tell us your chat app.', 'Sign up below. We’re building for the apps the batch uses, so your answer decides what it joins first.'],
-  ['It messages you first.', 'Share a phone number and it sends you the download link and an invitation to your team’s hub, then answers your setup questions.'],
-  ['Add it to the group.', 'Agree on roles, connect Google Workspace, GitHub and Linear, and it’s in the chat for your next check-in.'],
-];
-
-const CHATS: [string, string][] = [
-  ['whatsapp', 'WhatsApp'], ['slack', 'Slack'], ['discord', 'Discord'], ['telegram', 'Telegram'],
-  ['signal', 'Signal'], ['other', 'Something else'],
+const PLACES: [string, string, string, boolean][] = [
+  ['In WhatsApp, at the start', 'On Mokira’s YC hub', 'It runs on machines Mokira runs for the batch and reads only what you send it: voice notes, messages, and your GitHub and Linear activity. It doesn’t read your inbox or your Drive.', false],
+  ['On your Mac', 'After you move it', 'It reads Gmail, GitHub, Linear and your files on your Mac, and keeps its index there. Your records stay on your Mac.', false],
+  ['From your phone, after the move', 'The same WhatsApp thread', 'A question from your phone and its answer pass through Mokira’s hub on the way to your Mac. If your Mac is asleep, it says so and answers when the Mac is back.', true],
 ];
 ---
-<Stealth current="/yc/" title="Mokira for YC founders: an assistant in your group chat" description="Mokira’s assistant joins your founders’ group chat, reminds you before every check-in and deadline, and answers questions about your GitHub, Linear and calendar. Your company’s conversations stay off a lab’s servers." cta={{ href: '#join', label: 'Early access' }}>
-  <div class="yc">
-    <section class="yc-hero">
-      <div class="yc-copy">
+<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff gets your company through the batch from WhatsApp: it logs your user calls and what you shipped, drafts the Friday update, and moves to your Mac to read your company's records there." cta={{ href: '#join', label: 'Early access' }}>
+  <div class="as yc">
+    <section class="shero as-two yc-hero">
+      <div>
         <p class="kicker"><span class="dot" aria-hidden="true"></span>For YC founders · Early access</p>
-        <h1 class="hh1">An assistant that joins <em>your founders’ chat.</em></h1>
-        <p class="hlede">Most YC teams run the company from a group chat. Add Mokira’s agent to yours, and it reminds you before every check-in and deadline, walks you through them, answers questions about your GitHub, Linear and calendar, and takes requests by message or voice note. It runs on open models on Mokira’s hub, so your company’s conversations stay off a lab’s servers.</p>
-        <a class="btn-dl yc-go" href="#join">Add it to your chat <span aria-hidden="true">→</span></a>
+        <h1 class="hh1">A chief of staff <em>for your batch.</em></h1>
+        <p class="hlede">Mokira Chief of Staff is an agent set up for YC. It keeps count of your user calls and what you shipped, reminds you of what the batch asks for next, and drafts your Friday update. It starts in WhatsApp. Move it to your Mac and it reads your company’s records there, and keeps answering in the same chat.</p>
+        <div class="as-acts">
+          <a class="btn-dl" href="#join">Get early access <span aria-hidden="true">→</span></a>
+          <a class="as-ghost" href="#week">See a week with it <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="yc-free">Free for the batch.</p>
       </div>
-
-      <figure class="yc-chat" aria-label="An example of Mokira's agent in a founders' group chat">
-        <div class="yc-top"><span class="yc-av g" aria-hidden="true">F</span><div><b>Founders</b><small>Priya, Sam, Mokira</small></div></div>
-        <ol class="yc-msgs">
-          <li class="bot"><span class="who">Mokira</span><p>Morning. Three things today:</p><ul><li>Your weekly check-in is due tonight. Want me to walk you through it?</li><li>Two pull requests have waited on review since Friday.</li><li>Batch dinner is Tuesday, and Sam hasn’t replied yet.</li></ul><time>8:02</time></li>
-          <li class="me"><p>what did we ship this week?</p><time>9:15</time></li>
-          <li class="bot"><span class="who">Mokira</span><p>Eleven pull requests merged. The big ones are the new onboarding flow and the billing fix. Four Linear issues closed, and two are still open for this sprint.</p><time>9:15</time></li>
-          <li class="them"><span class="who">Sam</span><p class="vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span>0:06</span></p><p class="tx">“Put Tuesday’s dinner on my calendar and tell them I’m in.”</p><time>9:40</time></li>
-          <li class="bot"><span class="who">Mokira</span><p>Done. It’s on your calendar for Tuesday, and your RSVP is in.</p><time>9:40</time></li>
+      <figure class="as-phone" aria-label="An example: a founder's WhatsApp chat with Mokira Chief of Staff on a Friday">
+        <div class="as-top"><span class="as-av" aria-hidden="true">M</span><div><b>Mokira Chief of Staff</b><small>WhatsApp</small></div></div>
+        <ol class="as-msgs">
+          <li class="me vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span class="len">0:28</span><span class="tx">“Talked to two design partners today, both want SSO before a pilot.”</span></li>
+          <li class="bot">Logged user calls 5 and 6 of 10 this week. Both asked for SSO before a pilot.</li>
+          <li class="me">draft my update</li>
+          <li class="bot">Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed Linear issues. Thumbs-up and I’ll post the draft.<span class="receipt">6 voice notes and 14 GitHub events processed on Mokira’s hub · nothing went to a model lab</span></li>
         </ol>
-        <figcaption>An example. The names and numbers are made up.</figcaption>
+        <figcaption>An example. The details are made up.</figcaption>
       </figure>
     </section>
 
     <section class="hsec in">
-      <p class="kicker">Why in the chat</p>
+      <p class="kicker">Why a chief of staff</p>
+      <h2 class="h2x">Two questions every week. <em>Real numbers for both.</em></h2>
       <div class="tease">
         {WHY.map(([h, p], k) => <div><span>{String(k + 1).padStart(2, '0')}</span><h2>{h}</h2><p>{p}</p></div>)}
       </div>
     </section>
 
-    <section class="hsec in">
-      <p class="kicker">What it does in the chat</p>
-      <h2 class="h2x">A teammate who reads everything <em>and forgets nothing.</em></h2>
-      <div class="yc-moments">
-        {MOMENTS.map(([label, h, p, msgs]) => (
+    <section class="hsec in" id="week">
+      <p class="kicker">A week with it</p>
+      <h2 class="h2x">From one voice note <em>to the Friday update.</em></h2>
+      <div class="yc-week">
+        {WEEK.map(([when, h, p, msgs]) => (
           <article>
-            <p class="yc-ml">{label}</p>
+            <p class="yc-when">{when}</p>
             <h3>{h}</h3>
-            <p class="yc-md">{p}</p>
-            <ol class="yc-msgs">
-              {msgs.map(([who, text]) => who === 'bot'
-                ? <li class="bot"><span class="who">Mokira</span><p>{text}</p></li>
-                : who === 'me'
-                  ? <li class="me"><p>{text}</p></li>
-                  : who.startsWith('vn:')
-                    ? <li class="them"><span class="who">{who.slice(3)}</span><p class="vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span>0:04</span></p><p class="tx">“{text}”</p></li>
-                    : <li class="them"><span class="who">{who}</span><p>{text}</p></li>)}
+            <p class="yc-what">{p}</p>
+            <ol class="as-msgs">
+              {msgs.map(([who, text]) => who === 'vn'
+                ? <li class="me vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span class="len">0:30</span><span class="tx">“{text}”</span></li>
+                : <li class={who}>{text}</li>)}
             </ol>
           </article>
         ))}
       </div>
-      <p class="yc-cap">Examples. The names and details are made up.</p>
+      <p class="yc-cap">Examples. The details are made up.</p>
     </section>
 
-    <section class="hsec in yc-priv">
-      <p class="kicker">Why it stays private</p>
-      <h2 class="h2x">It remembers your company. <em>So where it lives matters.</em></h2>
-      <p class="hsub">An assistant in your founders’ chat keeps a memory of the company: its plans, its numbers, its arguments. Most assistants are built for one person and store what they learn on the vendor’s servers. Mokira’s agent runs on open models on Mokira’s hub, so your company’s conversations stay off a lab’s servers.</p>
+    <section class="hsec in as-two" id="mac">
+      <div>
+        <p class="kicker">Move it to your Mac</p>
+        <h2 class="h2x">The same agent, <em>reading the whole company.</em></h2>
+        <p class="hsub">In WhatsApp it runs on Mokira’s machines, so it doesn’t read your inbox. Putting your investor threads on someone else’s servers is the habit we built Mokira to avoid. When you want it to know everything, move it to your Mac.</p>
+        <p class="hsub">There it reads your Gmail, GitHub, Linear and files, keeps its index on your Mac, and answers in the Mac app and in the same WhatsApp thread. Questions your Mac’s model can’t handle go to a bigger model on Mokira’s hub, and never to a model lab.</p>
+      </div>
+      <figure class="as-app yc-app" aria-label="An example: Mokira Chief of Staff on a Mac, answering from the founder's own records">
+        <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Mokira Chief of Staff</span><span class="as-net">Gmail · GitHub · Linear</span></div>
+        <div class="as-ask">
+          <p class="as-lab">Ask</p>
+          <p class="as-q">What did investors ask us about this month?</p>
+          <p class="as-a">Two things came up in three threads. Churn since launch, in your thread with the seed lead, and SSO, which two design partners also raised in calls you logged this week.</p>
+          <p class="receipt">Answered on this Mac · open model · nothing sent</p>
+        </div>
+        <figcaption>An example. The details are made up.</figcaption>
+      </figure>
     </section>
 
-    <section class="hsec in">
-      <p class="kicker">How it joins</p>
-      <h2 class="h2x">From sign-up <em>to your group chat.</em></h2>
-      <ol class="yc-steps">
-        {STEPS.map(([h, p], k) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
-      </ol>
+    <a class="as-fml yc-stack" href="/assistant/"><span>It’s <b>Mokira Agent</b>, set up for the batch, on the same stack as Mokira Assistant: open models, run by FML, on Mokira Mesh.</span><span class="go">See Mokira Assistant <span aria-hidden="true">→</span></span></a>
+
+    <section class="hsec in" id="privacy">
+      <p class="kicker">Where your company’s data goes</p>
+      <h2 class="h2x">It remembers your company. <em>So where it runs matters.</em></h2>
+      <p class="hsub">Where your data goes depends on where the agent runs, so each promise names the place it covers.</p>
+      <div class="as-places">
+        {PLACES.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}
+      </div>
+      <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Every answer ends with a line saying where it ran.</span></div>
     </section>
 
     <section class="join" id="join">
-      <h2>Save a seat in your chat <em>for one more teammate.</em></h2>
+      <h2>Give your company <em>a chief of staff.</em></h2>
       <form id="join-form" novalidate>
-        <fieldset class="yc-apps">
-          <legend>Which chat app does your team run the company from?</legend>
-          <div>
-            {CHATS.map(([v, l]) => <label><input type="radio" name="chat" value={v}><span>{l}</span></label>)}
-          </div>
-        </fieldset>
-        <div class="yc-row">
-          <label class="sr" for="email">Email address</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourstartup.com" required>
-          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-          <button type="submit">Get early access <span aria-hidden="true">→</span></button>
-        </div>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourstartup.com" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
       </form>
-      <p class="note" id="join-note" role="status" aria-live="polite">We’ll write when your chat app is ready, and not before.</p>
+      <p class="note" id="join-note" role="status" aria-live="polite">For founders in the batch. Free for the batch. We’ll send your invite to WhatsApp.</p>
     </section>
   </div>
-</Stealth>
 
 <script>
   const form = document.getElementById('join-form') as HTMLFormElement | null;
@@ -156,17 +155,16 @@ const CHATS: [string, string][] = [
     if (!note) return;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     const website = (form.elements.namedItem('website') as HTMLInputElement).value;
-    const chat = (form.querySelector('input[name="chat"]:checked') as HTMLInputElement | null)?.value;
     if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
     const btn = form.querySelector('button');
     if (btn) btn.disabled = true;
     note.className = 'note'; note.textContent = 'Sending…';
     try {
-      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, chat, list: 'yc' }) });
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, chat: 'whatsapp', list: 'yc' }) });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re on the list. We’ll write when it can join your chat.';
+      note.className = 'note ok'; note.textContent = 'You’re on the list. Your invite will come to WhatsApp.';
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }
@@ -174,79 +172,27 @@ const CHATS: [string, string][] = [
 </script>
 
 <style is:global>
-  .yc{max-width:1200px;margin:0 auto}
+  .yc-hero{align-items:center}
+  .yc-hero .hh1{max-width:none;font-size:clamp(44px,5.2vw,78px)}
+  .yc-free{margin:16px 0 0;font:600 12px var(--mono);letter-spacing:.08em;color:var(--lime)}
+  .yc .as-msgs .bot .receipt{margin-top:10px;padding-top:8px;border-top:1px solid rgba(139,123,255,.25);font-size:11px}
+  .yc .as-msgs .vn{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px}
+  .yc .as-msgs .play{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#000;font-size:9px}
+  .yc .as-msgs .wave{height:14px;background:repeating-linear-gradient(90deg,rgba(198,255,61,.6) 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 0 70%,rgba(0,0,0,.35))}
+  .yc .as-msgs .len{font:11px var(--mono);color:var(--dim)}
+  .yc .as-msgs .tx{grid-column:1/-1;color:#d9d8d2;font-size:13.5px}
 
-  /* The pitch beside an example of the agent at work in a founders' chat. */
-  .yc-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(56px,11vh,120px) 0 0}
-  .yc-hero .hh1{font-size:clamp(44px,5.2vw,80px);line-height:.96;max-width:10em;text-wrap:balance}
-  .yc-hero .hh1 em{display:block}
-  .yc-hero .hlede{max-width:34em}
-  .yc-go{margin-top:32px}
+  .yc-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+  .yc-week article{display:flex;flex-direction:column;padding:24px 22px 18px;border:1px solid #2a2a27;border-radius:16px;background:rgba(12,12,11,.72)}
+  .yc-when{margin:0;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a99cff}
+  .yc-week h3{margin:12px 0 8px;font:700 21px/1.2 var(--sans);letter-spacing:-.03em}
+  .yc-what{margin:0;color:var(--dim);font-size:14.5px;line-height:1.6}
+  .yc-week .as-msgs{margin-top:auto;padding:18px 0 4px}
+  .yc-cap{margin:16px 0 0;color:var(--dim);font-size:13px}
 
-  .yc-chat{margin:0;border:1px solid #2a2a27;border-radius:20px;background:rgba(12,12,11,.88);box-shadow:0 40px 90px -40px rgba(139,123,255,.45);overflow:hidden}
-  .yc-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #1f1f1d;background:rgba(20,20,19,.9)}
-  .yc-top b{display:block;font:700 15px var(--sans)}
-  .yc-top small{font:11.5px var(--mono);color:var(--dim)}
-  .yc-av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--lime));color:#000;font:700 14px var(--sans)}
-  /* Chat bubbles, in the hero's chat and on each card below. */
-  .yc-msgs{list-style:none;margin:0;padding:18px 16px 8px;display:grid;gap:10px}
-  .yc-msgs > li{position:relative;max-width:86%;padding:10px 13px 12px;border-radius:14px;font-size:14px;line-height:1.5}
-  .yc-msgs > li:has(time){padding-bottom:18px}
-  .yc-msgs > li p{margin:0}
-  .yc-msgs ul{margin:6px 0 0;padding-left:18px}
-  .yc-msgs ul li{margin:3px 0}
-  .yc-msgs .who{display:block;margin-bottom:3px;font:600 11px var(--mono);letter-spacing:.06em}
-  .yc-msgs time{position:absolute;right:11px;bottom:4px;font:10px var(--mono);color:#6d6c66}
-  .yc-msgs .bot{background:#1b1a26;border:1px solid rgba(139,123,255,.35);border-top-left-radius:4px}
-  .yc-msgs .bot .who{color:#a99cff}
-  .yc-msgs .them{background:#171716;border:1px solid #262624;border-top-left-radius:4px}
-  .yc-msgs .them .who{color:var(--lime)}
-  .yc-msgs .me{justify-self:end;background:#24301a;border:1px solid rgba(198,255,61,.25);border-top-right-radius:4px}
-  .yc-msgs .vn{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--dim)}
-  .yc-msgs .play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#000;font-size:10px}
-  .yc-msgs .wave{width:110px;height:16px;background:repeating-linear-gradient(90deg,#55544f 0 2px,transparent 2px 5px);-webkit-mask:radial-gradient(60% 100% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(60% 100% at 50% 50%,#000 55%,transparent 100%)}
-  .yc-msgs .tx{margin-top:6px!important;font-size:13px;font-style:italic;color:#bcbbb5}
-  .yc-chat figcaption{padding:10px 18px 14px;font:11px var(--mono);color:#6d6c66;border-top:1px solid #1a1a18}
-
-  /* What it does: each thing it does, shown as a short exchange. */
-  .yc-moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
-  .yc-moments article{display:flex;flex-direction:column;padding:26px 24px 10px;border:1px solid #1f1f1d;border-radius:16px;background:rgba(10,10,9,.78)}
-  .yc-ml{margin:0;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
-  .yc-moments h3{margin:14px 0 8px;font:700 24px/1.15 var(--sans);letter-spacing:-.03em}
-  .yc-md{margin:0;color:var(--dim);font-size:14.5px;line-height:1.6}
-  .yc-moments .yc-msgs{margin-top:auto;padding:22px 0 16px}
-  .yc-cap{margin:16px 0 0;font:11px var(--mono);color:#6d6c66}
-  .yc-priv .hsub{max-width:44em}
-
-  /* How it starts. */
-  .yc-steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .yc-steps li{padding:28px 26px 30px;border:1px solid #1f1f1d;border-radius:14px;background:linear-gradient(160deg,rgba(139,123,255,.1),rgba(10,10,9,.8) 55%)}
-  .yc-steps span{font:600 11px var(--mono);letter-spacing:.14em;color:var(--lime)}
-  .yc-steps h3{margin:16px 0 10px;font:700 22px/1.15 var(--sans);letter-spacing:-.03em}
-  .yc-steps p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.65}
-
-  /* The sign-up, with the chat-app question above the address. */
-  .yc .join{scroll-margin-top:130px}
-  .yc .join form{display:block;max-width:720px}
-  .yc-apps{margin:0 0 18px;padding:0;border:0}
-  .yc-apps legend{margin-bottom:14px;padding:0;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .yc-apps div{display:flex;flex-wrap:wrap;gap:8px}
-  .yc-apps label{position:relative;cursor:pointer}
-  .yc-apps input{position:absolute;opacity:0;width:1px;height:1px}
-  .yc-apps span{display:inline-block;padding:9px 14px;border:1px solid #2a2a27;border-radius:999px;background:rgba(10,10,9,.85);font:600 13px var(--sans);color:#bcbbb5;transition:border-color .2s,color .2s,background .2s}
-  .yc-apps label:hover span{border-color:#55544f;color:var(--ink)}
-  .yc-apps input:checked + span{border-color:var(--lime);background:rgba(198,255,61,.1);color:var(--ink)}
-  .yc-apps input:focus-visible + span{box-shadow:0 0 0 4px rgba(198,255,61,.2)}
-  .yc-row{display:flex;gap:10px}
-  .yc .join .yc-row input{flex:1}
-
-  @media (max-width:980px){
-    .yc-hero{grid-template-columns:minmax(0,1fr)}
-    .yc-chat{max-width:560px}
-  }
-  @media (max-width:760px){
-    .yc-steps,.yc-moments{grid-template-columns:minmax(0,1fr)}
-    .yc-row{flex-direction:column}
-    .yc .join .yc-row button{padding:16px}
-  }
+  .yc-app{margin:0}
+  .yc-app .as-ask{border-left:0;padding:22px}
+  .yc-stack{margin-top:120px}
+  @media (max-width:980px){ .yc-week{grid-template-columns:minmax(0,1fr)} .yc-hero .as-phone{margin-top:8px} }
 </style>
+</Stealth>
