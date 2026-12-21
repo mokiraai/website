@@ -5,6 +5,7 @@ import '../styles/fml.css';
 import '../styles/home.css';
 import '../styles/stealth-blog.css';
 import SiteNav from '../components/SiteNav.astro';
+import YcBanner from '../components/YcBanner.astro';
 
 // `cta` replaces the header's call to action (FML, or Early access on
 // /company2/) for a page that has its own, such as /yc/'s sign-up.
@@ -28,6 +29,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body class="home stealth">
+  <YcBanner />
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 

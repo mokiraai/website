@@ -8,6 +8,7 @@
 // Download and GitHub links, which are mockup placeholders.
 import '../../styles/fml.css';
 import SiteNav from '../../components/SiteNav.astro';
+import YcBanner from '../../components/YcBanner.astro';
 
 // Interactive-long: three requests, 256 output tokens, one at a time.
 // Median output tokens per second for each engine.
@@ -49,6 +50,7 @@ const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body class="rnote">
+  <YcBanner />
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 

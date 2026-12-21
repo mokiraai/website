@@ -4,6 +4,7 @@
 import Base from './Base.astro';
 import IconDefs from '../components/platform/IconDefs.astro';
 import Header from '../components/platform/Header.astro';
+import YcBanner from '../components/YcBanner.astro';
 import Footer from '../components/platform/Footer.astro';
 import Apeko from '../components/platform/Apeko.astro';
 import '../styles/platform.css';
@@ -12,6 +13,7 @@ const { title, description, current, next } = Astro.props;
 ---
 <Base title={title} description={description} themeColor="#34397f">
 <IconDefs />
+<YcBanner />
 <Header current={current} />
 <main id="top">
   <slot />

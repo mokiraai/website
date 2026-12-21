@@ -11,3 +11,7 @@ export const UPPER: [string, string, string, string][] = [
   ['Mokira Agent', 'Works for you in the background', '/assistant/#agent', 'Comes with Assistant →'],
   ['Mokira Mesh', 'Keeps models running across your machines', '/assistant/#team', 'For teams →'],
 ];
+
+// A temporary banner above the nav that points YC founders to /yc/
+// (components/YcBanner.astro). Set to false to take it down everywhere.
+export const YC_BANNER = true;
