@@ -1,92 +1,111 @@
 ---
 // /yc/: the landing page for YC founders. Built on the /assistant/ model
-// (src/styles/product.css): Mokira Chief of Staff, Mokira Agent set up for
-// the batch, which starts in WhatsApp on Mokira's YC hub and moves to the
-// founder's Mac. Not in the nav; it's the link the Bookface posts, the shirts
-// and the launch articles point to.
+// (src/styles/product.css): Mokira Chief of Staff, a Mac app set up for the
+// batch. You get it by downloading it; there is no WhatsApp or group version.
+// Not in the nav; it's the link the Bookface posts, the shirts and the launch
+// articles point to.
 //
-// Copy comes from the vault: "Mokira Helper for YC and Mokira Chief of Staff
-// plan" in 05 Go-to-Market/Launches, "YC agent day one (simplified)" and
-// "Self promo" in _New/YC Chief of Staff, and "Mokira vocabulary" (the YC
-// agent is Mokira Agent configured for the batch). The page leaves out what
-// the plan keeps open or internal: prices after the batch, the minimum Mac,
-// the index time, how long messages wait for a sleeping Mac, what the hub
-// keeps, the deletion of the hub's copy at the move, YC's deals and dates,
-// and the "Helper for YC" name, which needs YC's go-ahead. Every privacy
-// claim names its place. The chats are examples, and the captions say so.
+// Copy comes from the vault: "Mokira YC Hub marketing plan (local agent)" and
+// "Mokira Helper for YC and Mokira Chief of Staff plan" in 05 Go-to-Market/
+// Launches, and "YC agent day one (simplified)" in _New/YC Chief of Staff.
+// The page leaves out what the plans keep open: prices after the batch, the
+// minimum Mac beyond Apple silicon, the index time, the local model's name,
+// YC's deals and dates, and the "Helper for YC" name, which needs YC's
+// go-ahead. Every privacy claim names its place. The chats are examples, and
+// the captions say so.
 import Stealth from '../../layouts/Stealth.astro';
 import '../../styles/product.css';
 
+// The Mac download. No build of Mokira Chief of Staff is published yet: set
+// this to the disk image's URL before the page goes out. Until then every
+// download button goes to the download section at the bottom of the page.
+const DOWNLOAD_URL = '';
+const dl = DOWNLOAD_URL || '#download';
+
 const WHY: [string, string][] = [
-  ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It logs both as you go, from a 30-second voice note.'],
+  ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It logs your calls from a short note and reads what you shipped from GitHub and Linear.'],
   ['It knows the batch.', 'It builds your checklist from what your company has already done, and reminds you before what’s still ahead.'],
-  ['It knows your company.', 'On your Mac it reads your Gmail, GitHub, Linear and files, and answers questions only your records can answer.'],
+  ['It knows your company.', 'It reads your Gmail, GitHub, Linear and files on your Mac, and answers questions only your records can answer.'],
+];
+
+const STEPS: [string, string][] = [
+  ['Download it.', 'Open the disk image and drag Mokira Chief of Staff to Applications. It brings the models it runs with, so there’s nothing else to install.'],
+  ['Connect your records.', 'Sign in to Gmail, GitHub and Linear, and point it at your company’s folder. It builds its index on your Mac.'],
+  ['Ask it anything.', 'About your users, your investors, what shipped this week. Every answer says where it ran.'],
 ];
 
 // A week with it, each moment a short exchange: [when, heading, what it does, messages].
-// A message is [who, text]; who is 'bot', 'me', or 'vn' for the founder's voice note.
+// A message is [who, text]; who is 'me' or 'bot'.
 type Msg = [string, string];
 const WEEK: [string, string, string, Msg[]][] = [
-  ['Day zero · two minutes', 'One voice note to start.', 'Tell it what you build and what’s already set up. It crosses those off your checklist and asks for your target for the week.', [
-    ['vn', 'Two-person infra team. Delaware C-Corp, EIN, bank account and lawyer are done.'],
+  ['Day zero · after the download', 'Tell it where you are.', 'Say what you build and what’s already set up. It crosses those off your checklist and asks for your target for the week.', [
+    ['me', 'Two-person infra team. Delaware C-Corp, EIN, bank account and lawyer are done.'],
     ['bot', 'Marked four items done. I won’t ask about them again. How many users will you talk to this week?'],
   ]],
-  ['Monday to Thursday', 'Thirty seconds after every call.', 'After a user call or office hours, send a voice note. It confirms what it logged in two lines.', [
-    ['vn', 'Talked to the security lead at a prospect. They block agents that send data to outside model providers. Also merged the auth PR.'],
-    ['bot', 'Logged user call 3 of 10 (security lead, needs self-hosted). Shipped: the auth PR.'],
+  ['Monday to Thursday', 'A line after every call.', 'After a user call or office hours, tell it what you heard. It confirms what it logged in two lines, and picks up what you merged on its own.', [
+    ['me', 'Talked to the security lead at a prospect. They block agents that send data to outside model providers.'],
+    ['bot', 'Logged user call 3 of 10 (security lead, needs self-hosted). Also shipped today: the auth PR.'],
   ]],
-  ['Friday', 'Your partner update, drafted.', 'It combines the week’s notes with merged pull requests and closed Linear issues, quotes your own words, and waits for your thumbs-up.', [
+  ['Friday', 'Your partner update, drafted.', 'It combines the week’s notes with merged pull requests and closed Linear issues, quotes your own words, and waits for your okay.', [
     ['me', 'draft my update'],
-    ['bot', 'Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed issues. Thumbs-up and I’ll post the draft.'],
+    ['bot', 'Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed issues. Look it over and I’ll copy it for you.'],
   ]],
-  ['On your Mac', 'Questions about the whole company.', 'Once it runs on your Mac, it answers from your records, and you still ask from the same chat.', [
+  ['Any time', 'Questions about the whole company.', 'It answers from your own records, across your inbox, your code and your issues.', [
     ['me', 'find the email where the investor asked about our churn'],
     ['bot', 'It’s from Tuesday, in your thread with her about the seed round. She asked for monthly churn since launch.'],
   ]],
 ];
 
 const PLACES: [string, string, string, boolean][] = [
-  ['In WhatsApp, at the start', 'On Mokira’s YC hub', 'It runs on machines Mokira runs for the batch and reads only what you send it: voice notes, messages, and your GitHub and Linear activity. It doesn’t read your inbox or your Drive.', false],
-  ['On your Mac', 'After you move it', 'It reads Gmail, GitHub, Linear and your files on your Mac, and keeps its index there. Your records stay on your Mac.', false],
-  ['From your phone, after the move', 'The same WhatsApp thread', 'A question from your phone and its answer pass through Mokira’s hub on the way to your Mac. If your Mac is asleep, it says so and answers when the Mac is back.', true],
+  ['On your Mac', 'Where it reads and answers', 'Your records, its index and its model are on your Mac. Most questions are answered there, and nothing you ask leaves it.', false],
+  ['From Google, GitHub and Linear', 'The sync', 'Your Gmail already lives on Google’s servers. The app copies your records down to your Mac. That sync is the only traffic it needs to read them.', false],
+  ['On Mokira’s YC hub', 'When a question needs more', 'A question your Mac’s model can’t handle goes to a bigger open model on machines Mokira runs for the batch, with the passages needed to answer it. The answer says so. No model lab sees it.', true],
 ];
 ---
-<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff gets your company through the batch from WhatsApp: it logs your user calls and what you shipped, drafts the Friday update, and moves to your Mac to read your company's records there." cta={{ href: '#join', label: 'Early access' }}>
+<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff is a Mac app for YC founders. It reads your Gmail, GitHub and Linear on your Mac, logs your user calls and what you shipped, and drafts the Friday update." cta={{ href: dl, label: 'Download for Mac' }}>
   <div class="as yc">
     <section class="shero as-two yc-hero">
       <div>
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>For YC founders · Early access</p>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>For YC founders · Mac app</p>
         <h1 class="hh1">A chief of staff <em>for your batch.</em></h1>
-        <p class="hlede">Mokira Chief of Staff is an agent set up for YC. It keeps count of your user calls and what you shipped, reminds you of what the batch asks for next, and drafts your Friday update. It starts in WhatsApp. Move it to your Mac and it reads your company’s records there, and keeps answering in the same chat.</p>
+        <p class="hlede">Mokira Chief of Staff is a Mac app set up for YC. Download it and it reads your company’s Gmail, GitHub and Linear on your Mac. It keeps count of your user calls and what you shipped, reminds you of what the batch asks for next, and drafts your Friday update.</p>
         <div class="as-acts">
-          <a class="btn-dl" href="#join">Get early access <span aria-hidden="true">→</span></a>
+          <a class="btn-dl" href={dl}>Download for Mac <span aria-hidden="true">↓</span></a>
           <a class="as-ghost" href="#week">See a week with it <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="yc-free">Free for the batch.</p>
+        <p class="yc-free">Free for the batch · Apple silicon Macs</p>
       </div>
-      <figure class="as-phone" aria-label="An example: a founder's WhatsApp chat with Mokira Chief of Staff on a Friday">
-        <div class="as-top"><span class="as-av" aria-hidden="true">M</span><div><b>Mokira Chief of Staff</b><small>WhatsApp</small></div></div>
-        <ol class="as-msgs">
-          <li class="me vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span class="len">0:28</span><span class="tx">“Talked to two design partners today, both want SSO before a pilot.”</span></li>
-          <li class="bot">Logged user calls 5 and 6 of 10 this week. Both asked for SSO before a pilot.</li>
-          <li class="me">draft my update</li>
-          <li class="bot">Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed Linear issues. Thumbs-up and I’ll post the draft.<span class="receipt">6 voice notes and 14 GitHub events processed on Mokira’s hub · nothing went to a model lab</span></li>
-        </ol>
+      <figure class="as-app yc-app" aria-label="An example: Mokira Chief of Staff on a Mac, drafting the Friday update">
+        <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Mokira Chief of Staff</span><span class="as-net">Gmail · GitHub · Linear</span></div>
+        <div class="as-ask">
+          <p class="as-lab">Ask</p>
+          <p class="as-q">Draft my Friday update.</p>
+          <p class="as-a">Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed Linear issues. Two design partners asked for SSO before a pilot, in your words from Wednesday.</p>
+          <p class="receipt">Answered on this Mac · open model · nothing sent</p>
+        </div>
         <figcaption>An example. The details are made up.</figcaption>
       </figure>
     </section>
 
     <section class="hsec in">
       <p class="kicker">Why a chief of staff</p>
-      <h2 class="h2x">Two questions every week. <em>Real numbers for both.</em></h2>
+      <h2 class="h2x">Big questions every week. <em>Real numbers for everything.</em></h2>
       <div class="tease">
         {WHY.map(([h, p], k) => <div><span>{String(k + 1).padStart(2, '0')}</span><h2>{h}</h2><p>{p}</p></div>)}
       </div>
     </section>
 
+    <section class="hsec in" id="how">
+      <p class="kicker">How you get it</p>
+      <h2 class="h2x">Download it. <em>That’s the whole start.</em></h2>
+      <ol class="as-steps">
+        {STEPS.map(([h, p], k) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </section>
+
     <section class="hsec in" id="week">
       <p class="kicker">A week with it</p>
-      <h2 class="h2x">From one voice note <em>to the Friday update.</em></h2>
+      <h2 class="h2x">From the download <em>to the Friday update.</em></h2>
       <div class="yc-week">
         {WEEK.map(([when, h, p, msgs]) => (
           <article>
@@ -94,9 +113,7 @@ const PLACES: [string, string, string, boolean][] = [
             <h3>{h}</h3>
             <p class="yc-what">{p}</p>
             <ol class="as-msgs">
-              {msgs.map(([who, text]) => who === 'vn'
-                ? <li class="me vn"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><span class="len">0:30</span><span class="tx">“{text}”</span></li>
-                : <li class={who}>{text}</li>)}
+              {msgs.map(([who, text]) => <li class={who}>{text}</li>)}
             </ol>
           </article>
         ))}
@@ -104,83 +121,29 @@ const PLACES: [string, string, string, boolean][] = [
       <p class="yc-cap">Examples. The details are made up.</p>
     </section>
 
-    <section class="hsec in as-two" id="mac">
-      <div>
-        <p class="kicker">Move it to your Mac</p>
-        <h2 class="h2x">The same agent, <em>reading the whole company.</em></h2>
-        <p class="hsub">In WhatsApp it runs on Mokira’s machines, so it doesn’t read your inbox. Putting your investor threads on someone else’s servers is the habit we built Mokira to avoid. When you want it to know everything, move it to your Mac.</p>
-        <p class="hsub">There it reads your Gmail, GitHub, Linear and files, keeps its index on your Mac, and answers in the Mac app and in the same WhatsApp thread. Questions your Mac’s model can’t handle go to a bigger model on Mokira’s hub, and never to a model lab.</p>
-      </div>
-      <figure class="as-app yc-app" aria-label="An example: Mokira Chief of Staff on a Mac, answering from the founder's own records">
-        <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Mokira Chief of Staff</span><span class="as-net">Gmail · GitHub · Linear</span></div>
-        <div class="as-ask">
-          <p class="as-lab">Ask</p>
-          <p class="as-q">What did investors ask us about this month?</p>
-          <p class="as-a">Two things came up in three threads. Churn since launch, in your thread with the seed lead, and SSO, which two design partners also raised in calls you logged this week.</p>
-          <p class="receipt">Answered on this Mac · open model · nothing sent</p>
-        </div>
-        <figcaption>An example. The details are made up.</figcaption>
-      </figure>
-    </section>
-
     <a class="as-fml yc-stack" href="/assistant/"><span>It’s <b>Mokira Agent</b>, set up for the batch, on the same stack as Mokira Assistant: open models, run by FML, on Mokira Mesh.</span><span class="go">See Mokira Assistant <span aria-hidden="true">→</span></span></a>
 
     <section class="hsec in" id="privacy">
       <p class="kicker">Where your company’s data goes</p>
-      <h2 class="h2x">It remembers your company. <em>So where it runs matters.</em></h2>
-      <p class="hsub">Where your data goes depends on where the agent runs, so each promise names the place it covers.</p>
+      <h2 class="h2x">It reads your whole company. <em>So where it runs matters.</em></h2>
+      <p class="hsub">Putting your investor threads on someone else’s servers is the habit we built Mokira to avoid. Each promise below names the place it covers.</p>
       <div class="as-places">
         {PLACES.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}
       </div>
       <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Every answer ends with a line saying where it ran.</span></div>
     </section>
 
-    <section class="join" id="join">
+    <section class="join yc-get" id="download">
       <h2>Give your company <em>a chief of staff.</em></h2>
-      <form id="join-form" novalidate>
-        <label class="sr" for="email">Email address</label>
-        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourstartup.com" required>
-        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="note" id="join-note" role="status" aria-live="polite">For founders in the batch. Free for the batch. We’ll send your invite to WhatsApp.</p>
+      <a class="btn-dl" href={DOWNLOAD_URL || undefined} aria-disabled={DOWNLOAD_URL ? undefined : 'true'}>Download for Mac <span aria-hidden="true">↓</span></a>
+      <p class="note">Free for the batch. For Apple silicon Macs.</p>
     </section>
   </div>
-
-<script>
-  const form = document.getElementById('join-form') as HTMLFormElement | null;
-  const note = document.getElementById('join-note');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!note) return;
-    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
-    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
-    const btn = form.querySelector('button');
-    if (btn) btn.disabled = true;
-    note.className = 'note'; note.textContent = 'Sending…';
-    try {
-      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, chat: 'whatsapp', list: 'yc' }) });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
-      form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re on the list. Your invite will come to WhatsApp.';
-    } catch (err) {
-      note.className = 'note err'; note.textContent = (err as Error).message;
-    } finally { if (btn) btn.disabled = false; }
-  });
-</script>
 
 <style is:global>
   .yc-hero{align-items:center}
   .yc-hero .hh1{max-width:none;font-size:clamp(44px,5.2vw,78px)}
   .yc-free{margin:16px 0 0;font:600 12px var(--mono);letter-spacing:.08em;color:var(--lime)}
-  .yc .as-msgs .bot .receipt{margin-top:10px;padding-top:8px;border-top:1px solid rgba(139,123,255,.25);font-size:11px}
-  .yc .as-msgs .vn{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px}
-  .yc .as-msgs .play{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#000;font-size:9px}
-  .yc .as-msgs .wave{height:14px;background:repeating-linear-gradient(90deg,rgba(198,255,61,.6) 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 0 70%,rgba(0,0,0,.35))}
-  .yc .as-msgs .len{font:11px var(--mono);color:var(--dim)}
-  .yc .as-msgs .tx{grid-column:1/-1;color:#d9d8d2;font-size:13.5px}
 
   .yc-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
   .yc-week article{display:flex;flex-direction:column;padding:24px 22px 18px;border:1px solid #2a2a27;border-radius:16px;background:rgba(12,12,11,.72)}
@@ -193,6 +156,10 @@ const PLACES: [string, string, string, boolean][] = [
   .yc-app{margin:0}
   .yc-app .as-ask{border-left:0;padding:22px}
   .yc-stack{margin-top:120px}
-  @media (max-width:980px){ .yc-week{grid-template-columns:minmax(0,1fr)} .yc-hero .as-phone{margin-top:8px} }
+  .yc-get{text-align:center}
+  .yc-get .btn-dl{display:inline-flex;margin-top:28px}
+  .yc-get .btn-dl[aria-disabled]{opacity:.55;pointer-events:none}
+  .yc .as-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:980px){ .yc-week,.yc .as-steps{grid-template-columns:minmax(0,1fr)} }
 </style>
 </Stealth>
