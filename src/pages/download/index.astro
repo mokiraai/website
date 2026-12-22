@@ -1,14 +1,15 @@
 ---
-import Platform from '../../layouts/Platform.astro';
-import PageHead from '../../components/platform/PageHead.astro';
+// /download/: one button. Most visitors arrive from the QR code on a phone, so
+// a phone, a tablet and a computer that isn't a Mac get ways to send the link
+// to a Mac in place of the button.
+import Stealth from '../../layouts/Stealth.astro';
+import '../../styles/product.css';
 
-// The latest builds, read from the public release channels when the site builds,
-// so a new release reaches this page on the next deploy. The fallbacks are the
-// builds that were current when this page was written.
+// The latest Mac build, read from the public release channel when the site
+// builds, so a new release reaches this page on the next deploy. The fallback
+// is the build that was current when this page was written.
 const CHANNEL = 'https://s3.us-east-005.backblazeb2.com/alexandria2026';
-const CODE_INSTALL = `curl -fsSL ${CHANNEL}/flocode/releases/latest/install.sh | bash`;
-
-let mesh = {
+let app = {
   version: '2026.11.27.9',
   url: `${CHANNEL}/amesh/releases/macos-runtime/Amesh-2026.11.27.9-arm64.dmg`,
   size: 109346648,
@@ -18,101 +19,117 @@ try {
   const item = feed.match(/<item>[\s\S]*?<\/item>/)?.[0] ?? '';
   const version = item.match(/<sparkle:shortVersionString>([^<]+)</)?.[1];
   const enclosure = item.match(/<enclosure[^>]*url="([^"]+\.dmg)"[^>]*length="(\d+)"/);
-  if (version && enclosure) mesh = { version, url: enclosure[1], size: Number(enclosure[2]) };
+  if (version && enclosure) app = { version, url: enclosure[1], size: Number(enclosure[2]) };
 } catch { /* keep the fallback */ }
+const megabytes = Math.round(app.size / 1048576);
+const file = app.url.split('/').pop();
 
-let codeVersion = '1.0.414';
-try {
-  const manifest = await (await fetch(`${CHANNEL}/flocode/releases/latest/release-manifest.json`)).json();
-  if (typeof manifest.version === 'string') codeVersion = manifest.version;
-} catch { /* keep the fallback */ }
+// What a phone sends to the Mac. The email is written in the visitor's own mail
+// app, so the site never handles an address.
+const LINK = 'https://mokira.ai/download';
+const MAILTO = `mailto:?subject=${encodeURIComponent('Download Mokira on your Mac')}&body=${encodeURIComponent(`Open this on your Mac:\n\n${LINK}\n`)}`;
 
-const meshMB = Math.round(mesh.size / 1048576);
-const meshFile = mesh.url.split('/').pop();
+const STEPS: [string, string][] = [
+  ['Drag it to Applications.', `Open ${file} from your Downloads folder, then drag the app into Applications.`],
+  ['Open it.', 'Double-click the app in your Applications folder.'],
+  ['Click Open when macOS asks.', 'The first time, macOS checks that you meant to open an app from the internet.'],
+];
 ---
-<Platform title="Download · Mokira" description="Download early builds of Mokira Mesh for Mac and Mokira Code for your terminal." current="/download/" next={{ href: '/stack/', label: 'How the stack fits together' }}>
-  <PageHead label="Download">
-    <Fragment slot="title">Run it on your own machine today.</Fragment>
-    <Fragment slot="lede">Two parts of the stack are out as early builds: Mokira Mesh, which runs models on your Mac, and Mokira Code, a coding agent for your terminal. Mokira Assistant and Mokira Desktop are still in development.</Fragment>
-  </PageHead>
+<Stealth current="/download/" title="Download Mokira for Mac" description="Download the early build of Mokira for Apple silicon Macs. It runs AI models on your own Mac.">
+  {/* Names the device before the page paints; the CSS shows that device's
+      opening. Without JavaScript the page shows the Mac version. */}
+  <script is:inline>
+  (function () {
+    var ua = navigator.userAgent, d = 'mac';
+    if (/iPhone|iPod|Android.*Mobile|Mobile.*Firefox/i.test(ua)) d = 'handheld';
+    // An iPad calls itself a Macintosh; no Mac has a touch screen.
+    else if (/iPad|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) d = 'handheld';
+    else if (/Windows|Linux|CrOS|X11/i.test(ua)) d = 'other';
+    document.documentElement.setAttribute('data-device', d);
+  })();
+  </script>
 
-  <section>
-    <div class="wrap">
-      <div class="dl-grid">
-        <article class="dl-card" id="mesh">
-          <span class="dl-ico origami c-everyday" aria-hidden="true"><img src="/brand/origami-objects/white/mokira-mesh-10.svg" alt="" width="64" height="64"></span>
-          <span class="num">Platform layer · Mac app</span>
-          <h2>Mokira Mesh</h2>
-          <p>The model runtime as a Mac app. It keeps models loaded and answers at one standard endpoint for anything above it. If all you want is to run your own models, install it and stop there.</p>
-          <a class="btn primary dl-btn" href={mesh.url}>Download for Mac <span aria-hidden="true">↓</span></a>
-          <ul class="dl-meta">
-            <li><b>Version</b><span>{mesh.version}</span></li>
-            <li><b>Needs</b><span>An Apple silicon Mac with macOS 14 or later</span></li>
-            <li><b>File</b><span>{meshMB} MB disk image, signed and notarized by Apple. It's still named {meshFile}; the app inside is Mokira Mesh.</span></li>
-            <li><b>Updates</b><span>The app checks for new builds itself.</span></li>
-          </ul>
-        </article>
+  <div class="as dl">
+    <section class="shero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Early build · Mac app</p>
+      <h1 class="hh1">
+        <span class="on on-mac">Run AI on <em>your own Mac.</em></span>
+        <span class="on on-handheld">Now open this <em>on your Mac.</em></span>
+        <span class="on on-other">Mokira is <em>a Mac app.</em></span>
+      </h1>
 
-        <article class="dl-card" id="code">
-          <span class="dl-ico origami c-dev" aria-hidden="true"><img src="/brand/origami-objects/white/mokira-mesh-07.svg" alt="" width="64" height="64"></span>
-          <span class="num">App · Terminal</span>
-          <h2>Mokira Code</h2>
-          <p>A command-line coding agent that works in one linear thread. On an Apple silicon Mac it brings Mokira Mesh with it, so there's nothing else to download.</p>
-          <div class="cmd"><code id="code-install">{CODE_INSTALL}</code><button class="cmd-copy" type="button" data-copy="code-install">Copy</button></div>
-          <ul class="dl-meta">
-            <li><b>Version</b><span>{codeVersion}</span></li>
-            <li><b>Runs on</b><span>macOS 14 or later and Linux, on arm64 or amd64</span></li>
-            <li><b>What it does</b><span>The installer checks the download's SHA-256 checksum and puts the <code>flocode</code> command in <code>~/.flocode/bin</code>.</span></li>
-          </ul>
-        </article>
+      <div class="on on-mac">
+        <p class="hlede">Mokira runs AI models on the Mac you already have.</p>
+        <a class="btn-dl dl-big" href={app.url}>Download to my Mac <span aria-hidden="true">↓</span></a>
+        <p class="dl-fine">Needs an Apple silicon Mac (M1 or later) with macOS 14 or later. It won’t run on an Intel Mac.</p>
+        <p class="dl-build">Version {app.version} · {megabytes} MB · Signed and notarized by Apple</p>
       </div>
-      <p class="dl-note">These are early builds and they change often, sometimes more than once a day.</p>
-    </div>
-  </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label">Not out yet</div>
-        <h2>The rest of the apps are on their way.</h2>
-        <p class="lede">Mokira Assistant and Mokira Desktop are in development, and the other apps in the store are ideas. The store shows what each one will be able to touch before it installs.</p>
+      <div class="on on-handheld on-other">
+        <p class="hlede on on-handheld">Mokira runs on a Mac. Send yourself the link, or type the address when you’re at your desk.</p>
+        <p class="hlede on on-other">It needs an Apple silicon Mac with macOS 14 or later. If you have one, send yourself the link.</p>
+        <p class="dl-url">mokira.ai/download</p>
+        <div class="dl-ways">
+          <a class="btn-dl" href={MAILTO}>Email myself the link</a>
+          <button class="as-ghost" type="button" id="dl-share" hidden>Share</button>
+          <button class="as-ghost" type="button" id="dl-copy">Copy link</button>
+        </div>
+        <p class="dl-fine" id="dl-hint" role="status">The email opens in your own mail app. We don’t see your address.</p>
+        <p class="dl-fine">Want the Mac file here anyway? <a href={app.url}>Download it</a> ({megabytes} MB).</p>
       </div>
-      <a class="section-link" href="/store/">Browse the App Store →</a>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label">How it works</div>
-        <h2>There's no manual yet. The stack pages explain the parts.</h2>
-      </div>
-      <div class="bundle-grid short">
-        <a class="dl-doc" href="/stack/"><span class="num">Overview</span><h3>The stack</h3><p>How the layers fit together, from the model runtime to the apps.</p></a>
-        <a class="dl-doc" href="/mesh/"><span class="num">L1 · Runtime</span><h3>Mokira Mesh</h3><p>What the runtime does, the hardware it runs on, and how machines join a hub.</p></a>
-        <a class="dl-doc" href="/apps/"><span class="num">Apps</span><h3>Code, Assistant and Desktop</h3><p>What each app is for and which shared pieces it uses.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label">Get in touch</div>
-        <h2>Stuck, curious, or running a team?</h2>
-        <p class="lede">Write to <a href="mailto:support@mokira.ai?subject=Mokira%20early%20builds">support@mokira.ai</a> if a build gives you trouble, or if your team wants to run Mokira on its own hardware. Startup teams: see <a href="/startups/">Mokira for startup teams</a>.</p>
-      </div>
-    </div>
-  </section>
-</Platform>
+    <section class="hsec in">
+      <p class="kicker">On your Mac</p>
+      <h2 class="h2x">Three steps <em>to install it.</em></h2>
+      <ol class="as-steps">
+        {STEPS.map(([h, p], k) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+      <p class="dl-fine">Early builds change often, and the app checks for new ones itself. If one gives you trouble, write to <a href="mailto:support@mokira.ai?subject=Mokira%20early%20build">support@mokira.ai</a>.</p>
+    </section>
+  </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.cmd-copy').forEach((b) => {
-    b.addEventListener('click', async () => {
-      const text = document.getElementById(b.dataset.copy || '')?.textContent || '';
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select and copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  const LINK = 'https://mokira.ai/download';
+  const hint = document.getElementById('dl-hint');
+  const say = (text: string) => { if (hint) hint.textContent = text; };
+  const share = document.getElementById('dl-share');
+  if (share && typeof navigator.share === 'function') {
+    share.hidden = false;
+    share.addEventListener('click', () => {
+      navigator.share({ title: 'Download Mokira', url: LINK }).catch((e: Error) => {
+        // Closing the share sheet isn't a failure.
+        if (e.name !== 'AbortError') say(`Sharing didn’t work. The address is ${LINK}`);
+      });
     });
+  }
+  document.getElementById('dl-copy')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(LINK); say('Copied. Paste it somewhere you’ll see it on your Mac.'); }
+    catch { say(`Copying didn’t work. The address is ${LINK}`); }
   });
 </script>
+
+<style is:global>
+  /* One opening per device; the Mac's when the device is unknown. */
+  .dl .on{display:none}
+  html:not([data-device]) .dl .on-mac,[data-device=mac] .dl .on-mac,[data-device=handheld] .dl .on-handheld,[data-device=other] .dl .on-other{display:block}
+  .dl .dl-big{margin-top:44px;padding:28px 44px;gap:20px;border-radius:16px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em}
+  .dl-fine{margin:22px 0 0;max-width:38em;color:var(--dim);font-size:14.5px;line-height:1.6}
+  .dl-fine a{color:var(--ink)}
+  .dl-build{margin:10px 0 0;color:var(--dim);font:12px/1.6 var(--mono)}
+  .dl-url{margin:36px 0 22px;color:var(--lime);font:600 clamp(24px,7vw,40px)/1.2 var(--mono);letter-spacing:-.05em}
+  .dl-ways{display:flex;flex-wrap:wrap;gap:12px}
+  .dl-ways > *{justify-content:center;min-height:54px}
+  .dl-ways .as-ghost{background:none;cursor:pointer}
+  .dl-ways [hidden]{display:none}
+  .dl .as-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dl .as-steps p{overflow-wrap:anywhere}
+  @media (max-width:980px){ .dl .as-steps{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:640px){
+    .dl .shero{padding-top:44px}
+    .dl .dl-big{display:flex;justify-content:center;padding:26px 20px}
+    .dl-ways .btn-dl{width:100%}
+    .dl-ways .as-ghost{flex:1}
+  }
+</style>
+</Stealth>

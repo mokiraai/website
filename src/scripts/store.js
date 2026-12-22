@@ -179,7 +179,7 @@
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
-      if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Install it from the <a href="/download/#code">Download page</a>; the store itself isn’t open yet.';return}
+      if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Install it from the <a href="/download/">Download page</a>; the store itself isn’t open yet.';return}
       res.textContent=a.st==='dev'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'
         :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the sheet it would show.';
