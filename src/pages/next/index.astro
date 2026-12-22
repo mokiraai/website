@@ -1,6 +1,6 @@
 ---
 // The full homepage for after the products are announced, in the FML pages' brand: near-black, grain, lime and violet.
-// The previous homepage lives on at /classic/. Copy comes from the site's
+// Copy comes from the site's
 // vault-sourced pages and mokira.ai's own wording.
 import '../../styles/fml.css';
 import '../../styles/home.css';
@@ -9,7 +9,7 @@ const NAV: [string, string][] = [
   ['/stack/', 'Stack'], ['/apps/', 'Apps'], ['/store/', 'Store'], ['/blog/', 'Blog'], ['/pricing/', 'Pricing'], ['/about/', 'About'],
 ];
 const LAYERS: [string, string, string, string][] = [
-  ['L4', 'Apps', 'Mokira Code · Assistant · Desktop', '/apps/'],
+  ['L4', 'Apps', 'Mac · Assistant · Desktop', '/apps/'],
   ['L2', 'Mokira Conductor', 'The agent harness', '/conductor/'],
   ['L1', 'Mokira Mesh', 'The model runtime', '/mesh/'],
   ['L0', 'Your hardware', 'Apple silicon · AMD · NVIDIA', '/stack/'],
@@ -87,18 +87,17 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       <p class="kicker">The stack</p>
       <h2 class="h2x">Small parts. <em>Each does one job.</em></h2>
       <div class="parts">
-        <a href="/mesh/"><span class="ln">L1 · Runtime</span><h3>Mokira Mesh</h3><p>A process that stays running, keeps models loaded and answers at one standard endpoint. If all you want is to run your own models, install it and stop there.</p><i>→</i></a>
+        <a href="/mesh/"><span class="ln">L1 · Runtime</span><h3>Mokira Mesh</h3><p>A process that stays running, keeps models loaded and answers at one standard endpoint. If all you want is to run your own models, download Mokira for Mac and stop there.</p><i>→</i></a>
         <a href="/conductor/"><span class="ln">L2 · Harness</span><h3>Mokira Conductor</h3><p>Wraps a model, sends it each turn, compacts long histories, reaches tools through MCP, and stops a model that has started going in circles. A library with a plain contract.</p><i>→</i></a>
-        <a href="/apps/"><span class="ln">L4 · Apps</span><h3>Code, Assistant, Desktop</h3><p>Each app is a choice of shared pieces plus the thinnest interface that gets one job done, and evidence that the parts underneath fit together.</p><i>→</i></a>
+        <a href="/apps/"><span class="ln">L4 · Apps</span><h3>Mac, Assistant, Desktop</h3><p>Each app is a choice of shared pieces plus the thinnest interface that gets one job done, and evidence that the parts underneath fit together.</p><i>→</i></a>
       </div>
     </section>
 
     <section class="hsec out">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Out now</p>
       <h2 class="h2x">Run it on your own machine <em>today.</em></h2>
-      <div class="outs">
-        <a href="/download/"><span class="ln">Mac app</span><h3>Mokira Mesh</h3><p>The model runtime for Apple silicon Macs, signed and notarized.</p><b>Download ↓</b></a>
-        <a href="/download/"><span class="ln">Terminal</span><h3>Mokira Code</h3><p>A coding agent in one linear thread, for macOS and Linux.</p><b>Install →</b></a>
+      <div class="outs one">
+        <a href="/download/"><span class="ln">Mac app · Early build</span><h3>Mokira for Mac</h3><p>Runs AI models on your own Apple silicon Mac. Signed and notarized by Apple.</p><b>Download for Mac ↓</b></a>
       </div>
     </section>
 
@@ -145,7 +144,7 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
       <a class="hbrand" href="/"><svg aria-hidden="true" viewBox="140 240 575 430" set:html={CRANE}></svg>Mokira</a>
       <nav aria-label="Footer">
         {NAV.map(([href, label]) => <a href={href}>{label}</a>)}
-        <a href="/download/">Download</a><a href="/classic/">Classic site</a>
+        <a href="/download/">Download</a>
       </nav>
     </div>
     <div class="hfoot-legal">

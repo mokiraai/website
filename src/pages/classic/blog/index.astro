@@ -1,8 +1,0 @@
----
-import { getCollection } from "astro:content";
-import ArticleIndex from "../../../components/blog/ArticleIndex.astro";
-
-const posts = await getCollection("blog", ({ data }) => !data.draft);
----
-
-<ArticleIndex title="Blog" lead="Notes from the Mokira team." base="/classic/blog" entries={posts} />

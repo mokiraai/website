@@ -8,8 +8,9 @@
     {id:'mokira-assistant',name:'Mokira Assistant',sub:'Your inbox and calendar as a morning paper',cat:'everyday',st:'dev',fe:'Mac app',ic:'☼',img:'mokira-conductor-10',c:'i3',kind:'paper',mods:['Connectors'],
      desc:['A native Mac app that reads Gmail and Google Calendar and lays out the day: what needs you, your schedule and your to-dos.','You choose the model behind it, from Claude to one running on your own Mac or hub. There’s no Mokira server.'],
      perms:[['Connections','Gmail and Google Calendar.'],['Models','Your choice: Claude, or a model on your own Mac or hub.'],['Where it runs','On this Mac. There’s no Mokira server.'],['What changes on disk','A database on your Mac that holds your mail.']]},
-    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'early',fe:'Terminal',ic:'›_',img:'mokira-mesh-07',c:'i1',kind:'term',mods:['Interaction'],
-     desc:['A command-line coding agent that works in one linear thread.','It was the first app on the stack, and it’s the most direct way to use Mokira Conductor and Mokira Mesh together.']},
+    {id:'mokira-mac',name:'Mokira for Mac',sub:'Runs AI models on your own Mac',cat:'dev',st:'early',fe:'Mac app',ic:'▶',img:'mokira-mesh-07',c:'i1',kind:'launch',mods:['Mesh only'],
+     desc:['A Mac app that runs AI models on Apple silicon and keeps them loaded.','Models answer at one standard endpoint, so anything above it can call them.'],
+     core:[['Runs on','An Apple silicon Mac with macOS 14 or later.']],needs:'An Apple silicon Mac with macOS 14 or later'},
     {id:'group-chat',name:'Group Chat',sub:'An agent in the family WhatsApp group',cat:'home',st:'idea',fe:'WhatsApp group',ic:'✉',img:'mokira-conductor-07',c:'i2',kind:'chat',mods:['Memory','Scheduling','Connectors'],update:true,
      desc:['Add an agent to the family group chat. Send it a voice note with the holiday dates and it adds every one to the shared calendar.','It works on the same Household agent you use in Mokira Desktop, so it already knows the family’s week.'],
      perms:[['Agents','The Household agent, which you pick. It can read and change that agent’s memory.'],['Connections','Google Calendar, through Mokira’s connector.'],['Models','A small model with audio transcription.'],['Where it runs','On a Mac in server mode, so it answers when your laptop is closed.'],['Network','web.whatsapp.com <span class="ext">outside your machines</span>'],['What changes on disk','A new folder in Apps/, and new schedules in the Household agent.']]},
@@ -35,7 +36,6 @@
   var view=document.getElementById('view'),q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#navlist a'));
   function shot(k){
     switch(k){
-    case 'term':return '<div class="m-term"><span class="p">~/project ›</span> mokira-code\n<span class="p">›</span> fix the login bug\n<span class="d">planning · reading 6 files · running tests…</span>\n<span class="p">✓</span> tests pass</div>';
     case 'paper':return '<div class="m-paper"><div class="mast">The Morning</div><div class="cols"><div><div class="hl">Three things need you today</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="hl" style="margin-top:10px;font-size:12px">From your inbox</div><div class="ln"></div><div class="ln" style="width:80%"></div></div><div><div class="hl" style="font-size:12px">Schedule</div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="hl" style="font-size:12px;margin-top:8px">To-dos</div><div class="ln"></div><div class="ln" style="width:75%"></div></div></div></div>';
     case 'desktop':return '<div class="m-win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="sd"><span>+ New agent</span><span class="a">Designer</span><span>Engineer</span><span>Household</span><span>Apps</span></div><div class="mn"><div class="bub me">Draft three logo directions</div><div class="bub ag"><small>Designer</small>Here are three, with notes on each.</div></div></div></div>';
     case 'chat':return '<div class="m-chat"><div class="bub wa" style="align-self:flex-start"><small>Family</small>🎙 Voice note · 0:24</div><div class="bub ag"><small>Household agent</small>Added four holiday dates to the family calendar.</div><div class="bub wa" style="align-self:flex-end"><small>You</small>What’s on Saturday?</div></div>';
@@ -50,7 +50,7 @@
     return '';
   }
   CATS.dev='Develop';
-  var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-code':'Terminal','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
+  var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-mac':'Mac','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   // Each app's origami icon, from the branding repo (public/brand/origami-objects).
   function art(a){return '<img src="/brand/origami-objects/white/'+a.img+'.svg" alt="" width="64" height="64">'}
@@ -90,7 +90,7 @@
   }
   function detail(a){
     var rel=APPS.filter(function(x){return x.cat===a.cat&&x.id!==a.id});
-    var rows=(a.perms||[]).concat(CORE);
+    var rows=(a.perms||[]).concat(a.core||CORE);
     var cards=(a.perms?'':'<div class="pcard none">The full list arrives with the app’s manifest, before anything installs.</div>')+rows.map(function(p){return '<div class="pcard"><div class="pi">'+permIcon(p[0])+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('');
     return '<a class="crumb" href="#/c/'+a.cat+'">‹ '+CATS[a.cat]+'</a>'+
     '<div class="phead">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><div class="sub">'+esc(a.sub)+'</div><div class="acts">'+getBtn(a)+'<span class="st">'+STL[a.st]+'</span></div></div></div>'+
@@ -109,7 +109,7 @@
     '<div class="sec"><div class="sec-h"><h2 class="h2">What It Can Touch</h2></div><p class="lead">This comes from the app’s manifest, and Mokira Conductor checks every call against it. You see the same list before you install.</p><div class="pcards">'+cards+'</div></div>'+
     '<div class="sec"><h2 class="h2" style="margin-bottom:8px">Information</h2><div class="info">'+
       '<div><small>Developer</small><span>Mokira</span></div><div><small>Category</small><span>'+CATS[a.cat]+'</span></div><div><small>Works in</small><span>'+esc(a.fe)+'</span></div>'+
-      '<div><small>Status</small><span>'+STL[a.st]+'</span></div><div><small>Requires</small><span>Mokira Mesh and Mokira Conductor</span></div><div><small>Price</small><span>Not set</span></div></div></div>'+
+      '<div><small>Status</small><span>'+STL[a.st]+'</span></div><div><small>Requires</small><span>'+(a.needs||'Mokira Mesh and Mokira Conductor')+'</span></div><div><small>Price</small><span>Not set</span></div></div></div>'+
     (rel.length?shelf('More in '+CATS[a.cat],rel,'#/c/'+a.cat,'compact'):'');
   }
   function updates(){

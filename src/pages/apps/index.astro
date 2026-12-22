@@ -1,20 +1,18 @@
 ---
 // /apps/: a very simple app store with Mokira's three apps, in FML's look.
-// The fuller apps page (how apps, agents and permissions work) is at
-// /classic/apps/. Descriptions are shortened from that page, which was
-// written from the vault.
+// Descriptions come from the vault.
 import Stealth from '../../layouts/Stealth.astro';
 
 interface App { name: string; where: string; blurb: string; status: string; href?: string; icon: string; tint: string }
 const APPS: App[] = [
   {
-    name: 'Mokira Code',
-    where: 'In your terminal',
-    blurb: "A command-line coding agent whose cost doesn't climb with every attempt, so you can run the second review and the extra experiment.",
+    name: 'Mokira for Mac',
+    where: 'On your Mac',
+    blurb: 'Runs AI models on your own Mac and keeps them loaded, so the apps above it always have a model to call.',
     status: 'Early build',
     href: '/download/',
-    tint: 'code',
-    icon: '<path d="M7 9l4 3-4 3" /><path d="M13 16h5" />',
+    tint: 'mac',
+    icon: '<rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M3 19h18" />',
   },
   {
     name: 'Mokira Desktop',
@@ -34,7 +32,7 @@ const APPS: App[] = [
   },
 ];
 ---
-<Stealth title="Apps · Mokira" description="Mokira Code, Mokira Desktop and Mokira Assistant: apps that run on your own machine." current="apps">
+<Stealth title="Apps · Mokira" description="Mokira for Mac, Mokira Desktop and Mokira Assistant: apps that run on your own machine." current="apps">
   <section class="ahead">
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Apps</p>
     <h1 class="hh1">Apps that run <em>at home.</em></h1>
@@ -68,7 +66,7 @@ const APPS: App[] = [
   .acard:hover{border-color:#3a3a37}
   .aicon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px}
   .aicon svg{width:30px;height:30px;fill:none;stroke:#0a0a09;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .aicon.code{background:linear-gradient(140deg,#e4ff9e,var(--lime))}
+  .aicon.mac{background:linear-gradient(140deg,#e4ff9e,var(--lime))}
   .aicon.desktop{background:linear-gradient(140deg,#d9d3ff,var(--vio))}
   .aicon.assistant{background:linear-gradient(140deg,var(--vio),var(--lime))}
   .atext{align-self:center}

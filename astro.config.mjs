@@ -10,6 +10,7 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   // The plural is an easy slip when someone types the address off a sign.
+  // Astro can't hold the trailing-slash form too, so vercel.json has that one.
   redirects: { '/downloads': '/download/' },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
   // Every page is kept out of search engines for now (integrations/noindex.mjs).

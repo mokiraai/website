@@ -1,6 +1,6 @@
 ---
-// /stack/: how the Mokira stack is arranged, in FML's look. Same copy as the
-// earlier page (now at /classic/stack/), which was written from the vault;
+// /stack/: how the Mokira stack is arranged, in FML's look. The copy
+// was written from the vault;
 // the layers are numbered as in the nav and the homepage diagram.
 import Stealth from '../../layouts/Stealth.astro';
 import StackLayers from '../../components/StackLayers.astro';
@@ -12,7 +12,7 @@ const ORDER: [string, string][] = [
   ['State sinks down', 'The lower a piece sits, the more state it keeps. The model runtime holds loaded models and long sessions. The apps on top stay as simple as possible, with the logic in the libraries and the runtime below.'],
 ];
 const CORE: [string, string, string][] = [
-  ['02 · Runtime', 'Mokira Mesh', 'The stateful model runtime: a process that stays running, keeps models loaded, and exposes model endpoints to anything above it. Someone who only wants to run their own models can install it and stop there.'],
+  ['02 · Runtime', 'Mokira Mesh', 'The stateful model runtime: a process that stays running, keeps models loaded, and exposes model endpoints to anything above it. Someone who only wants to run their own models can download Mokira for Mac and stop there.'],
   ['03 · Library', 'Mokira Conductor', 'The stateless agent harness, shipped as an SDK with a clean contract: if you want something, you call a function. Apps program against it.'],
   ['Installed once', 'One shared copy', 'Both install once per machine, as one shared copy that every app uses. Mokira Desktop declares which versions of each it works with, and the installer respects the declaration.'],
 ];

@@ -5,15 +5,15 @@ import PageHead from '../../components/platform/PageHead.astro';
 // The developer workflow, step by step, with where each piece stands today.
 const STATUS = { live: 'Available today', out: 'Early build', dev: 'In development', planned: 'Planned' } as const;
 const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS; href?: string; icon: string; cat: string }[] = [
-  { step: '01 · Code', title: 'One coding thread, in the terminal', body: 'Mokira Code is a command-line coding agent that works in one linear thread. On an Apple silicon Mac it brings Mokira Mesh with it, so the model runs on the engineer’s own machine.', st: 'out', href: '/download/', icon: 'mokira-mesh-07', cat: 'dev' },
-  { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh keeps models loaded and answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way through a hub.', st: 'out', href: '/download/', icon: 'mokira-mesh-10', cat: 'everyday' },
-  { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of Mokira Code threads that are organized and can talk to each other. Each thread is an agent with its own memory and history.', st: 'dev', icon: 'mokira-mesh-10', cat: 'agents' },
+  { step: '01 · Your Mac', title: 'Models on the engineer’s own Mac', body: 'Mokira for Mac runs AI models on an Apple silicon Mac and keeps them loaded, behind one standard endpoint the tools above it can call.', st: 'out', href: '/download/', icon: 'mokira-mesh-07', cat: 'dev' },
+  { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh keeps models loaded and answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way through a hub.', st: 'out', icon: 'mokira-mesh-10', cat: 'everyday' },
+  { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of coding threads that are organized and can talk to each other. Each thread is an agent with its own memory and history.', st: 'dev', icon: 'mokira-mesh-10', cat: 'agents' },
   { step: '04 · Checks', title: 'Checks built for agent-written changes', body: 'Fixed pass-or-fail limits were designed to catch human mistakes. We’re building checks that learn their thresholds from earlier builds, for a pipeline where agents write most of the code.', st: 'dev', icon: 'mokira-conductor-11', cat: 'work' },
   { step: '05 · Teammates', title: 'Two engineers’ agents on one problem', body: 'Two people on the same hub exchange a skill, and their agents start working the same problem together, with no more pasting text between sessions. It works with any harness, Claude Code included.', st: 'live', icon: 'mokira-conductor-07', cat: 'home' },
   { step: '06 · Teams', title: 'One person, several teams’ hubs', body: 'Join each team’s hub, so your agents follow you from one team to the next. Each hub keeps a registry of its agents, so you can see whose agents are doing what.', st: 'live', icon: 'mokira-conductor-10', cat: 'agents' },
 ];
 ---
-<Platform title="Mokira for startup teams" description="Coding agents are for one engineer. Mokira is for the team: agents that work one problem together, across every team you belong to, on models your team runs itself." current="/startups/" next={{ href: '/download/', label: 'Download Mokira Code' }}>
+<Platform title="Mokira for startup teams" description="Coding agents are for one engineer. Mokira is for the team: agents that work one problem together, across every team you belong to, on models your team runs itself." current="/startups/" next={{ href: '/download/', label: 'Download Mokira for Mac' }}>
   <PageHead label="For startup teams">
     <Fragment slot="title">Coding agents are for one engineer. <em>Mokira is for the team.</em></Fragment>
     <Fragment slot="lede">With Mokira, two engineers' agents work one problem together, one person works across several teams' hubs, and the models run on hardware your team owns, so the agent's cost doesn't climb with every attempt. It's all available today.</Fragment>
@@ -55,7 +55,7 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
     <div class="wrap">
       <div class="sec-head">
         <div class="label">The workflow</div>
-        <h2>From one engineer's terminal to the whole team.</h2>
+        <h2>From one engineer's Mac to the whole team.</h2>
         <p class="lede">Each piece works on its own, so a team can start with any of them. Here is where each one stands.</p>
       </div>
       <ol class="su-flow">
@@ -94,7 +94,7 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
       <div class="sec-head">
         <div class="label">Building AI into your product</div>
         <h2>Spend your time on the product, not the harness.</h2>
-        <p class="lede">Mokira Conductor is the harness from Mokira Code, separated so any app can embed it without inheriting a terminal interface.</p>
+        <p class="lede">Mokira Conductor is the harness from our own coding agent, separated so any app can embed it without inheriting a terminal interface.</p>
         <a class="section-link" href="/conductor/">How Mokira Conductor works →</a>
       </div>
       <ul class="facts">

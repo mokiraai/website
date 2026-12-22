@@ -1,7 +1,6 @@
 ---
 // /composability/: the four conditions every Mokira component is held to,
-// in FML's look. Same copy as the earlier page (now at
-// /classic/composability/), which was written from the vault.
+// in FML's look. The copy was written from the vault.
 import Stealth from '../../layouts/Stealth.astro';
 import StackLayers from '../../components/StackLayers.astro';
 import '../../styles/stack-pages.css';
@@ -10,7 +9,7 @@ const CONDITIONS: [string, string, string][] = [
   ['01 · It works alone', 'Without it, you have a bundle.', "A platform whose pieces don't work alone is a bundle, whatever it calls itself."],
   ['02 · It has a published interface', 'Without it, changes break things.', 'Without published interfaces, pieces couple in ways nobody wrote down, and a change in one breaks another.'],
   ['03 · It can be replaced', "Without it, you're stuck.", "If a piece can't be replaced, you're stuck with whichever model or harness came first."],
-  ['04 · It declares its dependencies', 'Without it, one install breaks another.', 'Mokira Mesh and Mokira Conductor install once per machine as one shared copy. Apps declare the versions they work with, so installing Mokira Code must preserve a working Mokira Desktop.'],
+  ['04 · It declares its dependencies', 'Without it, one install breaks another.', 'Mokira Mesh and Mokira Conductor install once per machine as one shared copy. Apps declare the versions they work with, so installing a second app must preserve a working Mokira Desktop.'],
 ];
 const INTERFACES: [string, string][] = [
   ['The model endpoint', "Mokira Mesh exposes a standard model endpoint, so Mokira Conductor calls it the way it would call any other model provider, and neither package depends on the other. The same endpoint lets you swap a local model for a shared one, or send an app's hardest step to a stronger model, without changing the app."],

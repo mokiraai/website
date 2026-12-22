@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/downloads/", "destination": "/download/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/(.*)",
