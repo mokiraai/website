@@ -29,7 +29,8 @@ const CRANE = '<polygon points="228,606 375,484 540,612 392,657"/><polygon point
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body class="home stealth">
-  <YcBanner />
+  {/* Not on /company/: the public site doesn't link into the new one. */}
+  {current !== 'company' && <YcBanner />}
   <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
 
