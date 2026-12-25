@@ -12,6 +12,7 @@
 // the place it covers. The file names and chats are examples, and the
 // captions say so.
 import Stealth from '../../layouts/Stealth.astro';
+import LayerPlate from '../../components/LayerPlate.astro';
 import '../../styles/product.css';
 
 const STEPS: [string, string][] = [
@@ -35,7 +36,8 @@ const PLACES: [string, string, string, boolean][] = [
 ---
 <Stealth current="/desktop/" title="Mokira Desktop · Run your company on open models" description="Mokira Desktop runs open models on your own Mac and answers questions about your company’s files, code and issues. An agent on Mokira Conductor keeps working and talks with you over WhatsApp." cta={{ href: '#join', label: 'Early access' }}>
   <div class="as">
-    <section class="shero as-hero">
+    <section class="shero as-hero plated">
+      <div>
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Mokira Desktop · for Mac · Early access</p>
       <h1 class="hh1">Run your company on <em>open models.</em></h1>
       <p class="hlede">Mokira Desktop runs open models on your own Mac and answers questions about your company’s files, code and issues, with no bill per token and nothing sent to a lab. Mokira Conductor, the harness underneath, keeps an agent working in the background that talks with you over WhatsApp. Mokira Mesh lets your team’s Macs share bigger models.</p>
@@ -43,6 +45,8 @@ const PLACES: [string, string, string, boolean][] = [
         <a class="btn-dl" href="#join">Get early access <span aria-hidden="true">→</span></a>
         <a class="as-ghost" href="#how">See how it works <span aria-hidden="true">↓</span></a>
       </div>
+      </div>
+      <LayerPlate k={5} />
     </section>
 
     <figure class="as-app" aria-label="An example: Mokira Desktop answering from an open model on the Mac">
@@ -117,8 +121,8 @@ const PLACES: [string, string, string, boolean][] = [
       <p class="hsub">Mokira Desktop is one of the apps that run on top of the whole Mokira platform. Conductor runs their agents, Mesh connects your Mac to other machines and hubs, and FML runs the models.</p>
       <div class="as-places two">
         <div><p class="where">In a window</p><h3>Mokira Desktop</h3><p>Many threads, organized into projects. Each one is an agent with its own memory and history, and they can talk to each other.</p></div>
-        <div><p class="where">In your terminal</p><h3>Mokira Code</h3><p>A command-line coding agent that works in one linear thread.</p></div>
-        <div><p class="where">In development</p><h3>Mokira Studio</h3><p>An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.</p></div>
+        <div><p class="where">In your terminal</p><h3><a href="/code/">Mokira Code</a></h3><p>A command-line coding agent that works in one linear thread.</p></div>
+        <div><p class="where">In development</p><h3><a href="/studio/">Mokira Studio</a></h3><p>An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.</p></div>
         <div class="caution"><p class="where">Open</p><h3>The next app</h3><p>Mokira has an open API, so any app can be built to run on the same platform.</p></div>
       </div>
       <a class="as-fml" href="/conductor/"><span><b>Mokira Conductor</b> is a library, so other apps can embed the same harness.</span><span class="go">See Mokira Conductor <span aria-hidden="true">→</span></span></a>

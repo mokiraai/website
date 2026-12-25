@@ -3,25 +3,29 @@
 // it (the `example` slot), the problem, how it works, where things run, and
 // what to do next. The words come from each page.
 import Stealth from './Stealth.astro';
+import LayerPlate from '../components/LayerPlate.astro';
 import '../styles/product.css';
 type Card = [string, string];
+type Link = { href: string; text: string; go: string };
 interface Props {
   path: string; title: string; description: string;
   kicker: string; lede: string; status: string;
+  section?: string;        // what the kicker starts with
+  plate?: 5 | 6 | 7;       // an app's page: its drawing opens it, and the example goes below
   act: { href: string; label: string }; more: { href: string; label: string };
   problem: { kicker: string; cards: Card[] };
   steps: { kicker: string; items: Card[] };
   places: { kicker: string; sub: string; items: [string, string, string, boolean][] };
-  link: { href: string; text: string; go: string };
+  link: Link; also?: Link;
 }
-const { path, title, description, kicker, lede, status, act, more, problem, steps, places, link } = Astro.props;
+const { path, title, description, kicker, lede, status, act, more, problem, steps, places, link, also, section = 'Use cases', plate } = Astro.props;
 const two = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <Stealth current={path} title={title} description={description}>
   <div class="as uc">
-    <section class="shero as-two uc-hero">
+    <section class:list={['shero uc-hero', plate ? 'plated' : 'as-two']}>
       <div>
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>Use cases · {kicker}</p>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>{section} · {kicker}</p>
         <h1 class="hh1"><slot name="h1" /></h1>
         <p class="hlede">{lede}</p>
         <div class="as-acts">
@@ -30,8 +34,9 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
         </div>
         <p class="uc-status">{status}</p>
       </div>
-      <slot name="example" />
+      {plate ? <LayerPlate k={plate} /> : <slot name="example" />}
     </section>
+    {plate && <div class="uc-example"><slot name="example" /></div>}
 
     <section class="hsec in">
       <p class="kicker">{problem.kicker}</p>
@@ -51,6 +56,7 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
       <p class="hsub">{places.sub}</p>
       <div class="as-places">{places.items.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}</div>
       <a class="as-fml" href={link.href}><span>{link.text}</span><span class="go">{link.go} <span aria-hidden="true">→</span></span></a>
+      {also && <a class="as-fml uc-also" href={also.href}><span>{also.text}</span><span class="go">{also.go} <span aria-hidden="true">→</span></span></a>}
     </section>
 
     <section class="join uc-end">
@@ -64,6 +70,9 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
   .shero.uc-hero{max-width:none}
   .uc-hero .hh1{max-width:none;font-size:clamp(36px,4.4vw,64px)}
   .uc-status{margin:16px 0 0;color:var(--muted);font:400 12px/1.6 var(--mono)}
+  .uc-example{padding-bottom:clamp(52px,7vw,88px)}
+  .uc-example > *{margin:0;max-width:none}
+  .uc .uc-also{margin-top:0;border-top:0}
   .uc .shero .as-app,.uc .shero .term{margin:0;min-width:0}
   .uc .as-app .as-ask{border-left:0;padding:22px}
   .uc .term pre{font-size:13px;overflow-x:auto}

@@ -1,6 +1,7 @@
 // What's drawn on each plate of the stack diagram, in the same isometric view:
 // Your Mac's insides, FML's models and runner, the Mesh's machines, and the
-// Conductor's hub, and the apps. `plate(k)` returns one plate's lines as SVG. In the
+// Conductor's hub, and the apps. Plates 5 to 7 aren't in the stack:
+// they're Mokira Desktop, Code and Studio, each for its own page. `plate(k)` returns one plate's lines as SVG. In the
 // diagram (components/stealth/IsoStack.astro) they ink in as the stack opens
 // (--p, --i) and light up as the scan passes (--lit); on a layer's own page
 // (components/LayerPlate.astro) they draw themselves and carry signals.
@@ -153,6 +154,99 @@ function apps({ flat, lit, disc, litDisc, line, box }) {
   return g + line(plus, 0.9, 1) + line(plus).replace(/<path[^>]*? d=/, '<path class="lit" d=').replace(/ fill="none".*?\/>/, '/>');
 }
 
+// Mokira Desktop: a folder, code and issues feed its window; the model on the
+// Mac answers; the agent writes to your phone.
+const WIN = { u: 0.32, v: 0.17, w: 0.4, d: 0.4, h: 12 }, FEEDS = [0.2, 0.37, 0.54];
+const FEED = FEEDS.map((v) => [[0.2, v], [0.26, v], [0.26, 0.37 + (v - 0.37) * 0.35], [WIN.u, 0.37 + (v - 0.37) * 0.35]]);
+const ASK = [[0.53, 0.57], [0.53, 0.69]], ANSWER = [[0.61, 0.69], [0.61, 0.57]], SEND = [[0.72, 0.37], [0.83, 0.37]];
+function desktop({ flat, lit, disc, line, box, chip }) {
+  const both = (u, v, w, d, h, i) => flat(u, v, w, d, h, WHITE, 0.8, i) + lit(u, v, w, d, h);
+  let g = [...FEED, ASK, ANSWER, SEND].map((w) => line(w)).join('') + SIGNALS;
+  // The folder's pages, a file of code, a list of issues.
+  let [u, v] = [0.07, FEEDS[0] - 0.06];
+  for (let j = 0; j < 3; j++) g += box(u, v, 0.13, 0.12, 3 + j * 3, 0.2);
+  for (let j = 0; j < 3; j++) g += line([[u + 0.025, v + 0.03 + j * 0.03], [u + (j === 2 ? 0.075 : 0.105), v + 0.03 + j * 0.03]], 0.9, 0.3, 9);
+  v = FEEDS[1] - 0.06;
+  g += box(u, v, 0.13, 0.12, 6, 0.3) + line([[u + 0.05, v + 0.03], [u + 0.025, v + 0.06], [u + 0.05, v + 0.09]], 1.2, 0.4, 6) + line([[u + 0.08, v + 0.03], [u + 0.105, v + 0.06], [u + 0.08, v + 0.09]], 1.2, 0.4, 6);
+  v = FEEDS[2] - 0.06;
+  g += box(u, v, 0.13, 0.12, 6, 0.4);
+  for (let j = 0; j < 3; j++) g += disc(u + 0.03, v + 0.03 + j * 0.03, 0.009, 6, WHITE, 0.8, 0.5) + line([[u + 0.05, v + 0.03 + j * 0.03], [u + 0.105, v + 0.03 + j * 0.03]], 0.9, 0.5, 6);
+  // The window: threads down the side, a question, then the answer's lines.
+  const { w, d, h } = WIN;
+  [u, v] = [WIN.u, WIN.v];
+  g += box(u, v, w, d, h, 0.6) + line([[u, v + 0.05], [u + w, v + 0.05]], 0.9, 0.7, h) + line([[u + 0.12, v + 0.05], [u + 0.12, v + d]], 0.9, 0.7, h);
+  for (let j = 0; j < 3; j++) g += disc(u + 0.024 + j * 0.024, v + 0.025, 0.008, h, WHITE, 0.8, 0.7);
+  for (let j = 0; j < 4; j++) g += disc(u + 0.026, v + 0.092 + j * 0.05, 0.01, h, WHITE, 0.8, 0.8) + both(u + 0.045, v + 0.082 + j * 0.05, [0.055, 0.04, 0.05, 0.035][j], 0.02, h, 0.8);
+  g += both(u + 0.2, v + 0.08, 0.17, 0.045, h, 0.9);
+  [0.22, 0.24, 0.19, 0.23, 0.12].forEach((l, j) => { g += both(u + 0.145, v + 0.16 + j * 0.043, l, 0.022, h, 1); });
+  // The phone.
+  g += box(0.83, 0.25, 0.12, 0.25, 5, 1) + flat(0.842, 0.265, 0.096, 0.22, 5, PALE, 0.8, 1);
+  [[0.85, 0.05], [0.875, 0.055], [0.85, 0.065]].forEach(([at, l], j) => { g += both(at, 0.285 + j * 0.055, l, 0.035, 5, 1.1); });
+  // The model, on the Mac's chip, with memory on either side.
+  g += box(0.27, 0.71, 0.1, 0.2, 6, 1.1) + chip(0.45, 0.69, 0.24, 10, 8, 4, 1.2) + box(0.77, 0.71, 0.1, 0.2, 6, 1.1);
+  for (const at of [[0.37, 0.428], [0.712, 0.77]]) for (let j = 0; j < 5; j++) g += line([[at[0], 0.75 + j * 0.03], [at[1], 0.75 + j * 0.03]], 0.9, 1.1);
+  return g;
+}
+
+// Mokira Code: a terminal, and the one thread it works through below, step by
+// step: plan, read, edit, test, review. Each step asks the model on the right.
+const STEP = [0, 1, 2, 3, 4].map((j) => 0.07 + j * 0.185), SPINE = 0.83, BUS = 0.65;
+const START = [[0.13, 0.55], [0.13, 0.76]], MODEL = [0.77, 0.45];
+const HOPS = STEP.slice(1).map((u, j) => [[STEP[j] + 0.12, SPINE], [u, SPINE]]);
+const CALLS = STEP.slice(1).map((u) => [[u + 0.06, 0.76], [u + 0.06, BUS], [MODEL[0], BUS], MODEL]);
+function code({ flat, lit, disc, line, box, chip }) {
+  const both = (u, v, w, d, h, i) => flat(u, v, w, d, h, WHITE, 0.8, i) + lit(u, v, w, d, h);
+  let g = line(START) + line([[STEP[1] + 0.06, BUS], [STEP[4] + 0.06, BUS]]) + line([[MODEL[0], BUS], MODEL]);
+  for (const u of STEP.slice(1)) g += line([[u + 0.06, BUS], [u + 0.06, 0.76]]);
+  g += HOPS.map((w) => line(w, 1.2)).join('') + SIGNALS;
+  // The terminal: a bar, a prompt, and a line for every step it finishes.
+  const [u, v, h] = [0.07, 0.09, 11];
+  g += box(u, v, 0.5, 0.46, h, 0.4) + line([[u, v + 0.055], [u + 0.5, v + 0.055]], 0.9, 0.5, h);
+  for (let j = 0; j < 3; j++) g += disc(u + 0.026 + j * 0.026, v + 0.028, 0.009, h, WHITE, 0.8, 0.5);
+  g += line([[u + 0.035, v + 0.09], [u + 0.06, v + 0.108], [u + 0.035, v + 0.126]], 1.4, 0.6, h) + both(u + 0.085, v + 0.095, 0.24, 0.028, h, 0.6);
+  [0.2, 0.31, 0.26, 0.34, 0.17].forEach((w, j) => { g += both(u + 0.085, v + 0.165 + j * 0.055, w, 0.026, h, 0.7); });
+  // The model.
+  g += chip(0.67, 0.19, 0.24, 10, 8, 4, 0.8);
+  // The thread.
+  const mark = [
+    (a, b) => [0, 1, 2].map((j) => line([[a + 0.03, b + 0.022 + j * 0.02], [a + 0.09, b + 0.022 + j * 0.02]], 1, 1, 6)).join(''),
+    (a, b) => flat(a + 0.035, b + 0.016, 0.05, 0.054, 6, PALE, 0.9, 1) + line([[a + 0.045, b + 0.034], [a + 0.075, b + 0.034]], 0.8, 1, 6) + line([[a + 0.045, b + 0.05], [a + 0.075, b + 0.05]], 0.8, 1, 6),
+    (a, b) => line([[a + 0.048, b + 0.02], [a + 0.026, b + 0.043], [a + 0.048, b + 0.066]], 1.2, 1, 6) + line([[a + 0.072, b + 0.02], [a + 0.094, b + 0.043], [a + 0.072, b + 0.066]], 1.2, 1, 6),
+    (a, b) => line([[a + 0.03, b + 0.042], [a + 0.052, b + 0.064], [a + 0.092, b + 0.02]], 1.4, 1, 6),
+    (a, b) => disc(a + 0.054, b + 0.038, 0.022, 6, PALE, 1, 1) + line([[a + 0.071, b + 0.053], [a + 0.09, b + 0.07]], 1.4, 1, 6),
+  ];
+  STEP.forEach((a, j) => { g += box(a, 0.76, 0.12, 0.14, 6, 1) + mark[j](a, 0.76) + both(a + 0.02, 0.76 + 0.1, 0.08, 0.02, 6, 1); });
+  return g;
+}
+
+// Mokira Studio: what you ask for on the left, and the app it builds on the
+// right, assembled from parts and run on machines you choose.
+const PROMPT = [[0.29, 0.3], [0.4, 0.3]], PARTS = [[0.29, 0.83], [0.345, 0.83], [0.345, 0.45], [0.4, 0.45]];
+const HOSTS = [[[0.55, 0.62], [0.55, 0.76]], [[0.8, 0.62], [0.8, 0.77]]];
+const VIEW = [[0.012, 0.06, 0.09, 0.44], [0.125, 0.065, 0.11, 0.09], [0.255, 0.065, 0.11, 0.09], [0.385, 0.065, 0.11, 0.09],
+  [0.125, 0.2, 0.2, 0.03], [0.125, 0.255, 0.2, 0.03], [0.125, 0.31, 0.2, 0.03], [0.125, 0.365, 0.2, 0.03], [0.125, 0.42, 0.2, 0.03]];
+const BARS = [0.13, 0.2, 0.16, 0.25];
+function studio({ flat, lit, disc, line, box, chip }) {
+  const both = (u, v, w, d, h, i) => flat(u, v, w, d, h, WHITE, 0.8, i) + lit(u, v, w, d, h);
+  let g = [PROMPT, PARTS, ...HOSTS].map((w) => line(w)).join('') + SIGNALS;
+  // The conversation: what you ask, what it says back, what you change.
+  g += box(0.07, 0.1, 0.22, 0.54, 8, 0.3);
+  [[0.11, 0.13, 0.16, 0.09], [0.09, 0.25, 0.13, 0.05], [0.12, 0.34, 0.15, 0.06], [0.09, 0.43, 0.11, 0.05]].forEach(([u, v, w, d]) => { g += both(u, v, w, d, 8, 0.4); });
+  g += flat(0.09, 0.56, 0.18, 0.05, 8, PALE, 0.9, 0.5);
+  // The app.
+  const [u, v, h] = [0.4, 0.1, 12];
+  g += box(u, v, 0.52, 0.52, h, 0.6) + line([[u, v + 0.045], [u + 0.52, v + 0.045]], 0.9, 0.7, h);
+  for (let j = 0; j < 3; j++) g += disc(u + 0.024 + j * 0.024, v + 0.023, 0.008, h, WHITE, 0.8, 0.7);
+  for (const [a, b, w, d] of VIEW) g += both(u + a, v + b, w, d, h, 0.8);
+  g += line([[u + 0.355, v + 0.45], [u + 0.5, v + 0.45]], 1, 0.9, h);
+  BARS.forEach((d, j) => { g += both(u + 0.362 + j * 0.035, v + 0.45 - d, 0.024, d, h, 0.9); });
+  // Parts waiting to be used, and the machines the app runs on.
+  for (const [a, b] of [[0.08, 0.75], [0.19, 0.75], [0.08, 0.85], [0.19, 0.85]]) g += box(a, b, 0.085, 0.075, 5, 1);
+  g += chip(0.465, 0.76, 0.17, 8, 6, 3, 1.1);
+  for (const at of [0, 1, 2]) g += box(0.72 + at * 0.055, 0.77, 0.045, 0.16, 12, 1.2) + lit(0.727 + at * 0.055, 0.79, 0.031, 0.03, 12);
+  return g;
+}
+
 // What moves on a layer's own page: signals along the plate's lines, and when
 // each lit part comes on, in the order they're drawn. Times are in seconds.
 const MOTION = {
@@ -198,6 +292,32 @@ const MOTION = {
     const fill = (j, n) => [...Array(n)].map((_, i) => { const t = ask[j] + 1.3 + i * 0.14; return [[t, 7.3 - t]]; });
     return { runs, lit: [...fill(0, 4), ...fill(1, 5), [[0.2, 7.2]], ...fill(2, 6), [[5.5, 1.8]]] };
   },
+  // A question reads the folder, code and issues; the model works; the answer
+  // fills in; then the agent sends a message, and you write back.
+  5: () => {
+    const runs = [...FEED.map((w, j) => [w, 0.7 + j * 0.2, 0.7]), [ASK, 1.8, 0.45], [ANSWER, 3.3, 0.45], [SEND, 5, 0.5], [[...SEND].reverse(), 6.1, 0.5]];
+    const until = (t) => [[t, 7.3 - t]];
+    return { runs, lit: [until(0.2), [], [], [], until(0.4), ...[0, 1, 2, 3, 4].map((j) => until(3.7 + j * 0.2)),
+      until(5.4), until(5.95), until(6.55), ...[...Array(16)].map((_, c) => [[2.15 + c * 0.03, 1.5]])] };
+  },
+  // You give it a goal. The thread moves a step at a time: each one asks the
+  // model, and adds its line to the terminal when it's done.
+  6: () => {
+    const at = (j) => 1 + j * 1.05, runs = [[START, 0.6, 0.45]];
+    HOPS.forEach((w, j) => runs.push([w, at(j + 1) - 0.25, 0.3]));
+    CALLS.forEach((w, j) => runs.push([w, at(j + 1) + 0.05, 0.4], [[...w].reverse(), at(j + 1) + 0.55, 0.35]));
+    const until = (t) => [[t, 7.3 - t]];
+    const cells = [...Array(16)].map((_, c) => [1, 2, 3, 4].map((j) => [at(j) + 0.35 + (c % 4) * 0.04, 0.5]));
+    return { runs, lit: [until(0.2), ...[0, 1, 2, 3, 4].map((j) => until(at(j) + 0.8)), ...cells, ...[0, 1, 2, 3, 4].map((j) => until(at(j)))] };
+  },
+  // You describe an app, its parts arrive and it fills in. You ask for a change,
+  // the chart is added, and then it runs on your machines.
+  7: () => {
+    const until = (t) => [[t, 7.3 - t]];
+    const runs = [[PROMPT, 0.8, 0.4], [PARTS, 1.1, 0.7], [PARTS, 1.6, 0.7], [PROMPT, 4, 0.4], [PARTS, 4.1, 0.7], ...HOSTS.map((w) => [w, 5.6, 0.5])];
+    return { runs, lit: [until(0.2), until(3.1), until(3.6), until(5.2), ...VIEW.map((_, j) => until(1.5 + j * 0.17)), ...BARS.map((_, j) => until(4.6 + j * 0.13)),
+      ...[...Array(9)].map((_, c) => until(6 + c * 0.03)), ...[0, 1, 2].map((j) => until(6 + j * 0.1))] };
+  },
 };
 
 // One plate for its own page, marked up for scripts/draw-loop.ts.
@@ -218,8 +338,8 @@ const HOLES = [[0.045, 0.045], [0.955, 0.045], [0.045, 0.955], [0.955, 0.955]];
 export function plate(k, { posts = true, signals = false } = {}) {
   const p = pen(k);
   const holes = HOLES.map(([u, v]) => p.disc(u, v, 0.02)).join('');
-  let g = [mac, fml, mesh, conductor, apps][k](p);
-  g = k === 4 ? holes + g : g + holes; // the app tiles stand in front of theirs
+  let g = [mac, fml, mesh, conductor, apps, desktop, code, studio][k](p);
+  g = k >= 4 ? holes + g : g + holes; // what's on an app's plate stands in front of them
   // The posts that would bolt this plate to the one above it.
   if (posts) for (const [u, v] of HOLES) {
     const [x, y] = pt(k, u, v);

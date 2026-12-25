@@ -1,0 +1,54 @@
+---
+// /code/: Mokira Code, the terminal app. /use-cases/terminal/ covers why
+// you'd want it; this page covers what it is and how it behaves.
+import UseCase from '../../layouts/UseCase.astro';
+import { DOWNLOAD_URL } from '../../launch';
+---
+<UseCase
+  path="/code/" plate={6} section="Apps"
+  title="Mokira Code · A coding agent in your terminal"
+  description="Mokira Code is a command-line coding agent. Give it a goal and it works toward it in one linear thread, on open models on your own Mac or your team's hub."
+  kicker="Mokira Code"
+  lede="Mokira Code is a coding agent for your terminal. Tell it what you want done, such as “fix the login bug”, and it works toward that in one linear thread, on open models on your own Mac or your team’s hub."
+  status="Early build · Apple silicon Macs"
+  act={{ href: DOWNLOAD_URL, label: 'Go to downloads' }}
+  more={{ href: '#how', label: 'See how it works' }}
+  problem={{ kicker: 'How it behaves', cards: [
+    ['One thread at a time.', 'There’s one line of work, in order. You can read what it did from top to bottom.'],
+    ['Detail when you want it.', 'You see each step while it works. When it finishes, the steps fold into a summary you can open to see which model did what, and when.'],
+    ['It notices when it’s stuck.', 'It checks whether it’s still getting closer to the goal. If it’s going in circles, it stops and tells you.'],
+  ] }}
+  steps={{ kicker: 'How it works', items: [
+    ['Install it once.', 'The installer brings Mokira Conductor and Mokira Mesh with it. If you already have Mokira Desktop, both apps share one copy of each.'],
+    ['Run it in your project.', 'Open a terminal in the folder you’re working on and type mokira.'],
+    ['Say what done looks like.', 'It plans, reads your code, makes the change and runs the tests, and keeps going until it reaches the goal or needs you.'],
+  ] }}
+  places={{ kicker: 'What it runs on', sub: 'Mokira Code is the part you type into. The Mokira platform does the rest, as it does for every app on it.', items: [
+    ['Mokira Conductor', 'Runs the agent', 'It keeps the session, makes the plan with the model, and runs the tools the model asks for.', false],
+    ['Mokira Mesh', 'Finds the model', 'It gives Code one standard model endpoint, whether the model is on your Mac or on another machine on your hub.', false],
+    ['FML', 'Runs the model', 'Our engine loads and runs open models on Apple silicon.', false],
+  ] }}
+  link={{ href: '/desktop/', text: 'Working on several things at once? Mokira Desktop organizes many threads into projects.', go: 'See Mokira Desktop' }}
+  also={{ href: '/use-cases/terminal/', text: 'What changes when you can code all day without watching a meter.', go: 'See the use case' }}
+>
+  <Fragment slot="h1">Give it a goal <em>and let it finish.</em></Fragment>
+  <figure slot="example" class="term as-hub" aria-label="An example: Mokira Code fixing a bug in a terminal, with its finished steps opened">
+    <div class="term-top"><i></i><i></i><i></i><span>an example session</span></div>
+<pre><span class="p">~/project ›</span> mokira
+<span class="p">›</span> fix the login bug
+
+<span class="ok">✓</span> Done. Tests pass.
+  The session expired before the redirect.
+<span class="dim">▾ 5 steps</span>
+<span class="dim">  plan     open model · this Mac</span>
+<span class="dim">  read     6 files</span>
+<span class="dim">  edit     1 file</span>
+<span class="dim">  test     all pass</span>
+<span class="dim">  review   larger open model · our-team hub</span></pre>
+    <figcaption>An example, with the finished steps opened up.</figcaption>
+  </figure>
+  <Fragment slot="problem">Easy to follow, <em>easy to check.</em></Fragment>
+  <Fragment slot="steps">From a goal <em>to a finished change.</em></Fragment>
+  <Fragment slot="places">A small app <em>on a full platform.</em></Fragment>
+  <Fragment slot="end">Try it on <em>your own code.</em></Fragment>
+</UseCase>

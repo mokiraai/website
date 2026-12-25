@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
 
 const SITE = 'https://www.mokira.ai';
-const PAGES = ['/', '/stack/', '/apps/', '/desktop/', '/conductor/', '/mesh/', '/fml/', '/composability/', '/learn/local-llm/', '/learn/model-names/', '/learn/models/', '/yc/', '/startups/', '/use-cases/terminal/', '/use-cases/internal-apps/', '/use-cases/embedded-agents/', '/company/', '/privacy/', '/terms/', '/blog/'];
+const PAGES = ['/', '/stack/', '/apps/', '/desktop/', '/code/', '/studio/', '/conductor/', '/mesh/', '/fml/', '/composability/', '/learn/local-llm/', '/learn/model-names/', '/learn/models/', '/yc/', '/startups/', '/use-cases/terminal/', '/use-cases/internal-apps/', '/use-cases/embedded-agents/', '/company/', '/privacy/', '/terms/', '/blog/'];
 const isPublic = (path) => PAGES.includes(path) || /^\/blog\/[^/]+\/$/.test(path);
 const mdPath = (path) => (path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`);
 

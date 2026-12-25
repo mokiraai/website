@@ -14,8 +14,8 @@ export const UPPER: [string, string, string][] = [
 // The one with no name is the space left for a future app.
 export const APP_TILES: [string, string][] = [
   ['Desktop', '/desktop/'],
-  ['Code', '/apps/#mokira-code'],
-  ['Studio', '/apps/#mokira-studio'],
+  ['Code', '/code/'],
+  ['Studio', '/studio/'],
   ['', ''],
 ];
 

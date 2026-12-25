@@ -1,0 +1,79 @@
+---
+// /studio/: Mokira Studio, the app builder. It's in development, so the page
+// says what it's designed to do and asks for an email, not a download.
+// /use-cases/internal-apps/ covers why a business would want it.
+import UseCase from '../../layouts/UseCase.astro';
+---
+<UseCase
+  path="/studio/" plate={7} section="Apps"
+  title="Mokira Studio · Describe an app and it builds it"
+  description="Mokira Studio is an app builder in development. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
+  kicker="Mokira Studio"
+  lede="Mokira Studio is an app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
+  status="In development · Leave your email and we’ll write when it’s ready"
+  act={{ href: '/#join', label: 'Get early access' }}
+  more={{ href: '#how', label: 'See how it’s designed' }}
+  problem={{ kicker: 'What it’s for', cards: [
+    ['The apps inside a business.', 'Trackers, approvals, dashboards and the other small tools a company runs on. Studio is designed for these first.'],
+    ['Apps for your customers.', 'It’s also designed to build a SaaS app that can serve the whole web.'],
+    ['Part of Mokira.', 'Studio comes with Mokira and runs on the same platform as Mokira Desktop and Mokira Code.'],
+  ] }}
+  steps={{ kicker: 'How it’s designed to work', items: [
+    ['Say what it’s for.', 'Describe the app and who uses it in your own words. You don’t have to write a spec.'],
+    ['Watch it next to the chat.', 'The conversation is on one side and the app is on the other, so you can see what each request did.'],
+    ['Ask for the next change.', 'Use the app, notice what’s missing, and say so. It changes the app you’re looking at.'],
+  ] }}
+  places={{ kicker: 'What you could ask for', sub: 'A few examples, from a tool for one team to a product.', items: [
+    ['For your team', 'An expense tracker', 'A form for everyone, and an approvals list only managers can see.', false],
+    ['For one job', 'A list of who hasn’t paid', 'One page your finance team opens each morning, with the overdue customers at the top.', false],
+    ['For customers', 'A SaaS product', 'An app people outside your company sign up for and use.', false],
+  ] }}
+  link={{ href: '/use-cases/internal-apps/', text: 'Why small tools never get built, and what it takes to get one running on your own machines.', go: 'See the use case' }}
+  also={{ href: '/stack/', text: 'Mokira has an open API, so any app can be built to run on the same platform.', go: 'See the platform' }}
+>
+  <Fragment slot="h1">Describe an app <em>and watch it take shape.</em></Fragment>
+  <figure slot="example" class="as-app st-app" aria-label="An example: asking Mokira Studio for an expense tracker, with the app beside the conversation">
+    <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Mokira Studio</span><span class="as-net">Expenses</span></div>
+    <div class="st-panes">
+      <div class="as-ask">
+        <p class="as-lab">Describe it</p>
+        <p class="as-q">Build an expense tracker for our team.</p>
+        <p class="as-a">Here’s a first version, with a form and an approvals list.</p>
+        <p class="as-q">Show what’s waiting at the top.</p>
+        <p class="as-a">Done. Waiting expenses come first now.</p>
+      </div>
+      <div class="st-view">
+        <p class="st-h"><b>Expenses</b><span>+ New expense</span></p>
+        <table>
+          <thead><tr><th>What</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr class="wait"><td>Train to a customer</td><td>$84</td><td>Waiting</td></tr>
+            <tr class="wait"><td>Monitor</td><td>$310</td><td>Waiting</td></tr>
+            <tr><td>Team lunch</td><td>$126</td><td>Approved</td></tr>
+            <tr><td>Domain renewal</td><td>$22</td><td>Approved</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption>An example of what Studio is designed to do. The expenses are made up.</figcaption>
+  </figure>
+  <Fragment slot="problem">From one team’s tool <em>to a product.</em></Fragment>
+  <Fragment slot="steps">You talk. <em>The app changes.</em></Fragment>
+  <Fragment slot="places">Start with <em>something small.</em></Fragment>
+  <Fragment slot="end">Have an app <em>in mind?</em></Fragment>
+</UseCase>
+
+<style is:global>
+  .st-panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .st-view{padding:22px 26px 28px;border-left:1px solid var(--line)}
+  .st-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+  .st-h b{font:400 21px var(--sans);letter-spacing:-.015em}
+  .st-h span{padding:8px 12px;background:var(--ink);color:var(--paper);font:400 12px var(--sans)}
+  .st-view table{width:100%;border-collapse:collapse;font-size:14.5px;text-align:left}
+  .st-view th{padding:10px 0;color:var(--muted);font:400 11px var(--mono);letter-spacing:.06em}
+  .st-view td{padding:12px 8px 12px 0;border-top:1px solid var(--line)}
+  .st-view td:last-child{color:var(--muted)}
+  .st-view .wait td:last-child{color:var(--ink);font-weight:500}
+  .st-panes .as-ask{order:0}
+  @media (max-width:760px){.st-panes{grid-template-columns:minmax(0,1fr)}.st-view{border-left:0;border-top:1px solid var(--line);padding:20px 16px 22px}}
+</style>

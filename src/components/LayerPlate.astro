@@ -1,9 +1,9 @@
 ---
 // One plate of the stack diagram, on that layer's own page: 1 FML, 2 the Mesh,
-// 3 the Conductor, 4 the apps. It draws itself and carries signals, like the homepage's
+// 3 the Conductor, 4 the apps; or an app: 5 Desktop, 6 Code, 7 Studio. It draws itself and carries signals, like the homepage's
 // board. The drawing is the one in src/drawings/plates.mjs.
 import { movingPlate } from '../drawings/plates.mjs';
-interface Props { k: 1 | 2 | 3 | 4 }
+interface Props { k: 1 | 2 | 3 | 4 | 5 | 6 | 7 }
 const { k } = Astro.props;
 const CX = 210, W = 170, H = W / 2, T = 14, y = 560 - 122 * k;
 const top = `${CX},${y} ${CX + W},${y + H} ${CX},${y + 2 * H} ${CX - W},${y + H}`;
