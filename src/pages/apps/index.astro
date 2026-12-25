@@ -1,47 +1,58 @@
 ---
-// /apps/: a very simple app store with Mokira's three apps, in FML's look.
+// /apps/: the Apps layer: Desktop, Code, Studio and a space for the next one,
+// in the same order as the homepage diagram. Studio's
+// description came from the team.
 // Descriptions come from the vault.
 import Stealth from '../../layouts/Stealth.astro';
+import LayerPlate from '../../components/LayerPlate.astro';
+import { DOWNLOAD_URL } from '../../launch';
 
-interface App { name: string; where: string; blurb: string; status: string; href?: string; icon: string; tint: string }
+interface App { id: string; name: string; where: string; blurb: string; status: string; href?: string; act?: string; icon: string }
 const APPS: App[] = [
   {
-    name: 'Mokira for Mac',
-    where: 'On your Mac',
-    blurb: 'Runs AI models on your own Mac and keeps them loaded, so the apps above it always have a model to call.',
-    status: 'Early build',
-    href: '/download/',
-    tint: 'mac',
-    icon: '<rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M3 19h18" />',
-  },
-  {
+    id: 'mokira-desktop',
     name: 'Mokira Desktop',
-    where: 'For your projects',
-    blurb: 'Threads organized into projects, each one an agent with its own memory and history that can talk to the others.',
-    status: 'In development',
-    tint: 'desktop',
-    icon: '<rect x="4" y="5" width="16" height="14" rx="2" /><path d="M9 5v14" /><path d="M12 9h5M12 12h5" />',
+    where: 'On the Mokira platform',
+    blurb: 'Ask about your company’s files, code and issues. Threads are organized into projects, each one an agent with its own memory and history that can talk to the others.',
+    status: 'Early access',
+    href: '/desktop/',
+    act: 'See it',
+    icon: 'desktop',
   },
   {
-    name: 'Mokira Assistant',
-    where: 'On your Mac',
-    blurb: 'Reads your Gmail and Google Calendar and lays out your day as a personal morning paper, kept on your own Mac.',
+    id: 'mokira-code',
+    name: 'Mokira Code',
+    where: 'On the Mokira platform',
+    blurb: 'A command-line coding agent that works in one linear thread, in your terminal.',
+    status: 'Early build',
+    href: DOWNLOAD_URL,
+    act: 'Get',
+    icon: 'code',
+  },
+  {
+    id: 'mokira-studio',
+    name: 'Mokira Studio',
+    where: 'On the Mokira platform',
+    blurb: 'An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.',
     status: 'In development',
-    tint: 'assistant',
-    icon: '<path d="M5 6h11v12H7a2 2 0 0 1-2-2z" /><path d="M16 9h3v7a2 2 0 0 1-2 2" /><path d="M8 9h5M8 12h5M8 15h3" />',
+    icon: 'studio',
   },
 ];
 ---
-<Stealth title="Apps · Mokira" description="Mokira for Mac, Mokira Desktop and Mokira Assistant: apps that run on your own machine." current="apps">
+<Stealth title="Apps · Mokira" description="Mokira Desktop, Mokira Code and Mokira Studio run on top of the Mokira platform, on your own machine: Conductor runs the agents, Mesh connects it to other machines and hubs, and FML runs the models." current="apps">
   <section class="ahead">
+    <div>
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Apps</p>
-    <h1 class="hh1">Apps that run <em>at home.</em></h1>
+    <h1 class="hh1">Apps that run <em>on your own machines.</em></h1>
+    <p class="hlede">Mokira Desktop, Mokira Code and Mokira Studio run on top of the whole <a href="/stack/">Mokira platform</a>. Conductor runs their agents, Mesh connects your Mac to other machines and hubs, and FML runs the models.</p>
+    </div>
+    <LayerPlate k={4} />
   </section>
 
   <ul class="agrid">
     {APPS.map((a) => (
-      <li class="acard">
-        <span class:list={['aicon', a.tint]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={a.icon}></svg></span>
+      <li class="acard" id={a.id}>
+        <img class="aicon" src={`/brand/apps/${a.icon}.svg`} alt="" width="64" height="64" />
         <div class="atext">
           <h2>{a.name}</h2>
           <p class="awhere">{a.where}</p>
@@ -49,35 +60,44 @@ const APPS: App[] = [
         <p class="ablurb">{a.blurb}</p>
         <div class="afoot">
           <span class:list={['astatus', { live: a.href }]}>{a.status}</span>
-          {a.href
-            ? <a class="aget" href={a.href} aria-label={`Get ${a.name}`}>Get</a>
-            : <span class="aget soon">Soon</span>}
+          {a.href && <a class="aget" href={a.href} aria-label={`${a.act}: ${a.name}`}>{a.act}</a>}
         </div>
       </li>
     ))}
+    <li class="acard aopen">
+      <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
+      <div class="atext"><h2>The next app</h2><p class="awhere">Space to build</p></div>
+      <p class="ablurb">Mokira has an open API, so any app can be built to run on the same platform.</p>
+      <div class="afoot"><span class="astatus">Open</span><a class="aget" href="/stack/">See the stack</a></div>
+    </li>
   </ul>
+
+  <a class="amac" id="download" href={DOWNLOAD_URL}><span><b>Download what you need</b> from the platform page.</span><span class="go">Go to downloads <span aria-hidden="true">→</span></span></a>
 </Stealth>
 
 <style>
-  .ahead{padding:clamp(56px,11vh,120px) 0 0}
-  .ahead .hh1{font-size:clamp(46px,6.4vw,96px)}
-  .agrid{list-style:none;margin:64px 0 120px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .acard{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:18px;padding:24px;border:1px solid #232320;border-radius:18px;background:rgba(12,12,11,.78);transition:border-color .2s}
-  .acard:hover{border-color:#3a3a37}
-  .aicon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px}
-  .aicon svg{width:30px;height:30px;fill:none;stroke:#0a0a09;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .aicon.mac{background:linear-gradient(140deg,#e4ff9e,var(--lime))}
-  .aicon.desktop{background:linear-gradient(140deg,#d9d3ff,var(--vio))}
-  .aicon.assistant{background:linear-gradient(140deg,var(--vio),var(--lime))}
+  .ahead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(48px,8vh,88px) 0 0}
+  .agrid{list-style:none;margin:56px 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .acard{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:18px;padding:24px;border:1px solid var(--rule);background:var(--surface);transition:border-color .2s}
+  .acard:hover{border-color:var(--rule)}
+  .ahead .hlede a{color:var(--ink);text-underline-offset:4px}
+  .acard{scroll-margin-top:96px}
+  .aicon{background:var(--ink);display:grid;place-items:center;width:64px;height:64px}
+  .aicon svg{width:30px;height:30px;fill:none;stroke:var(--paper);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .aopen{border:1px dashed var(--faint);background:transparent}
+  .aopen .aicon{background:transparent;border:1px dashed var(--faint);box-sizing:border-box}
+  .aopen .aicon svg{stroke:var(--ink)}
+  .amac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 clamp(64px,9vw,120px);padding:22px 24px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px}
+  .amac:hover{background:var(--fill)}
+  .amac b{font-weight:500}
+  .amac .go{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
   .atext{align-self:center}
-  .atext h2{margin:0;font:700 20px/1.15 var(--sans);letter-spacing:-.02em}
-  .awhere{margin:4px 0 0;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .ablurb{grid-column:1/-1;margin:0;color:#bcbbb5;font-size:15px;line-height:1.55}
-  .afoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #1c1c1a}
-  .astatus{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .astatus.live{color:var(--lime)}
-  .aget{padding:7px 18px;border-radius:999px;background:var(--lime);color:#000;text-decoration:none;font:700 13px var(--sans);transition:transform .15s}
-  .aget:hover{transform:translateY(-1px)}
-  .aget.soon{background:#1c1c1a;color:var(--dim)}
-  @media (max-width:900px){.agrid{grid-template-columns:minmax(0,1fr);max-width:560px}}
+  .atext h2{margin:0;font:400 20px/1.15 var(--sans);letter-spacing:-.015em}
+  .awhere{margin:4px 0 0;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .ablurb{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+  .afoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line)}
+  .astatus{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .astatus.live{color:var(--ink)}
+  .aget{padding:7px 18px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 13px var(--sans);transition:transform .15s}
+  @media (max-width:900px){.ahead,.agrid{grid-template-columns:minmax(0,1fr)}}
 </style>

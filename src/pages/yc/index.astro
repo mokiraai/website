@@ -1,8 +1,8 @@
 ---
-// /yc/: the landing page for YC founders. Built on the /assistant/ model
+// /yc/: the landing page for YC founders. Built on the /desktop/ model
 // (src/styles/product.css): Mokira Chief of Staff, a Mac app set up for the
 // batch. You get it by downloading it; there is no WhatsApp or group version.
-// Not in the nav; it's the link the Bookface posts, the shirts and the launch
+// In the nav's Use cases menu, and the link the Bookface posts, the shirts and the launch
 // articles point to.
 //
 // Copy comes from the vault: "Mokira YC Hub marketing plan (local agent)" and
@@ -15,12 +15,7 @@
 // the captions say so.
 import Stealth from '../../layouts/Stealth.astro';
 import '../../styles/product.css';
-
-// The Mac download. No build of Mokira Chief of Staff is published yet: set
-// this to the disk image's URL before the page goes out. Until then every
-// download button goes to the download section at the bottom of the page.
-const DOWNLOAD_URL = '';
-const dl = DOWNLOAD_URL || '#download';
+import { DOWNLOAD_URL } from '../../launch';
 
 const WHY: [string, string][] = [
   ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It logs your calls from a short note and reads what you shipped from GitHub and Linear.'],
@@ -62,7 +57,7 @@ const PLACES: [string, string, string, boolean][] = [
   ['On Mokira’s YC hub', 'When a question needs more', 'A question your Mac’s model can’t handle goes to a bigger open model on machines Mokira runs for the batch, with the passages needed to answer it. The answer says so. No model lab sees it.', true],
 ];
 ---
-<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff is a Mac app for YC founders. It reads your Gmail, GitHub and Linear on your Mac, logs your user calls and what you shipped, and drafts the Friday update." cta={{ href: dl, label: 'Download for Mac' }}>
+<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff is a Mac app for YC founders. It reads your Gmail, GitHub and Linear on your Mac, logs your user calls and what you shipped, and drafts the Friday update." cta={{ href: DOWNLOAD_URL, label: 'Download for Mac' }}>
   <div class="as yc">
     <section class="shero as-two yc-hero">
       <div>
@@ -70,7 +65,7 @@ const PLACES: [string, string, string, boolean][] = [
         <h1 class="hh1">A chief of staff <em>for your batch.</em></h1>
         <p class="hlede">Mokira Chief of Staff is a Mac app set up for YC. Download it and it reads your company’s Gmail, GitHub and Linear on your Mac. It keeps count of your user calls and what you shipped, reminds you of what the batch asks for next, and drafts your Friday update.</p>
         <div class="as-acts">
-          <a class="btn-dl" href={dl}>Download for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-dl" href={DOWNLOAD_URL}>Download for Mac <span aria-hidden="true">↓</span></a>
           <a class="as-ghost" href="#week">See a week with it <span aria-hidden="true">↓</span></a>
         </div>
         <p class="yc-free">Free for the batch · Apple silicon Macs</p>
@@ -121,7 +116,7 @@ const PLACES: [string, string, string, boolean][] = [
       <p class="yc-cap">Examples. The details are made up.</p>
     </section>
 
-    <a class="as-fml yc-stack" href="/assistant/"><span>It’s <b>Mokira Agent</b>, set up for the batch, on the same stack as Mokira Assistant: open models, run by FML, on Mokira Mesh.</span><span class="go">See Mokira Assistant <span aria-hidden="true">→</span></span></a>
+    <a class="as-fml yc-stack" href="/desktop/"><span>It runs on <b>Mokira Conductor</b>, the harness under Mokira Desktop and Mokira Code, with open models run by FML on Mokira Mesh.</span><span class="go">See Mokira Desktop <span aria-hidden="true">→</span></span></a>
 
     <section class="hsec in" id="privacy">
       <p class="kicker">Where your company’s data goes</p>
@@ -135,30 +130,28 @@ const PLACES: [string, string, string, boolean][] = [
 
     <section class="join yc-get" id="download">
       <h2>Give your company <em>a chief of staff.</em></h2>
-      <a class="btn-dl" href={DOWNLOAD_URL || undefined} aria-disabled={DOWNLOAD_URL ? undefined : 'true'}>Download for Mac <span aria-hidden="true">↓</span></a>
+      <a class="btn-dl" href={DOWNLOAD_URL}>Download for Mac <span aria-hidden="true">↓</span></a>
       <p class="note">Free for the batch. For Apple silicon Macs.</p>
     </section>
   </div>
 
 <style is:global>
   .yc-hero{align-items:center}
-  .yc-hero .hh1{max-width:none;font-size:clamp(44px,5.2vw,78px)}
-  .yc-free{margin:16px 0 0;font:600 12px var(--mono);letter-spacing:.08em;color:var(--lime)}
+  .yc-hero .hh1{max-width:none}
+  .yc-free{margin:16px 0 0;font:500 12px var(--mono);letter-spacing:.08em;color:var(--ink)}
 
   .yc-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
-  .yc-week article{display:flex;flex-direction:column;padding:24px 22px 18px;border:1px solid #2a2a27;border-radius:16px;background:rgba(12,12,11,.72)}
-  .yc-when{margin:0;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a99cff}
-  .yc-week h3{margin:12px 0 8px;font:700 21px/1.2 var(--sans);letter-spacing:-.03em}
-  .yc-what{margin:0;color:var(--dim);font-size:14.5px;line-height:1.6}
+  .yc-week article{display:flex;flex-direction:column;padding:24px 22px 18px;border:1px solid var(--rule);background:var(--surface)}
+  .yc-when{margin:0;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+  .yc-week h3{margin:12px 0 8px;font:400 21px/1.2 var(--sans);letter-spacing:-.025em}
+  .yc-what{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
   .yc-week .as-msgs{margin-top:auto;padding:18px 0 4px}
-  .yc-cap{margin:16px 0 0;color:var(--dim);font-size:13px}
+  .yc-cap{margin:16px 0 0;color:var(--muted);font-size:13px}
 
   .yc-app{margin:0}
   .yc-app .as-ask{border-left:0;padding:22px}
-  .yc-stack{margin-top:120px}
-  .yc-get{text-align:center}
+    .yc-get{text-align:center}
   .yc-get .btn-dl{display:inline-flex;margin-top:28px}
-  .yc-get .btn-dl[aria-disabled]{opacity:.55;pointer-events:none}
   .yc .as-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:980px){ .yc-week,.yc .as-steps{grid-template-columns:minmax(0,1fr)} }
 </style>

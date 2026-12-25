@@ -14,9 +14,9 @@ const here = Astro.url.pathname.startsWith('/yc');
 )}
 
 <style>
-  .ycb{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#c6ff3d;color:#0a0a09;font:500 14px/1.35 "Space Grotesk",system-ui,sans-serif;text-decoration:none;text-align:center}
-  .ycb:hover .ycb-go{text-decoration:underline;text-underline-offset:3px}
-  .ycb-tag{padding:3px 8px;border-radius:999px;background:#0a0a09;color:#c6ff3d;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-  .ycb-go{font-weight:700;white-space:nowrap}
-  @media (max-width:640px){ .ycb{gap:8px;font-size:13px} .ycb-msg{display:none} }
+  .ycb{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--rule);background:var(--ink);color:var(--paper);font:400 13px/1.4 var(--sans);text-decoration:none;text-align:center}
+  .ycb-tag{padding:3px 7px;border:1px solid var(--c2);background:var(--c2);font:400 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .ycb-go{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--c3);white-space:nowrap}
+  .ycb:hover .ycb-go{text-decoration-color:currentColor}
+  @media (max-width:640px){ .ycb-msg{display:none} }
 </style>

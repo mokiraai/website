@@ -1,0 +1,67 @@
+---
+// /privacy/: what this website and the apps handle. It has to match what the
+// code does: the sign-up route (src/pages/api/early-access.ts), the fonts in
+// the layouts, the trackers in src/consent.ts, and where /desktop/ and /yc/ say each app's data goes. Change
+// this page when any of those change.
+import Legal from '../../layouts/Legal.astro';
+---
+<Legal path="/privacy/" title="Privacy policy" updated="December 25, 2026"
+  description="What Mokira collects on this website, how it uses cookies, where your data goes when you use the apps, and how to ask us to delete it.">
+  <p>Mokira is a product of DYI AI Systems Inc., a Delaware corporation (“we”). This policy covers this website and the Mokira apps. We’ve tried to say exactly what happens and where.</p>
+
+  <h2>On this website</h2>
+  <ul>
+    <li><b>Your email address, if you sign up.</b> We store the address, the list you joined and the date. We use it to write to you about Mokira.</li>
+    <li><b>Ordinary request records.</b> Like any website, ours receives your IP address, browser type and the page you asked for. Our host uses them to deliver the site and keep it working.</li>
+    <li><b>Fonts.</b> The pages load their typefaces from Google Fonts, so Google receives your IP address and browser type.</li>
+    <li><b>Cookies and trackers.</b> We use them on this website, as described below.</li>
+  </ul>
+
+  <h2 id="cookies" style="scroll-margin-top:120px">Cookies and trackers</h2>
+  <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job. Some are ours, and some belong to companies we work with. The banner on this site asks which you’ll allow:</p>
+  <ul>
+    <li><b>Needed to run the site.</b> We save your answer to the cookie banner in your browser for a year. This one is always on.</li>
+    <li><b>Analytics.</b> Count visits, and learn which pages people read and how they found us.</li>
+    <li><b>Advertising.</b> See which posts, emails and ads bring people here, and show our ads to people who have visited.</li>
+  </ul>
+  <p>Analytics and advertising trackers stay off unless you say yes. If you allow them, they can collect your IP address, an identifier for your browser or device, the pages you view, what you click, and the site you came from. The companies that provide them receive that information too, and may combine it with what they already know about you.</p>
+  <p>To change your answer, choose <a href="#cookies" data-cookie-settings>Cookie settings</a> here or at the bottom of a page. You can also block or delete cookies in your browser. The site works either way.</p>
+  <p>These cookies and trackers are on this website only. They don’t read the files, questions or answers in the apps on your Mac.</p>
+
+  <h2>In the apps</h2>
+  <p>Where your data goes depends on what answers you:</p>
+  <ul>
+    <li><b>A model on your Mac.</b> Your files, the index and the model stay on your Mac. We don’t receive your questions or the answers.</li>
+    <li><b>A hub you’ve joined.</b> When another machine on a hub answers, your question and the passages it needs go to that machine. Whoever runs it controls it.</li>
+    <li><b>Mokira’s YC hub.</b> In Mokira Chief of Staff, a question your Mac’s model can’t handle goes to an open model on machines we run, with the passages needed to answer it.</li>
+    <li><b>A provider you choose.</b> If you point an app at another company’s model, what you send is covered by that company’s terms.</li>
+    <li><b>Services you connect.</b> When you connect Gmail, GitHub or Linear, the app copies your records from that service to your Mac.</li>
+    <li><b>WhatsApp.</b> Messages to and from your agent pass through WhatsApp’s servers.</li>
+    <li><b>Updates.</b> An app checks for new versions, which shows our download host your IP address.</li>
+  </ul>
+
+  <h2>The download site</h2>
+  <p>Downloads are at <a href="https://platform.mokira.ai/">platform.mokira.ai</a>, which asks you to sign in with Google. We use the account details Google shares with us to sign you in.</p>
+
+  <h2>Who handles data for us</h2>
+  <ul>
+    <li><b>Vercel</b> hosts this website.</li>
+    <li><b>Neon</b> hosts the database of sign-ups.</li>
+    <li><b>utobo</b> sends our emails.</li>
+    <li><b>Analytics and advertising companies</b> provide the trackers described above.</li>
+  </ul>
+  <p>They work in the United States and elsewhere. We may also disclose information if the law requires it, or to a company that takes over Mokira, which would have to honor this policy.</p>
+  <p>We don’t sell your information for money. Some state laws, including California’s, count letting advertising companies collect it through trackers as “selling” or “sharing”. To opt out of that, turn off advertising in <a href="#cookies" data-cookie-settings>Cookie settings</a>, or write to <a href="mailto:support@mokira.ai?subject=Privacy%20opt-out">support@mokira.ai</a>.</p>
+
+  <h2>Keeping and deleting it</h2>
+  <p>We keep your email address until you ask us to remove it. To see, correct or delete what we have about you, write to <a href="mailto:support@mokira.ai?subject=Privacy">support@mokira.ai</a>. You can stop our emails with the link in any of them. Data on your Mac is yours to delete there.</p>
+
+  <h2>Children</h2>
+  <p>Mokira isn’t meant for children under 13, and we don’t knowingly collect their information. If you think we have, write to us and we’ll delete it.</p>
+
+  <h2>Changes</h2>
+  <p>When we change this policy, we’ll post the new version here and change the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>DYI AI Systems Inc., 2041 East St PMB 167, Concord, California 94520, US. <a href="mailto:support@mokira.ai?subject=Privacy">support@mokira.ai</a></p>
+</Legal>

@@ -2,16 +2,17 @@
 // A page of the platform site: the header, one or more sections, a link
 // on to the next page, and the footer.
 import Base from './Base.astro';
-import Header from '../components/platform/Header.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { DOWNLOAD_CTA } from '../launch';
 import YcBanner from '../components/YcBanner.astro';
 import Footer from '../components/platform/Footer.astro';
 import '../styles/platform.css';
 interface Props { title: string; description: string; current?: string; next?: { href: string; label: string } }
 const { title, description, current, next } = Astro.props;
 ---
-<Base title={title} description={description} themeColor="#34397f">
+<Base title={title} description={description} themeColor="#fafafa" bodyClass="sheet">
 <YcBanner />
-<Header current={current} />
+<SiteNav current={current} cta={DOWNLOAD_CTA} />
 <main id="top">
   <slot />
   {next && (
@@ -21,7 +22,4 @@ const { title, description, current, next } = Astro.props;
   )}
 </main>
 <Footer />
-<script>
-  import '../scripts/nav.js';
-</script>
 </Base>

@@ -1,13 +1,14 @@
 ---
 // The frame for /fml/work-on-my-mac/ (the other FML mockups that shared it
-// are gone): the /fml brand from fml.css (black, lime, violet,
-// the glow and the grain), the site nav, and the footer. A `.mark` anywhere on the page glitches on /fml's timing. Pages
+// are gone): fml.css, the site nav, and the footer. Pages
 // put their own content in the slot and their own styles beside it.
 import '../styles/fml.css';
 import SiteNav from '../components/SiteNav.astro';
+import { DOWNLOAD_CTA } from '../launch';
 
 interface Props { title: string; description: string; bodyClass?: string }
 const { title, description, bodyClass = '' } = Astro.props;
+import CookieBanner from '../components/CookieBanner.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -15,19 +16,17 @@ const { title, description, bodyClass = '' } = Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#fafafa">
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body class={`fm ${bodyClass}`}>
-  <div class="glow" aria-hidden="true"><i></i><i></i></div>
-  <div class="grain" aria-hidden="true"></div>
+<body class={`sheet fm ${bodyClass}`}>
 
-  <SiteNav current="/fml/" />
+  <SiteNav current="/fml/" cta={DOWNLOAD_CTA} />
 
   <main><slot /></main>
 
@@ -35,25 +34,13 @@ const { title, description, bodyClass = '' } = Astro.props;
     <span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span>
     <span>2041 East St PMB 167, Concord, California 94520, US</span>
     <span>© 2026 DYI AI Systems Inc.</span>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms of service</a>
+    <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
     <a href="mailto:support@mokira.ai">support@mokira.ai</a>
   </footer>
 
-<script>
-  addEventListener('pointermove', (e) => {
-    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
-    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
-  }, { passive: true });
-  // As on /fml: a glitch at a random moment every 3.2 to 5.2 seconds.
-  const mark = document.querySelector('.mark');
-  const glitch = () => {
-    mark?.classList.add('glitch');
-    setTimeout(() => mark?.classList.remove('glitch'), 800);
-    setTimeout(glitch, 3200 + Math.random() * 2000);
-  };
-  if (mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(glitch, 3200 + Math.random() * 2000);
-</script>
 
-<style is:global>
-</style>
+<CookieBanner />
 </body>
 </html>

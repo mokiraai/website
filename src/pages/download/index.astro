@@ -1,28 +1,10 @@
 ---
-// /download/: one button. Most visitors arrive from the QR code on a phone, so
+// /download/: one button, to the platform page, where the downloads are. Most visitors arrive from the QR code on a phone, so
 // a phone, a tablet and a computer that isn't a Mac get ways to send the link
 // to a Mac in place of the button.
 import Stealth from '../../layouts/Stealth.astro';
 import '../../styles/product.css';
-
-// The latest Mac build, read from the public release channel when the site
-// builds, so a new release reaches this page on the next deploy. The fallback
-// is the build that was current when this page was written.
-const CHANNEL = 'https://s3.us-east-005.backblazeb2.com/alexandria2026';
-let app = {
-  version: '2026.11.27.9',
-  url: `${CHANNEL}/amesh/releases/macos-runtime/Amesh-2026.11.27.9-arm64.dmg`,
-  size: 109346648,
-};
-try {
-  const feed = await (await fetch(`${CHANNEL}/amesh/releases/macos-runtime/appcast.xml`)).text();
-  const item = feed.match(/<item>[\s\S]*?<\/item>/)?.[0] ?? '';
-  const version = item.match(/<sparkle:shortVersionString>([^<]+)</)?.[1];
-  const enclosure = item.match(/<enclosure[^>]*url="([^"]+\.dmg)"[^>]*length="(\d+)"/);
-  if (version && enclosure) app = { version, url: enclosure[1], size: Number(enclosure[2]) };
-} catch { /* keep the fallback */ }
-const megabytes = Math.round(app.size / 1048576);
-const file = app.url.split('/').pop();
+import { DOWNLOAD_URL } from '../../launch';
 
 // What a phone sends to the Mac. The email is written in the visitor's own mail
 // app, so the site never handles an address.
@@ -30,12 +12,12 @@ const LINK = 'https://mokira.ai/download';
 const MAILTO = `mailto:?subject=${encodeURIComponent('Download Mokira on your Mac')}&body=${encodeURIComponent(`Open this on your Mac:\n\n${LINK}\n`)}`;
 
 const STEPS: [string, string][] = [
-  ['Drag it to Applications.', `Open ${file} from your Downloads folder, then drag the app into Applications.`],
-  ['Open it.', 'Double-click the app in your Applications folder.'],
-  ['Click Open when macOS asks.', 'The first time, macOS checks that you meant to open an app from the internet.'],
+  ['Download what you need.', 'Get it from the platform page, on your Mac.'],
+  ['Drag it to Applications.', 'Open the file from your Downloads folder, then drag the app into Applications.'],
+  ['Open it.', 'Double-click the app in your Applications folder. The first time, macOS checks that you meant to open an app from the internet, so click Open.'],
 ];
 ---
-<Stealth current="/download/" title="Download Mokira for Mac" description="Download the early build of Mokira for Apple silicon Macs. It runs AI models on your own Mac.">
+<Stealth current="/download/" title="Download Mokira" description="Download the early build of Mokira for Apple silicon Macs. It runs AI models on your own Mac.">
   {/* Names the device before the page paints; the CSS shows that device's
       opening. Without JavaScript the page shows the Mac version. */}
   <script is:inline>
@@ -60,9 +42,8 @@ const STEPS: [string, string][] = [
 
       <div class="on on-mac">
         <p class="hlede">Mokira runs AI models on the Mac you already have.</p>
-        <a class="btn-dl dl-big" href={app.url}>Download to my Mac <span aria-hidden="true">↓</span></a>
+        <a class="btn-dl dl-big" href={DOWNLOAD_URL}>Go to downloads <span aria-hidden="true">→</span></a>
         <p class="dl-fine">Needs an Apple silicon Mac (M1 or later) with macOS 14 or later. It won’t run on an Intel Mac.</p>
-        <p class="dl-build">Version {app.version} · {megabytes} MB · Signed and notarized by Apple</p>
       </div>
 
       <div class="on on-handheld on-other">
@@ -75,7 +56,7 @@ const STEPS: [string, string][] = [
           <button class="as-ghost" type="button" id="dl-copy">Copy link</button>
         </div>
         <p class="dl-fine" id="dl-hint" role="status">The email opens in your own mail app. We don’t see your address.</p>
-        <p class="dl-fine">Want the Mac file here anyway? <a href={app.url}>Download it</a> ({megabytes} MB).</p>
+        <p class="dl-fine">Want to look around first? <a href={DOWNLOAD_URL}>Open the platform page</a>.</p>
       </div>
     </section>
 
@@ -113,11 +94,10 @@ const STEPS: [string, string][] = [
   /* One opening per device; the Mac's when the device is unknown. */
   .dl .on{display:none}
   html:not([data-device]) .dl .on-mac,[data-device=mac] .dl .on-mac,[data-device=handheld] .dl .on-handheld,[data-device=other] .dl .on-other{display:block}
-  .dl .dl-big{margin-top:44px;padding:28px 44px;gap:20px;border-radius:16px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em}
-  .dl-fine{margin:22px 0 0;max-width:38em;color:var(--dim);font-size:14.5px;line-height:1.6}
+  .dl .dl-big{margin-top:44px;padding:28px 44px;gap:20px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em}
+  .dl-fine{margin:22px 0 0;max-width:38em;color:var(--muted);font-size:14.5px;line-height:1.6}
   .dl-fine a{color:var(--ink)}
-  .dl-build{margin:10px 0 0;color:var(--dim);font:12px/1.6 var(--mono)}
-  .dl-url{margin:36px 0 22px;color:var(--lime);font:600 clamp(24px,7vw,40px)/1.2 var(--mono);letter-spacing:-.05em}
+  .dl-url{margin:36px 0 22px;color:var(--ink);font:500 clamp(24px,7vw,40px)/1.2 var(--mono);letter-spacing:-.025em}
   .dl-ways{display:flex;flex-wrap:wrap;gap:12px}
   .dl-ways > *{justify-content:center;min-height:54px}
   .dl-ways .as-ghost{background:none;cursor:pointer}

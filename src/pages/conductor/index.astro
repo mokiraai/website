@@ -2,6 +2,7 @@
 // /conductor/: Mokira Conductor, layer 03 of the stack, in FML's look. The
 // copy was written from the vault.
 import Stealth from '../../layouts/Stealth.astro';
+import LayerPlate from '../../components/LayerPlate.astro';
 import StackLayers from '../../components/StackLayers.astro';
 import '../../styles/stack-pages.css';
 
@@ -15,6 +16,12 @@ const LIBRARY: [string, string][] = [
   ['Any model endpoint', "Mokira Conductor can call a model endpoint someone else runs, though Mokira's own apps always call Mokira Mesh."],
   ['Simple on the outside', 'The interface is as simple as possible, with the complexity hidden behind it.'],
 ];
+const APPS: [string, string, string][] = [
+  ['04 · In a window', 'Mokira Desktop', 'Many threads, organized into projects. Each one is an agent with its own memory and history, and they can talk to each other.'],
+  ['04 · In your terminal', 'Mokira Code', 'A command-line coding agent that works in one linear thread.'],
+  ['04 · In development', 'Mokira Studio', 'An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.'],
+  ['04 · Open', 'The next app', 'Mokira has an open API, so any app can be built to run on the same platform.'],
+];
 const MEMORY: [string, string][] = [
   ['One memory for every app', "Memory that one app keeps to itself can't help a second app, so memory belongs in the shared library rather than in any one app."],
   ['It may move lower', 'Later, memory may move down into Mokira Mesh, where it can span machines.'],
@@ -27,7 +34,7 @@ const MEMORY: [string, string][] = [
       <h1 class="hh1">Mokira <em>Conductor.</em></h1>
       <p class="hlede">The agent harness: the software that wraps a model, sends it each turn, and runs the tool calls it asks for. It ships as an SDK with a clean contract. If you want something, you call a function.</p>
     </div>
-    <StackLayers current="/conductor/" />
+    <div class="splate"><LayerPlate k={3} /><StackLayers current="/conductor/" /></div>
   </section>
 
   <section class="hsec in">
@@ -37,11 +44,18 @@ const MEMORY: [string, string][] = [
     <div class="tease">{WORK.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
   </section>
 
-  <section class="hsec in ssplit">
+  <section class="hsec in">
+    <p class="kicker">What sits on top</p>
+    <h2 class="h2x">Every app <em>runs on the same harness.</em></h2>
+    <p class="hlede">Mokira Desktop, Mokira Code and Mokira Studio run on top of the whole <a href="/stack/">Mokira platform</a>. Conductor is the layer that runs the agents in all of them.</p>
+    <div class="tease two">{APPS.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
+  </section>
+
+  <section id="embed" class="hsec in ssplit">
     <div>
       <p class="kicker">A library, not a terminal</p>
       <h2 class="h2x">Embed the harness <em>without taking the rest.</em></h2>
-      <p class="hlede">The harness was separated from the coding app so Mokira, and any app after it, can use it without inheriting a terminal interface.</p>
+      <p class="hlede">The harness was separated from Mokira Code so Mokira Desktop, and any app after it, can use it without inheriting a terminal interface.</p>
     </div>
     <dl class="sfacts">{LIBRARY.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>

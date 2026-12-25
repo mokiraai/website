@@ -1,0 +1,51 @@
+---
+// /use-cases/terminal/: coding with Mokira Code. The session is an example,
+// and its caption says so.
+import UseCase from '../../../layouts/UseCase.astro';
+import { DOWNLOAD_URL } from '../../../launch';
+---
+<UseCase
+  path="/use-cases/terminal/"
+  title="Coding in the terminal · Mokira"
+  description="Mokira Code is a command-line coding agent that works in one linear thread, on open models you run on your own Mac or your team's hub, so its cost doesn't climb with every attempt."
+  kicker="Coding in the terminal"
+  lede="Mokira Code is a command-line coding agent that works in one linear thread. It runs on open models on your own Mac or your team’s hub, so the cost doesn’t climb with every attempt."
+  status="Early build · Apple silicon Macs"
+  act={{ href: DOWNLOAD_URL, label: 'Go to downloads' }}
+  more={{ href: '#how', label: 'See how it works' }}
+  problem={{ kicker: 'Where it breaks today', cards: [
+    ['You ration the agent.', 'When every token is billed, you try the safest idea, stop the agent before it finishes, and skip the second review.'],
+    ['You wait for a limit.', 'A subscription has a cap. Reach it in the middle of a problem and you stop until it resets.'],
+    ['One lab picks your model.', 'When a coding agent and a model are sold together, moving to a better model means changing everything around it.'],
+  ] }}
+  steps={{ kicker: 'How it works', items: [
+    ['Give it the job.', 'Ask in your terminal. It works in one linear thread, so you can read what it did from top to bottom.'],
+    ['Let it keep going.', 'Mokira Conductor compacts a long history so the thread can continue, runs the tools the model asks for, and stops a model that has started going in circles.'],
+    ['Ask for one more pass.', 'Run the second review and the extra experiment. On a model you run yourself, neither adds to a bill.'],
+  ] }}
+  places={{ kicker: 'What answers', sub: 'Everything goes through one standard model endpoint on Mokira Mesh, so you can change what’s behind it without changing how you work.', items: [
+    ['On your Mac', 'A small open model', 'It answers with your code on the same machine.', false],
+    ['On your team’s hub', 'A larger open model', 'Mokira Mesh connects your Mac to the team’s GPU server or a bigger Mac. The question, and the code it needs, go to that machine.', false],
+    ['For the hardest step', 'A frontier model', 'You can still send a step to a lab’s model. What you send leaves your machines.', true],
+  ] }}
+  link={{ href: '/startups/', text: 'Working with other engineers? Two people on a hub can have their agents work one problem together, Claude Code included.', go: 'See startup teams' }}
+>
+  <Fragment slot="h1">Code all day <em>without watching a meter.</em></Fragment>
+  <figure slot="example" class="term as-hub" aria-label="An example: Mokira Code fixing a bug in a terminal">
+    <div class="term-top"><i></i><i></i><i></i><span>an example session</span></div>
+<pre><span class="p">~/project ›</span> mokira-code
+<span class="p">›</span> fix the login bug
+<span class="dim">planning</span>
+<span class="dim">reading 6 files</span>
+<span class="dim">running tests</span>
+<span class="ok">✓</span> tests pass
+
+<span class="p">›</span> now review it again
+<span class="dim">reading the change</span></pre>
+    <figcaption>An example, in Mokira Code.</figcaption>
+  </figure>
+  <Fragment slot="problem">Agents made coding cheap to try. <em>The bill didn’t.</em></Fragment>
+  <Fragment slot="steps">One thread, <em>start to finish.</em></Fragment>
+  <Fragment slot="places">Change the model, <em>keep the thread.</em></Fragment>
+  <Fragment slot="end">Try it on <em>your own code.</em></Fragment>
+</UseCase>

@@ -1,24 +1,25 @@
 ---
 import Platform from '../../layouts/Platform.astro';
 import PageHead from '../../components/platform/PageHead.astro';
+import { DOWNLOAD_URL } from '../../launch';
 
 // The developer workflow, step by step, with where each piece stands today.
 const STATUS = { live: 'Available today', out: 'Early build', dev: 'In development', planned: 'Planned' } as const;
-const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS; href?: string; icon: string; cat: string }[] = [
-  { step: '01 · Your Mac', title: 'Models on the engineer’s own Mac', body: 'Mokira for Mac runs AI models on an Apple silicon Mac and keeps them loaded, behind one standard endpoint the tools above it can call.', st: 'out', href: '/download/', icon: 'mokira-mesh-07', cat: 'dev' },
-  { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh keeps models loaded and answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way through a hub.', st: 'out', icon: 'mokira-mesh-10', cat: 'everyday' },
-  { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of coding threads that are organized and can talk to each other. Each thread is an agent with its own memory and history.', st: 'dev', icon: 'mokira-mesh-10', cat: 'agents' },
+const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS; href?: string; icon: string; own?: boolean; cat: string }[] = [
+  { step: '01 · Your Mac', title: 'Models on the engineer’s own Mac', body: 'Mokira Mesh runs AI models on an Apple silicon Mac and keeps them loaded, behind one standard endpoint the tools above it can call.', st: 'out', href: DOWNLOAD_URL, icon: 'mokira-mesh-07', cat: 'dev' },
+  { step: '02 · Models', title: 'Your laptops and your GPU server', body: 'Mokira Mesh connects your machines into a hub, and every model on it answers at one standard endpoint. A small open model can answer on a MacBook, and a larger one on the team’s GPU server, reached the same way.', st: 'out', icon: 'mokira-mesh-10', cat: 'everyday' },
+  { step: '03 · Projects', title: 'Many threads, organized into projects', body: 'Mokira Desktop works like a set of Mokira Code threads that are organized and can talk to each other. Each thread is an agent with its own memory and history, and both apps run on top of the Mokira platform.', st: 'dev', icon: 'desktop', own: true, cat: 'agents' },
   { step: '04 · Checks', title: 'Checks built for agent-written changes', body: 'Fixed pass-or-fail limits were designed to catch human mistakes. We’re building checks that learn their thresholds from earlier builds, for a pipeline where agents write most of the code.', st: 'dev', icon: 'mokira-conductor-11', cat: 'work' },
   { step: '05 · Teammates', title: 'Two engineers’ agents on one problem', body: 'Two people on the same hub exchange a skill, and their agents start working the same problem together, with no more pasting text between sessions. It works with any harness, Claude Code included.', st: 'live', icon: 'mokira-conductor-07', cat: 'home' },
   { step: '06 · Teams', title: 'One person, several teams’ hubs', body: 'Join each team’s hub, so your agents follow you from one team to the next. Each hub keeps a registry of its agents, so you can see whose agents are doing what.', st: 'live', icon: 'mokira-conductor-10', cat: 'agents' },
 ];
 ---
-<Platform title="Mokira for startup teams" description="Coding agents are for one engineer. Mokira is for the team: agents that work one problem together, across every team you belong to, on models your team runs itself." current="/startups/" next={{ href: '/download/', label: 'Download Mokira for Mac' }}>
+<Platform title="Mokira for startup teams" description="Coding agents are for one engineer. Mokira is for the team: agents that work one problem together, across every team you belong to, on models your team runs itself." current="/startups/" next={{ href: DOWNLOAD_URL, label: 'Go to downloads' }}>
   <PageHead label="For startup teams">
     <Fragment slot="title">Coding agents are for one engineer. <em>Mokira is for the team.</em></Fragment>
     <Fragment slot="lede">With Mokira, two engineers' agents work one problem together, one person works across several teams' hubs, and the models run on hardware your team owns, so the agent's cost doesn't climb with every attempt. It's all available today.</Fragment>
     <Fragment slot="actions">
-      <a class="btn primary" href="/download/">Download for Mac <span aria-hidden="true">↓</span></a>
+      <a class="btn primary" href={DOWNLOAD_URL}>Go to downloads <span aria-hidden="true">→</span></a>
       <a class="btn ghost" href="mailto:support@mokira.ai?subject=Mokira%20for%20our%20startup">Talk to us</a>
     </Fragment>
   </PageHead>
@@ -61,7 +62,7 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
       <ol class="su-flow">
         {FLOW.map((f) => (
           <li class="su-step">
-            <span class={`dl-ico origami c-${f.cat}`} aria-hidden="true"><img src={`/brand/origami-objects/white/${f.icon}.svg`} alt="" width="64" height="64" /></span>
+            <span class:list={['dl-ico origami', `c-${f.cat}`, { own: f.own }]} aria-hidden="true"><img src={`/brand/${f.own ? 'apps' : 'origami-objects/white'}/${f.icon}.svg`} alt="" width="64" height="64" /></span>
             <div>
               <div class="su-step-top"><span class="num">{f.step}</span><span class={`su-st su-st-${f.st}`}>{STATUS[f.st]}</span></div>
               <h3>{f.title}</h3>
@@ -124,7 +125,7 @@ const FLOW: { step: string; title: string; body: string; st: keyof typeof STATUS
         <p class="lede">Download it on an Apple silicon Mac. Then tell us what your team uses a coding agent for today, and where it gets in the way: write to <a href="mailto:support@mokira.ai?subject=Mokira%20for%20our%20startup">support@mokira.ai</a>.</p>
       </div>
       <div class="su-actions">
-        <a class="btn primary" href="/download/">Download for Mac <span aria-hidden="true">↓</span></a>
+        <a class="btn primary" href={DOWNLOAD_URL}>Go to downloads <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="/stack/">See the stack</a>
       </div>
     </div>

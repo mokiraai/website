@@ -1,0 +1,18 @@
+---
+// The Mokira logo: the lowercase wordmark with the fold mark at its top
+// right. It takes its size from `font-size` on the
+// element around it (styles in src/styles/sheet.css) and its colour from the
+// text colour. Decorative: name the link around it with aria-label.
+//
+// The fold has four blades, one for each layer above your Mac, each in
+// its own blue. `plain` keeps it all one colour, for dark
+// grounds.
+const { plain = false } = Astro.props;
+const BLADES = [ // FML, Mokira Mesh, Mokira Conductor, Apps: opening from the bottom up
+  'M0 32 30.68 22.91A32 32 0 0 1 32 32Z',
+  'M0 32 23.96 10.79A32 32 0 0 1 29 18.48Z',
+  'M0 32 13.52 3A32 32 0 0 1 21.21 8.04Z',
+  'M0 32V0A32 32 0 0 1 9.09 1.32Z',
+];
+---
+<span class="wordmark" aria-hidden="true">mokira<svg viewBox="0 0 32 32">{BLADES.map((d, i) => <path fill="currentColor" style={plain ? undefined : `fill:var(--c${i + 1})`} d={d} />)}</svg></span>

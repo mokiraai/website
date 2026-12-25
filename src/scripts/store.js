@@ -1,15 +1,16 @@
 (function(){
   var CATS={everyday:'Everyday',home:'Home & family',work:'Work & teams',dev:'Developer tools',agents:'Built by your agents'};
-  var CORE=[['Runs on','Mokira Mesh for models and Mokira Conductor for each turn, installed once and shared by every app.']];
+  var CORE=[['Runs on','Mokira Mesh for models and other machines, and Mokira Conductor for each turn, installed once and shared by every app.']];
   var APPS=[
-    {id:'mokira-desktop',name:'Mokira Desktop',sub:'Many agents, organized into projects',cat:'everyday',st:'dev',fe:'Mac app',ic:'≡',img:'mokira-mesh-10',c:'i2',kind:'desktop',mods:['Every module'],
-     desc:['A familiar chat window with a list of agents down the side. Each thread is an agent with its own memory and history.','Agents register on a hub, so other agents can ask them what they know. Desktop uses every module in the stack, and it’s where the app drawer will live.'],
+    {id:'mokira-desktop',name:'Mokira Desktop',sub:'Many agents, organized into projects',cat:'everyday',st:'dev',fe:'Mac app',ic:'≡',c:'i2',kind:'desktop',mods:['Every module'],
+     desc:['A familiar chat window with a list of agents down the side. Each thread is an agent with its own memory and history.','Agents register on a hub, so other agents can ask them what they know. Desktop runs on top of the Mokira platform, as Mokira Code does. It uses every module in it, and it’s where the app drawer will live.'],
      perms:[['Agents','Creates and runs your agents. Each one keeps its memory in its own folder, which you can open.'],['Where it runs','On this Mac, or on a machine in server mode so schedules run while your laptop is closed.']]},
-    {id:'mokira-assistant',name:'Mokira Assistant',sub:'Your inbox and calendar as a morning paper',cat:'everyday',st:'dev',fe:'Mac app',ic:'☼',img:'mokira-conductor-10',c:'i3',kind:'paper',mods:['Connectors'],
-     desc:['A native Mac app that reads Gmail and Google Calendar and lays out the day: what needs you, your schedule and your to-dos.','You choose the model behind it, from Claude to one running on your own Mac or hub. There’s no Mokira server.'],
-     perms:[['Connections','Gmail and Google Calendar.'],['Models','Your choice: Claude, or a model on your own Mac or hub.'],['Where it runs','On this Mac. There’s no Mokira server.'],['What changes on disk','A database on your Mac that holds your mail.']]},
-    {id:'mokira-mac',name:'Mokira for Mac',sub:'Runs AI models on your own Mac',cat:'dev',st:'early',fe:'Mac app',ic:'▶',img:'mokira-mesh-07',c:'i1',kind:'launch',mods:['Mesh only'],
-     desc:['A Mac app that runs AI models on Apple silicon and keeps them loaded.','Models answer at one standard endpoint, so anything above it can call them.'],
+    {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'early',fe:'Terminal',ic:'›_',c:'i3',kind:'term',mods:['Interaction'],
+     desc:['A command-line coding agent that works in one linear thread.','It runs on top of the Mokira platform, as Mokira Desktop does.']},
+    {id:'mokira-studio',name:'Mokira Studio',sub:'Build your own internal apps',cat:'work',st:'dev',fe:'App builder',ic:'◇',c:'i6',kind:'builder',mods:['Not listed yet'],
+     desc:['An app builder. Describe the app you want and it builds it.','It’s designed for the internal apps a business runs on, and it can build SaaS apps at web scale too. It runs on top of the Mokira platform, as Mokira Desktop and Mokira Code do.']},
+    {id:'mokira-mesh',name:'Mokira Mesh',sub:'Your models and machines, connected',cat:'dev',st:'early',fe:'Mac app',ic:'▶',img:'mokira-mesh-07',c:'i1',kind:'launch',mods:['Mesh only'],
+     desc:['Runs AI models on Apple silicon, and connects your Mac to other machines and hubs.','Models answer at one standard endpoint, on your Mac or on a hub, so anything above it can call them.'],
      core:[['Runs on','An Apple silicon Mac with macOS 14 or later.']],needs:'An Apple silicon Mac with macOS 14 or later'},
     {id:'group-chat',name:'Group Chat',sub:'An agent in the family WhatsApp group',cat:'home',st:'idea',fe:'WhatsApp group',ic:'✉',img:'mokira-conductor-07',c:'i2',kind:'chat',mods:['Memory','Scheduling','Connectors'],update:true,
      desc:['Add an agent to the family group chat. Send it a voice note with the holiday dates and it adds every one to the shared calendar.','It works on the same Household agent you use in Mokira Desktop, so it already knows the family’s week.'],
@@ -36,8 +37,9 @@
   var view=document.getElementById('view'),q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#navlist a'));
   function shot(k){
     switch(k){
-    case 'paper':return '<div class="m-paper"><div class="mast">The Morning</div><div class="cols"><div><div class="hl">Three things need you today</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="hl" style="margin-top:10px;font-size:12px">From your inbox</div><div class="ln"></div><div class="ln" style="width:80%"></div></div><div><div class="hl" style="font-size:12px">Schedule</div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="hl" style="font-size:12px;margin-top:8px">To-dos</div><div class="ln"></div><div class="ln" style="width:75%"></div></div></div></div>';
+    case 'term':return '<div class="m-term"><span class="p">~/project ›</span> mokira-code\n<span class="p">›</span> fix the login bug\n<span class="d">planning · reading 6 files · running tests…</span>\n<span class="p">✓</span> tests pass</div>';
     case 'desktop':return '<div class="m-win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="sd"><span>+ New agent</span><span class="a">Designer</span><span>Engineer</span><span>Household</span><span>Apps</span></div><div class="mn"><div class="bub me">Draft three logo directions</div><div class="bub ag"><small>Designer</small>Here are three, with notes on each.</div></div></div></div>';
+    case 'builder':return '<div class="m-win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="sd"><span>+ New app</span><span class="a">Expenses</span><span>Time off</span></div><div class="mn"><div class="bub me">Build an expense tracker for our team</div><div class="bub ag"><small>Studio</small>Here’s a first version, with a form and an approvals list.</div></div></div></div>';
     case 'chat':return '<div class="m-chat"><div class="bub wa" style="align-self:flex-start"><small>Family</small>🎙 Voice note · 0:24</div><div class="bub ag"><small>Household agent</small>Added four holiday dates to the family calendar.</div><div class="bub wa" style="align-self:flex-end"><small>You</small>What’s on Saturday?</div></div>';
     case 'kitchen':return '<div class="m-kitchen"><div class="hd">This week</div><div class="day"><b>MON</b>Swim 5pm</div><div class="day"><b>TUE</b>Dentist 9am</div><div class="day"><b>WED</b>—</div><div class="day"><b>THU</b>Pick-up at 3</div></div>';
     case 'toggle':return '<div class="m-toggle"><div class="tg"><span>Keep private work on this Mac</span><span class="sw" aria-hidden="true"></span></div><div class="tg"><span>My notes folder</span><span class="note">local model</span></div><div class="tg"><span>Everything else</span><span class="note">Claude</span></div></div>';
@@ -50,11 +52,13 @@
     return '';
   }
   CATS.dev='Develop';
-  var SHORT={'mokira-desktop':'Mac','mokira-assistant':'Mac','mokira-mac':'Mac','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
+  var SHORT={'mokira-desktop':'Mac','mokira-code':'Terminal','mokira-studio':'Builder','mokira-mesh':'Mac','group-chat':'WhatsApp','kitchen-dashboard':'Display','claude-privacy':'Claude','support-desk':'Queue','research-workspace':'Docs','pr-reviewer':'Slack','model-launcher':'Mac','personal-dashboard':'Browser'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   // Each app's origami icon, from the branding repo (public/brand/origami-objects).
-  function art(a){return '<img src="/brand/origami-objects/white/'+a.img+'.svg" alt="" width="64" height="64">'}
-  function ico(a){return '<span class="ico origami c-'+a.cat+'" aria-hidden="true">'+art(a)+'</span>'}
+  // Mokira's own apps have full tiles of their own (public/brand/apps).
+  var OWN={'mokira-desktop':'desktop','mokira-code':'code','mokira-studio':'studio'};
+  function art(a){return '<img src="/brand/'+(OWN[a.id]?'apps/'+OWN[a.id]:'origami-objects/white/'+a.img)+'.svg" alt="" width="64" height="64">'}
+  function ico(a){return '<span class="ico origami'+(OWN[a.id]?' own':'')+' c-'+a.cat+'" aria-hidden="true">'+art(a)+'</span>'}
   function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
   function fine(a){return '<span class="fine">'+(a.st==='early'?'Early<br>build':a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
   function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
@@ -98,11 +102,11 @@
       '<div><small>Status</small><b>'+(a.st==='early'?'Out now':a.st==='dev'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
       '<div><small>Category</small><b>'+CATS[a.cat].split(' ')[0]+'</b><span>'+CATS[a.cat]+'</span></div>'+
       '<div><small>Works in</small><b>'+SHORT[a.id]+'</b><span>'+esc(a.fe)+'</span></div>'+
-      '<div><small>Modules</small><b>'+(/\d|Every|Whatever|only/.test(a.mods[0])?'—':a.mods.length)+'</b><span>'+a.mods.join(' · ')+'</span></div>'+
+      '<div><small>Modules</small><b>'+(/\d|Every|Whatever|only|Not/.test(a.mods[0])?'—':a.mods.length)+'</b><span>'+a.mods.join(' · ')+'</span></div>'+
       '<div><small>Developer</small><b>Mokira</b><span>'+(a.st!=='idea'?'First-party':'From product notes')+'</span></div>'+
     '</div>'+
     '<div class="shots"><div class="shot"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in">'+shot(a.kind)+'</div></div></div>'+
-      '<div class="shot mods"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in"><span class="kicker">Modules it uses</span><div>'+a.mods.map(function(m){return '<span class="chip">'+m+'</span> '}).join('')+'</div><p style="font-size:13px;color:#5e5b68;margin:0">Every app shares one platform and picks only the modules it needs. Mokira Mesh and Mokira Conductor come with every app.</p></div></div></div></div>'+
+      '<div class="shot mods"><div class="frame"><div class="tb"><i></i><i></i><i></i></div><div class="in"><span class="kicker">Modules it uses</span><div>'+a.mods.map(function(m){return '<span class="chip">'+m+'</span> '}).join('')+'</div><p style="font-size:13px;color:var(--muted);margin:0">Every app shares one platform and picks only the modules it needs. Mokira Mesh and Mokira Conductor come with every app.</p></div></div></div></div>'+
     '<p class="shot-cap">Illustrations, not screenshots</p>'+
     '<div class="desc"><div>'+a.desc.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div><div class="dev"><a href="/">Mokira</a><small>Developer</small></div></div>'+
     (a.update?'<div class="sec"><div class="sec-h"><h2 class="h2">What’s New</h2><a href="#/updates">Version History</a></div><div class="news"><span>Version 1.3 finds booking confirmations in your email. It asks for one new permission: Gmail.</span><span class="v">Example update</span></div></div>':'')+
@@ -135,7 +139,7 @@
     '<h2 class="h2">No API keys. No model backend.</h2><p>Your app uses the models already running on your user’s machine through Mokira Mesh. Nobody pastes a key into your app, no key expires halfway through a session, and you never end up reselling someone else’s model.</p>'+
     '<h2 class="h2">An app is a frontend plus a manifest.</h2><p>The manifest declares the frontend, the modules the app uses, and what it’s allowed to touch. An app without a permission list can’t be installed, because Conductor would have nothing to enforce.</p>'+
     '<div class="code">{\n  <span class="k">"id"</span>: <span class="s">"group-chat"</span>,\n  <span class="k">"version"</span>: <span class="s">"1.2.0"</span>,\n  <span class="k">"frontend"</span>: { <span class="k">"kind"</span>: <span class="s">"channel"</span>, <span class="k">"channel"</span>: <span class="s">"whatsapp"</span> },\n  <span class="k">"modules"</span>: { <span class="k">"interaction"</span>: <span class="s">"1"</span>, <span class="k">"memory"</span>: <span class="s">"1"</span>, <span class="k">"scheduling"</span>: <span class="s">"1"</span>, <span class="k">"connectors"</span>: <span class="s">"1"</span> },\n  <span class="k">"models"</span>: { <span class="k">"minimum"</span>: <span class="s">"small"</span>, <span class="k">"needs"</span>: [<span class="s">"audio-transcription"</span>] },\n  <span class="k">"runs_on"</span>: [<span class="s">"this-mac"</span>, <span class="s">"server-mode"</span>],\n  <span class="k">"permissions"</span>: {\n    <span class="k">"agents"</span>: { <span class="k">"mode"</span>: <span class="s">"user-picks"</span>, <span class="k">"access"</span>: <span class="s">"read-write"</span> },\n    <span class="k">"connectors"</span>: [<span class="s">"google-calendar"</span>],\n    <span class="k">"network"</span>: [<span class="s">"web.whatsapp.com"</span>]\n  }\n}</div>'+
-    '<h2 class="h2">Listings say what an app needs.</h2><p>Each listing will name the version of the Mokira stack it requires and the models it works best with. Users can still pick another model; if it doesn’t work, they’ll know why. Module interfaces carry version numbers, so an update to the memory module can’t break an app that worked yesterday. A planned <code>mokira app check</code> command will run your app against a test agent and print the sheet your users will see.</p></div>';
+    '<h2 class="h2">Listings say what an app needs.</h2><p>Each listing will name the version of the Mokira platform it requires and the models it works best with. Users can still pick another model; if it doesn’t work, they’ll know why. Module interfaces carry version numbers, so an update to the memory module can’t break an app that worked yesterday. A planned <code>mokira app check</code> command will run your app against a test agent and print the sheet your users will see.</p></div>';
   }
 
   function route(){
@@ -179,7 +183,7 @@
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
-      if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Install it from the <a href="/download/">Download page</a>; the store itself isn’t open yet.';return}
+      if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Download it from the <a href="https://platform.mokira.ai/">platform page</a>; the store itself isn’t open yet.';return}
       res.textContent=a.st==='dev'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'
         :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the sheet it would show.';

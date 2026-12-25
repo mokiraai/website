@@ -1,26 +1,24 @@
 ---
-// /assistant/: Mokira Assistant, the top of the stack, announced with the
-// /home2 launch. Linked from the stack diagram, the Stack menu and the card
-// on /home2.
+// /desktop/: Mokira Desktop, one of the apps on top of the Mokira platform
+// (with Mokira Code and Mokira Studio). /assistant/,
+// its old address, redirects here. Linked from the stack diagram, the Stack menu and the card
+// on the homepage.
 //
-// Copy is drawn from the vault, not copied from it: "Mokira Assistant
-// (revised 2)" in 03 Product, "Mokira Assistant plan (one name)" and the
-// rebuild spec for the Assistant landing page in 04 Content/3 Drafts. The
-// spec's open questions stay off this page rather than showing as [NEED]s:
-// no price, minimum memory or download link (it's early access), no
+// Copy is drawn from the vault, not copied from it. What isn't settled stays
+// off this page: no price, minimum memory or download link (it's early access), no
 // benchmark numbers (FML's page carries the measured comparison), no
 // OpenClaw install claim, and nothing about what a hub stores or where
-// Mokira Agent runs beyond what the vault states. Every privacy claim names
+// the agent runs beyond what the vault states. Every privacy claim names
 // the place it covers. The file names and chats are examples, and the
 // captions say so.
 import Stealth from '../../layouts/Stealth.astro';
 import '../../styles/product.css';
 
 const STEPS: [string, string][] = [
-  ['Choose a folder', 'Start a new one, or open a folder you already keep, such as an Obsidian vault. Mokira Assistant indexes it on your Mac, newest month first, so it can answer within minutes.'],
+  ['Choose a folder', 'Start a new one, or open a folder you already keep, such as an Obsidian vault. Mokira Desktop indexes it on your Mac, newest month first, so it can answer within minutes.'],
   ['Connect GitHub and Linear', 'Then it can tell you how a piece of code works or what’s still open for the next release, next to what your notes say about it.'],
   ['Ask in the app', 'Ask about anything in the folder, the way you’d ask Claude Desktop, and an open model on your Mac answers. Before it changes a file, it shows you the change.'],
-  ['Let Mokira Agent work', 'It runs in the background and writes to you over WhatsApp. What it learns goes back into the folder as plain files, so you can open its memory and correct it.'],
+  ['Let your agent work', 'Mokira Conductor runs it in the background, and it writes to you over WhatsApp. What it learns goes back into the folder as plain files, so you can open its memory and correct it.'],
 ];
 
 const TEAM: [string, string][] = [
@@ -32,40 +30,42 @@ const TEAM: [string, string][] = [
 const PLACES: [string, string, string, boolean][] = [
   ['On your Mac', 'The app, with an open model', 'Your files, the index and the model stay on your Mac. Nothing you ask leaves it, apart from the sync with GitHub and Linear.', false],
   ['On your team’s hub', 'With Mokira Mesh on', 'When a bigger model on the hub answers, the question and the passages it needs go to the machine that runs that model. Teammates’ agents can ask yours only what you’ve allowed.', false],
-  ['In WhatsApp', 'Talking to Mokira Agent', 'Messages pass through WhatsApp’s servers, so anything the agent tells you there about a file leaves your Mac. For sensitive files, ask in the app.', true],
+  ['In WhatsApp', 'Talking to your agent', 'Messages pass through WhatsApp’s servers, so anything the agent tells you there about a file leaves your Mac. For sensitive files, ask in the app.', true],
 ];
 ---
-<Stealth current="/assistant/" title="Mokira Assistant · Run your company on open models" description="Mokira Assistant runs open models on your own Mac and answers questions about your company’s files, code and issues. Its agent keeps working and talks with you over WhatsApp." cta={{ href: '#join', label: 'Early access' }}>
+<Stealth current="/desktop/" title="Mokira Desktop · Run your company on open models" description="Mokira Desktop runs open models on your own Mac and answers questions about your company’s files, code and issues. An agent on Mokira Conductor keeps working and talks with you over WhatsApp." cta={{ href: '#join', label: 'Early access' }}>
   <div class="as">
     <section class="shero as-hero">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Mokira Assistant · for Mac · Early access</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Mokira Desktop · for Mac · Early access</p>
       <h1 class="hh1">Run your company on <em>open models.</em></h1>
-      <p class="hlede">Mokira Assistant runs open models on your own Mac and answers questions about your company’s files, code and issues, with no bill per token and nothing sent to a lab. Its agent, Mokira Agent, keeps working and talks with you over WhatsApp. Mokira Mesh lets your team’s Macs share bigger models.</p>
+      <p class="hlede">Mokira Desktop runs open models on your own Mac and answers questions about your company’s files, code and issues, with no bill per token and nothing sent to a lab. Mokira Conductor, the harness underneath, keeps an agent working in the background that talks with you over WhatsApp. Mokira Mesh lets your team’s Macs share bigger models.</p>
       <div class="as-acts">
         <a class="btn-dl" href="#join">Get early access <span aria-hidden="true">→</span></a>
         <a class="as-ghost" href="#how">See how it works <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <figure class="as-app" aria-label="An example: Mokira Assistant answering from an open model on the Mac">
-      <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>company / weekly / 2026-W51.md</span><span class="as-net">Mokira Mesh · our-team · 3 machines</span></div>
+    <figure class="as-app" aria-label="An example: Mokira Desktop answering from an open model on the Mac">
+      <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>company / customers / pilots.md</span><span class="as-net">Mokira Mesh · our-team · 3 machines</span></div>
       <div class="as-panes">
         <ul class="as-tree" aria-hidden="true">
-          <li>company/</li><li class="i">plan/</li><li class="i">customers/</li><li class="i">decisions/</li><li class="i">weekly/</li><li class="i2 sel">2026-W51.md</li><li>agent/</li><li class="i">memory/</li>
+          <li>company/</li><li class="i">plan/</li><li class="i">customers/</li><li class="i2 sel">pilots.md</li><li class="i">decisions/</li><li class="i">weekly/</li><li>agent/</li><li class="i">memory/</li>
         </ul>
-<pre class="as-doc"><span class="h"># Week 51</span>
+<pre class="as-doc"><span class="h"># Pilots</span>
 
-<span class="h">## Shipped</span>
-<span class="x">- [x] Linear connector</span>
-<span class="x">- [x] Index the newest month first</span>
+<span class="h">## Didn’t convert</span>
+- Pilot 1: waiting for single sign-on
+- Pilot 2: waiting for single sign-on
+- Pilot 3: setup never finished,
+  champion changed jobs
 
-<span class="h">## Open</span>
-- [ ] Measure index time on a 16 GB Mac
-- [ ] Draft the Friday update</pre>
+<span class="h">## Next</span>
+- [ ] Scope single sign-on
+- [ ] Call Pilot 1 back</pre>
         <div class="as-ask">
           <p class="as-lab">Ask</p>
-          <p class="as-q">What did we decide about Gmail for launch?</p>
-          <p class="as-a"><code>decisions/launch-connectors.md</code> says GitHub and Linear ship at launch, and Gmail and Calendar come later.</p>
+          <p class="as-q">Why didn’t our last three pilots convert?</p>
+          <p class="as-a">Your notes in <code>customers/pilots.md</code> say two stalled waiting for single sign-on. The third never finished setup, after its champion changed jobs.</p>
           <p class="receipt">Answered on this Mac · open model · nothing sent</p>
         </div>
       </div>
@@ -91,15 +91,15 @@ const PLACES: [string, string, string, boolean][] = [
       </ol>
     </section>
 
-    <section class="hsec in as-two" id="agent">
+    <section class="hsec in as-two" id="conductor">
       <div>
-        <p class="kicker">Mokira Agent</p>
+        <p class="kicker">Mokira Conductor</p>
         <h2 class="h2x">Your own always-on agent, <em>on your own Mac.</em></h2>
-        <p class="hsub">Mokira Agent is a lot like OpenClaw or Hermes, the open-source agents that run all the time and act for you. It comes with Mokira Assistant and starts out reading your folder. It can run on your Mac with an open model, and it writes when something in GitHub, Linear or the folder needs you.</p>
+        <p class="hsub">Mokira Conductor is the agent harness: it wraps a model, sends it each turn and runs the tools it asks for. In Mokira Desktop it runs an agent a lot like OpenClaw or Hermes, the open-source agents that run all the time and act for you. The agent starts out reading your folder. It can run on your Mac with an open model, and it writes when something in GitHub, Linear or the folder needs you.</p>
         <p class="hsub">It asks for your yes before it changes a file.</p>
       </div>
-      <figure class="as-phone" aria-label="An example: a WhatsApp conversation with Mokira Agent">
-        <div class="as-top"><span class="as-av" aria-hidden="true">M</span><div><b>Mokira Agent</b><small>WhatsApp</small></div></div>
+      <figure class="as-phone" aria-label="An example: a WhatsApp conversation with an agent running on Mokira Conductor">
+        <div class="as-top"><span class="as-av" aria-hidden="true">M</span><div><b>Your agent</b><small>On Mokira Conductor · WhatsApp</small></div></div>
         <ol class="as-msgs">
           <li class="bot">Two items in <code>weekly/2026-W51.md</code> are closed in Linear. Check them off?</li>
           <li class="me">Yes</li>
@@ -109,6 +109,19 @@ const PLACES: [string, string, string, boolean][] = [
         </ol>
         <figcaption>An example.</figcaption>
       </figure>
+    </section>
+
+    <section class="hsec in" id="apps">
+      <p class="kicker">The Apps layer</p>
+      <h2 class="h2x">One stack <em>under every app.</em></h2>
+      <p class="hsub">Mokira Desktop is one of the apps that run on top of the whole Mokira platform. Conductor runs their agents, Mesh connects your Mac to other machines and hubs, and FML runs the models.</p>
+      <div class="as-places two">
+        <div><p class="where">In a window</p><h3>Mokira Desktop</h3><p>Many threads, organized into projects. Each one is an agent with its own memory and history, and they can talk to each other.</p></div>
+        <div><p class="where">In your terminal</p><h3>Mokira Code</h3><p>A command-line coding agent that works in one linear thread.</p></div>
+        <div><p class="where">In development</p><h3>Mokira Studio</h3><p>An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.</p></div>
+        <div class="caution"><p class="where">Open</p><h3>The next app</h3><p>Mokira has an open API, so any app can be built to run on the same platform.</p></div>
+      </div>
+      <a class="as-fml" href="/conductor/"><span><b>Mokira Conductor</b> is a library, so other apps can embed the same harness.</span><span class="go">See Mokira Conductor <span aria-hidden="true">→</span></span></a>
     </section>
 
     <section class="hsec in as-two" id="team">
@@ -125,7 +138,7 @@ const PLACES: [string, string, string, boolean][] = [
 <pre><span class="dim"># Mokira Mesh</span>
 <span class="p">hub:</span> our-team
 ├── your MacBook Air          16 GB
-│   └── Mokira Agent, your folder
+│   └── your agent, your folder
 ├── a teammate's Mac Studio  128 GB
 │   └── <span class="ok">a bigger open model</span>
 └── the office workstation   NVIDIA GPU
@@ -143,7 +156,7 @@ const PLACES: [string, string, string, boolean][] = [
       <div class="as-places">
         {PLACES.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}
       </div>
-      <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Mokira Assistant prints a line like this under every answer.</span></div>
+      <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Mokira Desktop prints a line like this under every answer.</span></div>
     </section>
 
     <section class="join" id="join">
@@ -171,11 +184,11 @@ const PLACES: [string, string, string, boolean][] = [
     if (btn) btn.disabled = true;
     note.className = 'note'; note.textContent = 'Sending…';
     try {
-      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'assistant' }) });
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'assistant' }) /* the list keeps its first name, so everyone who signed up is on one */ });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
       form.closest('.join')?.classList.add('done');
-      note.className = 'note ok'; note.textContent = 'You’re on the list for Mokira Assistant.';
+      note.className = 'note ok'; note.textContent = 'You’re on the list for Mokira Desktop.';
     } catch (err) {
       note.className = 'note err'; note.textContent = (err as Error).message;
     } finally { if (btn) btn.disabled = false; }

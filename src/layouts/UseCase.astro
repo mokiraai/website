@@ -1,0 +1,76 @@
+---
+// The frame for the pages in /use-cases/: an opening with an example beside
+// it (the `example` slot), the problem, how it works, where things run, and
+// what to do next. The words come from each page.
+import Stealth from './Stealth.astro';
+import '../styles/product.css';
+type Card = [string, string];
+interface Props {
+  path: string; title: string; description: string;
+  kicker: string; lede: string; status: string;
+  act: { href: string; label: string }; more: { href: string; label: string };
+  problem: { kicker: string; cards: Card[] };
+  steps: { kicker: string; items: Card[] };
+  places: { kicker: string; sub: string; items: [string, string, string, boolean][] };
+  link: { href: string; text: string; go: string };
+}
+const { path, title, description, kicker, lede, status, act, more, problem, steps, places, link } = Astro.props;
+const two = (n: number) => String(n + 1).padStart(2, '0');
+---
+<Stealth current={path} title={title} description={description}>
+  <div class="as uc">
+    <section class="shero as-two uc-hero">
+      <div>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Use cases · {kicker}</p>
+        <h1 class="hh1"><slot name="h1" /></h1>
+        <p class="hlede">{lede}</p>
+        <div class="as-acts">
+          <a class="btn-dl" href={act.href}>{act.label} <span aria-hidden="true">→</span></a>
+          <a class="as-ghost" href={more.href}>{more.label}</a>
+        </div>
+        <p class="uc-status">{status}</p>
+      </div>
+      <slot name="example" />
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">{problem.kicker}</p>
+      <h2 class="h2x"><slot name="problem" /></h2>
+      <div class="tease">{problem.cards.map(([h, p], k) => <div><span>{two(k)}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
+    </section>
+
+    <section class="hsec in" id="how">
+      <p class="kicker">{steps.kicker}</p>
+      <h2 class="h2x"><slot name="steps" /></h2>
+      <ol class="as-steps">{steps.items.map(([h, p], k) => <li><span>{two(k)}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
+    </section>
+
+    <section class="hsec in">
+      <p class="kicker">{places.kicker}</p>
+      <h2 class="h2x"><slot name="places" /></h2>
+      <p class="hsub">{places.sub}</p>
+      <div class="as-places">{places.items.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}</div>
+      <a class="as-fml" href={link.href}><span>{link.text}</span><span class="go">{link.go} <span aria-hidden="true">→</span></span></a>
+    </section>
+
+    <section class="join uc-end">
+      <h2><slot name="end" /></h2>
+      <a class="btn-dl" href={act.href}>{act.label} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</Stealth>
+
+<style is:global>
+  .shero.uc-hero{max-width:none}
+  .uc-hero .hh1{max-width:none;font-size:clamp(36px,4.4vw,64px)}
+  .uc-status{margin:16px 0 0;color:var(--muted);font:400 12px/1.6 var(--mono)}
+  .uc .shero .as-app,.uc .shero .term{margin:0;min-width:0}
+  .uc .as-app .as-ask{border-left:0;padding:22px}
+  .uc .term pre{font-size:13px;overflow-x:auto}
+  .uc .as-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .uc-end{text-align:center}
+  .uc-end h2{margin-inline:auto}
+  .uc-end .btn-dl{display:inline-flex;margin-top:28px}
+  @media (max-width:980px){.uc .as-steps{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.uc .term pre{font-size:11px}}
+</style>

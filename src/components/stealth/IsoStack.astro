@@ -1,21 +1,17 @@
 ---
-// The stack as an exploded isometric diagram: the Mac at the base, FML as
-// the one solid, lit slab, and three wireframe slabs above it named only by
-// what they do. When it reaches the middle of the screen it holds there
+// The stack as an exploded isometric diagram, from the Mac at the base up to
+// the apps. Every slab has the same outline and weight, so no layer outranks
+// another. Its lines are the site's blue drawing lines, with that layer's own
+// parts drawn on its plate (src/drawings/plates.mjs). When it reaches the middle of the screen it holds there
 // for about two screens of scrolling: the first opens it (the slabs start
 // as one pressed block and pull apart, each label arriving with its slab),
 // the rest sends a scan plane up through it, lighting each layer as it
-// passes and making each classified one glitch. Then the page scrolls on. Open, a shine crosses FML's face, and now and then
-// a redaction leaks a line of noise. Hovering pulls the slabs further
+// passes and making each classified one glitch. Then the page scrolls on. Now and then a redaction
+// leaks a line of noise. Hovering pulls the slabs further
 // apart. On narrow screens the SVG labels hide and a plain list carries
 // them. Reduced motion gets the open, still diagram, unpinned.
-//
-// `prelaunch` is for the homepage before FML is announced: the lit layer
-// keeps its glow, but its name is blacked out, it links nowhere, its face
-// reads 01, and its status says it's coming soon.
-import { REVEAL_STACK, UPPER } from '../../launch';
-interface Props { prelaunch?: boolean }
-const { prelaunch = false } = Astro.props;
+import { APP_TILES, REVEAL_STACK, UPPER } from '../../launch';
+import { PLATES, plate } from '../../drawings/plates.mjs';
 interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret' | 'named'; href?: string; status: string }
 const ALL: Layer[] = [
   { name: 'Your Mac', job: 'Hardware you already own', kind: 'base', status: 'Already on your desk' },
@@ -25,10 +21,10 @@ const ALL: Layer[] = [
   { name: '', job: 'The apps you use every day', kind: 'secret', status: 'Classified' },
 ];
 // At launch (REVEAL_STACK) the classified layers take their names and links.
-const reveal = REVEAL_STACK && !prelaunch;
-if (reveal) UPPER.forEach(([name, job, href, status], i) => { ALL[4 - i] = { name, job, href, status, kind: 'named' }; });
-const LAYERS = ALL.map((l) => (prelaunch && l.kind === 'live' ? { ...l, name: '█████', href: undefined, status: 'Coming soon' } : l));
-const CX = 210, W = 170, H = W / 2, T = 14, GAP = 122, BASE = 560, LX = 470;
+const reveal = REVEAL_STACK;
+if (reveal) UPPER.forEach(([name, job, href], i) => { ALL[4 - i] = { name, job, href, status: '', kind: 'named' }; });
+const LAYERS = ALL;
+const CX = 210, W = 170, H = W / 2, T = 14, GAP = 122, BASE = 560, LX = 470, LEAD = 433; // a numbered balloon sits between LEAD and LX
 const slabs = LAYERS.map((l, k) => {
   const y = BASE - k * GAP; // top corner of the slab's upper face
   const top = `${CX},${y} ${CX + W},${y + H} ${CX},${y + 2 * H} ${CX - W},${y + H}`;
@@ -36,43 +32,81 @@ const slabs = LAYERS.map((l, k) => {
   const left = `${CX - W},${y + H} ${CX},${y + 2 * H} ${CX},${y + 2 * H + T} ${CX - W},${y + H + T}`;
   return { ...l, k, y, top, right, left, ly: y + H };
 });
+// Once it's named, the Apps layer is drawn as four tiles, back to front: three
+// apps with their names on them, and an empty one for whatever comes next.
+const tiles = APP_TILES.map(([name, href], i) => {
+  const y = slabs[4].y;
+  const pt = (u: number, v: number, dy = 0) => `${CX + (u - v) * W},${y + (u + v) * H + dy}`; // u runs down the right edge, v down the left
+  const at = [[0, 0], [0, .52], [.52, 0], [.52, .52]][i], S = .48;
+  const [u, v] = at, [U, V] = [u + S, v + S];
+  return {
+    name, href,
+    top: [pt(u, v), pt(U, v), pt(U, V), pt(u, V)].join(' '),
+    right: [pt(U, v), pt(U, V), pt(U, V, T), pt(U, v, T)].join(' '),
+    left: [pt(u, V), pt(U, V), pt(U, V, T), pt(u, V, T)].join(' '),
+    cx: CX + (u - v) * W, cy: y + (u + v + S) * H,
+  };
+});
+// A job line as separate words, so they can light up one after another.
+const words = (job: string) => job.split(' ').map((w, i, all) => ({ text: i ? ` ${w}` : w, at: (i / all.length).toFixed(2) }));
 const ORDER = [...slabs].reverse(); // the list reads top layer first
-const LIVE = slabs.find((s) => s.kind === 'live')!;
 ---
 <div class="iso">
   <div class="iso-stage">
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
-    <title id="iso-title">{prelaunch ? 'The Mokira stack: your Mac, then a layer coming soon, then three layers still unnamed' : reveal ? 'The Mokira stack, from the bottom: your Mac, FML, Mokira Mesh, Mokira Agent and Mokira Assistant' : 'The Mokira stack: your Mac, then FML, then three layers still classified'}</title>
+    <title id="iso-title">{reveal ? 'The Mokira platform, from the bottom: your Mac, FML, Mokira Mesh, Mokira Conductor, then the apps: Desktop, Code, Studio and a space for the next one' : 'The Mokira platform: your Mac, then FML, then three layers still classified'}</title>
     <defs>
-      <linearGradient id="iso-live" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#8b7bff"/></linearGradient>
-      <linearGradient id="iso-live-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa82a"/><stop offset="1" stop-color="#3d3a78"/></linearGradient>
-      <pattern id="iso-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="9" stroke="#8b7bff" stroke-opacity=".22" stroke-width="2"/></pattern>
-      <filter id="iso-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
-      <clipPath id="iso-fml-face"><polygon points={LIVE.top} /></clipPath>
-      <linearGradient id="iso-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <pattern id="iso-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="9" stroke="#0a0a0a" stroke-opacity=".18" stroke-width="1" /></pattern>
     </defs>
 
     {slabs.map((s) => {
+      if (reveal && s.k === 4) return (
+        <g class="slab named" style={`--k:${s.k}`}>
+          {tiles.map((t) => {
+            const tile = (
+              <g class:list={['tile', { open: !t.name }]}>
+                <polygon class="side l" points={t.left} />
+                <polygon class="side r" points={t.right} />
+                <polygon class="face" points={t.top} />
+                {t.name && <polygon class="wash" points={t.top} fill="var(--mid)" />}
+                <text class="on-tile" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${t.cx} ${t.cy}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{t.name || '+'}</text>
+              </g>
+            );
+            return t.href ? <a href={t.href} aria-label={`Mokira ${t.name}`}>{tile}</a> : tile;
+          })}
+          <a href={s.href} aria-label={`${s.name}: ${s.job}`}>
+            <g class="iso-lab">
+            <circle class="bal" cx={LEAD + 13} cy={s.ly} r="13" /><text class="bal-n" x={LEAD + 13} y={s.ly + 4.5} text-anchor="middle">{s.k + 1}</text>
+              <line class="lead" x1={CX + W + 10} y1={s.ly} x2={LEAD} y2={s.ly} />
+            {reveal && <><line class="lead-lit" x1={CX + W + 10} y1={s.ly} x2={LEAD} y2={s.ly} /><rect class="mark" x={LX - 6} y={s.ly - 40} width={s.name.length * 15 + 12} height="37" /><rect class="under" x={LX} y={s.ly - 3} width={s.name.length * 15} height="2.5" /></>}
+              <circle class="lead-dot" cx={CX + W + 10} cy={s.ly} r="3" />
+              <text class="nm" x={LX} y={s.ly - 12}>{s.name}</text>
+              <text class="jb" x={LX} y={s.ly + 22}>{reveal ? words(s.job).map((w) => <tspan class="w" style={`--w:${w.at}`}>{w.text}</tspan>) : s.job}</text>
+            </g>
+          </a>
+        </g>
+      );
       const body = (
         <g class={`slab ${s.kind}`} style={`--k:${s.k}`}>
-          {s.kind === 'live' && <polygon class="halo" points={s.top} filter="url(#iso-glow)" />}
           <polygon class="side l" points={s.left} />
           <polygon class="side r" points={s.right} />
           <polygon class="face" points={s.top} />
+          {reveal && s.k > 0 && <polygon class="wash" points={s.top} fill="var(--mid)" />}
+          {s.kind !== 'secret' && s.k < PLATES && <g class="eng" set:html={plate(s.k)} />}
           {s.kind === 'secret' && <polygon class="hatch" points={s.top} />}
-          {s.kind === 'live' && <g clip-path="url(#iso-fml-face)"><rect class="shine" x={CX - W - 120} y={s.y} width="120" height={2 * H} fill="url(#iso-shine)" /></g>}
-          {s.kind === 'live' && <text class="on-face" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${CX} ${s.y + H}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{prelaunch ? '01' : 'FML'}</text>}
           <g class="iso-lab">
-            <line class="lead" x1={CX + W + 10} y1={s.ly} x2={LX - 14} y2={s.ly} />
+            <circle class="bal" cx={LEAD + 13} cy={s.ly} r="13" /><text class="bal-n" x={LEAD + 13} y={s.ly + 4.5} text-anchor="middle">{s.k + 1}</text>
+            <line class="lead" x1={CX + W + 10} y1={s.ly} x2={LEAD} y2={s.ly} />
+            {reveal && <><line class="lead-lit" x1={CX + W + 10} y1={s.ly} x2={LEAD} y2={s.ly} /><rect class="mark" x={LX - 6} y={s.ly - 40} width={s.name.length * 15 + 12} height="37" /><rect class="under" x={LX} y={s.ly - 3} width={s.name.length * 15} height="2.5" /></>}
             <circle class="lead-dot" cx={CX + W + 10} cy={s.ly} r="3" />
             {s.kind === 'secret'
               ? <>
-                  <rect class="redact" x={LX} y={s.ly - 34} width={170 + (s.k % 2) * 56} height="26" rx="4" />
+                  <rect class="redact" x={LX} y={s.ly - 34} width={170 + (s.k % 2) * 56} height="26" />
                   <text class="leak" x={LX + 10} y={s.ly - 14} data-width={170 + (s.k % 2) * 56} aria-hidden="true"></text>
                 </>
               : <text class="nm" x={LX} y={s.ly - 12}>{s.name}</text>}
-            <text class="jb" x={LX} y={s.ly + 22}>{s.job}</text>
-            <text class="stt" x={LX} y={s.ly + 52}>{s.status}</text>
+            <text class="jb" x={LX} y={s.ly + 22}>{reveal ? words(s.job).map((w) => <tspan class="w" style={`--w:${w.at}`}>{w.text}</tspan>) : s.job}</text>
+            {(!reveal || !s.k) && <text class="stt" x={LX} y={s.ly + 52}>{s.status}</text>}
           </g>
         </g>
       );
@@ -81,6 +115,8 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
 
     <polygon class="scan" points={slabs[0].top} aria-hidden="true" />
   </svg>
+  {/* On phones the labels are hidden, so the layer the plane is on is named here. */}
+  {reveal && <div class="iso-now" aria-hidden="true">{slabs.map((s) => <p class={s.k ? undefined : 'here'}><b>{s.name}</b><span>{s.job}</span></p>)}</div>}
   </div>
   <!-- The scroll that opens the stack while it holds mid-screen. -->
   <div class="iso-run" aria-hidden="true"></div>
@@ -89,8 +125,8 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
     {ORDER.map((s) => (
       <li class={s.kind}>
         {s.href
-          ? <a href={s.href}><b>{s.name}</b><span>{s.job}</span><small>{s.status}</small></a>
-          : <div>{s.kind === 'secret' ? <b class="rd">████████</b> : <b>{s.name}</b>}<span>{s.job}</span><small>{s.status}</small></div>}
+          ? <a href={s.href}><b>{s.name}</b><span>{s.job}</span>{(!reveal || !s.k) && <small>{s.status}</small>}</a>
+          : <div>{s.kind === 'secret' ? <b class="rd">████████</b> : <b>{s.name}</b>}<span>{s.job}</span>{(!reveal || !s.k) && <small>{s.status}</small>}</div>}
       </li>
     ))}
   </ol>
@@ -100,100 +136,116 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
   /* --p: how open the stack is, 0 (pressed together) to 1, set by the
      script as the diagram scrolls into view; 1 without the script.
      --h: 1 while hovered. */
-  .iso{--p:1;--h:0;margin:30px 0 0}
+  .iso{--p:1;--h:0;margin:30px 0 0;--mid:#8fa9e0;--fill:var(--d-pale);--line:var(--d-side);--grid:#eff3fb;--faint:#5c6f9c}
   /* Held mid-screen (the script sets `top`) while .iso-run scrolls by. */
   .iso-stage{position:sticky;top:10vh}
   .iso-run{height:200vh}
+  .iso:has(.mark) .iso-run{height:235vh}
   /* --lit: how close the scan plane is to this slab, 0 to 1 (the script). */
   .slab{--lit:0}
-  .slab .face{filter:drop-shadow(0 0 calc(var(--lit) * 18px) rgba(198,255,61,calc(var(--lit) * .75)))}
-  .secret .face{stroke:color-mix(in srgb,#c6ff3d calc(var(--lit) * 100%),#5a5480)}
-  .base .face{stroke:color-mix(in srgb,#c6ff3d calc(var(--lit) * 100%),#6b6a64)}
-  .iso-lab .jb{fill:color-mix(in srgb,#ecebe6 calc(var(--lit) * 100%),#a9a8a2)}
-  .scan{fill:rgba(198,255,61,.06);stroke:#c6ff3d;stroke-width:2;opacity:var(--scan-o,0);transform:translateY(var(--scan-y,0px));filter:drop-shadow(0 0 10px rgba(198,255,61,.8));pointer-events:none}
   .iso:hover{--h:1}
-  .iso-svg{display:block;width:100%;max-width:1040px;height:auto;max-height:80vh;overflow:visible}
+  .iso-svg{display:block;box-sizing:border-box;width:100%;height:auto;max-height:80vh;padding:20px;border:1px solid var(--rule);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface)}
   .slab{transform:translateY(calc(var(--k) * ((1 - var(--p)) * 104px - 4px - 12px * var(--h))));transition:transform .2s ease-out}
-  /* Each label arrives once its slab is nearly in place, bottom first. */
-  .iso-lab{--in:clamp(0, calc((var(--p) - .68 - var(--k) * .05) * 10), 1);opacity:var(--in);transform:translateX(calc((1 - var(--in)) * 28px));transition:opacity .3s,transform .3s}
-  .slab.secret{animation:bob 7s ease-in-out infinite;animation-delay:calc(var(--k) * -1.3s)}
-  @keyframes bob{50%{translate:0 -5px}}
+  /* Each label fades in once its slab is nearly in place, bottom first. It rides up with its slab and never moves sideways. */
+  .iso-lab{--in:clamp(0, calc((var(--p) - .68 - var(--k) * .05) * 10), 1);opacity:var(--in);transition:opacity .3s}
+  /* With every layer named, the names start with the stack and keep its pace, and the job lines follow behind them. */
+  .iso-lab:has(.mark){--in:clamp(0, calc(var(--p) * 1.5), 1)}
+  .iso-lab:has(.mark) .jb{opacity:clamp(0, calc((var(--p) - .3) * 1.6), 1);transition:opacity .3s}
+  .iso-lab:has(.mark) .stt{opacity:clamp(0, calc(var(--on,1) * 2 - 1), 1)}
 
-  .face{fill:rgba(14,14,17,.9);stroke:#34343c;stroke-width:1.2}
-  .side{fill:#0b0b0d;stroke:#26262c;stroke-width:1}
-  .side.r{fill:#08080a}
+  .face{fill:var(--surface);stroke:var(--d1);stroke-width:calc(1.4px + var(--lit) * 1.2px)}
+  .side{fill:var(--fill);stroke:var(--d1);stroke-width:1}
+  .side.r{fill:var(--line)}
   .hatch{fill:url(#iso-hatch)}
-  .secret .face{fill:rgba(16,15,24,.28);stroke:#5a5480;stroke-dasharray:6 6;animation:march 3s linear infinite}
-  .secret .side{fill:rgba(10,10,14,.35);stroke:#34324a}
-  @keyframes march{to{stroke-dashoffset:-24}}
-  .base .face{fill:rgba(236,235,230,.03);stroke:#6b6a64;stroke-width:1.4;stroke-dasharray:4 6}
-  .base .side{fill:transparent;stroke:#4a4945;stroke-dasharray:4 6}
-  .lead{stroke:#3a3a40}
-  /* Announced at launch: solid outlines in violet, a faint tint, no hatching. */
-  .named .face{fill:rgba(139,123,255,.12);stroke:color-mix(in srgb,#c6ff3d calc(var(--lit) * 100%),#8b7bff);stroke-width:1.4}
-  .named .side{fill:rgba(20,18,36,.7);stroke:#3d3866}
-  .named .nm{fill:#ecebe6}
-  a:hover .named .face,a:focus-visible .named .face{fill:rgba(139,123,255,.28)}
+  .secret .face{stroke-dasharray:6 6}
+  /* --on: 0 until the scan plane reaches the slab, then 1 for good (the script). The wash starts at 4%, deepens
+     while the plane is on it, and settles at 10%. */
+  .wash{opacity:calc(.04 + var(--on,1) * .06 + var(--lit) * .12);pointer-events:none}
+  /* The words, as the plane arrives: a marker swipes across the name and thins to an underline, the leader draws in,
+     and the job line darkens word by word. */
+  .mark,.under,.lead-lit{transform-box:fill-box;transform-origin:left center;transform:scaleX(var(--on,1));pointer-events:none}
+  .mark{fill:var(--mid);opacity:calc(var(--lit) * .45)}
+  .under{fill:var(--d1)}
+  .lead-lit{stroke:var(--d2);stroke-width:calc(1.5px + var(--lit) * 1.5px)}
+  .iso-lab:has(.mark) .lead-dot{r:calc(3px + var(--lit) * 4px)}
+  .w{fill:color-mix(in srgb,var(--ink) calc(clamp(0,var(--on,1) * 2 - var(--w),1) * 100%),var(--faint))}
+  .iso-now{display:none}
+  /* The parts on each plate: they ink in after the plate moves (--i puts one
+     after another), and fill with blue while the scan is on them. */
+  .eng{pointer-events:none}
+  .eng :global(path){--dr:clamp(0,calc((var(--p) - .22 - var(--i,0) * .16) * 2.6),1);stroke:var(--d1);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--dr));stroke-opacity:clamp(0,calc(var(--dr) * 20),1);fill-opacity:var(--dr)}
+  .eng :global(.lit){fill:var(--d2);stroke:none;fill-opacity:1;opacity:calc(var(--lit) * clamp(0,calc((var(--p) - .9) * 10),1))}
+  .eng :global(.post){stroke:var(--mid);stroke-width:1;stroke-dasharray:5 4;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(calc((22 + 104 * var(--p) + 12 * var(--h)) / 126));transition:transform .2s ease-out}
+  .bal{fill:var(--surface);stroke:var(--d1);stroke-width:1.2}
+  .bal-n{font:400 13px var(--mono);fill:var(--d2)}
+  /* The names on the app tiles fade in with the names. */
+  .on-tile{--in:clamp(0, calc(var(--p) * 1.5), 1);opacity:var(--in);transition:opacity .3s;font:400 21px var(--sans);letter-spacing:-.02em;fill:var(--d2)}
+  .tile.open .face,.tile.open .side{fill:var(--surface);stroke:var(--mid);stroke-dasharray:4 5}
+  .tile.open .on-tile{font-weight:300;font-size:32px;fill:var(--faint)}
+  a:hover .named .face,a:focus-visible .named .face,a:hover .live .face,a:focus-visible .live .face,.named a:hover .tile .face,.named a:focus-visible .tile .face{fill:var(--fill)}
+  .scan{fill:color-mix(in srgb,var(--d2) 8%,transparent);stroke:var(--d2);stroke-width:1.5;stroke-dasharray:8 4;opacity:var(--scan-o,0);transform:translateY(var(--scan-y,0px));pointer-events:none}
 
-  .live .face{fill:url(#iso-live);stroke:#e7ffad;stroke-width:1.4}
-  .live .side{fill:url(#iso-live-side);stroke:none}
-  .live .side.r{opacity:.75}
-  .halo{fill:#c6ff3d;opacity:.32;animation:pulse 3.2s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.55}}
-  .shine{animation:shine 5.5s ease-in-out infinite;animation-delay:1.2s}
-  @keyframes shine{0%{transform:translateX(0)}45%,100%{transform:translateX(480px)}}
-  .leak{font:600 15px var(--mono);letter-spacing:.06em;fill:#c6ff3d;opacity:0;pointer-events:none}
-  .leaking .redact{fill:#2a2a12;stroke:#c6ff3d}
-  .leaking .leak{opacity:.9}
-  .on-face{font:700 58px var(--sans);letter-spacing:-.07em;fill:#050505;fill-opacity:.82}
-  a:hover .live .halo,a:focus-visible .live .halo{opacity:.7}
+  .lead{stroke:var(--d1);stroke-width:1}
+  .lead-dot{fill:var(--d1)}
+  .nm{font:300 32px var(--sans);letter-spacing:-.025em;fill:var(--ink)}
+  .redact{fill:var(--ink)}
+  .leak{font:400 15px var(--mono);letter-spacing:.06em;fill:var(--paper);opacity:0;pointer-events:none}
+  .leaking .leak{opacity:1}
+  .jb{font:300 19px var(--sans);fill:var(--muted)}
+  .stt{font:400 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--faint)}
 
-  .lead{stroke:#2e2e33;stroke-width:1;stroke-dasharray:2 4}
-  .lead-dot{fill:#3a3a40}
-  .live .lead{stroke:#c6ff3d;stroke-opacity:.6;stroke-dasharray:none}
-  .live .lead-dot{fill:#c6ff3d}
-  .nm{font:700 34px var(--sans);letter-spacing:-.03em;fill:var(--ink)}
-  .live .nm{font-size:46px;letter-spacing:-.07em;fill:#c6ff3d}
-  .base .nm{fill:var(--dim)}
-  .redact{fill:#1d1d1b;stroke:#2a2a27}
-  .jb{font:21px var(--sans);fill:#a9a8a2}
-  .live .jb{fill:var(--ink)}
-  .stt{font:600 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;fill:#55544f}
-  .live .stt{fill:#c6ff3d}
-
-  .iso-legend{display:none;list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #1f1f1d}
-  .iso-legend li > *{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid #1f1f1d;color:var(--ink);text-decoration:none}
-  .iso-legend b{font:700 20px var(--sans);letter-spacing:-.03em}
-  .iso-legend b.rd{width:max-content;color:#1d1d1b;background:#1d1d1b;border-radius:3px;box-shadow:0 0 0 1px #2a2a27;font:16px var(--mono)}
-  .iso-legend span{color:var(--dim);font-size:14px}
-  .iso-legend small{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-  .iso-legend li.live b,.iso-legend li.live small{color:var(--lime)}
-  .iso-legend li.base b{color:var(--dim)}
+  .iso-legend{display:none;list-style:none;margin:8px 0 0;padding:0}
+  .iso-legend li > *{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+  .iso-legend b{font:400 18px var(--sans);letter-spacing:-.015em}
+  .iso-legend b.rd{width:max-content;color:var(--ink);background:var(--ink);font:400 16px var(--mono)}
+  .iso-legend span{color:var(--muted);font-size:14px}
+  .iso-legend small{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 
   @media (max-width:700px){
-    .iso-svg{width:200%;margin-left:4%;max-width:none;max-height:none}
+    .iso-stage{overflow:hidden;border:1px solid var(--rule)}
+    .iso-svg{width:200%;margin-left:4%;padding:0;border:0;max-width:none;max-height:none}
+    /* On a short phone the stack shrinks to fit between the header and its caption. */
+    .iso-stage:has(.iso-now) .iso-svg{width:min(200%,calc((100svh - 190px)/.79))}
     .iso-run{height:160vh}
+    .iso:has(.mark) .iso-run{height:188vh}
     .iso-svg .iso-lab{display:none}
     .iso-legend{display:block}
+    .iso-now{display:grid;border-top:1px solid var(--rule);background:var(--surface)}
+    .iso-now p{grid-area:1/1;display:grid;gap:3px;margin:0;padding:12px 16px 14px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+    .iso-now p.here{opacity:1;transform:none}
+    .iso-now b{justify-self:start;padding:0 5px;margin-left:-5px;font:400 21px/1.3 var(--sans);letter-spacing:-.02em;background:linear-gradient(color-mix(in srgb,var(--mid) 40%,transparent) 0 0) 0 0/0 100% no-repeat;transition:background-size .45s .1s}
+    .iso-now .here b{background-size:100% 100%}
+    .iso-now span{font-size:14px;color:var(--muted)}
     .iso{overflow:clip}
   }
   @media (prefers-reduced-motion:reduce){
     .iso{--p:1!important}
     .iso-stage{position:static}
-    .iso-run,.scan{display:none}
-    .slab,.secret .face,.halo,.iso-lab,.shine{animation:none!important;transition:none!important}
-    .shine{display:none}
+    .iso-run,.scan,.iso-now{display:none}
+    .slab,.iso-lab,.iso-lab .jb,.on-tile,.eng :global(.post){transition:none!important}
   }
 </style>
 
 <script>
-  // Holds the stack mid-screen through .iso-run's scroll. The first 40%
-  // of it opens the stack (--p, 0 to 1); from 45% to 95% a scan plane
+  // Holds the stack mid-screen through .iso-run's scroll. The first part
+  // of it opens the stack (--p, 0 to 1); then a scan plane
   // rises from the Mac to the top (--scan-y), lighting each slab it nears
   // (--lit) and making each classified one leak a line of noise. Outside
   // the scan, a redaction leaks now and then on its own.
+  //
+  // Once the layers are named, the plane also leaves each one a faint tint
+  // (--on). It stays on past the diagram and eases back on the way up.
   const iso = document.querySelector<HTMLElement>('.iso');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The marker and the underline are as long as the name, once its font is in.
+  const fit = () => iso?.querySelectorAll<SVGGElement>('.iso-lab').forEach((lab) => {
+    const mark = lab.querySelector('.mark'), width = lab.querySelector<SVGTextElement>('.nm')?.getComputedTextLength();
+    if (!mark || !width) return;
+    mark.setAttribute('width', String(width + 12));
+    lab.querySelector('.under')?.setAttribute('width', String(width));
+  });
+  fit();
+  document.fonts.ready.then(fit);
   if (iso && !still) {
     const stage = iso.querySelector<HTMLElement>('.iso-stage')!;
     const run = iso.querySelector<HTMLElement>('.iso-run')!;
@@ -215,6 +267,15 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
       }, 60);
     };
 
+    const header = document.querySelector<HTMLElement>('.sitenav');
+    const now = [...iso.querySelectorAll('.iso-now p')];
+
+    // How the run is shared out: the stack is open by OPEN, and the scan runs from FROM to TO. The plane takes one
+    // unit to climb a layer. With every layer named it also rests on the first, and longer on the apps at the top.
+    const named = !!iso.querySelector('.mark');
+    const [OPEN, FROM, TO, REST, LAST] = named ? [0.34, 0.385, 0.955, 0.4, 0.9] : [0.4, 0.45, 0.95, 0, 0];
+    const UNITS = REST + slabs.length - 1 + LAST;
+
     let queued = false;
     let wasLit = slabs.map(() => false);
     let open = 1, scanning = false;
@@ -222,23 +283,30 @@ const LIVE = slabs.find((s) => s.kind === 'live')!;
       queued = false;
       // Pinned with its middle at the screen's middle, or at the top when
       // it's taller than the screen.
-      const pin = Math.max(0, (innerHeight - stage.offsetHeight) / 2);
+      // On a short phone it slides down, as far as it can, to clear the header.
+      const room = innerHeight - stage.offsetHeight;
+      const pin = Math.max(0, room / 2, Math.min(room, header?.offsetHeight ?? 0));
       stage.style.top = `${pin}px`;
       const progress = clamp((pin - iso.getBoundingClientRect().top) / run.offsetHeight);
-      open = clamp(progress / 0.4);
-      const q = clamp((progress - 0.45) / 0.5);
+      open = clamp(progress / OPEN);
+      const q = clamp((progress - FROM) / (TO - FROM)), x = q * UNITS;
       scanning = q > 0 && q < 1;
       iso.style.setProperty('--p', open.toFixed(3));
-      const at = q * (slabs.length - 1); // which slab the plane is at
+      const at = Math.min(slabs.length - 1, Math.max(0, x - REST)); // which slab the plane is at
       scan.style.setProperty('--scan-y', `${(-at * STEP).toFixed(1)}px`);
-      scan.style.setProperty('--scan-o', scanning ? Math.min(1, q * 12, (1 - q) * 12).toFixed(2) : '0');
+      scan.style.setProperty('--scan-o', scanning ? Math.min(1, x * 3, (UNITS - x) * 3).toFixed(2) : '0');
       slabs.forEach((slab, k) => {
-        const lit = scanning ? clamp(1 - Math.abs(at - k) * 1.4) : 0;
+        // The first and last slabs fade in and out with the plane.
+        const edge = k === 0 ? clamp(x * 3) : k === slabs.length - 1 ? clamp((UNITS - x) * 3) : 1;
+        const lit = scanning ? clamp(1 - Math.abs(at - k) * 1.4) * edge : 0;
         slab.style.setProperty('--lit', lit.toFixed(3));
+        const on = k ? clamp((at - k + 0.6) / 0.6) : clamp(x * 3);
+        slab.style.setProperty('--on', on.toFixed(3));
         // A classified layer glitches as the plane reaches it.
         if (lit > 0.7 && !wasLit[k] && slab.classList.contains('secret')) leak(slab);
         wasLit[k] = lit > 0.7;
       });
+      now.forEach((p, k) => p.classList.toggle('here', k === Math.round(at)));
     };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', ask, { passive: true });

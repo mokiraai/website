@@ -1,11 +1,12 @@
 ---
 import Platform from '../../layouts/Platform.astro';
+import { DOWNLOAD_URL } from '../../launch';
 import PageHead from '../../components/platform/PageHead.astro';
 ---
 <Platform title="Pricing · Mokira" description="Mokira isn't on sale yet. What it's designed to save you: tokens billed by someone else, and hardware you already own sitting idle." current="/pricing/">
   <PageHead label="Pricing">
     <Fragment slot="title">No prices yet.</Fragment>
-    <Fragment slot="lede">Mokira isn't on sale yet. An early build of Mokira for Mac is out, and you can <a href="/download/">download it now</a>. When pricing is set, it will be on this page.</Fragment>
+    <Fragment slot="lede">Mokira isn't on sale yet. Early builds are out, and you can download what you need from the <a href={DOWNLOAD_URL}>platform page</a>. When pricing is set, it will be on this page.</Fragment>
   </PageHead>
 
   <section>

@@ -1,0 +1,35 @@
+---
+// One plate of the stack diagram, on that layer's own page: 1 FML, 2 the Mesh,
+// 3 the Conductor, 4 the apps. It draws itself and carries signals, like the homepage's
+// board. The drawing is the one in src/drawings/plates.mjs.
+import { movingPlate } from '../drawings/plates.mjs';
+interface Props { k: 1 | 2 | 3 | 4 }
+const { k } = Astro.props;
+const CX = 210, W = 170, H = W / 2, T = 14, y = 560 - 122 * k;
+const top = `${CX},${y} ${CX + W},${y + H} ${CX},${y + 2 * H} ${CX - W},${y + H}`;
+const side = (d: number) => `${CX + d * W},${y + H} ${CX},${y + 2 * H} ${CX},${y + 2 * H + T} ${CX + d * W},${y + H + T}`;
+---
+<div class="lp">
+  <svg class="lplate" viewBox={`32 ${y - 12} 356 ${2 * H + T + 18}`} aria-hidden="true">
+    <g class="st" data-s="0,0.8,0.15"><polygon class="lp-side" points={side(-1)} /><polygon class="lp-side dark" points={side(1)} /><polygon class="lp-face" points={top} /></g>
+    <g class="lp-lines" set:html={movingPlate(k)} />
+  </svg>
+  <button class="an-p" type="button" hidden aria-label="Pause the drawing">Pause</button>
+</div>
+
+<style>
+  .lp{position:relative}
+  .lplate{display:block;width:100%;height:auto;stroke:var(--d1);stroke-linejoin:round}
+  .lp-face{fill:var(--surface);stroke-width:1.4}
+  .lp-side{fill:var(--d-pale)}
+  .lp-side.dark{fill:var(--d-side)}
+  .lp-lines :global(.lit){fill:var(--d2);stroke:none}
+  .lp-lines :global(.run){fill:none;stroke:var(--d3);stroke-width:2.4;stroke-linecap:round}
+  .an-p{position:absolute;left:0;bottom:0;padding:7px 11px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--muted);font:400 11px var(--mono);letter-spacing:.06em;cursor:pointer}
+  .an-p:hover{border-color:var(--ink);color:var(--ink)}
+</style>
+
+<script>
+  import { drawLoop } from '../scripts/draw-loop';
+  document.querySelectorAll<SVGSVGElement>('.lplate').forEach((svg) => drawLoop(svg, { build: 4.8, cycle: 7.6, signal: 16 }));
+</script>

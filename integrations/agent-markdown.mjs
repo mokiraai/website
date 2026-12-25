@@ -3,16 +3,16 @@
 // its HTML gets a <link rel="alternate" type="text/markdown"> to that copy, and
 // /llms.txt indexes them (with /llms-full.txt holding every copy in one file).
 //
-// Only the pages the stealth homepage shows are covered: the homepage, the blog
-// and its posts. The unlinked product pages and the noindex pages stay out, so
-// the index announces nothing the homepage doesn't.
+// Only the pages the site's nav and footer reach are covered, plus the blog's posts.
+// Anything unlinked stays out.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
 
-const SITE = 'https://www.mokira.org';
-const isPublic = (path) => path === '/' || path === '/blog/' || /^\/blog\/[^/]+\/$/.test(path);
+const SITE = 'https://www.mokira.ai';
+const PAGES = ['/', '/stack/', '/apps/', '/desktop/', '/conductor/', '/mesh/', '/fml/', '/composability/', '/learn/local-llm/', '/learn/model-names/', '/learn/models/', '/yc/', '/startups/', '/use-cases/terminal/', '/use-cases/internal-apps/', '/use-cases/embedded-agents/', '/company/', '/privacy/', '/terms/', '/blog/'];
+const isPublic = (path) => PAGES.includes(path) || /^\/blog\/[^/]+\/$/.test(path);
 const mdPath = (path) => (path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`);
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
@@ -69,7 +69,6 @@ export default function agentMarkdown() {
           const path = '/' + file.replace(/index\.html$/, '').split('\\').join('/');
           if (!isPublic(path)) continue;
           const html = await readFile(join(root, file), 'utf8');
-          if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) continue;
 
           const title = meta(html, /<title>([^<]*)<\/title>/i);
           const description = meta(html, /<meta[^>]+name=["']description["'][^>]+content=(?:"([^"]*)"|'([^']*)')/i);
@@ -87,7 +86,7 @@ export default function agentMarkdown() {
           pages.push({ path, mdUrl, title, description, md });
         }
 
-        const order = (p) => (p.path === '/' ? 0 : p.path === '/blog/' ? 1 : 2);
+        const order = (p) => { const i = PAGES.indexOf(p.path); return i < 0 ? PAGES.length : i; };
         pages.sort((a, b) => order(a) - order(b) || a.path.localeCompare(b.path));
         const home = pages.find((p) => p.path === '/');
         const entry = (p) => `- [${p.title}](${SITE}${p.mdUrl})${p.description ? `: ${p.description}` : ''}`;
@@ -101,11 +100,11 @@ export default function agentMarkdown() {
           '',
           '## Pages',
           '',
-          ...pages.filter((p) => order(p) < 2).map(entry),
+          ...pages.filter((p) => order(p) < PAGES.length).map(entry),
           '',
           '## Blog posts',
           '',
-          ...pages.filter((p) => order(p) === 2).map(entry),
+          ...pages.filter((p) => order(p) === PAGES.length).map(entry),
           '',
           '## Optional',
           '',

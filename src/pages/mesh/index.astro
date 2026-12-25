@@ -2,9 +2,20 @@
 // /mesh/: Mokira Mesh, layer 02 of the stack, in FML's look. The copy
 // was written from the vault.
 import Stealth from '../../layouts/Stealth.astro';
+import LayerPlate from '../../components/LayerPlate.astro';
 import StackLayers from '../../components/StackLayers.astro';
 import '../../styles/stack-pages.css';
 
+const HUBS: [string, string, string][] = [
+  ['Borrow', 'A bigger model than yours', "When a question needs more than your laptop can hold, Mokira Mesh sends it to a machine on the hub that can run a bigger open model, such as a teammate's Mac Studio."],
+  ['Leave running', 'Work that outlasts your lid', 'A scheduled job can run on another machine on the hub while your own Mac sleeps.'],
+  ['Work together', 'Agents that find each other', "Each hub keeps a registry of its agents. Two people on the same hub exchange a skill, and their agents start working one problem together."],
+];
+const JOIN: [string, string][] = [
+  ['Every node is the same', 'Mokira Mesh is the same on a laptop as on a server, and the nodes connect to each other.'],
+  ['More than one hub', 'Join a hub for each team you work with, so your agents follow you from one to the next.'],
+  ['An encrypted tunnel', 'The machines on a hub connect over WireGuard.'],
+];
 const HARDWARE: [string, string][] = [
   ['One pool of memory', "Apple gives the CPU and GPU one shared pool of memory, so a model doesn't have to be copied into separate graphics memory."],
   ['An engine for Apple silicon', "On a Mac, Mokira Mesh runs models through FML, our engine for Apple silicon, built on MLX, Apple's machine-learning framework."],
@@ -21,18 +32,26 @@ const STATE: [string, string][] = [
   ['Local and remote at once', 'One session can run locally with your own data while another runs on a remote machine.'],
 ];
 const WHO: [string, string, string][] = [
-  ['Running your own models', 'Install it by itself', 'If all you want is to run your own models, download Mokira for Mac and stop there. Nothing above it is required.'],
+  ['Running your own models', 'Install it by itself', 'If all you want is to run models on your own machines, download Mokira Mesh from the platform page and stop there. Nothing above it is required.'],
   ['Shipping an app that uses AI', 'No API key to hand over', "Your app calls Mokira Mesh on the user's own machine, so your users get a model without giving you an API key."],
 ];
 ---
-<Stealth title="Mokira Mesh · Mokira" description="Mokira Mesh is the model runtime under every Mokira app: it keeps your models loaded on machines you choose, answers at one standard endpoint, and joins machines into hubs." current="/mesh/">
+<Stealth title="Mokira Mesh · Mokira" description="Mokira Mesh connects your Mac to other machines and hubs, keeps models loaded on them, and gives every Mokira app one standard endpoint for all of them." current="/mesh/">
   <section class="shead">
     <div>
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>The stack · 02 · Runtime</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>The stack · 02</p>
       <h1 class="hh1">Mokira <em>Mesh.</em></h1>
-      <p class="hlede">The model runtime: a process that keeps running and holds a loaded model. It hides the hardware beneath it and gives everything above it one standard model endpoint to call.</p>
+      <p class="hlede">Mokira Mesh connects your Mac to other machines and hubs. It keeps models loaded wherever they fit, and gives everything above it one standard endpoint to call, whichever machine answers.</p>
     </div>
-    <StackLayers current="/mesh/" />
+    <div class="splate"><LayerPlate k={2} /><StackLayers current="/mesh/" /></div>
+  </section>
+
+  <section class="hsec in" id="hubs">
+    <p class="kicker">Machines and hubs</p>
+    <h2 class="h2x">Your Mac doesn't have to <em>do it alone.</em></h2>
+    <p class="hlede slong">A hub is a group of people, agents and machines working together. Turn on Mokira Mesh and your Mac joins one with the machines you and your teammates already own.</p>
+    <div class="tease">{HUBS.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
+    <dl class="sfacts sgap">{JOIN.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
 
   <section class="hsec in ssplit">
@@ -44,7 +63,7 @@ const WHO: [string, string, string][] = [
     <dl class="sfacts">{HARDWARE.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
 
-  <section class="hsec in">
+  <section id="models" class="hsec in">
     <p class="kicker">One endpoint</p>
     <h2 class="h2x">Change the model, <em>keep the app.</em></h2>
     <p class="hlede">Mokira Mesh exposes a standard model endpoint, so Mokira Conductor calls it the way it would call any other model provider. What answers behind it is your choice.</p>

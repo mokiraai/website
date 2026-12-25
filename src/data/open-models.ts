@@ -8,81 +8,67 @@ export interface OpenModel {
   total: number; active: number | null; license: string; context?: number;
   note: string; formats: string[]; source: string;
 }
-export interface Family { name: string; publisher: string; color: string }
+export interface Family { name: string; publisher: string }
 
 export const CHECKED = 'December 2026';
 
-// Families in lane order, front to back. Colours are picked to stay apart on the dark background.
+// Families in lane order, front to back.
 export const FAMILIES: Family[] = [
   {
     "name": "Llama",
-    "publisher": "Meta",
-    "color": "#5a9bff"
+    "publisher": "Meta"
   },
   {
     "name": "Muse",
-    "publisher": "Meta",
-    "color": "#9cc8ff"
+    "publisher": "Meta"
   },
   {
     "name": "Qwen",
-    "publisher": "Alibaba",
-    "color": "#8b7bff"
+    "publisher": "Alibaba"
   },
   {
     "name": "DeepSeek",
-    "publisher": "DeepSeek",
-    "color": "#4fd1c5"
+    "publisher": "DeepSeek"
   },
   {
     "name": "Kimi",
-    "publisher": "Moonshot AI",
-    "color": "#ff7a85"
+    "publisher": "Moonshot AI"
   },
   {
     "name": "GLM",
-    "publisher": "Z.ai",
-    "color": "#ffc757"
+    "publisher": "Z.ai"
   },
   {
     "name": "MiniMax",
-    "publisher": "MiniMax",
-    "color": "#ff9f5a"
+    "publisher": "MiniMax"
   },
   {
     "name": "Gemma",
-    "publisher": "Google",
-    "color": "#c6ff3d"
+    "publisher": "Google"
   },
   {
     "name": "gpt-oss",
-    "publisher": "OpenAI",
-    "color": "#d9d8d2"
+    "publisher": "OpenAI"
   },
   {
     "name": "Phi",
-    "publisher": "Microsoft",
-    "color": "#f07bff"
+    "publisher": "Microsoft"
   },
   {
     "name": "Mistral",
-    "publisher": "Mistral AI",
-    "color": "#ff5f3d"
+    "publisher": "Mistral AI"
   },
   {
     "name": "Nemotron",
-    "publisher": "NVIDIA",
-    "color": "#3ddc84"
+    "publisher": "NVIDIA"
   },
   {
     "name": "Granite",
-    "publisher": "IBM",
-    "color": "#a3b1d6"
+    "publisher": "IBM"
   },
   {
     "name": "OLMo",
-    "publisher": "Ai2",
-    "color": "#f5a3c7"
+    "publisher": "Ai2"
   }
 ];
 

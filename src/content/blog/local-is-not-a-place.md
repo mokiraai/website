@@ -27,7 +27,7 @@ FML, the Fast Model Loader, is our inference engine for Apple Silicon. On Novemb
 $ fml serve --model <model-folder> --port 8080
 ```
 
-Nothing you type leaves the machine, and [the source is on GitHub](https://github.com/mokiraai/fml) so you can check that. A Mac can do this work because Apple silicon gives the CPU and GPU one shared pool of memory. Generating each token means reading the model's weights out of memory, so a 128 GB Mac fits a 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16\) with room to spare, and a 24 GB graphics card can't fit it at all.
+Nothing you type leaves the machine. A Mac can do this work because Apple silicon gives the CPU and GPU one shared pool of memory. Generating each token means reading the model's weights out of memory, so a 128 GB Mac fits a 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16\) with room to spare, and a 24 GB graphics card can't fit it at all.
 
 ## **Add the machines you already own**
 
@@ -100,4 +100,4 @@ Leaving has to stay cheap. A mesh that lets you add machines in minutes and then
 
 A Mokira setup starts on a single laptop and should grow without changing how you think about it. Adding a rented GPU server should feel like adding memory to a machine you already have. When a machine goes offline, work slows down and keeps going, and a new generation of models becomes routine maintenance. Local, in the sense we're building for, is the set of machines you hold the keys to, including the laptop you carry, the workstation in the office, and the server you rented for the release and will hand back when it ships.
 
-The first piece runs today. Install FML, run a model, and tell us what your Mac does with it, in [GitHub issues](https://github.com/mokiraai/fml/issues) or at support@mokira.ai. If your numbers beat ours, we want to see the machine.
+The first piece runs today. Run a model on FML and tell us what your Mac does with it, at support@mokira.ai. If your numbers beat ours, we want to see the machine.

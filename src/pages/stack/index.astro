@@ -1,5 +1,5 @@
 ---
-// /stack/: how the Mokira stack is arranged, in FML's look. The copy
+// /stack/: how the Mokira platform is arranged, in FML's look. The copy
 // was written from the vault;
 // the layers are numbered as in the nav and the homepage diagram.
 import Stealth from '../../layouts/Stealth.astro';
@@ -9,12 +9,12 @@ import '../../styles/stack-pages.css';
 const ORDER: [string, string][] = [
   ['Apps change fastest', 'Each app is a choice of shared pieces plus the thinnest interface that gets one job done, so most of what changes in an app is its interface.'],
   ['The core stays small', 'The core has to stay small and stable so the layers above it can change quickly.'],
-  ['State sinks down', 'The lower a piece sits, the more state it keeps. The model runtime holds loaded models and long sessions. The apps on top stay as simple as possible, with the logic in the libraries and the runtime below.'],
+  ['State sinks down', 'The lower a piece sits, the more state it keeps. Mokira Mesh holds loaded models, long sessions and the connections between machines. The apps on top stay as simple as possible, with the logic in the libraries and the runtime below.'],
 ];
 const CORE: [string, string, string][] = [
-  ['02 · Runtime', 'Mokira Mesh', 'The stateful model runtime: a process that stays running, keeps models loaded, and exposes model endpoints to anything above it. Someone who only wants to run their own models can download Mokira for Mac and stop there.'],
-  ['03 · Library', 'Mokira Conductor', 'The stateless agent harness, shipped as an SDK with a clean contract: if you want something, you call a function. Apps program against it.'],
-  ['Installed once', 'One shared copy', 'Both install once per machine, as one shared copy that every app uses. Mokira Desktop declares which versions of each it works with, and the installer respects the declaration.'],
+  ['02 · Mesh', 'Mokira Mesh', 'The stateful piece. It keeps models loaded, connects your machine to other machines and hubs, and gives everything above it one endpoint for all of them. Someone who only wants to run their own models can download Mokira Mesh from the platform page and stop there.'],
+  ['03 · Library', 'Mokira Conductor', 'The stateless agent harness, shipped as an SDK with a clean contract: if you want something, you call a function. Mokira Desktop and Mokira Code are built on it.'],
+  ['Installed once', 'One shared copy', 'Both install once per machine, as one shared copy that every app uses. Each app declares which versions of each it works with, and the installer respects the declaration.'],
 ];
 const ROUTE: [string, string][] = [
   ['Straight to the model', 'A simple classification, like sorting one email, can go straight to a model through Mokira Mesh.'],
@@ -27,7 +27,7 @@ const ENDPOINT: [string, string, string][] = [
   ['For the hardest step', 'A frontier model', 'A frontier model to handle the hardest step, behind the same endpoint.'],
 ];
 ---
-<Stealth title="The stack · Mokira" description="How the Mokira stack is arranged: the lower a piece sits, the more state it keeps and the slower it changes. A stateful runtime and a stateless SDK at the core, and one endpoint behind every app." current="/stack/">
+<Stealth title="The stack · Mokira" description="How the Mokira platform is arranged: the lower a piece sits, the more state it keeps and the slower it changes. A stateful runtime and a stateless SDK at the core, and one endpoint behind every app." current="/stack/">
   <section class="shead">
     <div>
       <p class="kicker"><span class="dot" aria-hidden="true"></span>The stack</p>
@@ -41,7 +41,7 @@ const ENDPOINT: [string, string, string][] = [
     <div>
       <p class="kicker">The rule behind the order</p>
       <h2 class="h2x">State at the bottom. <em>Speed at the top.</em></h2>
-      <p class="hlede">An app's screen layout can change quickly. The service that keeps your models loaded, or stores your memory, needs a slower release pace.</p>
+      <p class="hlede">An app's screen layout can change quickly. The service that connects your machines and keeps your models loaded, or stores your memory, needs a slower release pace.</p>
     </div>
     <dl class="sfacts">
       {ORDER.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}

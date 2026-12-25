@@ -1,10 +1,12 @@
 ---
 // The pre-launch FML teaser, kept at /fml/teaser/ (Fast Model Loader), Mokira's open-source
 // inference engine for the Mac. Linked from nowhere and kept out of search
-// engines; the only clue to who made it is the crane in the corner.
+// engines; the only clue to who made it is the logo in the corner.
 // Copy rule: tease, no speed numbers until the launch publishes real ones.
 import '../../../styles/fml.css';
 const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
+import Wordmark from '../../../components/Wordmark.astro';
+import CookieBanner from '../../../components/CookieBanner.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +14,7 @@ const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#fafafa">
 <title>FML</title>
 <meta name="description" content="Fast Model Loader. Open source. Friday.">
 <meta property="og:title" content="FML">
@@ -20,11 +22,9 @@ const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23c6ff3d'%3EFML%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div class="glow" aria-hidden="true"><i></i><i></i></div>
-  <div class="grain" aria-hidden="true"></div>
+<body class="sheet">
 
   <header class="bar">
     <span>FML<b>/</b>12.04</span>
@@ -70,7 +70,7 @@ const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
   </main>
 
   <footer class="foot">
-    <a class="crane" href="/" aria-label="Who made this?" title="Who made this?"><svg aria-hidden="true" viewBox="140 240 575 430"><polygon points="228,606 375,484 540,612 392,657"/><polygon points="155,262 372,470 228,603"/><polygon points="489,556 560,424 612,403 553,607"/><polygon points="628,400 698,442 615,452"/><polygon class="f" points="376,472 582,257 528,455 485,553"/></svg></a>
+    <a class="maker-mark" href="/" aria-label="Who made this?" title="Who made this?"><Wordmark /></a>
     <span>Made on a Mac. Obviously.</span>
   </footer>
 
@@ -88,18 +88,6 @@ const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
     count.textContent = `T−${pad(d)}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
   };
   tick(); setInterval(tick, 1000);
-
-  // The violet glow follows the pointer, slowly.
-  addEventListener('pointermove', (e) => {
-    document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
-    document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
-  }, { passive: true });
-
-  // Every so often the wordmark glitches on its own.
-  const mark = document.querySelector('.mark');
-  if (mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => { mark.classList.add('glitch'); setTimeout(() => mark.classList.remove('glitch'), 800); }, 5200);
-  }
 
   // Early-access sign-up.
   const form = document.getElementById('join-form') as HTMLFormElement | null;
@@ -124,5 +112,6 @@ const LAUNCH = '2026-12-04T00:00:00-06:00'; // Friday, Central time
     } finally { if (btn) btn.disabled = false; }
   });
 </script>
+<CookieBanner />
 </body>
 </html>

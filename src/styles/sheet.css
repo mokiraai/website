@@ -1,0 +1,28 @@
+/* The look every page shares: a black-and-white drawing sheet. Paper ground,
+   black hairlines, light Inter for reading, JetBrains Mono for labels, square
+   corners, flat fills. No shadow, gradient or glow, and no
+   colour but the logo's blues and the drawings' blue lines below. */
+:root{
+  color-scheme:light;
+  --paper:#fafafa;--surface:#fff;--fill:#efefeb;--grid:#f1f1ee;
+  --ink:#0a0a0a;--muted:#555552;--faint:#70706c;
+  --line:#dcdcd8;--rule:#0a0a0a;--mid:#b4b4b0;
+  /* Four blues, on the logo's blades and in the YC banner. */
+  --c1:#003d8f;--c2:#2b55b5;--c3:#6c95e8;--c4:#b9d0f7;
+  /* The drawings: a line, a lit part, a signal, and two pale fills. */
+  --d1:#4a6fc4;--d2:#3560c0;--d3:#173a94;--d-pale:#eef2fa;--d-side:#dbe4f6;
+  --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,3.4vw,48px);--rail:52px;
+}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* The sheet: a ruled frame with a narrow rail down its left edge. */
+body.sheet{position:relative;max-width:1520px;margin:0 auto;padding-left:var(--rail);border-inline:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+body.sheet::before{content:"Private Frontier Intelligence";position:absolute;z-index:22;inset:0 auto 0 0;box-sizing:border-box;width:var(--rail);padding:20px 0 0 19px;border-right:1px solid var(--rule);writing-mode:vertical-rl;font:400 10px/1.3 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);pointer-events:none}
+@media (max-width:720px){:root{--rail:0px}body.sheet{border-inline:0}body.sheet::before{display:none}}
+
+/* The logo. Its size is the font-size of whatever holds it. */
+.wordmark{display:inline-flex;align-items:flex-start;gap:.18em;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;line-height:1;letter-spacing:-.043em;user-select:none}
+.wordmark svg{display:block;flex:none;width:.48em;height:.48em;margin-top:-.05em}

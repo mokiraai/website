@@ -11,7 +11,10 @@ export default defineConfig({
   adapter: vercel(),
   // The plural is an easy slip when someone types the address off a sign.
   // Astro can't hold the trailing-slash form too, so vercel.json has that one.
-  redirects: { '/downloads': '/download/' },
+  // /assistant/ was Mokira Desktop's page under its first name.
+  // /home2/ and /company2/ were the new site's homepage and about page before it
+  // became the public one.
+  redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/' },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
   // Every page is kept out of search engines for now (integrations/noindex.mjs).
   integrations: [agentMarkdown(), noindex()],

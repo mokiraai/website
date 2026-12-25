@@ -1,0 +1,50 @@
+---
+// /use-cases/embedded-agents/: putting an agent inside your own product with
+// Mokira Conductor. The tree beside the opening shows how the parts nest.
+import UseCase from '../../../layouts/UseCase.astro';
+---
+<UseCase
+  path="/use-cases/embedded-agents/"
+  title="Agents in your own product · Mokira"
+  description="Mokira Conductor is an agent harness any app can embed. It handles long histories, tool calls and end conditions, and with Mokira Mesh your users bring their own model instead of an API key."
+  kicker="Agents in your own product"
+  lede="Mokira Conductor is the harness from our own coding agent, separated so any app can embed it. It handles long conversations, tool calls and models that go wrong, so you can work on the part your customers came for."
+  status="A library, not a terminal · Works with any model endpoint"
+  act={{ href: 'mailto:support@mokira.ai?subject=Embedding%20Mokira%20Conductor', label: 'Talk to us' }}
+  more={{ href: '/conductor/', label: 'See Mokira Conductor' }}
+  problem={{ kicker: 'Where it breaks today', cards: [
+    ['Conversations outgrow the model.', 'Ask enough and the history no longer fits in the context window. Someone has to decide what to keep.'],
+    ['Models go in circles.', 'A model can loop on its own reasoning. Without end conditions, nothing stops it.'],
+    ['Someone has to pay for the model.', 'Either your users paste in an API key, or you run a backend that resells someone else’s model.'],
+  ] }}
+  steps={{ kicker: 'What the harness does', items: [
+    ['Keeps the history in shape.', 'It compacts a long conversation so it can keep going.'],
+    ['Runs the tools.', 'It makes the tool calls a model asks for, through MCP.'],
+    ['Knows when to stop.', 'End conditions stop a model that’s stuck, surface the problem, and tell the model what to do next.'],
+  ] }}
+  places={{ kicker: 'Where the model runs', sub: 'Conductor calls a standard model endpoint, so what answers is your choice, and you can change it without changing your app.', items: [
+    ['On your user’s machine', 'No key to hand over', 'Your app calls Mokira Mesh on the user’s own machine, so they get a model without giving you an API key.', false],
+    ['On a hub', 'A bigger shared model', 'Mokira Mesh connects machines into hubs, so a larger model on a team’s server answers at the same endpoint.', false],
+    ['Somewhere else', 'A provider you choose', 'Conductor can call an endpoint someone else runs. What your app sends there leaves your users’ machines.', true],
+  ] }}
+  link={{ href: '/composability/', text: 'You can use Mokira Conductor without taking on the rest of the platform.', go: 'How the parts compose' }}
+>
+  <Fragment slot="h1">Put an agent in your product, <em>not a harness on your roadmap.</em></Fragment>
+  <figure slot="example" class="term as-hub" aria-label="How the parts nest: your app embeds Mokira Conductor, which calls a model endpoint">
+    <div class="term-top"><i></i><i></i><i></i><span>how it fits</span></div>
+<pre><span class="p">your app</span>
+└── <span class="ok">Mokira Conductor</span>
+    ├── history
+    ├── tools, through MCP
+    ├── end conditions
+    └── a model endpoint
+        ├── your user's machine
+        ├── a hub
+        └── a provider you choose</pre>
+    <figcaption>Your app calls the library. The library calls the model.</figcaption>
+  </figure>
+  <Fragment slot="problem">Every team writes the same harness, <em>and hits the same walls.</em></Fragment>
+  <Fragment slot="steps">The long conversation, <em>handled.</em></Fragment>
+  <Fragment slot="places">Your users can bring <em>their own model.</em></Fragment>
+  <Fragment slot="end">Tell us what <em>you’re building.</em></Fragment>
+</UseCase>
