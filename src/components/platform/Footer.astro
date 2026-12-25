@@ -1,8 +1,9 @@
 ---
 import { DOWNLOAD_URL } from '../../launch';
 import Wordmark from '../Wordmark.astro';
+import CookieLink from '../CookieLink.astro';
 ---
 <footer>
   <div class="wrap"><a class="footer-brand" href="/"><Wordmark /></a><span>MESH · CONDUCTOR · DESKTOP · CODE · STUDIO</span><nav class="footer-nav" aria-label="Footer"><a href="/stack/">Stack</a><a href="/apps/">Apps</a><a href="/composability/">Composability</a><a href={DOWNLOAD_URL}>Download</a><a href="/startups/">For startups</a><a href="/store/">App Store</a><a href="/blog/">Blog</a><a href="/pricing/">Pricing</a><a href="/about/">About us</a></nav></div>
-  <div class="wrap legal"><span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span><span>2041 East St PMB 167, Concord, California 94520, US</span><span>© 2026 DYI AI Systems Inc.</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms of service</a><a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a><a href="mailto:support@mokira.ai">support@mokira.ai</a></div>
+  <div class="wrap legal"><span>Mokira is a product of DYI AI Systems Inc., a Delaware corporation.</span><span>2041 East St PMB 167, Concord, California 94520, US</span><span>© 2026 DYI AI Systems Inc.</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms of service</a><CookieLink /><a href="mailto:support@mokira.ai">support@mokira.ai</a></div>
 </footer>

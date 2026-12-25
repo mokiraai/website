@@ -8,7 +8,10 @@ export type Kind = 'analytics' | 'ads';
 // `setup` runs just before the script loads, for tools that need it.
 export const TRACKERS: { name: string; kind: Kind; src: string; setup?: () => void }[] = [];
 
-// Shows the banner. A visitor's answer is kept for a year.
-export const COOKIE_BANNER = true;
+// Shows the banner, the footers' "Cookie settings" links and the full cookie
+// section of /privacy/. While it's off, no tracker loads, whatever is listed
+// above. Turn it on in the same change that adds the first tracker.
+// A visitor's answer is kept for a year.
+export const COOKIE_BANNER = false;
 export const ASK = 1;
 export const KEEP_DAYS = 365;

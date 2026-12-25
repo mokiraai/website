@@ -1,0 +1,5 @@
+---
+// The footers' "Cookie settings" link. It shows only while the banner is on.
+import { COOKIE_BANNER } from '../consent';
+---
+{COOKIE_BANNER && <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>}

@@ -4,6 +4,7 @@
 // the layouts, the trackers in src/consent.ts, and where /desktop/ and /yc/ say each app's data goes. Change
 // this page when any of those change.
 import Legal from '../../layouts/Legal.astro';
+import { COOKIE_BANNER } from '../../consent';
 ---
 <Legal path="/privacy/" title="Privacy policy" updated="December 25, 2026"
   description="What Mokira collects on this website, how it uses cookies, where your data goes when you use the apps, and how to ask us to delete it.">
@@ -14,10 +15,11 @@ import Legal from '../../layouts/Legal.astro';
     <li><b>Your email address, if you sign up.</b> We store the address, the list you joined and the date. We use it to write to you about Mokira.</li>
     <li><b>Ordinary request records.</b> Like any website, ours receives your IP address, browser type and the page you asked for. Our host uses them to deliver the site and keep it working.</li>
     <li><b>Fonts.</b> The pages load their typefaces from Google Fonts, so Google receives your IP address and browser type.</li>
-    <li><b>Cookies and trackers.</b> We use them on this website, as described below.</li>
+    <li><b>Cookies and trackers.</b> {COOKIE_BANNER ? 'We use them on this website, as described below.' : 'We don’t use any yet. We plan to, as described below.'}</li>
   </ul>
 
   <h2 id="cookies" style="scroll-margin-top:120px">Cookies and trackers</h2>
+  {COOKIE_BANNER ? <Fragment>
   <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job. Some are ours, and some belong to companies we work with. The banner on this site asks which you’ll allow:</p>
   <ul>
     <li><b>Needed to run the site.</b> We save your answer to the cookie banner in your browser for a year. This one is always on.</li>
@@ -27,6 +29,10 @@ import Legal from '../../layouts/Legal.astro';
   <p>Analytics and advertising trackers stay off unless you say yes. If you allow them, they can collect your IP address, an identifier for your browser or device, the pages you view, what you click, and the site you came from. The companies that provide them receive that information too, and may combine it with what they already know about you.</p>
   <p>To change your answer, choose <a href="#cookies" data-cookie-settings>Cookie settings</a> here or at the bottom of a page. You can also block or delete cookies in your browser. The site works either way.</p>
   <p>These cookies and trackers are on this website only. They don’t read the files, questions or answers in the apps on your Mac.</p>
+  </Fragment> : <Fragment>
+  <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job.</p>
+  <p>This site doesn’t use either one today. We plan to add some, to see how the site is used and to measure our ads. Before any of them run, we’ll ask you first, and we’ll update this page to say which ones they are and what they collect.</p>
+  </Fragment>}
 
   <h2>In the apps</h2>
   <p>Where your data goes depends on what answers you:</p>
@@ -48,10 +54,12 @@ import Legal from '../../layouts/Legal.astro';
     <li><b>Vercel</b> hosts this website.</li>
     <li><b>Neon</b> hosts the database of sign-ups.</li>
     <li><b>utobo</b> sends our emails.</li>
-    <li><b>Analytics and advertising companies</b> provide the trackers described above.</li>
+    {COOKIE_BANNER && <li><b>Analytics and advertising companies</b> provide the trackers described above.</li>}
   </ul>
   <p>They work in the United States and elsewhere. We may also disclose information if the law requires it, or to a company that takes over Mokira, which would have to honor this policy.</p>
-  <p>We don’t sell your information for money. Some state laws, including California’s, count letting advertising companies collect it through trackers as “selling” or “sharing”. To opt out of that, turn off advertising in <a href="#cookies" data-cookie-settings>Cookie settings</a>, or write to <a href="mailto:support@mokira.ai?subject=Privacy%20opt-out">support@mokira.ai</a>.</p>
+  {COOKIE_BANNER
+  ? <p>We don’t sell your information for money. Some state laws, including California’s, count letting advertising companies collect it through trackers as “selling” or “sharing”. To opt out of that, turn off advertising in <a href="#cookies" data-cookie-settings>Cookie settings</a>, or write to <a href="mailto:support@mokira.ai?subject=Privacy%20opt-out">support@mokira.ai</a>.</p>
+  : <p>We don’t sell your information.</p>}
 
   <h2>Keeping and deleting it</h2>
   <p>We keep your email address until you ask us to remove it. To see, correct or delete what we have about you, write to <a href="mailto:support@mokira.ai?subject=Privacy">support@mokira.ai</a>. You can stop our emails with the link in any of them. Data on your Mac is yours to delete there.</p>

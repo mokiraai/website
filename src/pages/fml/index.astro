@@ -31,6 +31,7 @@ const AGG: [string, number, number][] = [
 
 const x = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 import CookieBanner from '../../components/CookieBanner.astro';
+import CookieLink from '../../components/CookieLink.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -219,7 +220,7 @@ import CookieBanner from '../../components/CookieBanner.astro';
     <span>© 2026 DYI AI Systems Inc.</span>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms of service</a>
-    <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
+    <CookieLink />
     <a href="mailto:support@mokira.ai">support@mokira.ai</a>
   </footer>
 

@@ -21,7 +21,7 @@ const USES: Item[] = [
   ['/use-cases/internal-apps/', '', 'Internal business apps', 'Describe the tool you need and Studio builds it'],
   ['/use-cases/embedded-agents/', '', 'Agents in your own product', 'Embed the harness without taking the rest'],
 ];
-// "Features" opens a wide menu in three columns: what you can do, the apps,
+// "Features" opens a menu in three columns: what you can do, the apps,
 // and the platform under them, numbered as in the homepage diagram
 // (components/stealth/IsoStack.astro). Each feature links to the section that
 // explains it. [href, mark, name, line]; an app's mark is its icon.
@@ -138,12 +138,14 @@ import Wordmark from './Wordmark.astro';
   a.sn-row:hover,a.sn-row[aria-current="page"],.sn-item:hover,.sn-item[aria-current="page"]{background:var(--fill)}
   .sn-sub b{font:500 13.5px/1.5 var(--sans)}
   .sn-sub small{color:var(--muted);font:400 12px/1.5 var(--sans)}
-  /* Features: the full width of the header, one column per subject. */
+  /* Features: a panel under the nav, one column per subject. Its right edge
+     lines up with the Download button (156px), so it fits from 1081px up. */
   .sn-wide{position:static}
-  .sn-mega{left:0;right:0;translate:none;width:auto;border-width:0 0 1px;display:grid;grid-template-columns:1.15fr 1fr 1fr;margin-top:1px;padding:0 calc(var(--pad) - 12px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+  .sn-mega{left:auto;right:156px;translate:none;width:860px;box-sizing:border-box;display:grid;grid-template-columns:1.15fr 1fr 1fr;padding:0 12px;max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
   .sn-col{display:flex;flex-direction:column;padding:26px 0 20px}
   .sn-col + .sn-col{border-left:1px solid var(--line)}
-  .sn-col + .sn-col > *{margin-inline:20px}
+  .sn-col + .sn-col > *{margin-inline:12px 0}
+  .sn-col:not(:last-child) > *{margin-right:12px}
   .sn-h{margin:0 0 6px;padding:0 12px 10px;color:var(--muted);font:400 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
   .sn-item{display:grid;align-content:center;padding:9px 12px;color:var(--ink);text-decoration:none}
   .sn-item.lv,.sn-item.icon{grid-template-columns:24px 1fr;column-gap:8px}
@@ -160,15 +162,15 @@ import Wordmark from './Wordmark.astro';
     .sn-links{order:3;flex-basis:100%;justify-content:space-between;gap:12px;margin:0;padding:0 var(--pad);min-height:42px;border-top:1px solid var(--line)}
     .sn-group{position:static}
     .sn-sub{left:var(--pad);right:var(--pad);translate:none;width:auto}
-    .sn-mega{left:0;right:0}
+    .sn-mega{left:var(--pad);right:var(--pad);width:auto}
   }
   /* The header is two rows here, so a linked section stops clear of it. */
   @media (max-width:1080px){:global(section.hsec[id]){scroll-margin-top:56px}}
   @media (max-width:760px){
-    .sn-mega{grid-template-columns:1fr;padding:0 calc(var(--pad) - 12px)}
+    .sn-mega{grid-template-columns:1fr;padding:0 8px}
     .sn-col,.sn-col + .sn-col{padding:18px 0 12px;border-left:0}
     .sn-col + .sn-col{border-top:1px solid var(--line)}
-    .sn-col + .sn-col > *{margin-inline:0}
+    .sn-col > *,.sn-col + .sn-col > *,.sn-col:not(:last-child) > *{margin-inline:0}
   }
   @media (max-width:480px){.sn-links > a,.sn-group-btn{font-size:10px;letter-spacing:.03em}.sn-group-btn{gap:4px}.sn-apps{padding:0 14px}.sn-apps span{display:none}.sn-cta{min-width:116px;padding:0 14px}}
 </style>

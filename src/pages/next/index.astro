@@ -17,6 +17,7 @@ const LAYERS: [string, string, string, string][] = [
 ];
 import Wordmark from '../../components/Wordmark.astro';
 import CookieBanner from '../../components/CookieBanner.astro';
+import CookieLink from '../../components/CookieLink.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -153,7 +154,7 @@ import CookieBanner from '../../components/CookieBanner.astro';
       <span>© 2026 DYI AI Systems Inc.</span>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms of service</a>
-      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
+      <CookieLink />
       <a href="mailto:support@mokira.ai">support@mokira.ai</a>
     </div>
   </footer>

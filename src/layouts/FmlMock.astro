@@ -9,6 +9,7 @@ import { DOWNLOAD_CTA } from '../launch';
 interface Props { title: string; description: string; bodyClass?: string }
 const { title, description, bodyClass = '' } = Astro.props;
 import CookieBanner from '../components/CookieBanner.astro';
+import CookieLink from '../components/CookieLink.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -36,7 +37,7 @@ import CookieBanner from '../components/CookieBanner.astro';
     <span>© 2026 DYI AI Systems Inc.</span>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms of service</a>
-    <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
+    <CookieLink />
     <a href="mailto:support@mokira.ai">support@mokira.ai</a>
   </footer>
 
