@@ -1,6 +1,6 @@
 @import './sheet.css';
 
-/* FML pages: /fml/ (the research note), /fml/teaser/ and /fml/work-on-my-mac/, and the other pages that borrow its brand. */
+/* FML pages: /fml/ (the research note) and /fml/work-on-my-mac/, and the other pages that borrow its brand. */
   *{box-sizing:border-box}
   html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
   body{margin:0;min-height:100vh;font:400 14.5px/1.7 var(--sans)}

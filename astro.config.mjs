@@ -13,8 +13,9 @@ export default defineConfig({
   // Astro can't hold the trailing-slash form too, so vercel.json has that one.
   // /assistant/ was Mokira Desktop's page under its first name.
   // /home2/ and /company2/ were the new site's homepage and about page before it
-  // became the public one.
-  redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/' },
+  // became the public one. /next/ was an earlier homepage and /fml/teaser/ the
+  // page before FML's launch.
+  redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/', '/next': '/', '/fml/teaser': '/fml/' },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
   // Every page is kept out of search engines for now (integrations/noindex.mjs).
   integrations: [agentMarkdown(), noindex()],
