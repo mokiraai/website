@@ -21,6 +21,21 @@ Getting out of the bundle means running each piece of it yourself, on machines y
 
 Mokira runs from the hardware you already own up to the apps you use. At the bottom is your Mac. [FML](https://www.mokira.ai/fml/) loads and runs models on it, and [Mokira Mesh](https://www.mokira.ai/mesh/) connects that Mac to other machines and runs models on them too. [Mokira Conductor](https://www.mokira.ai/conductor/) sits above Mokira Mesh and runs your agents. On top sit Mokira Desktop, [Mokira Code](https://www.mokira.ai/code/), [Mokira Studio](https://www.mokira.ai/studio/), and any app built after them.
 
+<figure class="pfig pstack">
+<ol role="list">
+<li class="top"><span class="fn">Apps</span><span class="fapps">
+<span><a href="https://www.mokira.ai/desktop/"><b>Mokira Desktop</b></a> <em>Early access</em></span>
+<span><a href="https://www.mokira.ai/code/"><b>Mokira Code</b></a> <em>Early build</em></span>
+<span><a href="https://www.mokira.ai/studio/"><b>Mokira Studio</b></a> <em>In development</em></span>
+</span></li>
+<li class="l3"><span class="fn">03</span><span class="ft"><a href="https://www.mokira.ai/conductor/"><b>Mokira Conductor</b></a> <small>Runs your agents</small></span> <em>Installs with Desktop</em></li>
+<li class="l2"><span class="fn">02</span><span class="ft"><a href="https://www.mokira.ai/mesh/"><b>Mokira Mesh</b></a> <small>Connects your machines</small></span> <em>Installs with Desktop</em></li>
+<li class="l1"><span class="fn">01</span><span class="ft"><a href="https://www.mokira.ai/fml/"><b>FML</b></a> <small>Loads and runs the models</small></span> <em>Early build</em></li>
+<li class="hw"><span class="fn">Hardware</span><span class="ft"><b>Your Mac</b> <small>And the other machines on your hub</small></span></li>
+</ol>
+<figcaption>The Mokira stack, bottom to top, and where each part stands in December 2026.</figcaption>
+</figure>
+
 We build the parts [the way Unix was built](https://www.mokira.ai/composability/). Each one does useful work alone, reaches the others only through a published interface, can be replaced without rewriting what sits above it, and declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of. Each part will ship as open source on its own schedule, with its own launch. Some of us did this before at Mesosphere, releasing infrastructure one component at a time.
 
 Mokira Mesh and Mokira Conductor install once per machine as one shared copy that every app uses. Each app declares which versions it works with, and the installer respects the declaration, so installing one app leaves every other app working.
@@ -34,6 +49,24 @@ Apple silicon gives the CPU and GPU one shared pool of memory. A model has to si
 FML, the Fast Model Loader, is a native inference engine written in Rust. It runs open models through MLX, Apple's machine-learning framework, and answers with the same API OpenAI uses, so anything that already talks to ChatGPT can talk to a model on your Mac. MLX-LM, Ollama, and LM Studio already do this job and are widely used. We built FML to be faster.
 
 On November 30, 2026, we ran FML against stock MLX-LM on one Apple silicon Mac, with both engines loading the same model files and GuideLLM 0.8.1 sending the requests. On long answers, one request at a time, FML generated 1.5 to 1.95 times as many tokens per second across four models from 135M to 4B parameters. With four requests running together, it got through 1.4 to 1.8 times as much total work. On short answers, two of the models were slower to start on FML. Llama 3.2 1B took 213 milliseconds to return its first token on FML and 22 on MLX-LM. The conditions behind every number are in the [FML note](https://www.mokira.ai/fml/).
+
+<figure class="pfig ptab">
+<table>
+<thead><tr><th scope="col">Model</th><th scope="col">FML</th><th scope="col">MLX-LM</th><th scope="col">FML ahead</th></tr></thead>
+<tbody>
+<tr><th scope="row">SmolLM2 135M</th><td>38.1</td><td>20.0</td><td><b>1.91×</b></td></tr>
+<tr><th scope="row">Qwen3 0.6B</th><td>34.4</td><td>19.9</td><td><b>1.73×</b></td></tr>
+<tr><th scope="row">Llama 3.2 1B</th><td>48.7</td><td>25.0</td><td><b>1.95×</b></td></tr>
+<tr><th scope="row">Qwen3 4B</th><td>19.6</td><td>12.8</td><td><b>1.53×</b></td></tr>
+</tbody>
+<tbody class="big">
+<tr><th scope="row">Qwen4 35B-A3B <small>separate run</small></th><td>50–57</td><td>Didn’t run</td><td>n/a</td></tr>
+</tbody>
+</table>
+<figcaption>Tokens per second on 256-token answers, one request at a time. Higher is better. The first four are from November 30. The 35B model ran on December 23 on an M5 Max with 128 GB, and the MLX-LM build we tested couldn’t run it. Compare engines across a row, not the 35B row with the ones above it.</figcaption>
+</figure>
+
+FML's slower start is a trade that pays off as answers get longer. With Llama 3.2 1B, short answers started about a fifth of a second later than on MLX-LM, and 256-token answers finished in about half the time.
 
 Running the model is only part of the engine's job. FML reads a model's files and settings before loading it and turns away a broken or half-finished download instead of failing partway through. When several requests arrive together, it decides how many to run at once and queues the rest. It tracks how much of the Mac's memory its models use, so it doesn't starve everything else on the machine, and it can snapshot and search a code repository so a coding agent pulls in the files that matter.
 
@@ -67,6 +100,19 @@ Coding agents will build most of the apps that run on this stack, and an agent t
 ## Mokira Desktop sits on top
 
 Mokira Desktop is the app that puts the whole stack to work. You choose a folder (a new one, or one you already keep, such as an Obsidian vault), connect GitHub and Linear, and ask questions in your own words. Desktop indexes the folder on your Mac, newest month first, so it can answer within minutes. Suppose your notes cover three pilots that didn't convert. Ask why, and an open model on your Mac reads `customers/pilots.md` where it sits and tells you two stalled waiting for single sign-on and the third never finished setup after its champion changed jobs.
+
+<figure class="pfig pshot">
+<div class="shot">
+<a href="/blog/mokira-desktop-start.webp"><img src="/blog/mokira-desktop-start.webp" width="2000" height="1244" alt="The Mokira Desktop start screen. It asks what you would like to work on and offers four starting points: build something, work with documents, create a personal assistant, or just chat. The model picker under the message box reads DeepSeek V4.1 Flash, Mesh." /></a>
+<i style="left:17.6%;top:15.7%" aria-hidden="true">1</i><i style="left:54.5%;top:33.2%" aria-hidden="true">2</i><i style="left:60.9%;top:97.2%" aria-hidden="true">3</i>
+</div>
+<ol>
+<li>Each agent you create gets its own place in the sidebar.</li>
+<li>Open a project folder, or start from documents you already have.</li>
+<li>The model, and where it runs. Here that’s DeepSeek V4.1 Flash, reached through Mokira Mesh.</li>
+</ol>
+<figcaption>The Mokira Desktop start screen, before the first agent.</figcaption>
+</figure>
 
 Threads in Desktop are organized into projects, and each one is an agent with its own memory and history. Mokira Code, a coding agent for the terminal, and Mokira Studio, an app builder still in development, run on the same stack and share the same installed copy of Mokira Mesh and Mokira Conductor. Mokira has an open API, so the next app on the stack doesn't have to be ours.
 
