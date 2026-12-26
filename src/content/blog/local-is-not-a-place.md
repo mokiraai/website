@@ -15,19 +15,19 @@ updated_at: "2026-12-25T19:15:00.000-06:00"
 
 Most teams building with AI buy it as a bundle instead: one lab's model, run by that lab's software on that lab's servers, billed by the token. We think per-token billing is the worst default in the business because it makes teams ration their experiments. They try the safest idea, skip the second review, and stop an agent before it finishes exploring. We build Mokira without a meter, and every change we make gets two or three independent agent reviews. In six or seven months of working that way, traditional CI hasn't caught a problem those reviews missed.
 
-Getting out of the bundle means running each piece of it yourself, on machines you choose, and the Mokira stack is the software for that. The way to get all of it is Mokira Desktop, a Mac app in early access that answers questions about your company's files with an open model on your own Mac.
+Getting out of the bundle means running each piece of it yourself, on machines you choose, and the [Mokira stack](https://www.mokira.ai/stack/) is the software for that. The way to get all of it is [Mokira Desktop](https://www.mokira.ai/desktop/), a Mac app in early access that answers questions about your company's files with an open model on your own Mac.
 
 ## Built from composable parts
 
-Mokira runs from the hardware you already own up to the apps you use. At the bottom is your Mac. FML loads and runs models on it, and Mokira Mesh connects that Mac to other machines and runs models on them too. Mokira Conductor sits above Mokira Mesh and runs your agents. On top sit Mokira Desktop, Mokira Code, Mokira Studio, and any app built after them.
+Mokira runs from the hardware you already own up to the apps you use. At the bottom is your Mac. [FML](https://www.mokira.ai/fml/) loads and runs models on it, and [Mokira Mesh](https://www.mokira.ai/mesh/) connects that Mac to other machines and runs models on them too. [Mokira Conductor](https://www.mokira.ai/conductor/) sits above Mokira Mesh and runs your agents. On top sit Mokira Desktop, [Mokira Code](https://www.mokira.ai/code/), [Mokira Studio](https://www.mokira.ai/studio/), and any app built after them.
 
-We build the parts the way Unix was built. Each one does useful work alone, reaches the others only through a published interface, can be replaced without rewriting what sits above it, and declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of. Each part will ship as open source on its own schedule, with its own launch. Some of us did this before at Mesosphere, releasing infrastructure one component at a time.
+We build the parts [the way Unix was built](https://www.mokira.ai/composability/). Each one does useful work alone, reaches the others only through a published interface, can be replaced without rewriting what sits above it, and declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of. Each part will ship as open source on its own schedule, with its own launch. Some of us did this before at Mesosphere, releasing infrastructure one component at a time.
 
 Mokira Mesh and Mokira Conductor install once per machine as one shared copy that every app uses. Each app declares which versions it works with, and the installer respects the declaration, so installing one app leaves every other app working.
 
 ## Your Mac was holding back
 
-Apple silicon gives the CPU and GPU one shared pool of memory. A model has to sit in memory the GPU can reach, and on a Mac that's nearly all of it. A 70B model quantized to 4 bits (each weight stored in 4 bits instead of 16) takes about 35 GB, so a 128 GB Mac holds it with room to spare, and a 24 GB graphics card can't fit it at all. The same design makes these chips poor for training and very good for inference. Most of them spend the day drawing browser tabs.
+Apple silicon gives the CPU and GPU one shared pool of memory. A model has to sit in memory the GPU can reach, and on a Mac that's nearly all of it. A 70B model [quantized to 4 bits](https://www.mokira.ai/learn/model-names/) (each weight stored in 4 bits instead of 16) takes about 35 GB, so a 128 GB Mac holds it with room to spare, and a 24 GB graphics card can't fit it at all. The same design makes these chips poor for training and very good for inference. Most of them spend the day drawing browser tabs.
 
 ## FML runs the model
 
