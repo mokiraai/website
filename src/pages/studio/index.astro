@@ -1,24 +1,24 @@
 ---
-// /studio/: Mokira Studio, the app builder. It's in development, so the page
-// says what it's designed to do and asks for an email, not a download.
+// /studio/: Mokira Studio, the app builder. It's an early build, and
+// the page asks for an email rather than offering a download.
 // /use-cases/internal-apps/ covers why a business would want it.
 import UseCase from '../../layouts/UseCase.astro';
 ---
 <UseCase
   path="/studio/" plate={7} section="Apps"
   title="Mokira Studio · Describe an app and it builds it"
-  description="Mokira Studio is an app builder in development. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
+  description="Mokira Studio is an app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
   kicker="Mokira Studio"
   lede="Mokira Studio is an app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
-  status="In development · Leave your email and we’ll write when it’s ready"
+  status="Early build · Leave your email to get access"
   act={{ href: '/#join', label: 'Get early access' }}
-  more={{ href: '#how', label: 'See how it’s designed' }}
+  more={{ href: '#how', label: 'See how it works' }}
   problem={{ kicker: 'What it’s for', cards: [
-    ['The apps inside a business.', 'Trackers, approvals, dashboards and the other small tools a company runs on. Studio is designed for these first.'],
-    ['Apps for your customers.', 'It’s also designed to build a SaaS app that can serve the whole web.'],
+    ['The apps inside a business.', 'Trackers, approvals, dashboards and the other small tools a company runs on. Studio is made for these first.'],
+    ['Apps for your customers.', 'It can also build a SaaS app that serves the whole web.'],
     ['Part of Mokira.', 'Studio comes with Mokira and runs on the same platform as Mokira Desktop and Mokira Code.'],
   ] }}
-  steps={{ kicker: 'How it’s designed to work', items: [
+  steps={{ kicker: 'How it works', items: [
     ['Say what it’s for.', 'Describe the app and who uses it in your own words. You don’t have to write a spec.'],
     ['Watch it next to the chat.', 'The conversation is on one side and the app is on the other, so you can see what each request did.'],
     ['Ask for the next change.', 'Use the app, notice what’s missing, and say so. It changes the app you’re looking at.'],
@@ -55,7 +55,7 @@ import UseCase from '../../layouts/UseCase.astro';
         </table>
       </div>
     </div>
-    <figcaption>An example of what Studio is designed to do. The expenses are made up.</figcaption>
+    <figcaption>An example. The expenses are made up.</figcaption>
   </figure>
   <Fragment slot="problem">From one team’s tool <em>to a product.</em></Fragment>
   <Fragment slot="steps">You talk. <em>The app changes.</em></Fragment>

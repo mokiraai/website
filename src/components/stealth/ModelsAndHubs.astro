@@ -1,0 +1,71 @@
+---
+// Local models and hubs, just above the apps: what each one is, and a chart of
+// the largest open models each machine can hold. The limits use the same rule
+// as the memory picker on /learn/local-llm/: about 4.5 bits per weight, 4 GB
+// kept for the conversation, and only models that fit with room to spare.
+const SIZES = [3, 8, 14, 27, 32, 70, 120, 235, 480];
+const top = (gb: number) => {
+  const usable = gb * (gb <= 36 ? 0.67 : 0.75);
+  return Math.max(...SIZES.filter((b) => ((b * 4.5) / 8 + 4) / usable <= 0.8));
+};
+const MACHINES = [
+  { where: 'Your Mac', name: 'A MacBook', gb: 16 },
+  { where: 'Your Mac', name: 'A MacBook Pro', gb: 64 },
+  { where: 'Your hub', name: 'A teammate’s Mac Studio', gb: 128 },
+].map((m) => ({ ...m, top: top(m.gb), hub: m.where === 'Your hub' }));
+---
+<section class="hsec in" id="models">
+  <p class="kicker">Local models and hubs</p>
+  <h2 class="h2x">Start with the Mac on your desk. <em>Add your team’s machines when you need more.</em></h2>
+  <div class="mh">
+    <div class="mh-t">
+      <div>
+        <h3>A local model runs on your Mac.</h3>
+        <p>Download an open model once and it answers on your own machine. It works offline, and there’s no bill per question.</p>
+        <a class="hlink" href="/learn/local-llm/">Local models, explained <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>A hub connects your Mac to others.</h3>
+        <p>It’s a group of people, agents and machines working together. When a model is too big for your Mac, a bigger machine on the hub can run it. A scheduled job can run there too, while your Mac sleeps.</p>
+        <a class="hlink" href="/mesh/">See how hubs work <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="mh-f">
+      <p class="mh-k">The open models each one can hold</p>
+      <div class="mh-row mh-head" aria-hidden="true"><span></span><ol>{SIZES.map((b) => <li>{b}B</li>)}</ol></div>
+      {MACHINES.map((m) => (
+        <div class:list={['mh-row', { hub: m.hub }]}>
+          <p><i>{m.where}</i><b>{m.name}</b><span>{m.gb} GB, up to {m.top}B</span></p>
+          <ol aria-hidden="true">{SIZES.map((b) => <li class:list={{ on: b <= m.top }}></li>)}</ol>
+        </div>
+      ))}
+      <figcaption>Sizes are in billions of parameters, at 4 bits. It’s a rough guide. <a href="/fml/work-on-my-mac/">Check your own Mac</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .mh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4.4vw,64px);margin-top:44px}
+  .mh-t{display:flex;flex-direction:column;gap:30px}
+  .mh-t > div{padding-top:20px;border-top:1px solid var(--rule)}
+  .mh h3{margin:0;font:500 19px/1.35 var(--sans);letter-spacing:-.015em}
+  .mh-t p{margin:10px 0 0;font-size:16px;line-height:1.6;color:var(--muted)}
+  .mh-t .hlink{margin-top:14px}
+  .mh-f{align-self:start;margin:0;padding:clamp(20px,2.4vw,32px);border:1px solid var(--rule);background:var(--surface)}
+  .mh-k{margin:0 0 22px;font:500 17px/1.4 var(--sans);letter-spacing:-.01em}
+  .mh-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+  .mh-head{padding:0 0 10px;border:0}
+  .mh-row ol{list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:0;padding:0}
+  .mh-head li{font:400 12px var(--mono);color:var(--muted);text-align:center}
+  .mh-row p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+  .mh-row p i,.mh-row p b{display:block;font-style:normal}
+  .mh-row p i{font:400 12px/1.5 var(--mono);color:var(--d2)}
+  .mh-row p b{font-weight:500;font-size:15.5px;color:var(--ink)}
+  .mh-row:not(.mh-head) li{height:38px;border:1px solid var(--d-side);background:var(--paper)}
+  .mh-row:not(.mh-head) li.on{border-color:var(--d1);background:var(--d1)}
+  .mh-row.hub li.on{border-color:var(--d3);background:var(--d3)}
+  .mh-f figcaption{margin:0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--muted)}
+  .mh-f figcaption a{color:var(--ink);text-underline-offset:3px}
+  @media (max-width:980px){.mh{grid-template-columns:minmax(0,1fr)}.mh-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.mh-t{grid-template-columns:minmax(0,1fr)}.mh-row{grid-template-columns:minmax(0,1fr);gap:10px}.mh-head > span{display:none}.mh-head li{font-size:10.5px}.mh-row ol{gap:3px}.mh-row:not(.mh-head) li{height:28px}}
+</style>

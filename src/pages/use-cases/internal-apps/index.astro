@@ -1,24 +1,24 @@
 ---
 // /use-cases/internal-apps/: apps for inside a business, with Mokira Studio.
-// Studio is in development, so the page says what it's designed to do and
-// asks for an email rather than offering a download.
+// Studio is an early build, and the page asks for an email rather than
+// offering a download.
 import UseCase from '../../../layouts/UseCase.astro';
 ---
 <UseCase
   path="/use-cases/internal-apps/"
   title="Internal business apps · Mokira"
-  description="Mokira Studio is an app builder in development. Describe the internal tool your business needs and it builds it, on the Mokira platform and on machines you choose."
+  description="Mokira Studio is an app builder. Describe the internal tool your business needs and it builds it, on the Mokira platform and on machines you choose."
   kicker="Internal business apps"
   lede="Every business runs on small tools nobody has time to build. Mokira Studio is an app builder for them: describe the app you want and it builds it. It can build a SaaS app at web scale, too."
-  status="In development · Leave your email and we’ll write when it’s ready"
+  status="Early build · Leave your email to get access"
   act={{ href: '/#join', label: 'Get early access' }}
-  more={{ href: '#how', label: 'See how it’s designed' }}
+  more={{ href: '#how', label: 'See how it works' }}
   problem={{ kicker: 'Where it breaks today', cards: [
     ['The tool never gets built.', 'A page that shows which customers haven’t paid is a small job. It still waits behind everything else your engineers have to do.'],
     ['The chart is the easy part.', 'An app builder can draw a chart in minutes. Then it has to reach your data, which sits inside your company, while the app runs in someone else’s cloud.'],
     ['Every idea spends credits.', 'When each change to an app costs something, you stop trying things before the app is right.'],
   ] }}
-  steps={{ kicker: 'How it’s designed to work', items: [
+  steps={{ kicker: 'How it works', items: [
     ['Describe it.', 'Say what the app is for and who uses it, in your own words.'],
     ['Look at a first version.', 'Studio builds one you can click through. Say what to change, and it changes it.'],
     ['Run it on your machines.', 'It’s built on the Mokira platform, so the app can use the models and machines your team already has.'],
@@ -40,7 +40,7 @@ import UseCase from '../../../layouts/UseCase.astro';
       <p class="as-q">Only managers should see approvals.</p>
       <p class="as-a">Done. Everyone else sees their own expenses.</p>
     </div>
-    <figcaption>An example of what Studio is designed to do.</figcaption>
+    <figcaption>An example. The requests are made up.</figcaption>
   </figure>
   <Fragment slot="problem">Small tools, <em>stuck in a long queue.</em></Fragment>
   <Fragment slot="steps">From a sentence <em>to a working app.</em></Fragment>

@@ -7,7 +7,7 @@
      perms:[['Agents','Creates and runs your agents. Each one keeps its memory in its own folder, which you can open.'],['Where it runs','On this Mac, or on a machine in server mode so schedules run while your laptop is closed.']]},
     {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'early',fe:'Terminal',ic:'›_',c:'i3',kind:'term',mods:['Interaction'],
      desc:['A command-line coding agent that works in one linear thread.','It runs on top of the Mokira platform, as Mokira Desktop does.']},
-    {id:'mokira-studio',name:'Mokira Studio',sub:'Build your own internal apps',cat:'work',st:'dev',fe:'App builder',ic:'◇',c:'i6',kind:'builder',mods:['Not listed yet'],
+    {id:'mokira-studio',name:'Mokira Studio',sub:'Build your own internal apps',cat:'work',st:'early',fe:'App builder',ic:'◇',c:'i6',kind:'builder',mods:['Not listed yet'],
      desc:['An app builder. Describe the app you want and it builds it.','It’s designed for the internal apps a business runs on, and it can build SaaS apps at web scale too. It runs on top of the Mokira platform, as Mokira Desktop and Mokira Code do.']},
     {id:'mokira-mesh',name:'Mokira Mesh',sub:'Your models and machines, connected',cat:'dev',st:'early',fe:'Mac app',ic:'▶',img:'mokira-mesh-07',c:'i1',kind:'launch',mods:['Mesh only'],
      desc:['Runs AI models on Apple silicon, and connects your Mac to other machines and hubs.','Models answer at one standard endpoint, on your Mac or on a hub, so anything above it can call them.'],
@@ -183,6 +183,7 @@
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
+      if(a.id==='mokira-studio'){res.innerHTML=a.name+' is an early build. <a href="/#join">Leave your email</a> to get access; the store itself isn’t open yet.';return}
       if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Download it from the <a href="https://platform.mokira.ai/">platform page</a>; the store itself isn’t open yet.';return}
       res.textContent=a.st==='dev'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'

@@ -1,5 +1,5 @@
 ---
-// The homepage. It shows the three apps, then
+// The homepage. It explains local models and hubs, shows the three apps, then
 // four things to do with them, why it pays to run it yourself, where your data
 // goes, what you control, the stack, and the sign-up. The examples are made
 // up, and the captions say so.
@@ -10,6 +10,7 @@ import { DOWNLOAD_CTA } from '../launch';
 import YcBanner from '../components/YcBanner.astro';
 import BoardHero from '../components/stealth/BoardHero.astro';
 import IsoStack from '../components/stealth/IsoStack.astro';
+import ModelsAndHubs from '../components/stealth/ModelsAndHubs.astro';
 import DataMap from '../components/stealth/DataMap.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import CookieLink from '../components/CookieLink.astro';
@@ -57,9 +58,11 @@ const CONTROL: [string, string][] = [
       <BoardHero />
     </section>
 
+    <ModelsAndHubs />
+
     <section class="hsec in" id="apps">
       <p class="kicker">The apps</p>
-      <h2 class="h2x">One for your company, one for your code, <em>and one for the apps you wish you had.</em></h2>
+      <h2 class="h2x">One for your company, one for the apps you wish you had, <em>and one for your code.</em></h2>
       <div class="apps">
         <article class="app wide">
           <div class="app-t">
@@ -69,39 +72,24 @@ const CONTROL: [string, string][] = [
           </div>
           <img class="shot" src="/blog/mokira-desktop-start.webp" width="2000" height="1244" alt="Mokira Desktop’s start screen. It asks what you would like to work on and offers four choices: build something, work with documents, create a personal assistant, or just chat.">
         </article>
-        <article class="app">
+        <article class="app wide">
+          <div class="app-t">
+            <p class="app-n"><img src="/brand/apps/studio.svg" alt="" width="40" height="40"><b>Mokira Studio</b><span>Early build</span></p>
+            <p>Describe the app you want and Studio builds it, then keep asking for changes. This one began as “Build an app to run a 56 room boutique hotel in Tahiti”.</p>
+            <a class="hlink" href="/studio/">See Mokira Studio <span aria-hidden="true">→</span></a>
+          </div>
+          <img class="shot part right" src="/apps/mokira-studio.webp" width="2000" height="1244" alt="Mokira Studio. On the left, a request to build an app for a 56-room hotel in Tahiti and the steps Studio took. On the right, the app: a front desk with arrivals, departures and a board of rooms.">
+        </article>
+        <article class="app wide">
           <div class="app-t">
             <p class="app-n"><img src="/brand/apps/code.svg" alt="" width="40" height="40"><b>Mokira Code</b><span>Early build</span></p>
             <p>A coding agent for your terminal. It plans, reads your code, makes the change and runs the tests.</p>
             <a class="hlink" href="/code/">See Mokira Code <span aria-hidden="true">→</span></a>
           </div>
-          <pre class="ex-t"><b>~/project ›</b> mokira
-<b>›</b> fix the login bug
-
-  <i>plan</i>   open model · this Mac
-  <i>read</i>   6 files
-  <i>edit</i>   1 file
-  <i>test</i>   all pass
-
-<b>›</b> now review it again</pre>
-        </article>
-        <article class="app">
-          <div class="app-t">
-            <p class="app-n"><img src="/brand/apps/studio.svg" alt="" width="40" height="40"><b>Mokira Studio</b><span>In development</span></p>
-            <p>The app builder we’re working on. You’ll describe the app you want, such as an expense tracker, and it will build it.</p>
-            <a class="hlink" href="/studio/">See Mokira Studio <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="mini">
-            <p class="mini-q">Show what’s waiting at the top.</p>
-            <ul>
-              <li><b>Train to a customer</b><span>$84</span><i>Waiting</i></li>
-              <li><b>Monitor</b><span>$310</span><i>Waiting</i></li>
-              <li class="ok"><b>Team lunch</b><span>$126</span><i>Approved</i></li>
-            </ul>
-          </div>
+          <img class="shot part" src="/apps/mokira-code.webp" width="1852" height="1152" alt="Mokira Code in a terminal. It has written a quicksort in Python, explains how each function works, and offers to add examples or a benchmark.">
         </article>
       </div>
-      <p class="get-n">Desktop is shown at its start screen. The Code session is an example, and Studio shows what it’s designed to do.</p>
+      <p class="get-n">Screenshots of the three apps. The hotel, its guests and its bookings are sample data.</p>
     </section>
 
     <section class="hsec in" id="what-you-get">
@@ -195,9 +183,6 @@ const CONTROL: [string, string][] = [
   .shero .hh1{max-width:12em}
 
   .get-n{margin:16px 0 0;max-width:38em;font-size:14px;line-height:1.55;color:var(--muted)}
-  .ex-t{margin:16px 0 0;overflow-x:auto;font:400 13.5px/1.7 var(--mono);color:var(--muted)}
-  .ex-t b{font-weight:500;color:var(--d2)}
-  .ex-t i{font-style:normal;color:var(--ink)}
 
   .get-n a{color:var(--ink);text-underline-offset:3px}
 
@@ -209,10 +194,10 @@ const CONTROL: [string, string][] = [
   @media (max-width:980px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
   @media (max-width:640px){.ctl{grid-template-columns:minmax(0,1fr)}}
 
-  /* The apps: a real screenshot of Desktop, and an example of the other two. */
-  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+  /* The apps: a screenshot of each, on alternating sides. */
+  .apps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:44px}
   .app{display:flex;flex-direction:column;justify-content:space-between;min-width:0;border:1px solid var(--rule);background:var(--surface)}
-  .app.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+  .app.wide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
   .app-t{padding:clamp(22px,2.4vw,32px)}
   .app-t p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
   .app-t .hlink{margin-top:18px}
@@ -220,13 +205,9 @@ const CONTROL: [string, string][] = [
   .app-n b{font:400 22px/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink)}
   .app-n span{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
   .shot{display:block;width:100%;height:auto;border-left:1px solid var(--line)}
-  .app .ex-t,.mini{flex:1;margin:0;padding:clamp(20px,2.4vw,30px);border-top:1px solid var(--line)}
-  .mini-q{width:fit-content;max-width:90%;margin:0 0 16px auto;padding:9px 13px;background:var(--ink);color:var(--paper);font-size:14.5px;line-height:1.45}
-  .mini ul{list-style:none;margin:0;padding:0}
-  .mini li{display:grid;grid-template-columns:minmax(0,1fr) 56px 76px;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
-  .mini b{font-weight:400;color:var(--ink)}
-  .mini i{font-style:normal;color:var(--d2);text-align:right}
-  .mini .ok i{color:var(--muted)}
+  .app:nth-child(even) .app-t{order:1}
+  .app:nth-child(even) .shot{border:0;border-right:1px solid var(--line)}
+  .app:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 
   /* What you get: four short cells, each with a one-line example. */
   .gets{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding:0;border:1px solid var(--rule);background:var(--surface)}
@@ -238,8 +219,9 @@ const CONTROL: [string, string][] = [
   .gets .eg{margin-top:auto;padding-top:20px;font-size:14.5px;line-height:1.45;color:var(--ink)}
   .eg span{display:block;margin-bottom:5px;font:400 12px var(--mono);color:var(--d2)}
   @media (max-width:1080px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}.gets li:nth-child(3){border-left:0}.gets li:nth-child(n+3){border-top:1px solid var(--line)}}
-  @media (max-width:900px){.app.wide{grid-template-columns:minmax(0,1fr)}.shot{border-left:0;border-top:1px solid var(--line)}}
-  @media (max-width:760px){.apps{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:900px){.app.wide{grid-template-columns:minmax(0,1fr)}.app.wide .app-t{order:0}.app.wide .shot{border:0;border-top:1px solid var(--line)}}
+  /* On a phone the whole window is too small to read, so show the telling part of it. */
+  @media (max-width:640px){.shot.part{aspect-ratio:1.05;object-fit:cover;object-position:0 0}.shot.right{aspect-ratio:.775;object-position:100% 0}}
   @media (max-width:560px){.gets{grid-template-columns:minmax(0,1fr)}.gets li + li{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <CookieBanner />
