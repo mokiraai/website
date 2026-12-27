@@ -1,7 +1,7 @@
 ---
-// The homepage. It leads with what you get: three things to do with
-// Mokira, each beside an example, then why it pays to run it yourself, then
-// Mokira Desktop, the stack, and the sign-up. The examples are made
+// The homepage. It shows the three apps, then
+// four things to do with them, why it pays to run it yourself, where your data
+// goes, what you control, the stack, and the sign-up. The examples are made
 // up, and the captions say so.
 import '../styles/fml.css';
 import '../styles/home.css';
@@ -10,8 +10,22 @@ import { DOWNLOAD_CTA } from '../launch';
 import YcBanner from '../components/YcBanner.astro';
 import BoardHero from '../components/stealth/BoardHero.astro';
 import IsoStack from '../components/stealth/IsoStack.astro';
+import DataMap from '../components/stealth/DataMap.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import CookieLink from '../components/CookieLink.astro';
+
+const GETS: [string, string, string, string, string][] = [
+  ['Stop digging', 'for answers.', 'Ask what you decided, how a piece of code works, or what’s still open for the next release.', 'You ask', 'Why didn’t our last three pilots convert?'],
+  ['Fix the bug', 'you keep putting off.', 'Your agent makes the change and runs the tests. A model you run yourself has no usage cap, so ask for a second review.', 'You type', 'fix the login bug'],
+  ['Hand off', 'the busywork.', 'An agent works in the background and writes to you on WhatsApp when something needs you.', 'It writes', 'Two items in this week’s notes are closed in Linear. Check them off?'],
+  ['Use the machines', 'your team already has.', 'When a job needs more than your laptop can hold, a bigger machine on your team can take it.', 'Your hub', 'A bigger open model, on a teammate’s Mac Studio'],
+];
+const CONTROL: [string, string][] = [
+  ['You choose what it reads.', 'Mokira Desktop works from the folder you pick and the accounts you connect.'],
+  ['It asks before it changes a file.', 'Mokira Desktop shows you the change first, and waits for your yes.'],
+  ['You set what teammates can ask.', 'Their agents can ask yours questions, and yours answers only within the sharing you allow.'],
+  ['Your machines talk in private.', 'The machines on a hub connect to each other over WireGuard, an encrypted tunnel.'],
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -39,56 +53,62 @@ import CookieLink from '../components/CookieLink.astro';
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Private Frontier Intelligence</p>
       <h1 class="hh1">Run your company <em>on your own AI.</em></h1>
       <p class="free">Intelligence should set you free.</p>
-      <p class="hlede" style="text-wrap:balance">Get answers from your company’s files, code and issues, and hand routine work to an agent. Mokira runs open models on your own Mac or private hubs, so there’s no bill per question and nothing goes to a lab.</p>
+      <p class="hlede" style="text-wrap:balance">Stop sending your money and data to the labs. Mokira answers questions about your company, writes your code and clears your busywork, all on open models running on your own Mac or private hubs. You decide what it can touch.</p>
       <BoardHero />
     </section>
 
-    <section class="hsec in gets" id="what-you-get">
+    <section class="hsec in" id="apps">
+      <p class="kicker">The apps</p>
+      <h2 class="h2x">One for your company, one for your code, <em>and one for the apps you wish you had.</em></h2>
+      <div class="apps">
+        <article class="app wide">
+          <div class="app-t">
+            <p class="app-n"><img src="/brand/apps/desktop.svg" alt="" width="40" height="40"><b>Mokira Desktop</b><span>Early access</span></p>
+            <p>Choose a folder, connect GitHub and Linear, and ask about your company’s files, code and issues. Each thread is an agent with its own memory.</p>
+            <a class="hlink" href="/desktop/">See Mokira Desktop <span aria-hidden="true">→</span></a>
+          </div>
+          <img class="shot" src="/blog/mokira-desktop-start.webp" width="2000" height="1244" alt="Mokira Desktop’s start screen. It asks what you would like to work on and offers four choices: build something, work with documents, create a personal assistant, or just chat.">
+        </article>
+        <article class="app">
+          <div class="app-t">
+            <p class="app-n"><img src="/brand/apps/code.svg" alt="" width="40" height="40"><b>Mokira Code</b><span>Early build</span></p>
+            <p>A coding agent for your terminal. It plans, reads your code, makes the change and runs the tests.</p>
+            <a class="hlink" href="/code/">See Mokira Code <span aria-hidden="true">→</span></a>
+          </div>
+          <pre class="ex-t"><b>~/project ›</b> mokira
+<b>›</b> fix the login bug
+
+  <i>plan</i>   open model · this Mac
+  <i>read</i>   6 files
+  <i>edit</i>   1 file
+  <i>test</i>   all pass
+
+<b>›</b> now review it again</pre>
+        </article>
+        <article class="app">
+          <div class="app-t">
+            <p class="app-n"><img src="/brand/apps/studio.svg" alt="" width="40" height="40"><b>Mokira Studio</b><span>In development</span></p>
+            <p>The app builder we’re working on. You’ll describe the app you want, such as an expense tracker, and it will build it.</p>
+            <a class="hlink" href="/studio/">See Mokira Studio <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mini">
+            <p class="mini-q">Show what’s waiting at the top.</p>
+            <ul>
+              <li><b>Train to a customer</b><span>$84</span><i>Waiting</i></li>
+              <li><b>Monitor</b><span>$310</span><i>Waiting</i></li>
+              <li class="ok"><b>Team lunch</b><span>$126</span><i>Approved</i></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="get-n">Desktop is shown at its start screen. The Code session is an example, and Studio shows what it’s designed to do.</p>
+    </section>
+
+    <section class="hsec in" id="what-you-get">
       <p class="kicker">What you get</p>
-      <div class="get">
-        <div>
-          <h2 class="h2x">Stop digging <em>for answers.</em></h2>
-          <p class="hsub">Point Mokira at a folder, GitHub and Linear, then ask in your own words. It can tell you what you decided, how a piece of code works, or what’s still open for the next release.</p>
-        </div>
-        <figure class="ex">
-          <p class="ex-k">You ask</p>
-          <p class="ex-q">Why didn’t our last three pilots convert?</p>
-          <p class="ex-a">Your notes in <code>customers/pilots.md</code> say two stalled waiting for single sign-on. The third never finished setup, after its champion changed jobs.</p>
-          <p class="sa-receipt">Answered on this Mac · open model · nothing sent</p>
-          <figcaption>An example, in Mokira Desktop.</figcaption>
-        </figure>
-      </div>
-      <div class="get">
-        <div>
-          <h2 class="h2x">Hand off <em>the busywork.</em></h2>
-          <p class="hsub">An agent works in the background and writes to you on WhatsApp when something needs you. It can draft Friday’s update from the week’s pull requests, and it asks for your yes before it changes a file.</p>
-          <p class="get-n">Messages pass through WhatsApp’s servers. For sensitive files, ask in the app.</p>
-        </div>
-        <figure class="ex">
-          <p class="ex-k">Your agent, on WhatsApp</p>
-          <ol class="ex-chat">
-            <li>Two items in this week’s notes are closed in Linear. Check them off?</li>
-            <li class="me">Yes</li>
-            <li>Done. I also drafted Friday’s update from this week’s merged pull requests.</li>
-          </ol>
-          <figcaption>An example.</figcaption>
-        </figure>
-      </div>
-      <div class="get">
-        <div>
-          <h2 class="h2x">Get more from the machines <em>your team already has.</em></h2>
-          <p class="hsub">When a question needs more than your laptop can hold, a bigger machine on your team can answer it. Jobs you schedule can run there too, while your own Mac sleeps.</p>
-        </div>
-        <figure class="ex">
-          <p class="ex-k">Your team’s hub</p>
-          <ul class="ex-hub">
-            <li><b>Your MacBook Air</b><span>Your agent, your folder</span></li>
-            <li><b>A teammate’s Mac Studio</b><span>A bigger open model</span></li>
-            <li><b>The office workstation</b><span>Scheduled jobs</span></li>
-          </ul>
-          <figcaption>An example, with Mokira Mesh on.</figcaption>
-        </figure>
-      </div>
+      <ul class="gets" role="list">
+        {GETS.map(([a, b, line, k, eg]) => <li><h2>{a} <em>{b}</em></h2><p>{line}</p><p class="eg"><span>{k}</span>{eg}</p></li>)}
+      </ul>
     </section>
 
     <section class="hsec in">
@@ -101,18 +121,26 @@ import CookieLink from '../components/CookieLink.astro';
       </div>
     </section>
 
-    <a class="sassist" href="/desktop/">
-      <span class="t-k"><span class="dot" aria-hidden="true"></span>Start here · Early access</span>
-      <span class="sa-name">Mokira Desktop.</span>
-      <span class="sa-line">Your company’s answers and your agent, <em>in one Mac app.</em></span>
-      <span class="sa-sub">Choose a folder, connect GitHub and Linear, and start asking. If you’d rather work in a terminal, Mokira Code is the coding agent for that.</span>
-      <span class="sfml-go">Meet Mokira Desktop <span aria-hidden="true">→</span></span>
-    </a>
+    <section class="hsec in" id="privacy">
+      <p class="kicker">Privacy</p>
+      <h2 class="h2x">See where <em>your data goes.</em></h2>
+      <p class="hsub">Your Mac can answer on its own. A hub is your team’s machines, joined over an encrypted connection, and it takes the bigger jobs. Mokira Desktop prints a line under every answer that says where it ran.</p>
+      <DataMap />
+      <p class="get-n">When you connect GitHub or Linear, the app syncs with them to keep a copy on your Mac. <a href="/privacy/">Read the privacy policy</a></p>
+    </section>
+
+    <section class="hsec in" id="security">
+      <p class="kicker">Security</p>
+      <h2 class="h2x">You decide <em>what it can touch.</em></h2>
+      <ul class="ctl" role="list">
+        {CONTROL.map(([name, line]) => <li><h3>{name}</h3><p>{line}</p></li>)}
+      </ul>
+    </section>
 
     <section class="hsec in">
       <p class="kicker">How it works</p>
       <h2 class="h2x">Frontier AI is coming home. <em>Here’s what’s underneath.</em></h2>
-      <IsoStack />
+      <IsoStack label="The Mokira stack" />
     </section>
 
     <section class="join" id="join">
@@ -166,42 +194,53 @@ import CookieLink from '../components/CookieLink.astro';
   /* The hero is one sentence, so it runs a size smaller than the old three-line stack. */
   .shero .hh1{max-width:12em}
 
-  /* What you get: each benefit beside an example of it. */
-  .get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
-  .kicker + .get{margin-top:28px}
-  .get:last-child{padding-bottom:0}
-  .get > *{min-width:0}
-  .get .h2x{margin-top:0}
   .get-n{margin:16px 0 0;max-width:38em;font-size:14px;line-height:1.55;color:var(--muted)}
-  .ex{margin:0;padding:24px;border:1px solid var(--rule);background:var(--surface)}
-  .ex p{margin:0}
-  .ex-k{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .ex .ex-q{margin-top:16px;font-size:20px;line-height:1.35;letter-spacing:-.015em}
-  .ex .ex-a{margin-top:14px;font-size:15.5px;line-height:1.6;color:var(--muted)}
-  .ex code{font:400 .9em var(--mono);color:var(--ink);overflow-wrap:anywhere}
-  .ex .sa-receipt{margin-top:18px}
-  .ex figcaption{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .ex-chat,.ex-hub{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-  .ex-chat li{justify-self:start;max-width:86%;padding:10px 14px;background:var(--fill);font-size:15.5px;line-height:1.5}
-  .ex-chat .me{justify-self:end;background:var(--ink);color:var(--paper)}
-  .ex-hub{gap:0}
-  .ex-hub li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
-  .ex-hub b{font-weight:500}
-  .ex-hub span{color:var(--muted)}
-  @media (max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
+  .ex-t{margin:16px 0 0;overflow-x:auto;font:400 13.5px/1.7 var(--mono);color:var(--muted)}
+  .ex-t b{font-weight:500;color:var(--d2)}
+  .ex-t i{font-style:normal;color:var(--ink)}
 
-  /* The Mokira Desktop card. */
-  .sassist{display:grid;gap:12px;color:var(--ink);text-decoration:none;background:var(--surface);transition:border-color .2s,transform .2s}
-  .sassist:hover{border-color:var(--ink)}
-  .sassist .t-k{margin:0}
-  .sa-name{font:300 clamp(34px,4.6vw,58px)/1.1 var(--sans);letter-spacing:-.025em}
-  .sa-line{font:400 clamp(19px,2.2vw,26px)/1.25 var(--sans);letter-spacing:-.015em}
-  .sa-line em{font:inherit;color:var(--muted);}
-  .sa-sub{max-width:40em;color:var(--muted);font-size:16px;line-height:1.6}
-  .sassist,.sassist > *{min-width:0}
-  .sa-receipt{display:inline-flex;align-items:center;gap:8px;justify-self:start;max-width:100%;margin-top:6px;padding:8px 12px;border:1px solid var(--rule);color:var(--ink);font:500 12px var(--mono)}
-  .sa-receipt::before{content:"";width:7px;height:7px;background:var(--ink)}
-  .sassist .sfml-go{margin-top:8px}
+  .get-n a{color:var(--ink);text-underline-offset:3px}
+
+  /* Security: what you control. */
+  .ctl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,36px);margin:44px 0 0;padding:0}
+  .ctl li{padding:20px 0 0;border-top:1px solid var(--rule)}
+  .ctl h3{margin:0;font:500 17px/1.4 var(--sans);letter-spacing:-.01em}
+  .ctl p{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted)}
+  @media (max-width:980px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+  @media (max-width:640px){.ctl{grid-template-columns:minmax(0,1fr)}}
+
+  /* The apps: a real screenshot of Desktop, and an example of the other two. */
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+  .app{display:flex;flex-direction:column;justify-content:space-between;min-width:0;border:1px solid var(--rule);background:var(--surface)}
+  .app.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+  .app-t{padding:clamp(22px,2.4vw,32px)}
+  .app-t p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+  .app-t .hlink{margin-top:18px}
+  .app .app-n{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:18px}
+  .app-n b{font:400 22px/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+  .app-n span{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .shot{display:block;width:100%;height:auto;border-left:1px solid var(--line)}
+  .app .ex-t,.mini{flex:1;margin:0;padding:clamp(20px,2.4vw,30px);border-top:1px solid var(--line)}
+  .mini-q{width:fit-content;max-width:90%;margin:0 0 16px auto;padding:9px 13px;background:var(--ink);color:var(--paper);font-size:14.5px;line-height:1.45}
+  .mini ul{list-style:none;margin:0;padding:0}
+  .mini li{display:grid;grid-template-columns:minmax(0,1fr) 56px 76px;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+  .mini b{font-weight:400;color:var(--ink)}
+  .mini i{font-style:normal;color:var(--d2);text-align:right}
+  .mini .ok i{color:var(--muted)}
+
+  /* What you get: four short cells, each with a one-line example. */
+  .gets{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding:0;border:1px solid var(--rule);background:var(--surface)}
+  .gets li{display:flex;flex-direction:column;min-width:0;padding:24px 22px}
+  .gets li + li{border-left:1px solid var(--line)}
+  .gets h2{margin:0;font:400 21px/1.25 var(--sans);letter-spacing:-.02em}
+  .gets em{display:block;font:inherit;color:var(--muted)}
+  .gets p{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+  .gets .eg{margin-top:auto;padding-top:20px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .eg span{display:block;margin-bottom:5px;font:400 12px var(--mono);color:var(--d2)}
+  @media (max-width:1080px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}.gets li:nth-child(3){border-left:0}.gets li:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:900px){.app.wide{grid-template-columns:minmax(0,1fr)}.shot{border-left:0;border-top:1px solid var(--line)}}
+  @media (max-width:760px){.apps{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.gets{grid-template-columns:minmax(0,1fr)}.gets li + li{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <CookieBanner />
 </body>

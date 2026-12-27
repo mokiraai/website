@@ -12,6 +12,9 @@
 // them. Reduced motion gets the open, still diagram, unpinned.
 import { APP_TILES, REVEAL_STACK, UPPER } from '../../launch';
 import { PLATES, plate } from '../../drawings/plates.mjs';
+// An optional name for the drawing, set in its top left corner.
+interface Props { label?: string }
+const { label } = Astro.props;
 interface Layer { name: string; job: string; kind: 'base' | 'live' | 'secret' | 'named'; href?: string; status: string }
 const ALL: Layer[] = [
   { name: 'Your Mac', job: 'Hardware you already own', kind: 'base', status: 'Already on your desk' },
@@ -53,6 +56,7 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
 ---
 <div class="iso">
   <div class="iso-stage">
+  {label && <p class="iso-name">{label}</p>}
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
     <title id="iso-title">{reveal ? 'The Mokira platform, from the bottom: your Mac, FML, Mokira Mesh, Mokira Conductor, then the apps: Desktop, Code, Studio and a space for the next one' : 'The Mokira platform: your Mac, then FML, then three layers still classified'}</title>
     <defs>
@@ -139,6 +143,7 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
   .iso{--p:1;--h:0;margin:30px 0 0;--mid:#8fa9e0;--fill:var(--d-pale);--line:var(--d-side);--grid:#eff3fb;--faint:#5c6f9c}
   /* Held mid-screen (the script sets `top`) while .iso-run scrolls by. */
   .iso-stage{position:sticky;top:10vh}
+  .iso-name{position:absolute;z-index:1;top:0;left:0;margin:0;padding:11px 15px;border:1px solid var(--rule);background:var(--surface);color:var(--d2);font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
   .iso-run{height:200vh}
   .iso:has(.mark) .iso-run{height:235vh}
   /* --lit: how close the scan plane is to this slab, 0 to 1 (the script). */
@@ -203,6 +208,7 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
 
   @media (max-width:700px){
     .iso-stage{overflow:hidden;border:1px solid var(--rule)}
+    .iso-name{border-width:0 1px 1px 0}
     .iso-svg{width:200%;margin-left:4%;padding:0;border:0;max-width:none;max-height:none}
     /* On a short phone the stack shrinks to fit between the header and its caption. */
     .iso-stage:has(.iso-now) .iso-svg{width:min(200%,calc((100svh - 190px)/.79))}
@@ -220,7 +226,7 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
   }
   @media (prefers-reduced-motion:reduce){
     .iso{--p:1!important}
-    .iso-stage{position:static}
+    .iso-stage{position:relative;top:0}
     .iso-run,.scan,.iso-now{display:none}
     .slab,.iso-lab,.iso-lab .jb,.on-tile,.eng :global(.post){transition:none!important}
   }

@@ -1,0 +1,313 @@
+---
+// Where your data goes, drawn as zones. Your Mac sits inside your private hub
+// with your team's machines, and everything else is outside the hub's edge.
+// Each line that leaves a zone is labeled with what travels along it. On narrow
+// screens the zones stack and the lines run down.
+//
+// Four scenarios play in a loop while it's on screen: a parcel carries each
+// request along its route to whatever answers, and the answer comes back.
+// Picking one plays it, and the loop goes on from there; Pause holds it. With
+// reduced motion nothing plays, and picking one shows its route and result. Without
+// JavaScript the map stands on its own. The requests are made up.
+import { plate } from '../../drawings/plates.mjs';
+const CX = 210, W = 170, H = W / 2, T = 14;
+const slab = (k: number) => {
+  const y = 560 - 122 * k;
+  const side = (d: number) => `${CX + d * W},${y + H} ${CX},${y + 2 * H} ${CX},${y + 2 * H + T} ${CX + d * W},${y + H + T}`;
+  return {
+    box: `32 ${y - 12} 356 ${2 * H + T + 18}`,
+    top: `${CX},${y} ${CX + W},${y + H} ${CX},${y + 2 * H} ${CX - W},${y + H}`,
+    l: side(-1), r: side(1), art: plate(k, { posts: false }),
+  };
+};
+// Work that happens in place, in the drawings' own units: pieces of the notes
+// slide from the Mac's four storage chips into its processor, and a ring
+// around a processor pulses while a model answers.
+// Each way in runs along the plate's own two directions, with one jog.
+const WAYS_IN = [[95, 653, 172, 645], [124, 667, 183, 650], [153, 681, 192, 655], [181, 695, 203, 660]].map(([x, y, x2, y2]) => {
+  const p = x + 2 * y, q = x - 2 * y, p2 = x2 + 2 * y2, q2 = x2 - 2 * y2, mid = (q + q2) / 2;
+  return [[p, q], [p, mid], [p2, mid], [p2, q2]].map(([a, b]) => [(a + b) / 2, (a - b) / 4]);
+});
+const ring = (x: number, y: number, w: number) => `${x},${y - w / 2} ${x + w},${y} ${x},${y + w / 2} ${x - w},${y}`;
+const MAC = slab(0), HUB = slab(2);
+const PLAYS = ['On your Mac', 'On your hub', 'Over WhatsApp', 'With a lab’s model'];
+---
+<div class="dmx">
+<div class="dm-ctl" hidden>
+  <div class="dm-tabs" role="group" aria-label="Play a scenario on the diagram">
+    {PLAYS.map((name) => <button type="button" aria-pressed="false">{name}</button>)}
+  </div>
+  <button class="dm-pause" type="button">Pause</button>
+  <div class="dm-say"><p class="dm-ask"><span></span><b></b></p><p class="dm-step"></p></div>
+</div>
+<div class="dm">
+  <svg class="dm-route" aria-hidden="true"><path data-to="hub" pathLength="1" /><path data-to="wa" pathLength="1" /><path data-to="lab" pathLength="1" /></svg>
+  <i class="dm-parcel" aria-hidden="true"></i>
+  <section class="dm-hub" aria-label="Your private hub">
+    <p class="dm-zone">Your private hub</p>
+    <div class="dm-in">
+      <div class="dm-card mac" data-at="mac">
+        <svg class="dm-plate" viewBox={MAC.box} aria-hidden="true"><polygon class="sd" points={MAC.l} /><polygon class="sd dk" points={MAC.r} /><polygon class="fc" points={MAC.top} /><g set:html={MAC.art} />{WAYS_IN.map((way) => <><path class="lane" pathLength="1" d={`M${way.map((v) => v.join(' ')).join('L')}`} /><polygon class="bit" data-way={JSON.stringify(way)} points={ring(way[0][0], way[0][1], 15)} /></>)}<polygon class="ring" data-ring="mac" points={ring(209, 634, 43)} /><polygon class="ring" data-ring="mac" points={ring(209, 634, 43)} /></svg>
+        <h3>Your Mac</h3>
+        <p>A model on your Mac can read your files where they are, and answer.</p>
+        <p class="dm-sum">When it answers, nothing you ask leaves</p>
+      </div>
+      <div class="dm-wire"><span class="a">Your question, and the passages it needs</span><span class="b">Encrypted</span></div>
+      <div class="dm-card" data-at="hub">
+        <svg class="dm-plate" viewBox={HUB.box} aria-hidden="true"><polygon class="sd" points={HUB.l} /><polygon class="sd dk" points={HUB.r} /><polygon class="fc" points={HUB.top} /><g set:html={HUB.art} /><polygon class="ring" data-ring="hub" points={ring(210, 392, 24)} /><polygon class="ring" data-ring="hub" points={ring(210, 392, 24)} /></svg>
+        <h3>Your team’s machines</h3>
+        <p>When a job is too big for your Mac, a teammate’s Mac Studio or your GPU server can take it.</p>
+        <p class="dm-sum">When they answer, it stays in your hub</p>
+      </div>
+    </div>
+  </section>
+  <div class="dm-wire out"><span class="a">Only if you use them</span></div>
+  <section class="dm-out" aria-label="Outside your hub">
+    <p class="dm-zone">Outside</p>
+    <div class="dm-ext" data-at="wa"><h3>WhatsApp</h3><p>Messages with your agent pass through its servers.</p></div>
+    <div class="dm-ext" data-at="lab"><h3>A lab’s model</h3><p>What you send is covered by that company’s terms.</p></div>
+  </section>
+</div>
+<p class="dm-cap" hidden>The requests are examples.</p>
+</div>
+
+<style>
+  .dmx{margin-top:44px}
+  .dm-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;margin-bottom:18px}
+  .dm-ctl[hidden]{display:none}
+  .dm-tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .dm-ctl button{padding:10px 14px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font:400 14px/1.2 var(--sans);cursor:pointer}
+  .dm-ctl button:hover{border-color:var(--ink)}
+  .dm-ctl button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .dm-ctl .dm-pause{min-width:64px;background:none;color:var(--muted);font:400 12px/1.2 var(--mono)}
+  .dm-say{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:start;margin-top:18px;padding:16px 0 0;border-top:1px solid var(--line);min-height:72px}
+  .dm-say p{margin:0;font-size:16px;line-height:1.5}
+  .dm-ask span{display:block;margin-bottom:3px;font:400 12px/1.4 var(--mono);color:var(--d2)}
+  .dm-ask b{font-weight:400}
+  .dm-step{align-self:end;color:var(--muted)}
+  .dm-step.done{font:500 13px/1.5 var(--mono);color:var(--d3)}
+  .dm-step.done::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--d2)}
+  .dm-cap{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .dm-route{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .dm-route path{fill:none;stroke:var(--d3);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+  .dm-parcel{position:absolute;z-index:3;left:0;top:0;width:14px;height:14px;background:var(--d3);offset-rotate:0deg;opacity:0;pointer-events:none}
+  /* A lab's model runs on someone else's machines, so it gets the one warm color here. */
+  .dmx{--lab:#b3420b;--lab-pale:#fdf3ec}
+  .dm-route path[data-to=lab]{stroke:var(--lab)}
+  .dmx.to-lab .dm-parcel,.dmx.to-lab .dm-step.done::before{background:var(--lab)}
+  .dmx.to-lab .dm-step.done{color:var(--lab)}
+  .dm [data-at]{transition:box-shadow .3s}
+  .dm [data-at].on{box-shadow:0 0 0 2px var(--d3)}
+  .dm [data-at=lab].on{box-shadow:0 0 0 2px var(--lab)}
+  .dm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 124px minmax(0,264px)}
+  .dm h3{margin:0;font:500 17px/1.35 var(--sans);letter-spacing:-.01em}
+  .dm p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted)}
+  .dm .dm-zone{margin:0;font:500 13px/1.3 var(--mono);color:var(--d2)}
+  .dm-hub{padding:18px 22px 22px;border:1.5px solid var(--d1);background:var(--d-pale)}
+  .dm-in{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,15vw,200px) minmax(0,1fr);margin-top:16px}
+  .dm-card{display:flex;flex-direction:column;box-sizing:border-box;padding:20px 22px 22px;border:1px solid var(--d1);background:var(--surface)}
+  .mac{border-color:var(--rule)}
+  .dm-plate{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 20px;stroke:var(--d1);stroke-linejoin:round}
+  .fc{fill:var(--surface);stroke-width:1.4}
+  .sd{fill:var(--d-pale)}
+  .sd.dk{fill:var(--d-side)}
+  .bit{fill:var(--d3);stroke:none;opacity:0}
+  .lane{fill:none;stroke:var(--d3);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+  .ring{fill:var(--c4);fill-opacity:.55;stroke:var(--d3);stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+  .dm-plate :global(.lit){fill:var(--d2);stroke:none}
+  .dm .dm-sum{margin-top:auto;padding-top:16px;font:500 13px/1.45 var(--mono);color:var(--d3)}
+
+  .dm-wire{position:relative}
+  .dm-wire::before{content:"";position:absolute;top:50%;left:0;right:0;border-top:1.5px solid var(--d1)}
+  .dm-wire::after{content:"";position:absolute;top:50%;right:1px;width:8px;height:8px;border:solid var(--d1);border-width:1.5px 1.5px 0 0;transform:translateY(-41%) rotate(45deg)}
+  .out::before{border-top-style:dashed}
+  .dm-wire span{position:absolute;left:14px;right:14px;font:400 13px/1.45 var(--mono);color:var(--d2)}
+  .dm-wire .a{bottom:calc(50% + 12px)}
+  .dm-wire .b{top:calc(50% + 14px)}
+
+  .dm-out{display:flex;flex-direction:column;gap:12px;padding:18px 20px 22px;border:1px dashed var(--mid)}
+  .dm-ext{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+  .dm-out .dm-zone{margin-bottom:4px;color:var(--muted)}
+
+  /* Outside moves below the hub, and its line runs down. */
+  .dm-ext[data-at=lab]{border-color:var(--lab);background:var(--lab-pale)}
+  .dm-ext[data-at=lab] h3{color:var(--lab)}
+  @media (max-width:1180px){
+    .dm{grid-template-columns:minmax(0,1fr)}
+    .out{height:76px}
+    .out::before{top:0;bottom:0;right:auto;left:40px;border-top:0;border-left:1.5px dashed var(--d1)}
+    .out::after{top:auto;bottom:1px;right:auto;left:40px;transform:translateX(-41%) rotate(135deg)}
+    .dm-wire.out span{left:62px;right:0;top:50%;bottom:auto;transform:translateY(-50%)}
+    .dm-out{flex-direction:row;flex-wrap:wrap}
+    .dm-out .dm-zone{flex:0 0 100%}
+    .dm-ext{flex:1 1 220px}
+  }
+  @media (max-width:680px){
+    .dm-hub,.dm-out{padding-inline:14px}
+    .dm-in{grid-template-columns:minmax(0,1fr)}
+    .dm-plate{max-width:210px}
+    .dm-in .dm-wire{height:112px}
+    .dm-in .dm-wire::before{top:0;bottom:0;right:auto;left:26px;border-top:0;border-left:1.5px solid var(--d1)}
+    .dm-in .dm-wire::after{top:auto;bottom:1px;right:auto;left:26px;transform:translateX(-41%) rotate(135deg)}
+    .dm-in .dm-wire span{left:46px;right:0}
+    .dm-in .dm-wire .a{bottom:auto;top:18px}
+    .dm-in .dm-wire .b{top:auto;bottom:18px}
+  }
+  @media (max-width:680px){.dm-ctl{grid-template-columns:minmax(0,1fr)}.dm-tabs{display:grid;grid-template-columns:1fr 1fr}.dm-pause{justify-self:start;margin-top:8px}.dm-say{grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}.dm-step{align-self:start}}
+  /* On a phone the map is taller than the screen, so the story stays in view above it. */
+  @media (max-width:680px){.dm-ctl:not([hidden]){display:contents}.dm-say{position:sticky;z-index:5;top:98px;box-sizing:border-box;height:148px;margin:14px 0 0;padding:12px 0 8px;background:var(--paper)}.dm-say p{font-size:15px;line-height:1.45}.dm-card .dm-plate{max-width:130px;margin-bottom:12px}}
+</style>
+
+<script>
+  type At = 'mac' | 'hub' | 'wa' | 'lab';
+  type Way = Exclude<At, 'mac'>;
+  // One step of a scenario: what it says, and either a trip along a route or a
+  // pause at one place.
+  interface Step { say: string; go?: Way; back?: Way; at?: At; reads?: boolean }
+  interface Play { who: string; ask: string; from?: At; steps: Step[]; done: string }
+  const PLAYS: Play[] = [
+    { who: 'You ask', ask: 'Why didn’t our last three pilots convert?',
+      steps: [
+        { say: 'Your Mac finds the passages it needs in your own notes.', at: 'mac', reads: true },
+        { say: 'A model on your Mac writes the answer.', at: 'mac' },
+      ],
+      done: 'Answered on this Mac · open model · nothing sent' },
+    { who: 'You ask', ask: 'What did customers ask for in every call this year?',
+      steps: [
+        { say: 'It’s a big job, so your Mac sends the question, and the passages it needs, to your hub.', go: 'hub' },
+        { say: 'A bigger open model on a teammate’s Mac Studio answers.', at: 'hub' },
+        { say: 'The answer comes back to your Mac.', back: 'hub' },
+      ],
+      done: 'Answered on your hub · open model' },
+    { who: 'You text your agent', ask: 'Draft Friday’s update from this week’s pull requests.', from: 'wa',
+      steps: [
+        { say: 'Your message passes through WhatsApp’s servers to your agent, on your Mac.', back: 'wa' },
+        { say: 'It’s a big job, so your Mac sends the request, and the passages it needs, to your hub.', go: 'hub' },
+        { say: 'A bigger open model on a teammate’s Mac Studio writes the draft.', at: 'hub' },
+        { say: 'The draft comes back to your Mac.', back: 'hub' },
+        { say: 'Your agent texts you that it’s ready.', go: 'wa' },
+      ],
+      done: 'Answered on your hub · messages went through WhatsApp' },
+    { who: 'You choose a lab’s model, then ask', ask: 'Plan our move to a new database.',
+      steps: [
+        { say: 'What you send leaves your hub.', go: 'lab' },
+        { say: 'The lab’s model answers.', at: 'lab' },
+        { say: 'The answer comes back to your Mac.', back: 'lab' },
+      ],
+      done: 'Answered by a lab · covered by that company’s terms' },
+  ];
+
+  document.querySelectorAll<HTMLElement>('.dmx').forEach((root) => {
+    const $ = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const map = $<HTMLElement>('.dm'), parcel = $<HTMLElement>('.dm-parcel');
+    const who = $<HTMLElement>('.dm-ask span'), ask = $<HTMLElement>('.dm-ask b'), step = $<HTMLElement>('.dm-step');
+    const pause = $<HTMLButtonElement>('.dm-pause');
+    const lines = Object.fromEntries([...root.querySelectorAll<SVGPathElement>('.dm-route path')].map((el) => [el.dataset.to, el])) as Record<Way, SVGPathElement>;
+    const bits = [...root.querySelectorAll<SVGElement>('.bit')], lanes = [...root.querySelectorAll('.lane')], rings = [...root.querySelectorAll<SVGElement>('.ring')];
+    const moving = [...Object.values(lines), ...bits, ...lanes, ...rings, parcel, step];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.dm-tabs button')];
+    const still = matchMedia('(prefers-reduced-motion:reduce)');
+    let begun = false, now = 0, run = 0, held = false, seen = false;
+    let clock: Animation | undefined;
+
+    const box = (q: string) => {
+      const a = $<HTMLElement>(q).getBoundingClientRect(), m = map.getBoundingClientRect();
+      return { l: a.left - m.left, r: a.right - m.left, t: a.top - m.top, b: a.bottom - m.top, x: (a.left + a.right) / 2 - m.left, y: (a.top + a.bottom) / 2 - m.top };
+    };
+    // The way from the Mac to whatever answers. Routes that leave the hub run
+    // along the inside of its edge, so they don't seem to pass through it.
+    const route = (to: Way) => {
+      const mac = box('[data-at=mac]'), end = box(`[data-at=${to}]`), hub = box('.dm-hub'), out = box('.dm-out');
+      const wide = out.l > hub.r, column = !wide && box('[data-at=hub]').t > mac.b;
+      if (to === 'hub') return column ? `M${mac.l + 26} ${mac.b}V${end.t}` : `M${mac.r} ${mac.y}H${end.l}`;
+      if (wide) return `M${mac.x} ${mac.b}V${hub.b - 10}H${out.l - 10}V${end.y}H${end.l}`;
+      if (column) return `M${mac.l} ${mac.y}H${hub.l + 7}V${end.y}H${end.l}`;
+      return `M${hub.l + 40} ${mac.b}V` + (to === 'wa' ? end.t : `${hub.b + 13}H${end.x}V${end.t}`);
+    };
+    const light = (at?: At) => map.querySelectorAll<HTMLElement>('[data-at]').forEach((el) => el.classList.toggle('on', el.dataset.at === at));
+    const tell = (text: string, done = false) => { step.textContent = text; step.classList.toggle('done', done); };
+    const lay = () => (Object.keys(lines) as Way[]).forEach((to) => lines[to].setAttribute('d', route(to)));
+    const ride = (to: Way) => { parcel.style.offsetPath = `path("${route(to)}")`; };
+
+    // Every wait and move goes through one animation, so pausing holds whatever is under way.
+    const act = async (el: Element, frames: Keyframe[], duration: number, id: number) => {
+      clock = el.animate(frames, { duration, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' });
+      if (held || !seen) clock.pause();
+      await clock.finished;
+      if (id !== run) throw 0;
+    };
+    // The same, for what moves alongside the step without holding it up.
+    const also = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
+      const a = el.animate(frames, options);
+      if (held || !seen) a.pause();
+    };
+    const read = () => bits.forEach((bit, n) => {
+      const way: number[][] = JSON.parse(bit.dataset.way!), gaps = way.map((v, k) => (k ? Math.hypot(v[0] - way[k - 1][0], v[1] - way[k - 1][1]) : 0));
+      const length = gaps.reduce((a, b) => a + b);
+      let gone = 0;
+      const frames: Keyframe[] = way.map((v, k) => ({ offset: Math.min(1, (gone += gaps[k]) / length), opacity: 1, transform: `translate(${v[0] - way[0][0]}px,${v[1] - way[0][1]}px)` }));
+      const timing = { duration: 1100, delay: n * 450 };
+      also(bit, frames, timing);
+      also(lanes[n], [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { ...timing, fill: 'forwards' });
+    });
+    // Two rings, half a beat apart, spread from the processor.
+    const think = (at?: At) => rings.filter((el) => el.dataset.ring === at).forEach((el, n) =>
+      also(el, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: `scale(${at === 'hub' ? 3.4 : 2.3})` }], { duration: 1200, delay: n * 600, iterations: 2, easing: 'ease-out' }));
+    const wait = (ms: number, id: number) => act(step, [{}, {}], ms, id);
+    const all = (what: 'play' | 'pause' | 'cancel') => moving.forEach((el) => el.getAnimations().forEach((a) => { if (what === 'cancel' || a.playState !== 'finished') a[what](); }));
+
+    async function play(i: number) {
+      const id = ++run, p = PLAYS[i], drawn = new Set<Way>();
+      begun = true; all('cancel'); now = i;
+      tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+      root.classList.toggle('to-lab', p.steps.some((s) => s.at === 'lab'));
+      who.textContent = p.who; ask.textContent = p.ask;
+      lay();
+      if (still.matches) {
+        const ways = p.steps.map((s) => s.go ?? s.back);
+        (Object.keys(lines) as Way[]).forEach((to) => { lines[to].style.strokeDashoffset = ways.includes(to) ? '0' : '1'; });
+        light(p.steps.find((s) => s.at)?.at); tell(p.done, true);
+        return;
+      }
+      try {
+        light(p.from ?? 'mac'); tell('');
+        await wait(1300, id);
+        for (const s of p.steps) {
+          const to = s.go ?? s.back;
+          tell(s.say);
+          if (!to) { light(s.at); if (s.reads) read(); else think(s.at); await wait(s.reads ? 2700 : 3000, id); continue; }
+          // The first trip along a route draws its line, starting from whichever end it leaves.
+          if (!drawn.has(to)) {
+            drawn.add(to);
+            also(lines[to], [{ strokeDashoffset: s.go ? 1 : -1 }, { strokeDashoffset: 0 }], { duration: 2200, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' });
+          }
+          ride(to);
+          const ends = s.go ? ['0%', '100%'] : ['100%', '0%'];
+          await act(parcel, ends.map((offsetDistance) => ({ offsetDistance, opacity: 1 })), 2200, id);
+          light(s.go ?? 'mac');
+          await wait(500, id);
+          parcel.getAnimations().forEach((a) => a.cancel());
+        }
+        tell(p.done, true);
+        await wait(3200, id);
+        play((i + 1) % PLAYS.length);
+      } catch { /* another scenario took over */ }
+    }
+
+    const hold = (on: boolean) => { held = on; pause.textContent = on ? 'Play' : 'Pause'; all(on ? 'pause' : 'play'); };
+    pause.addEventListener('click', () => hold(!held));
+    tabs.forEach((t, i) => t.addEventListener('click', () => { hold(false); play(i); }));
+
+    $<HTMLElement>('.dm-ctl').hidden = false;
+    $<HTMLElement>('.dm-cap').hidden = false;
+    pause.hidden = still.matches;
+    new ResizeObserver(lay).observe(map);
+    if (still.matches) play(0);
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (still.matches) return;
+      if (seen && !begun) play(0);
+      else if (!held) all(seen ? 'play' : 'pause');
+    }, { threshold: 0.2 }).observe(map);
+  });
+</script>
