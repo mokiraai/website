@@ -1,0 +1,35 @@
+---
+// The homepage's short answers. Each one agrees with the page it links to, so
+// change them together. [question, answer, link, link text]
+const FAQ: [string, string, string?, string?][] = [
+  ['Are open models good enough?', 'For drafting, summarizing, coding help and questions about your own files, yes: a model that fits on a well-equipped Mac does the job. The labs’ largest models are still ahead on the hardest problems.', '/learn/local-llm/', 'Local models, explained'],
+  ['Will it run on my Mac?', 'You need a Mac with Apple silicon. 16 GB of memory is a start for an everyday model, and 32 GB is comfortable.', '/fml/work-on-my-mac/', 'Check your own Mac'],
+  ['What if my Mac is too small?', 'Join a hub. When a model is too big for your Mac, a bigger machine on the hub can run it, such as a teammate’s Mac Studio or your GPU server.', '/mesh/', 'See how hubs work'],
+  ['What leaves my machine?', 'When you ask in the app and a model on your Mac answers, nothing you ask leaves it. If a hub answers, your question and the passages it needs go to that machine over an encrypted connection. WhatsApp messages pass through WhatsApp’s servers, and GitHub and Linear sync with the app if you connect them.', '/privacy/', 'Read the privacy policy'],
+  ['Can I still use a lab’s model?', 'Yes, for a step that needs one. What you send leaves your machines and is covered by that company’s terms.'],
+  ['What does it cost?', 'There are no prices yet. Early builds are out, and when pricing is set it will be on the pricing page. Open models are free to download, and they run on hardware you already own.', '/pricing/', 'See the pricing page'],
+];
+---
+<div class="faq">
+  {FAQ.map(([q, a, href, text], i) => (
+    <details open={i === 0}>
+      <summary><h3>{q}</h3><span class="pm" aria-hidden="true"></span></summary>
+      <p>{a}{href && <> <a href={href}>{text}</a></>}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq{border-top:1px solid var(--rule)}
+  details{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--d2);outline-offset:2px}
+  h3{margin:0;font:400 19px/1.35 var(--sans);letter-spacing:-.015em}
+  .pm{position:relative;flex:none;width:13px;height:13px;color:var(--d2)}
+  .pm::before,.pm::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1.5px;background:currentColor}
+  .pm::after{transform:rotate(90deg)}
+  details[open] .pm::after{display:none}
+  details p{margin:0;padding:0 34px 24px 0;max-width:40em;font-size:16px;line-height:1.65;color:var(--muted)}
+  details a{color:var(--ink);text-underline-offset:3px}
+</style>

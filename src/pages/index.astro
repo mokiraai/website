@@ -1,8 +1,8 @@
 ---
 // The homepage. It explains local models and hubs, shows the three apps, then
-// four things to do with them, why it pays to run it yourself, where your data
-// goes, what you control, the stack, and the sign-up. The examples are made
-// up, and the captions say so.
+// four things to do with them, how it compares with a lab's AI, where your data
+// goes, what you control, the stack, common questions, and the sign-up. The
+// examples are made up, and the captions say so.
 import '../styles/fml.css';
 import '../styles/home.css';
 import SiteNav from '../components/SiteNav.astro';
@@ -12,6 +12,8 @@ import BoardHero from '../components/stealth/BoardHero.astro';
 import IsoStack from '../components/stealth/IsoStack.astro';
 import ModelsAndHubs from '../components/stealth/ModelsAndHubs.astro';
 import DataMap from '../components/stealth/DataMap.astro';
+import Compare from '../components/stealth/Compare.astro';
+import Faq from '../components/stealth/Faq.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import CookieLink from '../components/CookieLink.astro';
 
@@ -99,14 +101,10 @@ const CONTROL: [string, string][] = [
       </ul>
     </section>
 
-    <section class="hsec in">
+    <section class="hsec in" id="compare">
       <p class="kicker">Why run it yourself</p>
       <h2 class="h2x">AI you can use <em>as much as you want.</em></h2>
-      <div class="tease">
-        <div><span>01</span><h2>No bill per question.</h2><p>Once an open model is on your Mac, ask it as many questions as you like at no extra cost.</p></div>
-        <div><span>02</span><h2>Your files stay put.</h2><p>Ask in the app and the model on your Mac reads your folder where it sits. Nothing goes to a lab to be answered.</p></div>
-        <div><span>03</span><h2>It changes when you say so.</h2><p>You pick the model, and it stays the same one until you choose another. No lab can retire it under you.</p></div>
-      </div>
+      <Compare />
     </section>
 
     <section class="hsec in" id="privacy">
@@ -129,6 +127,14 @@ const CONTROL: [string, string][] = [
       <p class="kicker">How it works</p>
       <h2 class="h2x">Frontier AI is coming home. <em>Here’s what’s underneath.</em></h2>
       <IsoStack label="The Mokira stack" />
+    </section>
+
+    <section class="hsec in qa" id="questions">
+      <div>
+        <p class="kicker">Questions</p>
+        <h2 class="h2x">What people <em>ask first.</em></h2>
+      </div>
+      <Faq />
     </section>
 
     <section class="join" id="join">
@@ -193,6 +199,10 @@ const CONTROL: [string, string][] = [
   .ctl p{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted)}
   @media (max-width:980px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
   @media (max-width:640px){.ctl{grid-template-columns:minmax(0,1fr)}}
+
+  /* Questions: the heading beside the list. */
+  .qa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:36px clamp(28px,4vw,64px);align-items:start}
+  @media (max-width:900px){.qa{grid-template-columns:minmax(0,1fr)}}
 
   /* The apps: a screenshot of each, on alternating sides. */
   .apps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:44px}

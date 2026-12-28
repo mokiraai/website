@@ -1,0 +1,47 @@
+---
+// The homepage comparison: asking a lab's AI next to running Mokira on your own
+// machines. Each row restates something another page explains, including the one
+// where the labs are ahead. [what, a lab's AI, Mokira]
+const ROWS: [string, string, string][] = [
+  ['Where your question goes', 'To the lab’s servers', 'Ask in the app and it stays on your Mac, or goes to a machine on your hub'],
+  ['Who picks the model', 'The lab decides what it offers and when to retire it', 'You do, and it stays the same one until you choose another'],
+  ['What one more question costs', 'More tokens, or more of your plan’s limit', 'Nothing extra, once the model is on your machine'],
+  ['Whether it works offline', 'No', 'Yes on your Mac, and on your own network with a hub'],
+  ['How big a model you can use', 'The largest there are, still ahead on the hardest problems', 'As big as your Mac or your hub can hold'],
+];
+---
+<div class="cmp" role="table" aria-label="A lab’s AI compared with Mokira">
+  <div class="cmp-r cmp-h" role="row">
+    <span class="cmp-x" role="columnheader"><span class="sr">What to compare</span></span>
+    <span role="columnheader">A lab’s AI</span>
+    <span class="us" role="columnheader">Mokira</span>
+  </div>
+  {ROWS.map(([what, lab, us]) => (
+    <div class="cmp-r" role="row">
+      <h3 role="rowheader">{what}</h3>
+      <p role="cell">{lab}</p>
+      <p class="us" role="cell">{us}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .cmp{margin-top:44px;border:1px solid var(--rule);background:var(--surface)}
+  .cmp-r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}
+  .cmp-r + .cmp-r{border-top:1px solid var(--line)}
+  .cmp-r > *{margin:0;padding:20px 24px}
+  .cmp-h > *{padding-block:14px;font:500 14px/1.4 var(--sans);color:var(--muted)}
+  .cmp h3{font:500 16px/1.5 var(--sans);letter-spacing:-.01em}
+  .cmp p{font-size:16px;line-height:1.5;color:var(--muted)}
+  .cmp .us{border-left:1px solid var(--line);background:var(--d-pale);color:var(--ink)}
+  .cmp-h .us{color:var(--d3)}
+  /* On a phone each question sits above its two answers. */
+  @media (max-width:760px){
+    .cmp-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .cmp-x{display:none}
+    .cmp h3{grid-column:1 / -1;padding:16px 16px 10px}
+    .cmp p{padding:6px 16px 18px;font-size:15px}
+    .cmp-h > *{padding:12px 16px}
+    .cmp .us{border-left:1px solid var(--line)}
+  }
+</style>
