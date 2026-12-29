@@ -2,7 +2,7 @@
 // The homepage. It explains local models and hubs, shows the three apps, then
 // four things to do with them, how it compares with a lab's AI, where your data
 // goes, what you control, the stack, common questions, and the sign-up. The
-// examples are made up, and the captions say so.
+// screenshots show sample data, and their caption says so.
 import '../styles/fml.css';
 import '../styles/home.css';
 import SiteNav from '../components/SiteNav.astro';
@@ -17,11 +17,11 @@ import Faq from '../components/stealth/Faq.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import CookieLink from '../components/CookieLink.astro';
 
-const GETS: [string, string, string, string, string][] = [
-  ['Stop digging', 'for answers.', 'Ask what you decided, how a piece of code works, or what’s still open for the next release.', 'You ask', 'Why didn’t our last three pilots convert?'],
-  ['Fix the bug', 'you keep putting off.', 'Your agent makes the change and runs the tests. A model you run yourself has no usage cap, so ask for a second review.', 'You type', 'fix the login bug'],
-  ['Hand off', 'the busywork.', 'An agent works in the background and writes to you on WhatsApp when something needs you.', 'It writes', 'Two items in this week’s notes are closed in Linear. Check them off?'],
-  ['Use the machines', 'your team already has.', 'When a job needs more than your laptop can hold, a bigger machine on your team can take it.', 'Your hub', 'A bigger open model, on a teammate’s Mac Studio'],
+const GETS: [string, string, string][] = [
+  ['Stop digging', 'for answers.', 'Ask what you decided, how a piece of code works, or what’s still open for the next release.'],
+  ['Fix the bug', 'you keep putting off.', 'Your agent makes the change and runs the tests. A model you run yourself has no usage cap, so ask for a second review.'],
+  ['Hand off', 'the busywork.', 'An agent works in the background and writes to you on WhatsApp when something needs you.'],
+  ['Use the machines', 'your team already has.', 'When a job needs more than your laptop can hold, a bigger machine on your team can take it.'],
 ];
 const CONTROL: [string, string][] = [
   ['You choose what it reads.', 'Mokira Desktop works from the folder you pick and the accounts you connect.'],
@@ -97,7 +97,7 @@ const CONTROL: [string, string][] = [
     <section class="hsec in" id="what-you-get">
       <p class="kicker">What you get</p>
       <ul class="gets" role="list">
-        {GETS.map(([a, b, line, k, eg]) => <li><h2>{a} <em>{b}</em></h2><p>{line}</p><p class="eg"><span>{k}</span>{eg}</p></li>)}
+        {GETS.map(([a, b, line]) => <li><h2>{a} <em>{b}</em></h2><p>{line}</p></li>)}
       </ul>
     </section>
 
@@ -219,15 +219,13 @@ const CONTROL: [string, string][] = [
   .app:nth-child(even) .shot{border:0;border-right:1px solid var(--line)}
   .app:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 
-  /* What you get: four short cells, each with a one-line example. */
+  /* What you get: four short cells. */
   .gets{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding:0;border:1px solid var(--rule);background:var(--surface)}
   .gets li{display:flex;flex-direction:column;min-width:0;padding:24px 22px}
   .gets li + li{border-left:1px solid var(--line)}
   .gets h2{margin:0;font:400 21px/1.25 var(--sans);letter-spacing:-.02em}
   .gets em{display:block;font:inherit;color:var(--muted)}
   .gets p{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-  .gets .eg{margin-top:auto;padding-top:20px;font-size:14.5px;line-height:1.45;color:var(--ink)}
-  .eg span{display:block;margin-bottom:5px;font:400 12px var(--mono);color:var(--d2)}
   @media (max-width:1080px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}.gets li:nth-child(3){border-left:0}.gets li:nth-child(n+3){border-top:1px solid var(--line)}}
   @media (max-width:900px){.app.wide{grid-template-columns:minmax(0,1fr)}.app.wide .app-t{order:0}.app.wide .shot{border:0;border-top:1px solid var(--line)}}
   /* On a phone the whole window is too small to read, so show the telling part of it. */
