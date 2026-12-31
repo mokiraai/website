@@ -1,8 +1,7 @@
 ---
-// The homepage. It explains local models and hubs, shows the three apps, then
+// The homepage. It explains local models and hubs, shows the two apps, then
 // four things to do with them, how it compares with a lab's AI, where your data
-// goes, what you control, the stack, common questions, and the sign-up. The
-// screenshots show sample data, and their caption says so.
+// goes, what you control, the stack, common questions, and the sign-up.
 import '../styles/fml.css';
 import '../styles/home.css';
 import SiteNav from '../components/SiteNav.astro';
@@ -64,7 +63,7 @@ const CONTROL: [string, string][] = [
 
     <section class="hsec in" id="apps">
       <p class="kicker">The apps</p>
-      <h2 class="h2x">One for your company, one for your code, <em>and soon one for the apps you wish you had.</em></h2>
+      <h2 class="h2x">One for your company, <em>and one for your code.</em></h2>
       <div class="apps">
         <article class="app wide">
           <div class="app-t">
@@ -82,16 +81,8 @@ const CONTROL: [string, string][] = [
           </div>
           <img class="shot part" src="/apps/mokira-code.webp" width="1852" height="1152" alt="Mokira Code in a terminal. It has written a quicksort in Python, explains how each function works, and offers to add examples or a benchmark.">
         </article>
-        <article class="app wide">
-          <div class="app-t">
-            <p class="app-n"><img src="/brand/apps/studio.svg" alt="" width="40" height="40"><b>Mokira Studio</b><span>Coming soon</span></p>
-            <p>Describe the app you want and Studio will build it, then you’ll keep asking for changes. This one, from a version we’re still working on, began as “Build an app to run a 56 room boutique hotel in Tahiti”.</p>
-            <a class="hlink" href="/studio/">See Mokira Studio <span aria-hidden="true">→</span></a>
-          </div>
-          <img class="shot part right" src="/apps/mokira-studio.webp" width="2000" height="1244" alt="Mokira Studio. On the left, a request to build an app for a 56-room hotel in Tahiti and the steps Studio took. On the right, the app: a front desk with arrivals, departures and a board of rooms.">
-        </article>
       </div>
-      <p class="get-n">Screenshots of the three apps. The hotel, its guests and its bookings are sample data.</p>
+      <p class="get-n">Screenshots of both apps.</p>
     </section>
 
     <section class="hsec in" id="what-you-get">
