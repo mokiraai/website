@@ -2,13 +2,13 @@
 // /privacy/: what this website and the apps handle. It has to match what the
 // code does: the sign-up route (src/pages/api/early-access.ts), the fonts in
 // the layouts, the trackers in src/consent.ts, and where /desktop/ and /yc/ say each app's data goes. The Google sections
-// have to match the permissions the apps ask Google for and what its settings
+// have to match the permissions Desktop asks Google for and what its settings
 // are called. Change this page when any of those change.
 import Legal from '../../layouts/Legal.astro';
 import { COOKIE_BANNER } from '../../consent';
 ---
 <Legal path="/privacy/" title="Privacy policy" updated="December 31, 2026"
-  description="What Mokira collects on this website, how it uses cookies, where your data goes when you use the apps, how the apps use your Google data, and how to ask us to delete what we have.">
+  description="What Mokira collects on this website, how it uses cookies, where your data goes when you use the apps, how Mokira Desktop uses your Google data, and how to ask us to delete what we have.">
   <p>Mokira is a product of DYI AI Systems Inc., a Delaware corporation (“we”). This policy covers this website and the Mokira apps. We’ve tried to say exactly what happens and where.</p>
 
   <h2>On this website</h2>
@@ -42,7 +42,7 @@ import { COOKIE_BANNER } from '../../consent';
     <li><b>A hub you’ve joined.</b> When another machine on a hub answers, your question and the passages it needs go to that machine. Whoever runs it controls it.</li>
     <li><b>A hub we run for you.</b> When our agents use a hub we run on your behalf, a question your Mac’s model can’t handle goes to an open model on that hub, with the passages needed to answer it. We use what you send only to answer you.</li>
     <li><b>A provider you choose.</b> If you point an app at another company’s model, what you send is covered by that company’s terms.</li>
-    <li><b>Services you connect.</b> In any Mokira app, our agents can ask Google, Slack, Linear or GitHub for what they need when you ask something. They can also copy your records from Gmail, GitHub and Linear to your Mac. Either way, that service receives the request, even when the model runs on your Mac. Plugins and tools you add work the same way.</li>
+    <li><b>Services you connect.</b> In Mokira Desktop, our agents can ask Google, Slack, Linear or GitHub for what they need when you ask something. They can also copy your records from Gmail, GitHub and Linear to your Mac. Google connects only through Desktop. Either way, that service receives the request, even when the model runs on your Mac. Plugins and tools you add work the same way.</li>
     <li><b>WhatsApp.</b> Messages to and from your agent pass through WhatsApp’s servers.</li>
     <li><b>Updates.</b> An app checks for new versions, which shows our download host your IP address.</li>
   </ul>
@@ -53,21 +53,21 @@ import { COOKIE_BANNER } from '../../consent';
   <p>Downloads and hub invitations are at <a href="https://platform.mokira.ai/">platform.mokira.ai</a>, which asks you to sign in with Google. We receive your email address, whether Google has verified it, and the ID Google uses for your account. Google handles your password. Signing in doesn’t give us access to your mail, files or calendar.</p>
   <p>We keep a record of your account, whether you’ve asked for or been given hub access, and the invitations you’ve created. The site uses a cookie to keep you signed in, for up to seven days.</p>
 
-  <h2 id="google" style="scroll-margin-top:120px">Google apps and Mokira</h2>
-  <p>You can connect Gmail, Google Calendar and Google Drive to Mokira’s apps. This section covers all of them. You choose which accounts and which Google apps to connect, and Google asks for your permission. The Mokira app stores your account’s email address and the access tokens Google issues, and sends its requests to Google over an encrypted connection.</p>
+  <h2 id="google" style="scroll-margin-top:120px">Google apps in Mokira Desktop</h2>
+  <p>You can connect Gmail, Google Calendar and Google Drive to Mokira Desktop. It’s the only Mokira app that connects to them. You choose which accounts and which Google apps to connect, and Google asks for your permission. Desktop stores your account’s email address and the access tokens Google issues, and sends its requests to Google over an encrypted connection.</p>
   <p>Every connection starts as read only. If you turn on changes, Google may ask you to approve more access.</p>
   <ul>
-    <li><b>Gmail.</b> Mokira searches your mail and reads messages to find things, summarize threads and help you reply. If you turn on changes, it can also save drafts, and send, reply to and forward mail. It always shows you an email to approve before sending it.</li>
-    <li><b>Google Calendar.</b> Mokira reads your list of calendars and your events, including titles, times, places, descriptions and guests, to answer questions about your schedule. If you turn on changes, it can also create, update and delete events, and respond to invitations.</li>
-    <li><b>Google Drive, Docs, Sheets and Slides.</b> Mokira searches your files and reads their contents to answer questions. If you turn on changes, it can also create, upload, edit, rename, share and trash files. Google’s permission for this covers all the files in your Drive, including ones you didn’t make with Mokira.</li>
+    <li><b>Gmail.</b> Desktop searches your mail and reads messages to find things, summarize threads and help you reply. If you turn on changes, it can also save drafts, and send, reply to and forward mail. It always shows you an email to approve before sending it.</li>
+    <li><b>Google Calendar.</b> Desktop reads your list of calendars and your events, including titles, times, places, descriptions and guests, to answer questions about your schedule. If you turn on changes, it can also create, update and delete events, and respond to invitations.</li>
+    <li><b>Google Drive, Docs, Sheets and Slides.</b> Desktop searches your files and reads their contents to answer questions. If you turn on changes, it can also create, upload, edit, rename, share and trash files. Google’s permission for this covers all the files in your Drive, including ones you didn’t make with Mokira.</li>
   </ul>
-  <p>What Google allows can be broader than what you’ve turned on in a Mokira app, and the app keeps to your settings. By default it asks before each change. You can let it make routine changes without asking. It still asks before it sends mail, shares a file or moves one to the trash.</p>
-  <p>More than one agent can use a connected account. In Mokira Desktop, choose which apps an agent can use in <b>Details → Connected apps</b>, and manage accounts and tools in <b>Settings → Integrations</b>.</p>
+  <p>What Google allows can be broader than what you’ve turned on in Desktop, and Desktop keeps to your settings. By default it asks before each change. You can let it make routine changes without asking. It still asks before it sends mail, shares a file or moves one to the trash.</p>
+  <p>More than one agent can use a connected account. Choose which apps an agent can use in <b>Details → Connected apps</b>, and manage accounts and tools in <b>Settings → Integrations</b>.</p>
 
   <h2 id="google-limits" style="scroll-margin-top:120px">How we limit the use of Google data</h2>
   <p>Mokira’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements, and to the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API User Data and Developer Policy</a>.</p>
   <ul>
-    <li><b>We use it only for features you ask for.</b> To summarize a thread, for example, the app sends the text of those messages to the model you’re using. When you send an email, invite a guest or share a file, the people you choose receive it.</li>
+    <li><b>We use it only for features you ask for.</b> To summarize a thread, for example, Desktop sends the text of those messages to the model you’re using. When you send an email, invite a guest or share a file, the people you choose receive it.</li>
     <li><b>We don’t sell it,</b> and we don’t use it for advertising or to make decisions about credit.</li>
     <li><b>We don’t use it to create, train or improve general AI models.</b></li>
     <li><b>We share it only with your consent,</b> to provide a feature you asked for, or where Google’s policies allow it for security, to follow the law, or as part of a merger or sale you’ve consented to.</li>
@@ -95,11 +95,11 @@ import { COOKIE_BANNER } from '../../consent';
   : <p>We don’t sell your information.</p>}
 
   <h2>What’s stored on your Mac</h2>
-  <p>The apps save your work on your Mac so you can pick it up again. That can include chats, an agent’s memory, schedules, settings, logs, files, and results from connected apps, such as text quoted from an email. The apps encrypt the access tokens for your connected accounts, with a key kept in your Mac’s keychain. That encryption doesn’t cover your chats, settings and files, so protect your Mac and its backups. No system is perfectly secure.</p>
+  <p>The apps save your work on your Mac so you can pick it up again. That can include chats, an agent’s memory, schedules, settings, logs, files, and results from connected apps, such as text quoted from an email. Desktop encrypts the access tokens for your connected accounts, with a key kept in your Mac’s keychain. That encryption doesn’t cover your chats, settings and files, so protect your Mac and its backups. No system is perfectly secure.</p>
 
   <h2 id="deleting" style="scroll-margin-top:120px">Disconnecting and deleting</h2>
   <ul>
-    <li><b>Disconnect a Google account.</b> Disconnect it in the settings of the Mokira app you connected it to. In Desktop, go to <b>Settings → Integrations</b>, choose the app and account, and select <b>Disconnect</b>. Do this on each Mac you use. To withdraw the permission itself, also remove Mokira in <a href="https://myaccount.google.com/connections">your Google Account</a>. Turning off a tool in a Mokira app doesn’t do that.</li>
+    <li><b>Disconnect a Google account.</b> In Desktop, go to <b>Settings → Integrations</b>, choose the app and account, and select <b>Disconnect</b>. Do this on each Mac you use. To withdraw the permission itself, also remove Mokira in <a href="https://myaccount.google.com/connections">your Google Account</a>. Turning off a tool in Desktop doesn’t do that.</li>
     <li><b>Delete what’s on your Mac.</b> Disconnecting doesn’t delete saved chats, agent memory, logs or files, including any Google content in them. Delete those on your Mac, along with any copies and backups. We can’t delete them for you.</li>
     <li><b>Delete what we have.</b> Write to <a href="mailto:support@mokira.ai?subject=Privacy">support@mokira.ai</a> to see, correct or delete it, or to close your account. Please don’t include passwords or private messages. We may need to check that it’s you.</li>
   </ul>
