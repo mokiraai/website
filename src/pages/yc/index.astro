@@ -1,7 +1,8 @@
 ---
 // /yc/: the landing page for YC founders. Built on the /desktop/ model
 // (src/styles/product.css): Mokira Chief of Staff, a Mac app set up for the
-// batch. You get it by downloading it; there is no WhatsApp or group version.
+// batch. It hasn't shipped, so the page says what it will do and takes email
+// addresses; put the download back when it's out.
 // In the nav's Use cases menu, and the link the Bookface posts, the shirts and the launch
 // articles point to.
 //
@@ -15,18 +16,17 @@
 // the captions say so.
 import Stealth from '../../layouts/Stealth.astro';
 import '../../styles/product.css';
-import { DOWNLOAD_URL } from '../../launch';
 
 const WHY: [string, string][] = [
-  ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It logs your calls from a short note and reads what you shipped from GitHub and Linear.'],
-  ['It knows the batch.', 'It builds your checklist from what your company has already done, and reminds you before what’s still ahead.'],
-  ['It knows your company.', 'It reads your Gmail, GitHub, Linear and files on your Mac, and answers questions only your records can answer.'],
+  ['It keeps count.', 'Every week a partner asks how many users you talked to and what you shipped. It will log your calls from a short note and read what you shipped from GitHub and Linear.'],
+  ['It knows the batch.', 'It will build your checklist from what your company has already done, and remind you before what’s still ahead.'],
+  ['It knows your company.', 'It will read your Gmail, GitHub, Linear and files on your Mac, and answer questions only your records can answer.'],
 ];
 
 const STEPS: [string, string][] = [
-  ['Download it.', 'Open the disk image and drag Mokira Chief of Staff to Applications. It brings the models it runs with, so there’s nothing else to install.'],
-  ['Connect your records.', 'Sign in to Gmail, GitHub and Linear, and point it at your company’s folder. It builds its index on your Mac.'],
-  ['Ask it anything.', 'About your users, your investors, what shipped this week. Every answer says where it ran.'],
+  ['Download it.', 'You’ll drag Mokira Chief of Staff to Applications. It will bring the models it runs with, so there’s nothing else to install.'],
+  ['Connect your records.', 'You’ll sign in to Gmail, GitHub and Linear, and point it at your company’s folder. It will build its index on your Mac.'],
+  ['Ask it anything.', 'About your users, your investors, what shipped this week. Every answer will say where it ran.'],
 ];
 
 // A week with it, each moment a short exchange: [when, heading, what it does, messages].
@@ -52,23 +52,23 @@ const WEEK: [string, string, string, Msg[]][] = [
 ];
 
 const PLACES: [string, string, string, boolean][] = [
-  ['On your Mac', 'Where it reads and answers', 'Your records, its index and its model are on your Mac. Most questions are answered there, and nothing you ask leaves it.', false],
-  ['From Google, GitHub and Linear', 'The sync', 'Your Gmail already lives on Google’s servers. The app copies your records down to your Mac. That sync is the only traffic it needs to read them.', false],
-  ['On Mokira’s YC hub', 'When a question needs more', 'A question your Mac’s model can’t handle goes to a bigger open model on machines Mokira runs for the batch, with the passages needed to answer it. The answer says so. No model lab sees it.', true],
+  ['On your Mac', 'Where it reads and answers', 'Your records, its index and its model will be on your Mac. Most questions will be answered there, and nothing you ask there will leave it.', false],
+  ['From Google, GitHub and Linear', 'The sync', 'Your Gmail already lives on Google’s servers. The app will copy your records down to your Mac. That sync is the only traffic it will need to read them.', false],
+  ['On Mokira’s YC hub', 'When a question needs more', 'A question your Mac’s model can’t handle will go to a bigger open model on machines Mokira runs for the batch, with the passages needed to answer it. The answer will say so. No model lab will see it.', true],
 ];
 ---
-<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff is a Mac app for YC founders. It reads your Gmail, GitHub and Linear on your Mac, logs your user calls and what you shipped, and drafts the Friday update." cta={{ href: DOWNLOAD_URL, label: 'Download for Mac' }}>
+<Stealth current="/yc/" title="Mokira Chief of Staff · for YC founders" description="Mokira Chief of Staff is a Mac app we’re building for YC founders. It will read your Gmail, GitHub and Linear on your Mac, log your user calls and what you shipped, and draft the Friday update." cta={{ href: '#join', label: 'Get early access' }}>
   <div class="as yc">
     <section class="shero as-two yc-hero">
       <div>
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>For YC founders · Mac app</p>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>For YC founders · Coming soon</p>
         <h1 class="hh1">A chief of staff <em>for your batch.</em></h1>
-        <p class="hlede">Mokira Chief of Staff is a Mac app set up for YC. Download it and it reads your company’s Gmail, GitHub and Linear on your Mac. It keeps count of your user calls and what you shipped, reminds you of what the batch asks for next, and drafts your Friday update.</p>
+        <p class="hlede">Mokira Chief of Staff is a Mac app we’re building for YC. It will read your company’s Gmail, GitHub and Linear on your Mac, keep count of your user calls and what you shipped, remind you of what the batch asks for next, and draft your Friday update.</p>
         <div class="as-acts">
-          <a class="btn-dl" href={DOWNLOAD_URL}>Download for Mac <span aria-hidden="true">↓</span></a>
+          <a class="btn-dl" href="#join">Get early access <span aria-hidden="true">→</span></a>
           <a class="as-ghost" href="#week">See a week with it <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="yc-free">Free for the batch · Apple silicon Macs</p>
+        <p class="yc-free">Will be free for the batch · Apple silicon Macs</p>
       </div>
       <figure class="as-app yc-app" aria-label="An example: Mokira Chief of Staff on a Mac, drafting the Friday update">
         <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Mokira Chief of Staff</span><span class="as-net">Gmail · GitHub · Linear</span></div>
@@ -78,7 +78,7 @@ const PLACES: [string, string, string, boolean][] = [
           <p class="as-a">Ready: 6 user calls against your target of 10, 9 merged PRs, 5 closed Linear issues. Two design partners asked for SSO before a pilot, in your words from Wednesday.</p>
           <p class="receipt">Answered on this Mac · open model · nothing sent</p>
         </div>
-        <figcaption>An example. The details are made up.</figcaption>
+        <figcaption>An example of what we’re building. The details are made up.</figcaption>
       </figure>
     </section>
 
@@ -91,8 +91,8 @@ const PLACES: [string, string, string, boolean][] = [
     </section>
 
     <section class="hsec in" id="how">
-      <p class="kicker">How you get it</p>
-      <h2 class="h2x">Download it. <em>That’s the whole start.</em></h2>
+      <p class="kicker">How it will work</p>
+      <h2 class="h2x">Download it. <em>That’ll be the whole start.</em></h2>
       <ol class="as-steps">
         {STEPS.map(([h, p], k) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
       </ol>
@@ -113,27 +113,56 @@ const PLACES: [string, string, string, boolean][] = [
           </article>
         ))}
       </div>
-      <p class="yc-cap">Examples. The details are made up.</p>
+      <p class="yc-cap">Examples of what we’re building. The details are made up.</p>
     </section>
 
-    <a class="as-fml yc-stack" href="/desktop/"><span>It runs on <b>Mokira Conductor</b>, the harness under Mokira Desktop and Mokira Code, with open models run by FML on Mokira Mesh.</span><span class="go">See Mokira Desktop <span aria-hidden="true">→</span></span></a>
+    <a class="as-fml yc-stack" href="/desktop/"><span>It will run on <b>Mokira Conductor</b>, the harness under Mokira Desktop and Mokira Code, with open models run by FML on Mokira Mesh.</span><span class="go">See Mokira Desktop <span aria-hidden="true">→</span></span></a>
 
     <section class="hsec in" id="privacy">
       <p class="kicker">Where your company’s data goes</p>
-      <h2 class="h2x">It reads your whole company. <em>So where it runs matters.</em></h2>
+      <h2 class="h2x">It will read your whole company. <em>So where it runs matters.</em></h2>
       <p class="hsub">Putting your investor threads on someone else’s servers is the habit we built Mokira to avoid. Each promise below names the place it covers.</p>
       <div class="as-places">
         {PLACES.map(([where, h, p, caution]) => <div class:list={{ caution }}><p class="where">{where}</p><h3>{h}</h3><p>{p}</p></div>)}
       </div>
-      <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Every answer ends with a line saying where it ran.</span></div>
+      <div class="as-stamp"><p class="receipt">Answered on this Mac · open model · nothing sent</p><span>Every answer will end with a line saying where it ran.</span></div>
     </section>
 
-    <section class="join yc-get" id="download">
+    <section class="join yc-get" id="join">
       <h2>Give your company <em>a chief of staff.</em></h2>
-      <a class="btn-dl" href={DOWNLOAD_URL}>Download for Mac <span aria-hidden="true">↓</span></a>
-      <p class="note">Free for the batch. For Apple silicon Macs.</p>
+      <form id="join-form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Get early access <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="join-note" role="status" aria-live="polite">We’ll write when it’s ready. It will be free for the batch, for Apple silicon Macs.</p>
     </section>
   </div>
+
+<script>
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const note = document.getElementById('join-note');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!note) return;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { note.className = 'note err'; note.textContent = 'That email address doesn’t look right.'; return; }
+    const btn = form.querySelector('button');
+    if (btn) btn.disabled = true;
+    note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/early-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website, list: 'yc' }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Something broke on our end. Try again in a minute.');
+      form.closest('.join')?.classList.add('done');
+      note.className = 'note ok'; note.textContent = 'You’re on the list for Mokira Chief of Staff.';
+    } catch (err) {
+      note.className = 'note err'; note.textContent = (err as Error).message;
+    } finally { if (btn) btn.disabled = false; }
+  });
+</script>
 
 <style is:global>
   .yc-hero{align-items:center}
@@ -151,7 +180,8 @@ const PLACES: [string, string, string, boolean][] = [
   .yc-app{margin:0}
   .yc-app .as-ask{border-left:0;padding:22px}
     .yc-get{text-align:center}
-  .yc-get .btn-dl{display:inline-flex;margin-top:28px}
+  .yc-get h2{margin-inline:auto}
+  .yc-get form{margin-inline:auto}
   .yc .as-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:980px){ .yc-week,.yc .as-steps{grid-template-columns:minmax(0,1fr)} }
 </style>
