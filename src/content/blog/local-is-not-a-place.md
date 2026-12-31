@@ -1,7 +1,7 @@
 ---
 title: "Local is not a place"
 summary: "The next wave of AI infrastructure will be defined less by where a model runs than by whose system it belongs to."
-order: 1
+order: 2
 kind: "perspective"
 author: "Florian Leibert"
 authorship: "human_and_ai"

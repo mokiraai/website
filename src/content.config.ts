@@ -11,12 +11,13 @@ const post = z.object({
   order: z.number(),
   // `how_to` or `perspective`; shown as a small label.
   kind: z.string().default(""),
-  // The byline, "Published by ...": someone on the team, Mokira Team or
+  // The byline: someone on the team, Mokira Team or
   // a guest. Who owns the post inside the CMS is never written here.
   author: z.string().default(""),
   // What files from before posts had an author of their own call it.
   owner: z.string().default(""),
-  // `human`, `human_and_ai` or `ai`: who wrote the words.
+  // `human`, `human_and_ai` or `ai`: who wrote the words. The CMS keeps
+  // this and `human_edited`; the site never shows them.
   authorship: z.string().default(""),
   human_edited: z.boolean().default(false),
   human_edited_by: z.string().default(""),

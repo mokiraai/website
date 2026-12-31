@@ -27,6 +27,6 @@ export const DOWNLOAD_URL = 'https://platform.mokira.ai/';
 // new site that doesn't set a button of its own.
 export const DOWNLOAD_CTA = { href: DOWNLOAD_URL, label: 'Download', arrow: '↓' };
 
-// A temporary banner above the nav that points YC founders to /yc/
-// (components/YcBanner.astro). Set to false to take it down everywhere.
-export const YC_BANNER = true;
+// The banner above the nav that points to the latest post
+// (components/Banner.astro). Set to false to take it down everywhere.
+export const BANNER = true;

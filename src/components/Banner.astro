@@ -1,0 +1,22 @@
+---
+// The banner above the nav, pointing to the latest post. src/launch.ts switches
+// it on and off; it never shows on that post itself. It sits in normal flow,
+// so it scrolls away and the sticky nav stays at the top.
+import { BANNER } from '../launch';
+const POST = '/blog/your-ai-shouldnt-need-anthropics-permission/';
+const here = Astro.url.pathname.startsWith(POST.slice(0, -1));
+---
+{BANNER && !here && (
+  <a class="top-banner" href={POST}>
+    <span class="tb-tag">New post</span>
+    <span class="tb-go">Your AI shouldn’t need Anthropic’s permission <span aria-hidden="true">→</span></span>
+  </a>
+)}
+
+<style>
+  .top-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding:10px 20px;border-bottom:1px solid var(--rule);background:var(--ink);color:var(--paper);font:400 13px/1.4 var(--sans);text-decoration:none;text-align:center}
+  .tb-tag{padding:4px 8px;background:var(--c2);font:400 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .tb-go{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--c3)}
+  .top-banner:hover .tb-go{text-decoration-color:currentColor}
+  @media (max-width:480px){.top-banner{gap:8px 10px;padding-inline:10px}.tb-tag{padding-inline:6px;letter-spacing:.06em}}
+</style>

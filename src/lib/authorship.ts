@@ -1,28 +1,4 @@
-// How a post was written, with the meaning each label shows on hover.
-// Borrowed from reboot.dev's editor.
-export const AUTHORSHIP: Record<string, { label: string; meaning: string }> = {
-  human: {
-    label: "Human written",
-    meaning:
-      "A human wrote it. AI was limited to research, critique, or spelling and grammar, with no AI-written passages or structure kept.",
-  },
-  human_and_ai: {
-    label: "Human and AI written",
-    meaning:
-      "A human and AI both contributed substantial wording or structure, such as a human draft substantially rewritten by AI, or the reverse.",
-  },
-  ai: {
-    label: "AI written",
-    meaning:
-      "AI wrote substantially all of the text and structure from a human brief, with human changes limited to corrections and light editing.",
-  },
-};
-
-export const HUMAN_EDITED = {
-  label: "Human edited",
-  meaning: "A person on the Mokira team edited and checked this post before it was published.",
-};
-
+// A post's kind and date, as readers see them.
 export const KINDS: Record<string, string> = {
   how_to: "How-to",
   perspective: "Perspective",

@@ -30,12 +30,6 @@
 .bpost-head h1{margin:0;font:300 clamp(40px,5.6vw,76px)/1.1 var(--sans);letter-spacing:-.025em}
 .bpost-lede{margin:20px 0 26px;font:300 clamp(18px,1.7vw,22px)/1.5 var(--sans);color:var(--muted)}
 
-.label-wrap{position:relative;display:inline-flex}
-.label-tag{padding:5px 9px;border:1px solid var(--rule);color:var(--ink);cursor:help;outline:none}
-.label-tag:focus-visible{box-shadow:0 0 0 2px var(--ink)}
-.label-tip{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;padding:10px 12px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:400 13px/1.5 var(--sans);letter-spacing:0;text-transform:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:5}
-.label-wrap:hover .label-tip,.label-tag:focus+.label-tip{opacity:1;visibility:visible;transform:none}
-
 .bbody{font-size:18px;line-height:1.8;color:var(--muted)}
 .bbody h2{margin:64px 0 18px;font:300 clamp(28px,3.2vw,40px)/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink)}
 .bbody h2::before{content:"//";margin-right:12px;font:500 .55em var(--mono);color:var(--ink);vertical-align:.3em}
@@ -106,7 +100,4 @@
   .blist a{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"n t" "n s" "n d"}
   .bd{padding-top:4px}
   .bbody{font-size:16.5px}
-  /* Hung from the whole row, so a tag near the edge can't push the page wide. */
-  .bmeta{position:relative}.label-wrap{position:static}
-  .label-tip{right:0;width:auto}
 }

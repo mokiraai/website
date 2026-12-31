@@ -2,9 +2,8 @@
 // One post on the stealth site, in FML's look.
 import { getCollection, render } from "astro:content";
 import Stealth from "../../layouts/Stealth.astro";
-import LabelTag from "../../components/blog/LabelTag.astro";
 import { inlineMarkdown } from "../../lib/inline-markdown";
-import { AUTHORSHIP, formatDay, HUMAN_EDITED, KINDS } from "../../lib/authorship";
+import { formatDay, KINDS } from "../../lib/authorship";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -14,7 +13,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const written = AUTHORSHIP[d.authorship];
 ---
 <Stealth title={`${d.title} · Mokira`} description={d.summary} current="blog">
   <article class="bpost">
@@ -23,9 +21,7 @@ const written = AUTHORSHIP[d.authorship];
       <h1>{d.title}</h1>
       <p class="bpost-lede" set:html={inlineMarkdown(d.summary)} />
       <p class="bmeta">
-        {(d.author || d.owner) && <span>Published by {d.author || d.owner}</span>}
-        {written && <LabelTag label={written.label} meaning={written.meaning} />}
-        {d.human_edited && <LabelTag label={HUMAN_EDITED.label} meaning={HUMAN_EDITED.meaning} />}
+        {(d.author || d.owner) && <span>{d.author || d.owner}</span>}
         {d.published_at && <time datetime={d.published_at}>{formatDay(d.published_at)}</time>}
       </p>
     </header>

@@ -7,7 +7,7 @@ import '../styles/fml.css';
 import '../styles/home.css';
 import SiteNav from '../components/SiteNav.astro';
 import { DOWNLOAD_CTA } from '../launch';
-import YcBanner from '../components/YcBanner.astro';
+import Banner from '../components/Banner.astro';
 import BoardHero from '../components/stealth/BoardHero.astro';
 import IsoStack from '../components/stealth/IsoStack.astro';
 import ModelsAndHubs from '../components/stealth/ModelsAndHubs.astro';
@@ -47,7 +47,7 @@ const CONTROL: [string, string][] = [
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body class="sheet home stealth">
-  <YcBanner />
+  <Banner />
 
   <SiteNav current="/" cta={DOWNLOAD_CTA} />
 

@@ -9,7 +9,7 @@ import '../../styles/fml.css';
 import LayerPlate from '../../components/LayerPlate.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import { DOWNLOAD_CTA } from '../../launch';
-import YcBanner from '../../components/YcBanner.astro';
+import Banner from '../../components/Banner.astro';
 
 // Interactive-long: three requests, 256 output tokens, one at a time.
 // Median output tokens per second for each engine.
@@ -48,7 +48,7 @@ import CookieLink from '../../components/CookieLink.astro';
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body class="sheet rnote">
-  <YcBanner />
+  <Banner />
 
   <SiteNav current="/fml/" cta={DOWNLOAD_CTA} />
 

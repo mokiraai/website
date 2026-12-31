@@ -3,7 +3,7 @@
 import { getCollection } from "astro:content";
 import Stealth from "../../layouts/Stealth.astro";
 import { inlineMarkdown } from "../../lib/inline-markdown";
-import { AUTHORSHIP, formatDay, KINDS } from "../../lib/authorship";
+import { formatDay, KINDS } from "../../lib/authorship";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = posts;
@@ -24,7 +24,6 @@ const [lead, ...rest] = posts;
       <span class="bfeat-s" set:html={inlineMarkdown(lead.data.summary)} />
       <span class="bmeta">
         {(lead.data.author || lead.data.owner) && <span>{lead.data.author || lead.data.owner}</span>}
-        {AUTHORSHIP[lead.data.authorship] && <span>{AUTHORSHIP[lead.data.authorship].label}</span>}
         {lead.data.published_at && <time datetime={lead.data.published_at}>{formatDay(lead.data.published_at)}</time>}
       </span>
       <span class="bgo">Read <span aria-hidden="true">→</span></span>
