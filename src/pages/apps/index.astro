@@ -33,20 +33,20 @@ const APPS: App[] = [
     id: 'mokira-studio',
     name: 'Mokira Studio',
     where: 'On the Mokira platform',
-    blurb: 'An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.',
-    status: 'Early build',
+    blurb: 'An app builder. Describe the app you want and it will build it: an internal tool for your business, or a SaaS app at web scale.',
+    status: 'Coming soon',
     href: '/studio/',
     act: 'See it',
     icon: 'studio',
   },
 ];
 ---
-<Stealth title="Apps · Mokira" description="Mokira Desktop, Mokira Code and Mokira Studio run on top of the Mokira platform, on your own machine: Conductor runs the agents, Mesh connects it to other machines and hubs, and FML runs the models." current="apps">
+<Stealth title="Apps · Mokira" description="Mokira Desktop and Mokira Code run on top of the Mokira platform, on your own machine, with Mokira Studio coming soon: Conductor runs the agents, Mesh connects it to other machines and hubs, and FML runs the models." current="apps">
   <section class="ahead">
     <div>
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Apps</p>
     <h1 class="hh1">Apps that run <em>on your own machines.</em></h1>
-    <p class="hlede">Mokira Desktop, Mokira Code and Mokira Studio run on top of the whole <a href="/stack/">Mokira platform</a>. Conductor runs their agents, Mesh connects your Mac to other machines and hubs, and FML runs the models.</p>
+    <p class="hlede">Mokira Desktop and Mokira Code run on top of the whole <a href="/stack/">Mokira platform</a>, and Mokira Studio is coming soon. Conductor runs their agents, Mesh connects your Mac to other machines and hubs, and FML runs the models.</p>
     </div>
     <LayerPlate k={4} />
   </section>
@@ -61,7 +61,7 @@ const APPS: App[] = [
         </div>
         <p class="ablurb">{a.blurb}</p>
         <div class="afoot">
-          <span class:list={['astatus', { live: a.href }]}>{a.status}</span>
+          <span class:list={['astatus', { live: a.href && a.status !== 'Coming soon' }]}>{a.status}</span>
           {a.href && <a class="aget" href={a.href} aria-label={`${a.act}: ${a.name}`}>{a.act}</a>}
         </div>
       </li>

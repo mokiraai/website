@@ -37,13 +37,13 @@ const slabs = LAYERS.map((l, k) => {
 });
 // Once it's named, the Apps layer is drawn as four tiles, back to front: three
 // apps with their names on them, and an empty one for whatever comes next.
-const tiles = APP_TILES.map(([name, href], i) => {
+const tiles = APP_TILES.map(([name, href, soon], i) => {
   const y = slabs[4].y;
   const pt = (u: number, v: number, dy = 0) => `${CX + (u - v) * W},${y + (u + v) * H + dy}`; // u runs down the right edge, v down the left
   const at = [[0, 0], [0, .52], [.52, 0], [.52, .52]][i], S = .48;
   const [u, v] = at, [U, V] = [u + S, v + S];
   return {
-    name, href,
+    name, href, soon,
     top: [pt(u, v), pt(U, v), pt(U, V), pt(u, V)].join(' '),
     right: [pt(U, v), pt(U, V), pt(U, V, T), pt(U, v, T)].join(' '),
     left: [pt(u, V), pt(U, V), pt(U, V, T), pt(u, V, T)].join(' '),
@@ -58,7 +58,7 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
   <div class="iso-stage">
   {label && <p class="iso-name">{label}</p>}
   <svg class="iso-svg" viewBox="0 0 1000 790" role="img" aria-labelledby="iso-title">
-    <title id="iso-title">{reveal ? 'The Mokira platform, from the bottom: your Mac, FML, Mokira Mesh, Mokira Conductor, then the apps: Desktop, Code, Studio and a space for the next one' : 'The Mokira platform: your Mac, then FML, then three layers still classified'}</title>
+    <title id="iso-title">{reveal ? 'The Mokira platform, from the bottom: your Mac, FML, Mokira Mesh, Mokira Conductor, then the apps: Desktop, Code, Studio, which is coming soon, and a space for the next one' : 'The Mokira platform: your Mac, then FML, then three layers still classified'}</title>
     <defs>
       <pattern id="iso-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="9" stroke="#0a0a0a" stroke-opacity=".18" stroke-width="1" /></pattern>
     </defs>
@@ -68,15 +68,15 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
         <g class="slab named" style={`--k:${s.k}`}>
           {tiles.map((t) => {
             const tile = (
-              <g class:list={['tile', { open: !t.name }]}>
+              <g class:list={['tile', { open: !t.name || t.soon, soon: t.soon }]}>
                 <polygon class="side l" points={t.left} />
                 <polygon class="side r" points={t.right} />
                 <polygon class="face" points={t.top} />
                 {t.name && <polygon class="wash" points={t.top} fill="var(--mid)" />}
-                <text class="on-tile" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${t.cx} ${t.cy}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{t.name || '+'}</text>
+                <text class="on-tile" x="0" y="0" text-anchor="middle" dominant-baseline="central" transform={`translate(${t.cx} ${t.cy}) matrix(0.894 0.447 -0.894 0.447 0 0)`}>{t.soon ? <><tspan x="0" dy="-11">{t.name}</tspan><tspan class="sn" x="0" dy="25">{t.soon}</tspan></> : t.name || '+'}</text>
               </g>
             );
-            return t.href ? <a href={t.href} aria-label={`Mokira ${t.name}`}>{tile}</a> : tile;
+            return t.href ? <a href={t.href} aria-label={`Mokira ${t.name}${t.soon ? `, ${t.soon.toLowerCase()}` : ''}`}>{tile}</a> : tile;
           })}
           <a href={s.href} aria-label={`${s.name}: ${s.job}`}>
             <g class="iso-lab">
@@ -187,6 +187,8 @@ const ORDER = [...slabs].reverse(); // the list reads top layer first
   .on-tile{--in:clamp(0, calc(var(--p) * 1.5), 1);opacity:var(--in);transition:opacity .3s;font:400 21px var(--sans);letter-spacing:-.02em;fill:var(--d2)}
   .tile.open .face,.tile.open .side{fill:var(--surface);stroke:var(--mid);stroke-dasharray:4 5}
   .tile.open .on-tile{font-weight:300;font-size:32px;fill:var(--faint)}
+  .tile.soon .on-tile{font-weight:400;font-size:21px;fill:var(--d2)}
+  .on-tile .sn{font-size:13px;letter-spacing:0}
   a:hover .named .face,a:focus-visible .named .face,a:hover .live .face,a:focus-visible .live .face,.named a:hover .tile .face,.named a:focus-visible .tile .face{fill:var(--fill)}
   .scan{fill:color-mix(in srgb,var(--d2) 8%,transparent);stroke:var(--d2);stroke-width:1.5;stroke-dasharray:8 4;opacity:var(--scan-o,0);transform:translateY(var(--scan-y,0px));pointer-events:none}
 

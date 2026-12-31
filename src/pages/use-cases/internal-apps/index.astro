@@ -1,34 +1,34 @@
 ---
 // /use-cases/internal-apps/: apps for inside a business, with Mokira Studio.
-// Studio is an early build, and the page asks for an email rather than
+// Studio isn't out yet, so the page asks for an email rather than
 // offering a download.
 import UseCase from '../../../layouts/UseCase.astro';
 ---
 <UseCase
   path="/use-cases/internal-apps/"
   title="Internal business apps · Mokira"
-  description="Mokira Studio is an app builder. Describe the internal tool your business needs and it builds it, on the Mokira platform and on machines you choose."
-  kicker="Internal business apps"
-  lede="Every business runs on small tools nobody has time to build. Mokira Studio is an app builder for them: describe the app you want and it builds it. It can build a SaaS app at web scale, too."
-  status="Early build · Leave your email to get access"
+  description="Mokira Studio is an app builder that’s coming soon. Describe the internal tool your business needs and it will build it, on the Mokira platform and on machines you choose."
+  kicker="Internal business apps · Coming soon"
+  lede="Every business runs on small tools nobody has time to build. Mokira Studio, coming soon, is an app builder for them: describe the app you want and it will build it. It will build a SaaS app at web scale, too."
+  status="Coming soon · Leave your email and we’ll write when it’s ready"
   act={{ href: '/#join', label: 'Get early access' }}
-  more={{ href: '#how', label: 'See how it works' }}
+  more={{ href: '#how', label: 'See how it will work' }}
   problem={{ kicker: 'Where it breaks today', cards: [
     ['The tool never gets built.', 'A page that shows which customers haven’t paid is a small job. It still waits behind everything else your engineers have to do.'],
     ['The chart is the easy part.', 'An app builder can draw a chart in minutes. Then it has to reach your data, which sits inside your company, while the app runs in someone else’s cloud.'],
     ['Every idea spends credits.', 'When each change to an app costs something, you stop trying things before the app is right.'],
   ] }}
-  steps={{ kicker: 'How it works', items: [
+  steps={{ kicker: 'How it will work', items: [
     ['Describe it.', 'Say what the app is for and who uses it, in your own words.'],
-    ['Look at a first version.', 'Studio builds one you can click through. Say what to change, and it changes it.'],
-    ['Run it on your machines.', 'It’s built on the Mokira platform, so the app can use the models and machines your team already has.'],
+    ['Look at a first version.', 'Studio will build one you can click through. Say what to change, and it will change it.'],
+    ['Run it on your machines.', 'It will be built on the Mokira platform, so the app can use the models and machines your team already has.'],
   ] }}
-  places={{ kicker: 'Why build on the platform', sub: 'A Studio app runs on the same layers as Mokira Desktop and Mokira Code, so it starts with the parts most internal tools end up needing.', items: [
+  places={{ kicker: 'Why build on the platform', sub: 'A Studio app will run on the same layers as Mokira Desktop and Mokira Code, so it will start with the parts most internal tools end up needing.', items: [
     ['Mokira Conductor', 'Agents, built in', 'An app can hand work to an agent, with the history, tools and end conditions already handled.', false],
     ['Mokira Mesh', 'Your machines, connected', 'It connects your Macs, servers and hubs, so an app can use a model on any of them.', false],
     ['FML', 'Models on your Mac', 'Our engine runs open models on Apple silicon, with no bill per question.', false],
   ] }}
-  link={{ href: '/studio/', text: 'Mokira Studio is one of three apps on the platform, with Mokira Desktop and Mokira Code.', go: 'See Mokira Studio' }}
+  link={{ href: '/studio/', text: 'Mokira Studio will join Mokira Desktop and Mokira Code on the platform.', go: 'See Mokira Studio' }}
 >
   <Fragment slot="h1">Build the tool <em>your team keeps asking for.</em></Fragment>
   <figure slot="example" class="as-app" aria-label="An example: asking Mokira Studio for an expense tracker">
@@ -40,10 +40,10 @@ import UseCase from '../../../layouts/UseCase.astro';
       <p class="as-q">Only managers should see approvals.</p>
       <p class="as-a">Done. Everyone else sees their own expenses.</p>
     </div>
-    <figcaption>An example. The requests are made up.</figcaption>
+    <figcaption>An example of what we’re building. The requests are made up.</figcaption>
   </figure>
   <Fragment slot="problem">Small tools, <em>stuck in a long queue.</em></Fragment>
   <Fragment slot="steps">From a sentence <em>to a working app.</em></Fragment>
-  <Fragment slot="places">It starts with <em>the hard parts done.</em></Fragment>
+  <Fragment slot="places">It’ll start with <em>the hard parts done.</em></Fragment>
   <Fragment slot="end">Have a tool <em>in mind?</em></Fragment>
 </UseCase>

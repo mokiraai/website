@@ -7,8 +7,8 @@
      perms:[['Agents','Creates and runs your agents. Each one keeps its memory in its own folder, which you can open.'],['Where it runs','On this Mac, or on a machine in server mode so schedules run while your laptop is closed.']]},
     {id:'mokira-code',name:'Mokira Code',sub:'One coding thread, in your terminal',cat:'dev',st:'early',fe:'Terminal',ic:'›_',c:'i3',kind:'term',mods:['Interaction'],
      desc:['A command-line coding agent that works in one linear thread.','It runs on top of the Mokira platform, as Mokira Desktop does.']},
-    {id:'mokira-studio',name:'Mokira Studio',sub:'Build your own internal apps',cat:'work',st:'early',fe:'App builder',ic:'◇',c:'i6',kind:'builder',mods:['Not listed yet'],
-     desc:['An app builder. Describe the app you want and it builds it.','It’s designed for the internal apps a business runs on, and it can build SaaS apps at web scale too. It runs on top of the Mokira platform, as Mokira Desktop and Mokira Code do.']},
+    {id:'mokira-studio',name:'Mokira Studio',sub:'Build your own internal apps',cat:'work',st:'soon',fe:'App builder',ic:'◇',c:'i6',kind:'builder',mods:['Not listed yet'],
+     desc:['An app builder. It’s coming soon. Describe the app you want and it will build it.','It’s designed for the internal apps a business runs on, and it will build SaaS apps at web scale too. It will run on top of the Mokira platform, as Mokira Desktop and Mokira Code do.']},
     {id:'mokira-mesh',name:'Mokira Mesh',sub:'Your models and machines, connected',cat:'dev',st:'early',fe:'Mac app',ic:'▶',img:'mokira-mesh-07',c:'i1',kind:'launch',mods:['Mesh only'],
      desc:['Runs AI models on Apple silicon, and connects your Mac to other machines and hubs.','Models answer at one standard endpoint, on your Mac or on a hub, so anything above it can call them.'],
      core:[['Runs on','An Apple silicon Mac with macOS 14 or later.']],needs:'An Apple silicon Mac with macOS 14 or later'},
@@ -33,7 +33,7 @@
      desc:['Your agents already build dashboards. This is where one becomes an app.','Mokira drafts a manifest from what the agent used, you review the install screen, and the dashboard installs on your other machines or your household’s.']}
   ];
   var BY={};APPS.forEach(function(a){BY[a.id]=a});
-  var STL={early:'Early build',dev:'In development',idea:'Idea'};
+  var STL={early:'Early build',soon:'Coming soon',dev:'In development',idea:'Idea'};
   var view=document.getElementById('view'),q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#navlist a'));
   function shot(k){
     switch(k){
@@ -60,7 +60,7 @@
   function art(a){return '<img src="/brand/'+(OWN[a.id]?'apps/'+OWN[a.id]:'origami-objects/white/'+a.img)+'.svg" alt="" width="64" height="64">'}
   function ico(a){return '<span class="ico origami'+(OWN[a.id]?' own':'')+' c-'+a.cat+'" aria-hidden="true">'+art(a)+'</span>'}
   function getBtn(a,cls){return '<button class="get'+(cls?' '+cls:'')+'" type="button" data-get="'+a.id+'" aria-label="Get '+esc(a.name)+'">Get</button>'}
-  function fine(a){return '<span class="fine">'+(a.st==='early'?'Early<br>build':a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
+  function fine(a){return '<span class="fine">'+(a.st==='early'?'Early<br>build':a.st==='soon'?'Coming<br>soon':a.st==='dev'?'In<br>development':'Idea<br>only')+'</span>'}
   function btile(a){return '<div class="btile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><div class="tx"><a href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+esc(a.sub)+'</small></a><div class="gr">'+getBtn(a)+fine(a)+'</div></div></div>'}
   function ctile(a){return '<div class="ctile"><a href="#/app/'+a.id+'">'+ico(a)+'</a><a class="tx" href="#/app/'+a.id+'"><b>'+esc(a.name)+'</b><small>'+CATS[a.cat]+'</small></a><span class="gwrap">'+getBtn(a)+'<span class="fine">'+STL[a.st]+'</span></span></div>'}
   function shelf(title,list,href,kind){
@@ -99,7 +99,7 @@
     return '<a class="crumb" href="#/c/'+a.cat+'">‹ '+CATS[a.cat]+'</a>'+
     '<div class="phead">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><div class="sub">'+esc(a.sub)+'</div><div class="acts">'+getBtn(a)+'<span class="st">'+STL[a.st]+'</span></div></div></div>'+
     '<div class="strip">'+
-      '<div><small>Status</small><b>'+(a.st==='early'?'Out now':a.st==='dev'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
+      '<div><small>Status</small><b>'+(a.st==='early'?'Out now':a.st==='dev'||a.st==='soon'?'Building':'Idea')+'</b><span>'+STL[a.st]+'</span></div>'+
       '<div><small>Category</small><b>'+CATS[a.cat].split(' ')[0]+'</b><span>'+CATS[a.cat]+'</span></div>'+
       '<div><small>Works in</small><b>'+SHORT[a.id]+'</b><span>'+esc(a.fe)+'</span></div>'+
       '<div><small>Modules</small><b>'+(/\d|Every|Whatever|only|Not/.test(a.mods[0])?'—':a.mods.length)+'</b><span>'+a.mods.join(' · ')+'</span></div>'+
@@ -183,9 +183,9 @@
     }
     sheet.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.v)})});
     ok.addEventListener('click',function(){
-      if(a.id==='mokira-studio'){res.innerHTML=a.name+' is an early build. <a href="/#join">Leave your email</a> to get access; the store itself isn’t open yet.';return}
+      if(a.id==='mokira-studio'){res.innerHTML=a.name+' is coming soon. <a href="/#join">Leave your email</a> and we’ll write when it’s ready; the store itself isn’t open yet.';return}
       if(a.st==='early'){res.innerHTML=a.name+' is out as an early build. Download it from the <a href="https://platform.mokira.ai/">platform page</a>; the store itself isn’t open yet.';return}
-      res.textContent=a.st==='dev'
+      res.textContent=a.st==='dev'||a.st==='soon'
         ?'Not yet: '+a.name+' is still in development, so there’s nothing to install. When it ships, this button will install it.'
         :'Not yet: '+a.name+' is an idea from our product notes and hasn’t been built. This is the sheet it would show.';
     });

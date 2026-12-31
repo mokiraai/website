@@ -19,14 +19,14 @@ Getting out of the bundle means running each piece of it yourself, on machines y
 
 ## Built from composable parts
 
-Mokira runs from the hardware you already own up to the apps you use. At the bottom is your Mac. [FML](https://www.mokira.ai/fml/) loads and runs models on it, and [Mokira Mesh](https://www.mokira.ai/mesh/) connects that Mac to other machines and runs models on them too. [Mokira Conductor](https://www.mokira.ai/conductor/) sits above Mokira Mesh and runs your agents. On top sit Mokira Desktop, [Mokira Code](https://www.mokira.ai/code/), [Mokira Studio](https://www.mokira.ai/studio/), and any app built after them.
+Mokira runs from the hardware you already own up to the apps you use. At the bottom is your Mac. [FML](https://www.mokira.ai/fml/) loads and runs models on it, and [Mokira Mesh](https://www.mokira.ai/mesh/) connects that Mac to other machines and runs models on them too. [Mokira Conductor](https://www.mokira.ai/conductor/) sits above Mokira Mesh and runs your agents. On top sit Mokira Desktop, [Mokira Code](https://www.mokira.ai/code/), and any app built after them, starting with [Mokira Studio](https://www.mokira.ai/studio/), which is coming soon.
 
 <figure class="pfig pstack">
 <ol role="list">
 <li class="top"><span class="fn">Apps</span><span class="fapps">
 <span><a href="https://www.mokira.ai/desktop/"><b>Mokira Desktop</b></a> <em>Early access</em></span>
 <span><a href="https://www.mokira.ai/code/"><b>Mokira Code</b></a> <em>Early build</em></span>
-<span><a href="https://www.mokira.ai/studio/"><b>Mokira Studio</b></a> <em>Early build</em></span>
+<span><a href="https://www.mokira.ai/studio/"><b>Mokira Studio</b></a> <em>Coming soon</em></span>
 </span></li>
 <li class="l3"><span class="fn">03</span><span class="ft"><a href="https://www.mokira.ai/conductor/"><b>Mokira Conductor</b></a> <small>Runs your agents</small></span> <em>Installs with Desktop</em></li>
 <li class="l2"><span class="fn">02</span><span class="ft"><a href="https://www.mokira.ai/mesh/"><b>Mokira Mesh</b></a> <small>Connects your machines</small></span> <em>Installs with Desktop</em></li>
@@ -114,7 +114,7 @@ Mokira Desktop is the app that puts the whole stack to work. You choose a folder
 <figcaption>The Mokira Desktop start screen, before the first agent.</figcaption>
 </figure>
 
-Threads in Desktop are organized into projects, and each one is an agent with its own memory and history. Mokira Code, a coding agent for the terminal, and Mokira Studio, an app builder, run on the same stack and share the same installed copy of Mokira Mesh and Mokira Conductor. Mokira has an open API, so the next app on the stack doesn't have to be ours.
+Threads in Desktop are organized into projects, and each one is an agent with its own memory and history. Mokira Code, a coding agent for the terminal, runs on the same stack and shares the same installed copy of Mokira Mesh and Mokira Conductor. Mokira Studio, an app builder that's coming soon, will too. Mokira has an open API, so the next app on the stack doesn't have to be ours.
 
 ## Control without owning every machine
 

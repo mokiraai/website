@@ -5,17 +5,18 @@ export const REVEAL_STACK = true;
 // The three layers above FML, top first.
 // [name, what it does, where it links]
 export const UPPER: [string, string, string][] = [
-  ['Apps', 'Desktop, Code, Studio and what comes next', '/apps/'],
+  ['Apps', 'Desktop and Code, with Studio coming soon', '/apps/'],
   ['Mokira Conductor', 'Runs your agents', '/conductor/'],
   ['Mokira Mesh', 'Connects machines and hubs, and runs models on them', '/mesh/'],
 ];
 
 // The tiles that make up the Apps layer in the diagram: [name, where it links].
-// The one with no name is the space left for a future app.
-export const APP_TILES: [string, string][] = [
+// The one with no name is the space left for a future app. A third value marks
+// an app that isn't out yet.
+export const APP_TILES: [string, string, string?][] = [
   ['Desktop', '/desktop/'],
   ['Code', '/code/'],
-  ['Studio', '/studio/'],
+  ['Studio', '/studio/', 'Coming soon'],
   ['', ''],
 ];
 

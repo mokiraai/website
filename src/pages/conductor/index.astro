@@ -19,7 +19,7 @@ const LIBRARY: [string, string][] = [
 const APPS: [string, string, string][] = [
   ['04 · In a window', 'Mokira Desktop', 'Many threads, organized into projects. Each one is an agent with its own memory and history, and they can talk to each other.'],
   ['04 · In your terminal', 'Mokira Code', 'A command-line coding agent that works in one linear thread.'],
-  ['04 · Early build', 'Mokira Studio', 'An app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale.'],
+  ['04 · Coming soon', 'Mokira Studio', 'An app builder. Describe the app you want and it will build it: an internal tool for your business, or a SaaS app at web scale.'],
   ['04 · Open', 'The next app', 'Mokira has an open API, so any app can be built to run on the same platform.'],
 ];
 const MEMORY: [string, string][] = [
@@ -47,7 +47,7 @@ const MEMORY: [string, string][] = [
   <section class="hsec in">
     <p class="kicker">What sits on top</p>
     <h2 class="h2x">Every app <em>runs on the same harness.</em></h2>
-    <p class="hlede">Mokira Desktop, Mokira Code and Mokira Studio run on top of the whole <a href="/stack/">Mokira platform</a>. Conductor is the layer that runs the agents in all of them.</p>
+    <p class="hlede">Mokira Desktop and Mokira Code run on top of the whole <a href="/stack/">Mokira platform</a>, and Mokira Studio will too when it’s out. Conductor is the layer that runs their agents.</p>
     <div class="tease two">{APPS.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
   </section>
 

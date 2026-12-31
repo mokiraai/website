@@ -1,5 +1,5 @@
 ---
-// /studio/: Mokira Studio, the app builder. It's an early build, and
+// /studio/: Mokira Studio, the app builder. It isn't out yet, so
 // the page asks for an email rather than offering a download.
 // /use-cases/internal-apps/ covers why a business would want it.
 import UseCase from '../../layouts/UseCase.astro';
@@ -7,23 +7,23 @@ import UseCase from '../../layouts/UseCase.astro';
 <UseCase
   path="/studio/" plate={7} section="Apps"
   title="Mokira Studio · Describe an app and it builds it"
-  description="Mokira Studio is an app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
-  kicker="Mokira Studio"
-  lede="Mokira Studio is an app builder. Describe the app you want and it builds it: an internal tool for your business, or a SaaS app at web scale."
-  status="Early build · Leave your email to get access"
+  description="Mokira Studio is an app builder we’re working on. Describe the app you want and it will build it: an internal tool for your business, or a SaaS app at web scale."
+  kicker="Mokira Studio · Coming soon"
+  lede="Mokira Studio is an app builder we’re working on. Describe the app you want and it will build it: an internal tool for your business, or a SaaS app at web scale."
+  status="Coming soon · Leave your email and we’ll write when it’s ready"
   act={{ href: '/#join', label: 'Get early access' }}
-  more={{ href: '#how', label: 'See how it works' }}
+  more={{ href: '#how', label: 'See how it will work' }}
   problem={{ kicker: 'What it’s for', cards: [
-    ['The apps inside a business.', 'Trackers, approvals, dashboards and the other small tools a company runs on. Studio is made for these first.'],
-    ['Apps for your customers.', 'It can also build a SaaS app that serves the whole web.'],
-    ['Part of Mokira.', 'Studio comes with Mokira and runs on the same platform as Mokira Desktop and Mokira Code.'],
+    ['The apps inside a business.', 'Trackers, approvals, dashboards and the other small tools a company runs on. We’re building Studio for these first.'],
+    ['Apps for your customers.', 'It will also build a SaaS app that serves the whole web.'],
+    ['Part of Mokira.', 'Studio will come with Mokira and run on the same platform as Mokira Desktop and Mokira Code.'],
   ] }}
-  steps={{ kicker: 'How it works', items: [
-    ['Say what it’s for.', 'Describe the app and who uses it in your own words. You don’t have to write a spec.'],
-    ['Watch it next to the chat.', 'The conversation is on one side and the app is on the other, so you can see what each request did.'],
-    ['Ask for the next change.', 'Use the app, notice what’s missing, and say so. It changes the app you’re looking at.'],
+  steps={{ kicker: 'How it will work', items: [
+    ['Say what it’s for.', 'Describe the app and who uses it in your own words. You won’t have to write a spec.'],
+    ['Watch it next to the chat.', 'The conversation will be on one side and the app on the other, so you can see what each request did.'],
+    ['Ask for the next change.', 'Use the app, notice what’s missing, and say so. It will change the app you’re looking at.'],
   ] }}
-  places={{ kicker: 'What you could ask for', sub: 'A few examples, from a tool for one team to a product.', items: [
+  places={{ kicker: 'What you’ll be able to ask for', sub: 'A few examples, from a tool for one team to a product.', items: [
     ['For your team', 'An expense tracker', 'A form for everyone, and an approvals list only managers can see.', false],
     ['For one job', 'A list of who hasn’t paid', 'One page your finance team opens each morning, with the overdue customers at the top.', false],
     ['For customers', 'A SaaS product', 'An app people outside your company sign up for and use.', false],
@@ -55,7 +55,7 @@ import UseCase from '../../layouts/UseCase.astro';
         </table>
       </div>
     </div>
-    <figcaption>An example. The expenses are made up.</figcaption>
+    <figcaption>An example of what we’re building. The expenses are made up.</figcaption>
   </figure>
   <Fragment slot="problem">From one team’s tool <em>to a product.</em></Fragment>
   <Fragment slot="steps">You talk. <em>The app changes.</em></Fragment>
