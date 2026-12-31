@@ -36,7 +36,7 @@ Mokira runs from the hardware you already own up to the apps you use. At the bot
 <figcaption>The Mokira stack, bottom to top, and where each part stands in December 2026.</figcaption>
 </figure>
 
-We build the parts [the way Unix was built](https://www.mokira.ai/composability/). Each one does useful work alone, reaches the others only through a published interface, can be replaced without rewriting what sits above it, and declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of. Each part will ship as open source on its own schedule, with its own launch. Some of us did this before at Mesosphere, releasing infrastructure one component at a time.
+We build the parts [the way Unix was built](https://www.mokira.ai/composability/). Each one does useful work alone, reaches the others only through a published interface, can be replaced without rewriting what sits above it, and declares which versions of the parts below it it works with. A stack that misses any of the four is a bundle, and bundles are what we're trying to get people out of. Much of the stack will ship as open source, with each part on its own schedule and with its own launch. Some of us did this before at Mesosphere, releasing infrastructure one component at a time.
 
 Mokira Mesh and Mokira Conductor install once per machine as one shared copy that every app uses. Each app declares which versions it works with, and the installer respects the declaration, so installing one app leaves every other app working.
 
