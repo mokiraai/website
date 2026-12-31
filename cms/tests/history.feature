@@ -59,7 +59,7 @@ Feature: The CMS keeps a history of every change to a post
     When "alice" opens the web app in dark mode
     Then "alice" eventually sees "A draft in progress" in the "Drafts" region in the web app within 10 seconds
     When "alice" opens the web app at "/posts/hello" in dark mode
-    Then "alice" eventually sees "Live · matches the website" in the web app within 10 seconds
+    Then "alice" eventually sees "Published · no website connected" in the web app within 10 seconds
     When "alice" opens the web app at "/posts/new" in dark mode
     Then "alice" eventually sees "Give it a title and an address" in the web app within 10 seconds
     When "alice" opens the web app at "/activity" in dark mode

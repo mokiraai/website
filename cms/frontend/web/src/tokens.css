@@ -1,48 +1,49 @@
-/* Mokira CMS's design tokens: every page uses only these. The FML site's
-   look (../../../src/styles/fml.css): near-black, lime for the one action,
-   violet beside it, Space Grotesk, Instrument Serif italic and JetBrains
-   Mono. Dark only, like the site. */
+/* The CMS's design tokens: every page uses only these. The site's look
+   (../../../src/styles/sheet.css): paper, ink and rules, square corners,
+   Inter and JetBrains Mono, with the logo's blue for what needs a look.
+   Light only, like the site. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --color-canvas: #050505;
-  --color-surface: rgba(14, 14, 16, 0.82);
-  --color-surface-solid: #0e0e10;
-  --color-sunken: rgba(10, 10, 9, 0.6);
-  --color-ink: #ecebe6;
-  --color-ink-soft: #8a8984;
-  --color-ink-faint: #55544f;
-  --color-line: #232327;
-  --color-line-strong: #34343a;
-  --color-action: #c6ff3d;
-  --color-action-soft: rgba(198, 255, 61, 0.1);
-  --color-action-glow: rgba(198, 255, 61, 0.55);
-  --color-on-action: #000000;
-  --color-accent: #8b7bff;
-  --color-accent-soft: rgba(139, 123, 255, 0.14);
-  --color-brand: rgba(5, 5, 5, 0.72);
-  --color-on-brand: #ecebe6;
-  --color-hover: rgba(255, 255, 255, 0.05);
-  --color-shadow: rgba(0, 0, 0, 0.9);
-  --color-danger: #ff7a85;
-  --color-danger-soft: rgba(255, 122, 133, 0.12);
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-solid: #ffffff;
+  --color-sunken: #efefeb;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #555552;
+  --color-ink-faint: #70706c;
+  --color-line: #dcdcd8;
+  --color-line-strong: #0a0a0a;
+  --color-action: #0a0a0a;
+  --color-action-soft: #efefeb;
+  --color-action-glow: transparent;
+  --color-on-action: #fafafa;
+  --color-accent: #2b55b5;
+  --color-accent-soft: #eef2fa;
+  /* The logo's four blades. */
+  --color-logo-1: #003d8f;
+  --color-logo-2: #2b55b5;
+  --color-logo-3: #6c95e8;
+  --color-logo-4: #b9d0f7;
+  --color-brand: rgba(250, 250, 250, 0.94);
+  --color-on-brand: #0a0a0a;
+  --color-hover: #efefeb;
+  --color-shadow: rgba(10, 10, 10, 0.25);
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeae8;
 
-  /* A post's status, in its words: a draft, changes not yet on the
-     website, and live. */
-  --color-status-draft: #f0c466;
-  --color-status-draft-soft: rgba(240, 196, 102, 0.12);
-  --color-status-changes: #a99cff;
-  --color-status-changes-soft: rgba(139, 123, 255, 0.16);
-  --color-status-live: #c6ff3d;
-  --color-status-live-soft: rgba(198, 255, 61, 0.1);
+  /* A post's status, in its words: a draft, changes not yet published,
+     and published. */
+  --color-status-draft: #70706c;
+  --color-status-draft-soft: #efefeb;
+  --color-status-changes: #173a94;
+  --color-status-changes-soft: #eef2fa;
+  --color-status-live: #0a0a0a;
+  --color-status-live-soft: #e6e6e1;
 
-  /* The backdrop: a violet glow and a lime one, as on the site. */
-  --glow-a: rgba(139, 123, 255, 0.2);
-  --glow-b: rgba(198, 255, 61, 0.08);
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -50,9 +51,9 @@
   --space-lg: 24px;
   --space-xl: 40px;
 
-  --font-body: "Space Grotesk", system-ui, sans-serif;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-body);
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
   --text-xs: 11px;

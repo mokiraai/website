@@ -106,6 +106,17 @@ def read_post(path: str, content: str) -> TakenInPost:
     )
 
 
+def shown_files(files: dict[str, str]) -> dict[str, str]:
+    """The post files the website shows. One marked `draft` or `sample`
+    isn't a published post, and taking it in would publish it."""
+    shown = {}
+    for path, content in files.items():
+        fields, _ = _front_matter(path, content)
+        if fields.get("draft") is not True and fields.get("sample") is not True:
+            shown[path] = content
+    return shown
+
+
 def read_posts(files: dict[str, str]) -> list[TakenInPost]:
     """Every post file, read; the first one the CMS can't read stops it."""
     return [read_post(path, files[path]) for path in sorted(files)]

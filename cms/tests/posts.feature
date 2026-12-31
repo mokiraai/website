@@ -36,11 +36,11 @@ Feature: Editors write and publish blog posts
     And "alice" checks "A person edited this post" in the web app
     Then "alice" eventually sees "Start here" in the "Preview" region in the web app within 10 seconds
     When "alice" clicks the "Publish" button in the web app
-    Then "alice" eventually sees "Live · matches the website" in the web app within 10 seconds
+    Then "alice" eventually sees "Published · no website connected" in the web app within 10 seconds
     And as "alice", `published` on the `Post` for "running-a-model-on-your-mac" has `text.summary="Two clicks, and it's running."` and `text.authorship="human"` and `text.human_edited=true` and `human_edited_by="Alice"`
 
   @wip
-  Scenario: Ben drags Alice's draft onto Live, and Alice's board shows it at once
+  Scenario: Ben drags Alice's draft onto Published, and Alice's board shows it at once
     Alice has the board open the whole time; the post moves on it as
     Ben publishes, with no reload.
 
@@ -49,9 +49,9 @@ Feature: Editors write and publish blog posts
     And "ben" opens the web app in light mode
     Then "alice" eventually sees "Hello, Mokira" in the "Drafts" region in the web app within 10 seconds
     And "ben" eventually sees "Hello, Mokira" in the "Drafts" region in the web app within 10 seconds
-    When "ben" drags the "Post: Hello, Mokira" listitem onto the "Live" region in the web app
-    Then "ben" eventually sees "Hello, Mokira" in the "Live" region in the web app within 10 seconds
-    And "alice" eventually sees "Hello, Mokira" in the "Live" region in the web app within 10 seconds
+    When "ben" drags the "Post: Hello, Mokira" listitem onto the "Published" region in the web app
+    Then "ben" eventually sees "Hello, Mokira" in the "Published" region in the web app within 10 seconds
+    And "alice" eventually sees "Hello, Mokira" in the "Published" region in the web app within 10 seconds
     And as "alice", `published` on the `Post` for "hello" has `published_by="Ben"` and `owner_name="Alice"`
 
   @wip

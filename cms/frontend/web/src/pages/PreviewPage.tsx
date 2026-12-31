@@ -4,12 +4,20 @@ import ReactMarkdown from "react-markdown";
 import { Link } from "react-router-dom";
 import remarkGfm from "remark-gfm";
 import remarkSmartypants from "remark-smartypants";
-import { AUTHORSHIP, formatDay, KINDS } from "../format";
+import { Wordmark } from "../components/Wordmark";
+import { formatDay, KINDS, type Status, statusOf } from "../format";
 import { BLOG_ID } from "../ids";
 import "../site-look.css";
 
 const SITE_FONTS =
-  "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
+
+// What the strip above the preview says, by the post's status.
+const STRIP: Record<Status, string> = {
+  draft: "Preview · not published",
+  changes: "Preview · these changes aren't published",
+  live: "Preview · as published",
+};
 
 // A draft full-page, in the website's look, as the blog will show it once
 // published. Opened from a post's page, in a tab of its own; it follows
@@ -59,30 +67,22 @@ function Preview({ slug }: { slug: string }) {
   if (draft === undefined) return <p className="calm">Loading the preview…</p>;
   const text = draft.text ?? { title: "", summary: "", body: "", authorship: "", humanEdited: false, byline: "" };
   const day = draft.publishDate ? `${draft.publishDate}T12:00:00Z` : draft.firstPublishedAt;
-  const written = AUTHORSHIP[text.authorship];
 
   return (
     <div className="site-preview">
       <div className="sp-strip" role="status">
-        <span>{draft.isPublished ? "Preview · these changes aren't published" : "Preview · not published"}</span>
+        <span>{STRIP[statusOf(draft)]}</span>
         <Link to={`/posts/${slug}`}>Back to the editor</Link>
       </div>
       <header className="hnav">
         <span className="hbrand">
-          <svg aria-hidden="true" viewBox="140 240 575 430">
-            <polygon points="228,606 375,484 540,612 392,657" />
-            <polygon points="155,262 372,470 228,603" />
-            <polygon points="489,556 560,424 612,403 553,607" />
-            <polygon points="628,400 698,442 615,452" />
-            <polygon className="f" points="376,472 582,257 528,455 485,553" />
-          </svg>
-          Mokira
+          <Wordmark />
         </span>
         <nav className="hlinks" aria-label="Site, as the blog shows it">
           <span className="on">Blog</span>
           <span>About</span>
         </nav>
-        <span className="hdl">FML →</span>
+        <span className="hdl">Download ↓</span>
       </header>
       <main className="sp-main">
         <article className="bpost">
@@ -94,9 +94,7 @@ function Preview({ slug }: { slug: string }) {
             <h1>{text.title || "Untitled"}</h1>
             {text.summary && <p className="bpost-lede">{text.summary}</p>}
             <p className="bmeta">
-              {text.byline && <span>Published by {text.byline}</span>}
-              {written && <span className="label-tag">{written}</span>}
-              {text.humanEdited && <span className="label-tag">Human edited</span>}
+              {text.byline && <span>{text.byline}</span>}
               <span>{formatDay(day) || "The day it's first published"}</span>
             </p>
           </header>

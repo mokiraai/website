@@ -5,7 +5,7 @@ Borrowed from the Reboot editor's tests."""
 from typing import Sequence
 
 from export import post_markdown
-from repository import blob_sha
+from repository import RepositoryProblem, blob_sha
 
 BRANCH = "main"
 
@@ -64,6 +64,8 @@ class FakeRepository:
         if team_post:
             self.files[f"{BLOG}/team-post.md"] = TEAM_POST
         self.commits = 0
+        # Whether GitHub refuses the CMS's token here.
+        self.refused = False
         # How many of the next commits fail as if GitHub were down.
         self.failures = 0
 
@@ -94,6 +96,8 @@ class FakeRepository:
         message: str,
         removed: Sequence[str] = (),
     ) -> str:
+        if self.refused:
+            raise RepositoryProblem("GitHub refused.")
         if self.failures > 0:
             self.failures -= 1
             raise ConnectionError("GitHub is down")

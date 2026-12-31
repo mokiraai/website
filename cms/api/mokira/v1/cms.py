@@ -8,7 +8,7 @@ posts, newest first, changing it in the same step as each publish. A
 `Post` has a draft, which editors work on, and a published version,
 which the website shows.
 
-The `Website` (one, keyed `site`) keeps the website's repository up to
+The `Website` (`site` and `staging`) keeps each site's repository up to
 date: within seconds of a publish it writes every published post as a
 Markdown file there, and takes out the file of a post no longer
 published. `PostHistory` and `Activity` keep every change: each post's
@@ -48,7 +48,7 @@ class TeamMember(Model):
         tag=2,
         default="",
         description="Their name as the team knows them, and as the blog "
-        "names them in \"Published by\".",
+        "shows it.",
     )
     role: str = Field(
         tag=3,
@@ -244,7 +244,7 @@ class PostText(Model):
     byline: str = Field(
         tag=6,
         default="",
-        description="The author the blog names, \"Published by ...\": "
+        description="The author the blog names: "
         "someone on the team, `Mokira Team`, or a guest's name. Free text; "
         "a new post starts with its owner's name, and a post isn't "
         "published with it empty.",
@@ -1085,7 +1085,8 @@ BlogMethods = Methods(
 )
 
 # ---------------------------------------------------------------------------
-# Website: one, keyed `site`. Keeps the website's repository up to date.
+# Website: two, keyed `site` (the live website) and `staging` (the private
+# copy the team reads first). Each keeps one repository up to date.
 # ---------------------------------------------------------------------------
 
 
@@ -1100,6 +1101,68 @@ class ContentFile(Model):
         tag=2,
         default="",
         description="The file's whole text.",
+    )
+
+
+class WrittenFile(Model):
+    path: str = Field(
+        tag=1,
+        default="",
+        description="The post file's path in the repository.",
+    )
+    sha: str = Field(
+        tag=2,
+        default="",
+        description="The Git hash of the file as the CMS last left it, "
+        "which tells whether anyone has changed it since.",
+    )
+
+
+class WaitingChange(Model):
+    slug: str = Field(
+        tag=1,
+        default="",
+        description="The post's address.",
+    )
+    title: str = Field(
+        tag=2,
+        default="",
+        description="The post's published title; empty for one being "
+        "taken off.",
+    )
+    change: str = Field(
+        tag=3,
+        default="",
+        description="What sending live does to it: `new`, `changed`, "
+        "`moved` (only its place in the list) or `removed`.",
+    )
+
+
+class LeftAloneFile(Model):
+    path: str = Field(
+        tag=1,
+        default="",
+        description="The post file's path in the repository.",
+    )
+    slug: str = Field(
+        tag=2,
+        default="",
+        description="The address the file is served at.",
+    )
+    sha: str = Field(
+        tag=3,
+        default="",
+        description="The Git hash of the version that was left there, so "
+        "replacing it replaces that version and no later one; empty when "
+        "the file is gone.",
+    )
+    reason: str = Field(
+        tag=4,
+        default="",
+        description="Why the update didn't touch it: `changed` (edited "
+        "outside the CMS), `missing` (taken out outside the CMS), "
+        "`unknown` (a post the CMS doesn't have) or `staging` (staging "
+        "kept someone's own version, so this one hasn't been seen there).",
     )
 
 
@@ -1168,6 +1231,36 @@ class WebsiteState(Model):
         default=False,
         description="Whether taking in the website's posts is under way.",
     )
+    written: list[WrittenFile] = Field(
+        tag=12,
+        default_factory=list,
+        description="Every post file as the CMS last wrote it or took it "
+        "in. An update changes a file only while it still reads that way.",
+    )
+    left_alone: list[LeftAloneFile] = Field(
+        tag=13,
+        default_factory=list,
+        description="The post files the last update didn't touch because "
+        "they're someone's own work.",
+    )
+    waiting: list[WaitingChange] = Field(
+        tag=14,
+        default_factory=list,
+        description="What's published but not yet on the live website, as "
+        "of the last check. Always empty for staging.",
+    )
+    published_digest: str = Field(
+        tag=15,
+        default="",
+        description="The digest of everything published, as of the last "
+        "check: what `waiting` was worked out from.",
+    )
+    held: list[str] = Field(
+        tag=16,
+        default_factory=list,
+        description="For the live update under way, the paths staging "
+        "didn't take, which aren't sent live either.",
+    )
 
 
 class WebsiteStatusResponse(Model):
@@ -1214,10 +1307,102 @@ class WebsiteStatusResponse(Model):
         description="Where readers see the blog, if that's set; empty "
         "otherwise.",
     )
+    waiting: list[WaitingChange] = Field(
+        tag=9,
+        default_factory=list,
+        description="What's published but not yet on the live website; "
+        "always empty for staging.",
+    )
+    published_digest: str = Field(
+        tag=10,
+        default="",
+        description="Names what `waiting` was worked out from. Give it to "
+        "`send_live`, which sends that and nothing published since.",
+    )
+    left_alone: list[LeftAloneFile] = Field(
+        tag=11,
+        default_factory=list,
+        description="The post files the last update didn't touch because "
+        "they're someone's own work.",
+    )
+    folder: str = Field(
+        tag=12,
+        default="",
+        description="For staging that is a checkout on this computer, "
+        "where it is; empty when it's a repository on GitHub.",
+    )
+
+
+class BaselineResponse(Model):
+    took_in: bool = Field(
+        tag=1,
+        default=False,
+        description="Whether the website's posts have been taken in.",
+    )
+    written: list[WrittenFile] = Field(
+        tag=2,
+        default_factory=list,
+        description="Every post file as the CMS last left it.",
+    )
+
+
+class OnStagingResponse(Model):
+    digest: str = Field(
+        tag=1,
+        default="",
+        description="Names what staging last took; empty while an update "
+        "is under way or after one failed.",
+    )
+    left_alone: list[str] = Field(
+        tag=2,
+        default_factory=list,
+        description="The paths whose published version staging didn't take.",
+    )
+
+
+class SendLiveRequest(Model):
+    digest: str = Field(
+        tag=1,
+        default="",
+        description="The `published_digest` the editor was looking at.",
+    )
+
+
+class ReplaceFileRequest(Model):
+    path: str = Field(
+        tag=1,
+        default="",
+        description="The file that was left alone.",
+    )
+    sha: str = Field(
+        tag=2,
+        default="",
+        description="The version of it the editor agrees to replace.",
+    )
 
 
 class AlreadySyncingError(Model):
     pass
+
+
+class UseSendLiveError(Model):
+    """The live website is updated with `send_live` only."""
+
+
+class NoWebsiteError(Model):
+    """No live website is set up."""
+
+
+class NotOnStagingError(Model):
+    """Staging doesn't have everything published yet."""
+
+
+class WaitingChangedError(Model):
+    """Something was published since the editor looked."""
+
+
+class NotLeftAloneError(Model):
+    """No such file was left alone, or it has changed again since."""
 
 
 WebsiteMethods = Methods(
@@ -1240,19 +1425,66 @@ WebsiteMethods = Methods(
         mode=Exclusive(),
         request=None,
         response=None,
-        description="The regular check, every few seconds: when what's "
-        "published differs from what the website last took, start an "
-        "update. Then schedule the next check. The app only.",
+        description="The regular check, every few seconds. Staging: when "
+        "what's published differs from what it last took, start an update. "
+        "The live website: work out what's waiting to be sent, and send "
+        "nothing. Then schedule the next check. The app only.",
         mcp=None,
     ),
     update_now=Transaction(
         mode=Exclusive(),
         request=None,
         response=None,
-        errors=[AlreadySyncingError],
-        description="Update the website now, even when nothing seems to "
-        "have changed. Raises `AlreadySyncingError` while an update is "
-        "under way. Editors only.",
+        errors=[AlreadySyncingError, UseSendLiveError],
+        description="Update staging now, even when nothing seems to have "
+        "changed; for the live website, only try again to take in its "
+        "posts. Raises `AlreadySyncingError` while an update is under way, "
+        "and `UseSendLiveError` for a live website whose posts are in. "
+        "Editors only.",
+        mcp=None,
+    ),
+    send_live=Transaction(
+        mode=Exclusive(),
+        request=SendLiveRequest,
+        response=None,
+        errors=[
+            AlreadySyncingError,
+            UseSendLiveError,
+            NoWebsiteError,
+            NotOnStagingError,
+            WaitingChangedError,
+        ],
+        description="Send everything published to the live website, the "
+        "`site` only. Raises `NotOnStagingError` until staging, when there "
+        "is one, has it all, `WaitingChangedError` when something was "
+        "published since the caller looked, `AlreadySyncingError` while an "
+        "update is under way, `NoWebsiteError` when none is set up, and "
+        "`UseSendLiveError` when asked of staging. Editors only.",
+        mcp=None,
+    ),
+    replace_file=Transaction(
+        mode=Exclusive(),
+        request=ReplaceFileRequest,
+        response=None,
+        errors=[AlreadySyncingError, NotLeftAloneError],
+        description="Agree that a file someone changed outside the CMS may "
+        "be replaced: staging takes the CMS's version at once, the live "
+        "website the next time it's sent live. Raises `NotLeftAloneError` "
+        "unless that version was left alone. Editors only.",
+        mcp=None,
+    ),
+    on_staging=Reader(
+        request=None,
+        response=OnStagingResponse,
+        description="What staging has, for `send_live` to check before it "
+        "sends the same. The app only.",
+        mcp=None,
+    ),
+    baseline=Reader(
+        request=None,
+        response=BaselineResponse,
+        description="Every post file as the CMS last left it, for a new "
+        "staging site to start from. The app only.",
         mcp=None,
     ),
     take_in=Workflow(
@@ -1267,9 +1499,10 @@ WebsiteMethods = Methods(
     run_sync=Workflow(
         request=None,
         response=None,
-        description="Write the update's files onto the website's branch in "
-        "one commit, taking out the files of posts no longer published, "
-        "then record how it went. The app only.",
+        description="Write the update's files onto the branch in one "
+        "commit, taking out the files of posts no longer published and "
+        "leaving alone any file changed outside the CMS, then record how "
+        "it went. The app only.",
         mcp=None,
     ),
 )
@@ -1525,9 +1758,10 @@ api = API(
     Website=Type(
         state=WebsiteState,
         methods=WebsiteMethods,
-        description="The website's updater, keyed `site`: every published "
-        "post, written to the website's repository within seconds of each "
-        "publish, and the files of unpublished posts taken out.",
+        description="Keeps one repository up to date with what's "
+        "published. `staging`, the private copy the team reads first, "
+        "within seconds of each publish; `site`, the live website, only "
+        "when an editor sends it live.",
     ),
     PostHistory=Type(
         state=PostHistoryState,

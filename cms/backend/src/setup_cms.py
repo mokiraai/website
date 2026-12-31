@@ -11,7 +11,7 @@ from mokira.v1.cms import TeamMember
 from mokira.v1.cms_rbt import Activity, Blog, Site, Website
 from reboot.aio.external import ExternalContext
 from servicers.blog_servicer import BLOG_ID
-from servicers.website_servicer import WEBSITE_ID
+from servicers.website_servicer import STAGING_ID, WEBSITE_ID
 
 
 def fingerprint(value: object) -> str:
@@ -33,3 +33,4 @@ async def set_up_cms(context: ExternalContext, team: list[TeamMember]) -> None:
     # were published under, once.
     await blog.idempotently("Fill in bylines").fill_in_bylines(context)
     await Website.start(context, WEBSITE_ID)
+    await Website.start(context, STAGING_ID)

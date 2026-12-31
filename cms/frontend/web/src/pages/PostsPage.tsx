@@ -16,15 +16,15 @@ type Post = {
 };
 
 const COLUMNS: { status: Status; empty: string }[] = [
-  { status: "draft", empty: "No drafts. Start a post, or drag a live post here to take it off the website." },
-  { status: "changes", empty: "Nothing waiting: every live post reads as it does on the website." },
-  { status: "live", empty: "Nothing on the blog yet. Drag a draft here to publish it." },
+  { status: "draft", empty: "No drafts. Start a post, or drag a published post here to unpublish it." },
+  { status: "changes", empty: "Nothing waiting: every published post reads as its draft does." },
+  { status: "live", empty: "Nothing published yet. Drag a draft here to publish it." },
 ];
 
 // The home page answers "what's waiting to go out?": how many posts are
-// drafts, have changes not yet on the website, and are live, then a
-// board of every post by where it is. Drag a tile onto Live to publish
-// it, or onto Drafts to take it off the website; each tile's buttons do
+// drafts, have changes not yet published, and are published, then a
+// board of every post by where it is. Drag a tile onto Published to publish
+// it, or onto Drafts to unpublish it; each tile's buttons do
 // the same.
 export function PostsPage() {
   const blog = useBlog({ id: BLOG_ID });
@@ -89,7 +89,7 @@ export function PostsPage() {
         </div>
         <div className="figure live">
           <b>{byStatus.live.length}</b>
-          <span>live on the blog</span>
+          <span>published</span>
         </div>
       </div>
       <div className="board">

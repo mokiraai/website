@@ -2,16 +2,17 @@
 
 A Reboot web app (Python backend, React frontend) where the Mokira team
 writes and publishes the blog of the website in this repository's root
-(the Astro site). Publishing writes Markdown files to the website's
-GitHub repository; Vercel rebuilds the blog from them. Borrowed from the
+(the Astro site). Publishing writes Markdown files to staging; Send
+live writes them to the website's repository, which Vercel builds from.
+Borrowed from the
 Reboot editor (`~/projects/one-offs/reboot-site`), cut down to the blog.
 
 ## Map
 
 - `api/mokira/v1/cms.py`: the API. `Site` (the team), `User`, `Blog`
   (the desk every post goes through, with two `OrderedMap` indexes),
-  `Post` (draft + published), `Website` (keeps the repository up to
-  date), `PostHistory` and `Activity`.
+  `Post` (draft + published), `Website` (`site` and `staging`, each
+  keeping one repository up to date), `PostHistory` and `Activity`.
 - `backend/src/servicers/`: one servicer per type.
 - `backend/src/setup_cms.py`: what every start creates; `main.py` calls
   it with the team from `EDITORS`, and the scenarios with Alice and Ben.
@@ -32,8 +33,9 @@ Reboot editor (`~/projects/one-offs/reboot-site`), cut down to the blog.
   size and font; pages use only those. Pages: `PostsPage` (the board),
   `NewPostPage`, `PostPage` (the editor), `ActivityPage`, `WebsitePage`.
 - `tests/*.feature`: the specification; `web_test.py` runs them,
-  `website_test.py` runs `publishing_to_the_site.feature` against
-  `fake_github.py`.
+  `website_test.py` runs `publishing_to_the_site.feature` and
+  `staging_test.py` runs `staging.feature`, against `fake_github.py`;
+  `staging_folder_test.py` uses a real folder.
 
 ## Commands
 
@@ -46,8 +48,8 @@ uv run pytest                       # last run before handing off: paced recordi
 cd frontend && npm install && npm run build
 ```
 
-Run the app with the Reboot plugin's `run` skill (`rbt dev run` plus
-`npm run dev` in `frontend/`), at https://mokira-cms.localhost. Stop the
+Run the CMS and the staging site together with `scripts/start.sh`: the
+CMS at https://mokira-cms.localhost, staging at `STAGING_URL`. Stop the
 dev frontend before `pytest`: the scenarios start their own Vite, and
 Vite refuses a second one for the same project.
 
@@ -68,8 +70,18 @@ setting goes in as an `rbt cloud secret set` instead. After a change to
 - Changes to a post and to the blog's list happen in one transaction
   (`Blog.publish_post`, `Blog.unpublish_post`), so the list never
   disagrees with the posts.
-- The website update owns only `src/content/blog/*.md` on its branch;
-  never write anything else in the repository.
+- An update writes only `src/content/blog/*.md`, and only a file that
+  still reads as the CMS last left it (`WebsiteState.written`). Never
+  remove or overwrite one that doesn't: it's someone's own work.
+- The live website changes only through `Website.send_live`, which sends
+  what staging already has. Nothing on a timer may update it.
+- Staging is never in the website's own repository, which is public. It's
+  a checkout on this computer (`STAGING_FOLDER`, `staging_folder.py`),
+  where the CMS commits and pushes nothing, or a private repository.
+- With `SITE_REPOSITORY` empty there is no live website: the CMS starts
+  from the posts on staging. Setting it later is safe: the CMS takes in
+  what's live, keeps its own version of posts it has, and lists the
+  differences for Send live.
 - Nothing is written to the website until the CMS has taken in the
   posts it already has (`WebsiteState.took_in`).
 - Never read generated code (`backend/api/`, `frontend/api/`).

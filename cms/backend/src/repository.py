@@ -37,7 +37,7 @@ class Repository(Protocol):
 
     async def read_files(self, ref: str, folder: str) -> dict[str, str]:
         """The text of each post file directly in `folder` at `ref`, by
-        path: the files an update would write or take out."""
+        path."""
         ...
 
     async def commit(
@@ -60,17 +60,37 @@ def blob_sha(content: str) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+# Why an update left a post file as it was.
+CHANGED = "changed"
+MISSING = "missing"
+UNKNOWN = "unknown"
+STAGING = "staging"
+
+
+@dataclass
+class LeftAlone:
+    """A post file an update didn't touch: its version there (`sha`, ""
+    when it's gone) and why."""
+
+    path: str
+    sha: str
+    reason: str
+
+
 @dataclass
 class SyncOutcome:
     """What an update did: the commit it made, if anything differed,
-    and the files it wrote and took out."""
+    the files it wrote and took out, the ones it left alone, and every
+    file as the CMS last left it, for the next update to compare with."""
 
     commit: str | None
+    written: dict[str, str]
     sent: list[str] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
+    left_alone: list[LeftAlone] = field(default_factory=list)
 
 
-def _managed(path: str, folder: str) -> bool:
+def managed(path: str, folder: str) -> bool:
     """A post file the CMS owns: Markdown directly in the blog folder."""
     if not path.startswith(folder + "/"):
         return False
@@ -82,30 +102,59 @@ async def sync_files(
     repository: Repository,
     *,
     files: dict[str, str],
+    written: dict[str, str],
+    held: Sequence[str] = (),
     folder: str,
     branch: str,
     message: str,
 ) -> SyncOutcome:
-    """Make `folder` on `branch` exactly what's published: write the
-    files that differ and take out the post files that aren't published
-    any more, in one commit straight onto the branch. Anything else is
-    left alone."""
+    """Bring `folder` on `branch` up to what's published, in one commit
+    straight onto the branch.
+
+    `written` is each post file's hash as the CMS last left it. A file is
+    changed or taken out only while it still has that hash: anything
+    else is someone's own work, and stays, as does a `held` file."""
     head = await repository.head(branch)
     if head is None:
-        raise RepositoryProblem(
-            f"The website's repository has no branch {branch}."
-        )
-    shas = await repository.blob_shas(branch, folder)
-    changed = {
-        path: content
-        for path, content in files.items()
-        if shas.get(path) != blob_sha(content)
-    }
-    removed = sorted(
-        path for path in shas if path not in files and _managed(path, folder)
-    )
+        raise RepositoryProblem(f"The repository has no branch {branch}.")
+    # At `head`, not the branch, so a push made meanwhile can't slip in
+    # between looking and writing: the commit would no longer fit on the
+    # branch, and the update starts over.
+    shas = await repository.blob_shas(head, folder)
+    changed: dict[str, str] = {}
+    removed: list[str] = []
+    left_alone: list[LeftAlone] = []
+    after = dict(written)
+    for path in sorted(set(files) | set(written) | set(shas)):
+        if not managed(path, folder):
+            continue
+        there = shas.get(path)
+        ours = written.get(path)
+        content = files.get(path)
+        wanted = None if content is None else blob_sha(content)
+        if there == wanted:
+            # As it should be already; from here on it's the CMS's.
+            if wanted is None:
+                after.pop(path, None)
+            else:
+                after[path] = wanted
+        elif content is None and ours is None:
+            left_alone.append(LeftAlone(path, there or "", UNKNOWN))
+        elif there != ours:
+            left_alone.append(
+                LeftAlone(path, there or "", CHANGED if there else MISSING)
+            )
+        elif path in held:
+            left_alone.append(LeftAlone(path, there or "", STAGING))
+        elif content is None:
+            removed.append(path)
+            after.pop(path)
+        else:
+            assert wanted is not None
+            changed[path] = content
+            after[path] = wanted
     if not changed and not removed:
-        return SyncOutcome(commit=None)
+        return SyncOutcome(commit=None, written=after, left_alone=left_alone)
     commit = await repository.commit(
         branch,
         head,
@@ -113,7 +162,13 @@ async def sync_files(
         message,
         removed=removed,
     )
-    return SyncOutcome(commit=commit, sent=sorted(changed), removed=removed)
+    return SyncOutcome(
+        commit=commit,
+        written=after,
+        sent=sorted(changed),
+        removed=removed,
+        left_alone=left_alone,
+    )
 
 
 class GitHubRepository:
@@ -184,7 +239,7 @@ class GitHubRepository:
         response.raise_for_status()
         files: dict[str, str] = {}
         for entry in response.json():
-            if entry["type"] != "file" or not _managed(entry["path"], folder):
+            if entry["type"] != "file" or not managed(entry["path"], folder):
                 continue
             raw = await self._call(
                 "GET",

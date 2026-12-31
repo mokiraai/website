@@ -47,7 +47,7 @@ Feature: Editors take a post off the website without losing it
   @wip
   Scenario: Ben drags a live post onto Drafts to take it off the website
     When "ben" opens the web app in light mode
-    Then "ben" eventually sees "Hello" in the "Live" region in the web app within 10 seconds
+    Then "ben" eventually sees "Hello" in the "Published" region in the web app within 10 seconds
     When "ben" drags the "Post: Hello" listitem onto the "Drafts" region in the web app
     Then "ben" eventually sees "Hello" in the "Drafts" region in the web app within 10 seconds
     And as "alice", `published_posts` on the `Blog` for "mokira" has `posts` of length `0`

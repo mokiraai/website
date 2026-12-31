@@ -41,8 +41,8 @@ export function slugFrom(title: string): string {
 
 export type Status = "draft" | "changes" | "live";
 
-// Where a post is: a draft (not on the website), changes not yet on the
-// website, or live as it reads.
+// Where a post is: a draft (not published), published with changes since,
+// or published as it reads. Published posts go live from the Website page.
 export function statusOf(post: { isPublished: boolean; draftChanged: boolean }): Status {
   if (!post.isPublished) return "draft";
   return post.draftChanged ? "changes" : "live";
@@ -51,5 +51,5 @@ export function statusOf(post: { isPublished: boolean; draftChanged: boolean }):
 export const STATUS_WORDS: Record<Status, string> = {
   draft: "Draft",
   changes: "Changes not published",
-  live: "Live",
+  live: "Published",
 };

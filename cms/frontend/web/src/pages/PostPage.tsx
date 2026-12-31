@@ -5,7 +5,7 @@ import { History } from "../components/History";
 import { Markdown } from "../components/Markdown";
 import { friendlyError } from "../errors";
 import { AUTHORSHIP, formatDay, KINDS, statusOf, STATUS_WORDS } from "../format";
-import { ACTIVITY_ID, BLOG_ID, SITE_ID, TEAM_AUTHOR, WEBSITE_ID } from "../ids";
+import { ACTIVITY_ID, BLOG_ID, SITE_ID, TEAM_AUTHOR, STAGING_ID, WEBSITE_ID } from "../ids";
 
 type Text = { title: string; summary: string; body: string; authorship: string; humanEdited: boolean; byline: string };
 
@@ -45,6 +45,8 @@ function Editor({ slug }: { slug: string }) {
   const website = useWebsite({ id: WEBSITE_ID });
   const { response: draft } = post.useDraft();
   const { response: websiteStatus } = website.useStatus();
+  const staging = useWebsite({ id: STAGING_ID });
+  const { response: stagingStatus } = staging.useStatus();
   const team = site.useTeam();
   const history = activity.useHistory({ subject: `post-${slug}` });
   const [text, setText] = useState<Text | null>(null);
@@ -67,10 +69,24 @@ function Editor({ slug }: { slug: string }) {
 
   if (draft === undefined || text === null) return <p className="calm">Loading the post…</p>;
   const status = statusOf(draft);
-  // Where readers find the post, while it's on the website and the CMS
-  // knows the blog's address.
-  const siteUrl = websiteStatus?.siteUrl.replace(/\/+$/, "") ?? "";
-  const liveUrl = draft.isPublished && siteUrl ? `${siteUrl}/blog/${slug}/` : "";
+  // Where the post is on each site, while it's there and the CMS knows
+  // the site's address. A new post is on the live website once it's sent.
+  const postUrl = (site: string | undefined) => (site ? `${site.replace(/\/+$/, "")}/blog/${slug}/` : "");
+  const waiting = websiteStatus?.waiting.find((change) => change.slug === slug)?.change;
+  const connected = (websiteStatus?.publishedDigest ?? "") !== "";
+  const leftAlone = websiteStatus?.leftAlone.some((file) => file.slug === slug) ?? false;
+  const stagingUrl = draft.isPublished && (stagingStatus?.repository || stagingStatus?.folder) ? postUrl(stagingStatus.siteUrl) : "";
+  const liveUrl = draft.isPublished && connected && waiting !== "new" ? postUrl(websiteStatus?.siteUrl) : "";
+  // A post that only moves in the list reads the same live.
+  const publishedWords = !connected
+    ? stagingStatus?.repository || stagingStatus?.folder
+      ? "Published · on staging"
+      : "Published · no website connected"
+    : waiting !== undefined && waiting !== "moved"
+      ? "Published · waiting to go live"
+      : leftAlone
+        ? "Published · the live file was changed outside the CMS"
+        : "Published · on the live site";
 
   async function save(next: Text) {
     setText(next);
@@ -128,12 +144,17 @@ function Editor({ slug }: { slug: string }) {
         </div>
         <div className="actions">
           <span className={`pill ${status}`}>
-            {status === "draft" ? (draft.firstPublishedAt ? "Off the website" : "Not published yet") : status === "live" ? "Live · matches the website" : STATUS_WORDS[status]}
+            {status === "draft" ? (draft.firstPublishedAt ? "Unpublished" : "Not published yet") : status === "live" ? publishedWords : STATUS_WORDS[status]}
           </span>
           {saved && <span className="hint">{saved}</span>}
           <Link className="button" to={`/posts/${slug}/preview`} target="_blank" rel="noopener">
             Preview <span aria-hidden="true">↗</span>
           </Link>
+          {stagingUrl && (
+            <a className="button" href={stagingUrl} target="_blank" rel="noopener">
+              View on staging <span aria-hidden="true">↗</span>
+            </a>
+          )}
           {liveUrl && (
             <a className="button" href={liveUrl} target="_blank" rel="noopener">
               View on the website <span aria-hidden="true">↗</span>
@@ -216,6 +237,7 @@ function Editor({ slug }: { slug: string }) {
                   </option>
                 ))}
               </select>
+              <span className="hint">Not shown on the blog.</span>
             </div>
             <div className="field">
               <label htmlFor="author">Author</label>
@@ -237,7 +259,7 @@ function Editor({ slug }: { slug: string }) {
                 <option value={TEAM_AUTHOR}>{TEAM_AUTHOR}</option>
                 <option value={GUEST}>Guest…</option>
               </select>
-              <span className="hint">Shown on the blog as "Published by".</span>
+              <span className="hint">Shown on the blog.</span>
             </div>
           </div>
           {authorChoice === GUEST && (
@@ -246,16 +268,19 @@ function Editor({ slug }: { slug: string }) {
               <input id="guest-name" type="text" {...field("byline")} />
             </div>
           )}
-          <label className="check" htmlFor="human-edited">
-            <input
-              id="human-edited"
-              type="checkbox"
-              checked={text.humanEdited}
-              onChange={(e) => void save({ ...text, humanEdited: e.target.checked })}
-            />
-            A person edited this post
-            {draft.humanEditedBy && <span className="hint">· confirmed by {draft.humanEditedBy}</span>}
-          </label>
+          <div className="field">
+            <label className="check" htmlFor="human-edited">
+              <input
+                id="human-edited"
+                type="checkbox"
+                checked={text.humanEdited}
+                onChange={(e) => void save({ ...text, humanEdited: e.target.checked })}
+              />
+              A person edited this post
+              {draft.humanEditedBy && <span className="hint">· confirmed by {draft.humanEditedBy}</span>}
+            </label>
+            <span className="hint">Not shown on the blog.</span>
+          </div>
           <div className="row2">
             <div className="field">
               <label htmlFor="publish-date">Publish date</label>
@@ -308,9 +333,7 @@ function Editor({ slug }: { slug: string }) {
           <h1>{text.title || "Untitled"}</h1>
           {text.summary && <p className="lede">{text.summary}</p>}
           <p className="byline">
-            {text.byline && <span>Published by {text.byline}</span>}
-            {text.authorship && <span className="pill neutral">{AUTHORSHIP[text.authorship]}</span>}
-            {text.humanEdited && <span className="pill neutral">Human edited</span>}
+            {text.byline && <span>{text.byline}</span>}
             <span>{formatDay(draft.publishDate ? `${draft.publishDate}T12:00:00Z` : draft.firstPublishedAt) || "Not dated yet"}</span>
           </p>
           {text.body ? <Markdown source={text.body} /> : <p className="hint">The body is empty.</p>}

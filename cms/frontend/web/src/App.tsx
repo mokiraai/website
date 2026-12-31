@@ -1,8 +1,8 @@
 import { useBlog, useSite, useUser, useWebsite } from "@api/mokira/v1/cms_rbt_react";
 import { useSignIn, useSignOut } from "@reboot-dev/reboot-react";
 import { NavLink, Route, Routes, useMatch } from "react-router-dom";
-import { Crane } from "./components/Crane";
-import { BLOG_ID, SITE_ID, WEBSITE_ID } from "./ids";
+import { Wordmark } from "./components/Wordmark";
+import { BLOG_ID, SITE_ID, STAGING_ID, WEBSITE_ID } from "./ids";
 import { ActivityPage } from "./pages/ActivityPage";
 import { NewPostPage } from "./pages/NewPostPage";
 import { PostPage } from "./pages/PostPage";
@@ -21,7 +21,7 @@ export default function App() {
       <main className="gate">
         <div className="gate-card">
           <div className="brand-mark">
-            <Crane />
+            <Wordmark />
           </div>
           <h1>Mokira CMS</h1>
           <p>Write and publish the Mokira blog. For the Mokira team.</p>
@@ -89,12 +89,12 @@ function Masthead({ name }: { name: string }) {
     <header className="masthead">
       <div className="masthead-inner">
         <NavLink to="/" className="brand" aria-label="Mokira CMS home">
-          <Crane />
+          <Wordmark />
           <span>
-            <b>Mokira CMS</b>
+            <b>CMS</b>
             <small>
               Blog
-              {count !== undefined && ` · ${count === 100 ? "100+" : count} ${count === 1 ? "post" : "posts"} live`}
+              {count !== undefined && ` · ${count === 100 ? "100+" : count} ${count === 1 ? "post" : "posts"} published`}
             </small>
           </span>
         </NavLink>
@@ -119,20 +119,30 @@ function Masthead({ name }: { name: string }) {
   );
 }
 
-// The working context every page shares: whether the website has
-// what's published here.
+// The working context every page shares: whether anything published is
+// still waiting to go live, or an update is under way or failed.
 function WebsiteState() {
   const website = useWebsite({ id: WEBSITE_ID });
-  const { response } = website.useStatus();
-  if (response === undefined) return null;
+  const staging = useWebsite({ id: STAGING_ID });
+  const { response: live } = website.useStatus();
+  const { response: staged } = staging.useStatus();
+  if (live === undefined || staged === undefined) return null;
   const [kind, words] =
-    response.repository === ""
+    live.repository === "" && staged.repository === "" && staged.folder === ""
       ? ["off", "Website not connected"]
-      : response.syncing
+      : live.syncing
         ? ["busy", "Updating the website…"]
-        : response.failed
-          ? ["failed", "Website update failed"]
-          : ["", "Website up to date"];
+        : staged.syncing
+          ? ["busy", "Updating staging…"]
+          : live.failed
+            ? ["failed", "Website update failed"]
+            : staged.failed
+              ? ["failed", "Staging update failed"]
+              : live.repository === ""
+                ? ["", "Staging up to date"]
+              : live.waiting.length > 0
+                ? ["busy", `${live.waiting.length} waiting to go live`]
+                : ["", "Website up to date"];
   return (
     <NavLink to="/website" className={`site-state ${kind}`}>
       <span className="dot" aria-hidden="true" />

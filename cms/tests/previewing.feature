@@ -3,6 +3,7 @@ Feature: Editors preview a draft as the blog will show it
   website's own look, to read it the way readers will before it goes
   out. A strip across the top says it's a preview and not published.
   It shows the latest saved words, and follows edits as they are saved.
+  How the post was written stays in the CMS: readers aren't shown it.
 
   Background:
     Given the application is up
@@ -18,8 +19,9 @@ Feature: Editors preview a draft as the blog will show it
     When "alice" opens the web app at "/posts/hello/preview" in light mode
     Then "alice" eventually sees "Preview · not published" in the web app within 10 seconds
     And "alice" sees "Getting started" in the web app
-    And "alice" sees "Published by Alice" in the web app
-    And "alice" sees "Human written" in the web app
+    And "alice" sees "Alice" in the web app
+    And "alice" does not see "Published by" in the web app
+    And "alice" does not see "Human written" in the web app
 
   Scenario: Ben's edit shows up in Alice's open preview
     When "alice" opens the web app at "/posts/hello/preview" in light mode

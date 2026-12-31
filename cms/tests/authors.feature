@@ -1,5 +1,5 @@
 Feature: Posts have a published author and an internal owner
-  The author is the byline readers see, "Published by ...": someone on
+  The author is the byline readers see: someone on
   the team, Mokira Team, or a guest, named in a box of their own. The
   owner is who on the team is responsible for the post. It is always
   someone who can sign in, and the website never shows it. A new post's
@@ -63,4 +63,4 @@ Feature: Posts have a published author and an internal owner
     And "ben" fills "Guest name" in the web app with `"Jane Guest"`
     And "ben" presses "Tab" in the web app
     Then as "alice", `draft` on the `Post` for "hello" eventually has `text.byline="Jane Guest"` within 10 seconds
-    And "ben" eventually sees "Published by Jane Guest" in the web app within 10 seconds
+    And "ben" eventually sees "Jane Guest" in the "Preview" region in the web app within 10 seconds
