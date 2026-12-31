@@ -5,7 +5,8 @@
     { "source": "/home2/", "destination": "/", "statusCode": 301 },
     { "source": "/company2/", "destination": "/company/", "statusCode": 301 },
     { "source": "/next/", "destination": "/", "statusCode": 301 },
-    { "source": "/fml/teaser/", "destination": "/fml/", "statusCode": 301 }
+    { "source": "/fml/teaser/", "destination": "/fml/", "statusCode": 301 },
+    { "source": "/studio/", "destination": "/apps/", "statusCode": 302 }
   ],
   "headers": [
     {
