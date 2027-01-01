@@ -9,8 +9,9 @@ import Banner from '../components/Banner.astro';
 
 // `cta` replaces the header's call to action (Download, or Early access on
 // /company/) for a page that has its own, such as /yc/'s sign-up.
-interface Props { title: string; description: string; current?: string; cta?: { href: string; label: string } }
-const { title, description, current, cta } = Astro.props;
+// `banner={false}` leaves the announcement banner off a page that needs the room (the model map).
+interface Props { title: string; description: string; current?: string; cta?: { href: string; label: string }; banner?: boolean }
+const { title, description, current, cta, banner = true } = Astro.props;
 import CookieBanner from '../components/CookieBanner.astro';
 import CookieLink from '../components/CookieLink.astro';
 ---
@@ -30,7 +31,7 @@ import CookieLink from '../components/CookieLink.astro';
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body class="sheet home stealth">
-  <Banner />
+  {banner && <Banner />}
   <SiteNav current={current === 'blog' ? '/blog/' : current === 'apps' ? '/apps/' : current}
     cta={cta ?? (current === '/company/' ? { href: '/#join', label: 'Early access' } : DOWNLOAD_CTA)} />
 

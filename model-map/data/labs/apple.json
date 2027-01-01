@@ -1,0 +1,396 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "country": "US",
+  "founded": 1976,
+  "kind": "company",
+  "parent": null,
+  "url": "https://machinelearning.apple.com",
+  "families": [
+    {
+      "id": "afm",
+      "name": "Apple Foundation Models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "afm-on-device",
+          "name": "AFM-on-device",
+          "released": "2024-06-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Roughly 3B-parameter on-device model behind the first Apple Intelligence features.",
+          "source": "https://arxiv.org/abs/2407.21075",
+          "verified": false
+        },
+        {
+          "id": "afm-server",
+          "name": "AFM-server",
+          "released": "2024-06-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Larger server model running on Private Cloud Compute for Apple Intelligence.",
+          "source": "https://arxiv.org/abs/2407.21075",
+          "verified": false
+        },
+        {
+          "id": "afm-2025",
+          "name": "AFM (2025 update)",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "on-device",
+            "server (PT-MoE)"
+          ],
+          "notes": "Second-generation on-device and PT-MoE server models described in Apple's 2025 tech report and exposed via the Foundation Models framework.",
+          "source": "https://arxiv.org/abs/2507.13575",
+          "verified": true
+        },
+        {
+          "id": "afm-3-core",
+          "name": "AFM 3 Core",
+          "released": "2026-06-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Third-generation 3B-parameter dense on-device model, part of a family Apple says was custom-built in collaboration with Google.",
+          "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "verified": true
+        },
+        {
+          "id": "afm-3-core-advanced",
+          "name": "AFM 3 Core Advanced",
+          "released": "2026-06-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Natively multimodal sparse on-device model with 20B total parameters activating 1-4B per request.",
+          "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "verified": true
+        },
+        {
+          "id": "afm-3-cloud",
+          "name": "AFM 3 Cloud",
+          "released": "2026-06-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Server-side workhorse model running on Private Cloud Compute.",
+          "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "verified": true
+        },
+        {
+          "id": "afm-3-cloud-pro",
+          "name": "AFM 3 Cloud Pro",
+          "released": "2026-06-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Most capable server model for agentic tool use and complex reasoning, run on NVIDIA GPUs in Google Cloud under Private Cloud Compute.",
+          "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "afm-image",
+      "name": "Apple image models",
+      "modality": "image",
+      "models": [
+        {
+          "id": "mgie",
+          "name": "MGIE",
+          "released": "2023-09-29",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Instruction-based image editing guided by a multimodal LLM, developed with UC Santa Barbara.",
+          "source": "https://arxiv.org/abs/2309.17102",
+          "verified": false
+        },
+        {
+          "id": "mdm",
+          "name": "Matryoshka Diffusion Models",
+          "released": "2023-10-23",
+          "status": "research",
+          "open_weights": true,
+          "notes": "End-to-end high-resolution diffusion using nested multi-resolution denoising.",
+          "source": "https://arxiv.org/abs/2310.15111",
+          "verified": false
+        },
+        {
+          "id": "starflow",
+          "name": "STARFlow",
+          "released": "2025-06-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Normalizing-flow image generator scaled with autoregressive transformers in latent space.",
+          "source": "https://arxiv.org/abs/2506.06276",
+          "verified": false
+        },
+        {
+          "id": "manzano",
+          "name": "Manzano",
+          "released": "2025-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Unified model for image understanding and generation using a hybrid vision tokenizer.",
+          "source": "https://arxiv.org/abs/2509.16197",
+          "verified": false
+        },
+        {
+          "id": "adm-3-cloud-image",
+          "name": "ADM 3 Cloud (Image)",
+          "released": "2026-06-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Server image generation and editing model powering Image Playground and photo tools.",
+          "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "small-lms",
+      "name": "OpenELM / DCLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "realm",
+          "name": "ReALM",
+          "released": "2024-03-29",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Reference resolution reframed as a language-modelling problem for on-screen and conversational context.",
+          "source": "https://arxiv.org/abs/2403.20329",
+          "verified": false
+        },
+        {
+          "id": "openelm",
+          "name": "OpenELM",
+          "released": "2024-04-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "270M",
+            "450M",
+            "1.1B",
+            "3B"
+          ],
+          "notes": "Efficient small language models (270M-3B) with layer-wise scaling for on-device use.",
+          "source": "https://arxiv.org/abs/2404.14619",
+          "verified": false
+        },
+        {
+          "id": "dclm-7b",
+          "name": "DCLM-7B",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "DCLM-1B"
+          ],
+          "notes": "7B model trained on the DataComp-LM curated dataset to show the value of data curation.",
+          "source": "https://huggingface.co/apple/DCLM-7B",
+          "verified": false
+        },
+        {
+          "id": "diffucoder",
+          "name": "DiffuCoder",
+          "released": "2025-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Masked diffusion model for code generation.",
+          "source": "https://arxiv.org/abs/2506.20639",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "ferret",
+      "name": "Ferret / multimodal LLMs",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ferret",
+          "name": "Ferret",
+          "released": "2023-10-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal LLM that refers to and grounds arbitrary image regions.",
+          "source": "https://arxiv.org/abs/2310.07704",
+          "verified": false
+        },
+        {
+          "id": "mm1",
+          "name": "MM1",
+          "released": "2024-03-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Study and family of multimodal LLMs up to 30B parameters.",
+          "source": "https://arxiv.org/abs/2403.09611",
+          "verified": false
+        },
+        {
+          "id": "ferret-ui",
+          "name": "Ferret-UI",
+          "released": "2024-04-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Ferret adapted to understand mobile UI screens.",
+          "source": "https://arxiv.org/abs/2404.05719",
+          "verified": false
+        },
+        {
+          "id": "ferret-ui-2",
+          "name": "Ferret-UI 2",
+          "released": "2024-10-24",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Universal UI understanding across phone, tablet, web and TV platforms.",
+          "source": "https://arxiv.org/abs/2410.18967",
+          "verified": false
+        },
+        {
+          "id": "fastvlm",
+          "name": "FastVLM",
+          "released": "2024-12-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language model with the fast FastViTHD encoder for low time-to-first-token on device.",
+          "source": "https://arxiv.org/abs/2412.13303",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "MobileCLIP / vision encoders",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "mobilevit",
+          "name": "MobileViT",
+          "released": "2021-10-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Lightweight mobile-friendly vision transformer.",
+          "source": "https://arxiv.org/abs/2110.02178",
+          "verified": false
+        },
+        {
+          "id": "fastvit",
+          "name": "FastViT",
+          "released": "2023-03-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fast hybrid vision transformer using structural reparameterisation.",
+          "source": "https://arxiv.org/abs/2303.14189",
+          "verified": false
+        },
+        {
+          "id": "dfn-clip",
+          "name": "DFN CLIP",
+          "released": "2023-09-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "CLIP models trained on data filtered by Data Filtering Networks.",
+          "source": "https://arxiv.org/abs/2309.17425",
+          "verified": false
+        },
+        {
+          "id": "mobileclip",
+          "name": "MobileCLIP",
+          "released": "2023-11-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fast image-text models trained with multi-modal reinforced training.",
+          "source": "https://arxiv.org/abs/2311.17049",
+          "verified": false
+        },
+        {
+          "id": "4m",
+          "name": "4M",
+          "released": "2023-12-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4M-21"
+          ],
+          "notes": "Massively multimodal masked modelling framework for any-to-any vision tasks, built with EPFL.",
+          "source": "https://arxiv.org/abs/2312.06647",
+          "verified": false
+        },
+        {
+          "id": "aim",
+          "name": "AIM",
+          "released": "2024-01-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Autoregressive image models pretrained at scale.",
+          "source": "https://arxiv.org/abs/2401.08541",
+          "verified": false
+        },
+        {
+          "id": "aimv2",
+          "name": "AIMv2",
+          "released": "2024-11-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal autoregressive pretraining of large vision encoders.",
+          "source": "https://arxiv.org/abs/2411.14402",
+          "verified": false
+        },
+        {
+          "id": "mobileclip2",
+          "name": "MobileCLIP2",
+          "released": "2025-08-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Improved multi-modal reinforced training for low-latency image-text models.",
+          "source": "https://arxiv.org/abs/2508.20691",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "3d",
+      "name": "Depth Pro / SHARP",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "depth-pro",
+          "name": "Depth Pro",
+          "released": "2024-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Sharp zero-shot metric monocular depth estimation in under a second.",
+          "source": "https://arxiv.org/abs/2410.02073",
+          "verified": false
+        },
+        {
+          "id": "sharp",
+          "name": "SHARP",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Single-image photorealistic view synthesis producing a 3D Gaussian scene in under a second.",
+          "source": "https://arxiv.org/abs/2512.10685",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "SimpleFold",
+      "modality": "science",
+      "models": [
+        {
+          "id": "simplefold",
+          "name": "SimpleFold",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Protein folding model using plain flow-matching transformers without specialised modules.",
+          "source": "https://arxiv.org/abs/2509.18480",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "freepik",
+  "name": "Freepik (Magnific)",
+  "country": "ES",
+  "founded": 2010,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.magnific.com",
+  "families": [
+    {
+      "id": "mystic",
+      "name": "Mystic",
+      "modality": "image",
+      "models": [
+        {
+          "id": "mystic",
+          "name": "Mystic",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Freepik and Magnific's photorealism model, described as fine-tunes of Stable Diffusion, Flux and Magnific-built models.",
+          "source": "https://www.freepik.com/blog/freepik-mystic",
+          "verified": false
+        },
+        {
+          "id": "mystic-2-5",
+          "name": "Mystic 2.5",
+          "released": "2024",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Updated Mystic release with improved realism and prompt adherence.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "f-lite",
+      "name": "F Lite",
+      "modality": "image",
+      "models": [
+        {
+          "id": "f-lite",
+          "name": "F Lite",
+          "released": "2025-04-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "F Lite Texture",
+            "F Lite 7B"
+          ],
+          "notes": "10B-parameter open model trained only on licensed, safe-for-work Freepik data, built with fal.",
+          "source": "https://huggingface.co/Freepik/F-Lite",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

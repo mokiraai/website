@@ -1,0 +1,169 @@
+{
+  "id": "pika",
+  "name": "Pika",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://pika.art",
+  "families": [
+    {
+      "id": "pika",
+      "name": "Pika (video)",
+      "modality": "video",
+      "models": [
+        {
+          "id": "pika-1-0",
+          "name": "Pika 1.0",
+          "released": "2023-11-28",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First web release of Pika's text-, image- and video-to-video model, announced with its funding round.",
+          "source": "https://pika.art/blog/announcement",
+          "verified": false
+        },
+        {
+          "id": "pika-1-5",
+          "name": "Pika 1.5",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Added 'Pikaffects' physics-defying effects and improved motion.",
+          "source": "https://www.tomsguide.com/ai/ai-image-video/pika-1-5-is-now-live-if-you-can-think-it-this-ai-video-generator-can-make-it",
+          "verified": true
+        },
+        {
+          "id": "pika-2-0",
+          "name": "Pika 2.0",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Pika 2.0 Turbo"
+          ],
+          "notes": "Introduced Scene Ingredients, letting users place their own characters and objects in generated scenes.",
+          "source": "https://getcoai.com/news/pikas-latest-ai-video-model-lets-you-include-your-own-characters-and-objects-in-scenes",
+          "verified": false
+        },
+        {
+          "id": "pika-2-1",
+          "name": "Pika 2.1",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Pika 2.1 Turbo"
+          ],
+          "notes": "Added 1080p output and sharper detail.",
+          "source": "https://getcoai.com/news/pikas-new-ai-video-model-2-1-is-impressively-good",
+          "verified": false
+        },
+        {
+          "id": "pika-2-2",
+          "name": "Pika 2.2",
+          "released": "2025-02-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Added 10-second 1080p clips and Pikaframes keyframe transitions.",
+          "source": "https://the-decoder.com/pika-releases-video-model-2-2-with-improved-resolution-and-longer-clips/",
+          "verified": true
+        },
+        {
+          "id": "pika-2-5",
+          "name": "Pika 2.5",
+          "released": "2026-01",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Later Pika video model; no dedicated official announcement was found and the date comes from a third-party tracker.",
+          "source": "https://awesomeagents.ai/models/pika-2-5/",
+          "verified": false
+        },
+        {
+          "id": "pikastream",
+          "name": "PikaStream",
+          "released": "2026-04-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Real-time video model behind Pika's video chat for AI agents; the model name is not confirmed from the official post.",
+          "source": "https://pika.art/blog/introducing-real-time-video-chat",
+          "verified": false
+        },
+        {
+          "id": "pika-h3-flex",
+          "name": "Pika H3 Flex",
+          "released": "2026-10-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Post-trained version of MiniMax H3 for iterative creation with up to 12 references, separate audio stems and 4K finishing.",
+          "source": "https://pika.art/blog/pika-h3-flex",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "MiniMax",
+              "name": "MiniMax H3",
+              "relation": "fine-tune",
+              "source": "https://pika.art/blog/pika-h3-flex"
+            }
+          ]
+        },
+        {
+          "id": "pika-enact",
+          "name": "Pika Enact",
+          "released": "2026-11-18",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Research preview announced on Pika's blog.",
+          "source": "https://pika.art/blog/pika-enact",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pika-audio",
+      "name": "Pika Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "pika-soundtrack",
+          "name": "Pika Soundtrack",
+          "released": "2026-08-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generates synchronised soundscapes from video input.",
+          "source": "https://pika.art/blog/pika-soundtrack",
+          "verified": true
+        },
+        {
+          "id": "pika-music",
+          "name": "Pika Music",
+          "released": "2026-08-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Music generation from text, lyrics, reference voices or existing audio.",
+          "source": "https://pika.art/blog/pika-music",
+          "verified": true
+        },
+        {
+          "id": "pika-sfx",
+          "name": "Pika SFX",
+          "released": "2026-08-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Text-to-sound-effects model.",
+          "source": "https://pika.art/blog/pika-sfx",
+          "verified": true
+        },
+        {
+          "id": "pika-speech",
+          "name": "Pika Speech",
+          "released": "2026-08-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Text-to-speech model with voice cloning from short reference clips.",
+          "source": "https://pika.art/blog/pika-speech",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

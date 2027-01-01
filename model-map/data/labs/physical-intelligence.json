@@ -1,0 +1,108 @@
+{
+  "id": "physical-intelligence",
+  "name": "Physical Intelligence (π)",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.pi.website",
+  "families": [
+    {
+      "id": "pi",
+      "name": "π",
+      "modality": "world",
+      "models": [
+        {
+          "id": "pi0",
+          "name": "π0",
+          "released": "2024-10-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First generalist vision-language-action flow model for dexterous robot control; weights later released via openpi.",
+          "source": "https://pi.website/blog/pi0",
+          "verified": true
+        },
+        {
+          "id": "pi0-fast",
+          "name": "π0-FAST",
+          "released": "2025-01-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Autoregressive π0 variant using the FAST action tokenizer; weights released via openpi.",
+          "source": "https://www.pi.website/research/fast",
+          "verified": false
+        },
+        {
+          "id": "hi-robot",
+          "name": "Hi Robot",
+          "released": "2025-02-26",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Hierarchical system that puts a high-level vision-language reasoner on top of π0 to follow open-ended instructions.",
+          "source": "https://www.pi.website/research/hirobot",
+          "verified": false
+        },
+        {
+          "id": "pi0-5",
+          "name": "π0.5",
+          "released": "2025-04-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "VLA with open-world generalisation to unseen homes; weights were added to openpi in September 2025.",
+          "source": "https://www.pi.website/blog/pi05",
+          "verified": false
+        },
+        {
+          "id": "pi0-6",
+          "name": "π0.6",
+          "released": "2025-11-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Larger base VLA introduced alongside π*0.6.",
+          "source": "https://www.pi.website/blog/pistar06",
+          "verified": false
+        },
+        {
+          "id": "pi-star-0-6",
+          "name": "π*0.6",
+          "released": "2025-11-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "π0.6 improved with the Recap reinforcement-learning method to learn from experience on real deployments.",
+          "source": "https://www.pi.website/blog/pistar06",
+          "verified": false
+        },
+        {
+          "id": "pi0-6-mem",
+          "name": "π0.6-MEM",
+          "released": "2026-03-04",
+          "status": "research",
+          "open_weights": false,
+          "notes": "π0.6 with Multi-Scale Embodied Memory, letting the policy track tasks up to about fifteen minutes long.",
+          "source": "https://arxiv.org/abs/2603.03596",
+          "verified": true
+        },
+        {
+          "id": "pi0-7",
+          "name": "π0.7",
+          "released": "2026-04-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generalist model with a step-change in generalisation that matches RL-tuned π*0.6 specialists out of the box; the paper says it builds on the π0.6-MEM architecture.",
+          "source": "https://pi.website/pi07",
+          "verified": true
+        },
+        {
+          "id": "pi1",
+          "name": "π1",
+          "released": "2026-12-16",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Action-native pre-trained model for long-horizon reasoning and dexterous control, with early access through the Pi API beta.",
+          "source": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "wayve",
+  "name": "Wayve",
+  "country": "GB",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://wayve.ai",
+  "families": [
+    {
+      "id": "gaia",
+      "name": "GAIA",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gaia-1",
+          "name": "GAIA-1",
+          "released": "2023-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "First generative world model for autonomous driving, producing driving video from video, text and action inputs.",
+          "source": "https://arxiv.org/abs/2309.17080",
+          "verified": true
+        },
+        {
+          "id": "gaia-2",
+          "name": "GAIA-2",
+          "released": "2025-03-26",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Latent-diffusion world model generating controllable, multi-camera driving video.",
+          "source": "https://arxiv.org/abs/2503.20523",
+          "verified": true
+        },
+        {
+          "id": "gaia-3",
+          "name": "GAIA-3",
+          "released": "2025-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "15-billion-parameter world model built for evaluating and validating driving AI, including safety-critical scenario generation.",
+          "source": "https://www.automotiveworld.com/news/wayve-unveils-gaia-3-for-autonomous-driving-tests/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lingo",
+      "name": "LINGO",
+      "modality": "world",
+      "models": [
+        {
+          "id": "lingo-1",
+          "name": "LINGO-1",
+          "released": "2023-09-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Vision-language model that comments on and explains driving scenes.",
+          "source": "https://businesswire.com/news/home/20230914118208/en/Robot-car-talk-Introducing-Wayves-new-AI-model-LINGO-1/",
+          "verified": true
+        },
+        {
+          "id": "lingo-2",
+          "name": "LINGO-2",
+          "released": "2024-04-17",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Vision-language-action driving model, the first of its kind tested on public roads.",
+          "source": "https://wayve.ai/thinking/lingo-2-driving-with-language/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "name": "PRISM",
+      "modality": "world",
+      "models": [
+        {
+          "id": "prism-1",
+          "name": "PRISM-1",
+          "released": "2024-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "4D scene-reconstruction model used for closed-loop driving simulation.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

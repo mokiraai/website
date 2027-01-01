@@ -1,0 +1,445 @@
+{
+  "id": "shanghai-ai-lab",
+  "name": "Shanghai AI Laboratory (OpenGVLab / InternLM)",
+  "country": "CN",
+  "founded": 2020,
+  "kind": "government",
+  "parent": null,
+  "url": "https://www.shlab.org.cn",
+  "families": [
+    {
+      "id": "internlm",
+      "name": "InternLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "internlm",
+          "name": "InternLM",
+          "released": "2023-06-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "InternLM-7B",
+            "InternLM-20B"
+          ],
+          "notes": "First InternLM model, with 7B weights opened in July 2023.",
+          "source": "https://huggingface.co/internlm/internlm-chat-7b",
+          "verified": true
+        },
+        {
+          "id": "internlm-xcomposer",
+          "name": "InternLM-XComposer",
+          "released": "2023-09-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-language model for interleaved text-image composition.",
+          "source": "https://arxiv.org/abs/2309.15112",
+          "verified": true
+        },
+        {
+          "id": "internlm2",
+          "name": "InternLM2",
+          "released": "2024-01-17",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "7B",
+            "20B",
+            "InternLM2-Math"
+          ],
+          "notes": "Second generation with 200K context.",
+          "source": "https://arxiv.org/abs/2403.17297",
+          "verified": false
+        },
+        {
+          "id": "internlm-xcomposer2",
+          "name": "InternLM-XComposer2",
+          "released": "2024-01-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "XComposer2-4KHD"
+          ],
+          "notes": "Free-form text-image composition and comprehension.",
+          "source": "https://arxiv.org/abs/2401.16420",
+          "verified": true
+        },
+        {
+          "id": "internlm2-5",
+          "name": "InternLM2.5",
+          "released": "2024-07-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "7B",
+            "20B"
+          ],
+          "notes": "Stronger reasoning and a 1M-token context version.",
+          "source": "https://huggingface.co/internlm/internlm2_5-7b-chat",
+          "verified": true
+        },
+        {
+          "id": "internlm-xcomposer-2-5",
+          "name": "InternLM-XComposer-2.5",
+          "released": "2024-07-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "XComposer2.5-OmniLive"
+          ],
+          "notes": "Long-context vision-language model, later extended to streaming audio-video interaction.",
+          "source": "https://arxiv.org/abs/2407.03320",
+          "verified": true
+        },
+        {
+          "id": "internlm3",
+          "name": "InternLM3",
+          "released": "2025-01-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8B instruct model trained on 4T high-quality tokens with a deep-thinking mode.",
+          "source": "https://huggingface.co/internlm/internlm3-8b-instruct",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "internvl",
+      "name": "InternVL",
+      "modality": "language",
+      "models": [
+        {
+          "id": "internvl",
+          "name": "InternVL",
+          "released": "2023-12-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Scales a 6B vision encoder and aligns it with LLMs.",
+          "source": "https://arxiv.org/abs/2312.14238",
+          "verified": true
+        },
+        {
+          "id": "internvl-1-5",
+          "name": "InternVL 1.5",
+          "released": "2024-04-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mini-InternVL 1.5"
+          ],
+          "notes": "Dynamic high-resolution open multimodal model.",
+          "source": "https://arxiv.org/abs/2404.16821",
+          "verified": true
+        },
+        {
+          "id": "internvl2",
+          "name": "InternVL2",
+          "released": "2024-07-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "2B",
+            "4B",
+            "8B",
+            "26B",
+            "40B",
+            "Llama3-76B"
+          ],
+          "notes": "Family from 1B to 108B supporting multiple modalities and tasks.",
+          "source": "https://huggingface.co/OpenGVLab/InternVL2-8B",
+          "verified": true
+        },
+        {
+          "id": "mono-internvl",
+          "name": "Mono-InternVL",
+          "released": "2024-10-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Monolithic multimodal model with visual experts inside the LLM.",
+          "source": "https://arxiv.org/abs/2410.08202",
+          "verified": true
+        },
+        {
+          "id": "internvl-2-5",
+          "name": "InternVL 2.5",
+          "released": "2024-12-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Model, data and test-time scaling of open multimodal models.",
+          "source": "https://arxiv.org/abs/2412.05271",
+          "verified": true
+        },
+        {
+          "id": "internvl3",
+          "name": "InternVL3",
+          "released": "2025-04-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Native multimodal pre-training with variable visual position encoding.",
+          "source": "https://arxiv.org/abs/2504.10479",
+          "verified": true
+        },
+        {
+          "id": "internvl3-5",
+          "name": "InternVL3.5",
+          "released": "2025-08-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Adds cascade reinforcement learning and sizes up to a 241B MoE.",
+          "source": "https://arxiv.org/abs/2508.18265",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "intern-s",
+      "name": "Intern-S (scientific)",
+      "modality": "science",
+      "models": [
+        {
+          "id": "fengwu",
+          "name": "FengWu",
+          "released": "2023-04-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Global medium-range weather forecasting model.",
+          "source": "https://arxiv.org/abs/2304.02948",
+          "verified": true
+        },
+        {
+          "id": "intern-s1",
+          "name": "Intern-S1",
+          "released": "2025-07-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Intern-S1-mini"
+          ],
+          "notes": "Scientific multimodal foundation model launched at WAIC 2025.",
+          "source": "https://arxiv.org/abs/2508.15763",
+          "verified": true
+        },
+        {
+          "id": "intern-s1-pro",
+          "name": "Intern-S1-Pro",
+          "released": "2026-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Trillion-parameter open science model.",
+          "source": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260210/c0b7088cba75440da012c91f6d3178ad.html",
+          "verified": true
+        },
+        {
+          "id": "intern-s2-preview",
+          "name": "Intern-S2-Preview",
+          "released": "2026-05-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Preview of a scientific agentic foundation model.",
+          "source": "https://huggingface.co/internlm/Intern-S2-Preview",
+          "verified": true
+        },
+        {
+          "id": "atria-dawn-preview",
+          "name": "Atria Dawn Preview",
+          "released": "2026-09-11",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Research model aimed at taking questions through to verifiable results.",
+          "source": "https://huggingface.co/internlm/Atria-Dawn-Preview",
+          "verified": true
+        },
+        {
+          "id": "intern-s2",
+          "name": "Intern-S2",
+          "released": "2026-09-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "397B multimodal scientific model.",
+          "source": "https://huggingface.co/internlm/Intern-S2-397B",
+          "verified": true
+        },
+        {
+          "id": "sage-s2-1",
+          "name": "Sage-S2.1",
+          "released": "2026-10-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Sage-S2.1-Flash"
+          ],
+          "notes": "Follow-up scientific model released under the Sage name, with a Flash variant.",
+          "source": "https://huggingface.co/internlm/Sage-S2.1",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "internvideo",
+      "name": "InternVideo and VideoChat",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "internimage",
+          "name": "InternImage",
+          "released": "2022-11-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Large-scale CNN foundation model using deformable convolutions.",
+          "source": "https://arxiv.org/abs/2211.05778",
+          "verified": true
+        },
+        {
+          "id": "internvideo",
+          "name": "InternVideo",
+          "released": "2022-12-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "General video foundation model combining masked and contrastive learning.",
+          "source": "https://arxiv.org/abs/2212.03191",
+          "verified": true
+        },
+        {
+          "id": "videomae-v2",
+          "name": "VideoMAE V2",
+          "released": "2023-03-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Scaled video masked autoencoders with dual masking.",
+          "source": "https://arxiv.org/abs/2303.16727",
+          "verified": true
+        },
+        {
+          "id": "videochat",
+          "name": "VideoChat",
+          "released": "2023-05-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "VideoChat2"
+          ],
+          "notes": "Chat-centric video understanding system.",
+          "source": "https://arxiv.org/abs/2305.06355",
+          "verified": true
+        },
+        {
+          "id": "internvideo2",
+          "name": "InternVideo2",
+          "released": "2024-03-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "6B video encoder trained progressively for multimodal understanding.",
+          "source": "https://arxiv.org/abs/2403.15377",
+          "verified": true
+        },
+        {
+          "id": "videochat-flash",
+          "name": "VideoChat-Flash",
+          "released": "2025-01-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Hierarchical compression for long-video understanding.",
+          "source": "https://arxiv.org/abs/2501.00574",
+          "verified": true
+        },
+        {
+          "id": "internvideo2-5",
+          "name": "InternVideo2.5",
+          "released": "2025-01-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Long and rich context modelling for video MLLMs.",
+          "source": "https://arxiv.org/abs/2501.12386",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lumina",
+      "name": "Lumina",
+      "modality": "image",
+      "models": [
+        {
+          "id": "lumina-t2x",
+          "name": "Lumina-T2X",
+          "released": "2024-05-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Flow-based large diffusion transformers for text to any modality.",
+          "source": "https://arxiv.org/abs/2405.05945",
+          "verified": true
+        },
+        {
+          "id": "lumina-image-2-0",
+          "name": "Lumina-Image 2.0",
+          "released": "2025-01-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unified and efficient image generation framework.",
+          "source": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0",
+          "verified": true
+        },
+        {
+          "id": "internlumina-u2",
+          "name": "InternLumina-U2",
+          "released": "2026-09-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multi-codebook diffusion LLM for visual understanding, image generation and editing.",
+          "source": "https://huggingface.co/internlm/InternLumina-U2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "intern-embodied",
+      "name": "Driving and embodied",
+      "modality": "world",
+      "models": [
+        {
+          "id": "uniad",
+          "name": "UniAD",
+          "released": "2022-12-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Planning-oriented end-to-end autonomous driving model, CVPR 2023 best paper.",
+          "source": "https://arxiv.org/abs/2212.10156",
+          "verified": true
+        },
+        {
+          "id": "vista",
+          "name": "Vista",
+          "released": "2024-06-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generalisable driving world model.",
+          "source": "https://huggingface.co/OpenDriveLab/Vista",
+          "verified": true
+        },
+        {
+          "id": "scalecua",
+          "name": "ScaleCUA",
+          "released": "2025-09-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open computer-use agents trained on cross-platform data.",
+          "source": "https://huggingface.co/OpenGVLab/ScaleCUA-7B",
+          "verified": true
+        },
+        {
+          "id": "vlaser",
+          "name": "Vlaser",
+          "released": "2025-10-11",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Vision-language-action model with embodied reasoning.",
+          "source": "https://huggingface.co/OpenGVLab/Vlaser-8B",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

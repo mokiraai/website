@@ -1,0 +1,65 @@
+{
+  "id": "samsung",
+  "name": "Samsung Electronics",
+  "country": "KR",
+  "founded": 1969,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.samsung.com",
+  "families": [
+    {
+      "id": "samsung-gauss",
+      "name": "Samsung Gauss",
+      "modality": "language",
+      "models": [
+        {
+          "id": "samsung-gauss",
+          "name": "Samsung Gauss",
+          "released": "2023-11-08",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Gauss Language",
+            "Gauss Code",
+            "Gauss Image"
+          ],
+          "notes": "In-house generative family with Language, Code and Image models for internal use and devices.",
+          "source": "https://techcrunch.com/2023/11/08/samsung-unveils-chatgpt-alternative-samsung-gauss-that-can-generate-text-code-and-images",
+          "verified": true
+        },
+        {
+          "id": "samsung-gauss2",
+          "name": "Samsung Gauss2",
+          "released": "2024-11-21",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Gauss2 Compact",
+            "Gauss2 Balanced",
+            "Gauss2 Supreme"
+          ],
+          "notes": "Second-generation multimodal model in Compact, Balanced and Supreme tiers.",
+          "source": "https://news.samsung.com/my/samsung-electronics-hosts-samsung-developer-conference-korea-2024-unveils-its-improved-gen-ai-model",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tiny-recursive-model",
+      "name": "Tiny Recursive Model",
+      "modality": "science",
+      "models": [
+        {
+          "id": "trm",
+          "name": "Tiny Recursive Model (TRM)",
+          "released": "2025-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "7M-parameter recursive network from Samsung SAIL Montreal that beat large LLMs on ARC-AGI puzzles.",
+          "source": "https://arxiv.org/abs/2510.04871",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

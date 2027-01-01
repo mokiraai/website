@@ -1,0 +1,68 @@
+{
+  "id": "boltz",
+  "name": "Boltz",
+  "country": "US",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://boltz.bio",
+  "families": [
+    {
+      "id": "boltz",
+      "name": "Boltz",
+      "modality": "science",
+      "models": [
+        {
+          "id": "boltz-1",
+          "name": "Boltz-1",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fully open-source biomolecular structure prediction model from MIT approaching AlphaFold 3 accuracy.",
+          "source": "https://jclinic.mit.edu/boltz-1",
+          "verified": true
+        },
+        {
+          "id": "boltz-2",
+          "name": "Boltz-2",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-source model jointly predicting structure and binding affinity, developed with Recursion and released under the MIT licence.",
+          "source": "https://jclinic.mit.edu/boltz-2-towards-accurate-and-efficient-binding-affinity-prediction/",
+          "verified": true
+        },
+        {
+          "id": "boltzgen",
+          "name": "BoltzGen",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open generative model for universal binder design.",
+          "source": "https://jclinic.mit.edu/boltzgen/",
+          "verified": true
+        },
+        {
+          "id": "boltzprot-1",
+          "name": "BoltzProt-1",
+          "released": "2026-06-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary protein design pipeline built on a protein-protein affinity model, offered via Boltz Lab and the Boltz API.",
+          "source": "https://latent.space/wiki/companies/boltz/",
+          "verified": false
+        },
+        {
+          "id": "boltzmol-1",
+          "name": "BoltzMol-1",
+          "released": "2026-06-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary generative small-molecule hit-finding pipeline.",
+          "source": "https://latent.space/wiki/companies/boltz/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

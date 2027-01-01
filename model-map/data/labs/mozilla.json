@@ -1,0 +1,36 @@
+{
+  "id": "mozilla",
+  "name": "Mozilla",
+  "country": "US",
+  "founded": 1998,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.mozilla.org",
+  "families": [
+    {
+      "id": "deepspeech",
+      "name": "DeepSpeech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "deepspeech",
+          "name": "DeepSpeech",
+          "released": "2017-11-29",
+          "status": "retired",
+          "open_weights": true,
+          "notes": "Open speech-to-text engine trained on Common Voice, no longer maintained.",
+          "source": "https://github.com/mozilla/DeepSpeech",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Baidu",
+              "name": "Deep Speech",
+              "relation": "architecture",
+              "source": "https://github.com/mozilla/DeepSpeech"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

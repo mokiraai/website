@@ -1,0 +1,118 @@
+{
+  "id": "poolside",
+  "name": "Poolside",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://poolside.ai",
+  "families": [
+    {
+      "id": "malibu",
+      "name": "Malibu",
+      "modality": "code",
+      "models": [
+        {
+          "id": "malibu",
+          "name": "Malibu",
+          "released": "2024",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Original flagship chat and code-generation model sold to enterprises and via AWS.",
+          "source": "https://aws.amazon.com/bedrock/poolside",
+          "verified": false
+        },
+        {
+          "id": "malibu-2-1",
+          "name": "Malibu 2.1",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Malibu 2.0"
+          ],
+          "notes": "Incremental update over Malibu 2.0 with a 32K context and better editing, instruction following and tool calling.",
+          "source": "https://docs.poolside.ai/release-notes/models",
+          "verified": true
+        },
+        {
+          "id": "malibu-2-2",
+          "name": "Malibu 2.2",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Malibu Agent"
+          ],
+          "notes": "Dense 128K-context Malibu Agent model trained for multi-round tool calling.",
+          "source": "https://docs.poolside.ai/release-notes/models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "point",
+      "name": "Point",
+      "modality": "code",
+      "models": [
+        {
+          "id": "point",
+          "name": "Point",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Low-latency code completion model paired with Malibu.",
+          "source": "https://aws.amazon.com/bedrock/poolside",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "laguna",
+      "name": "Laguna",
+      "modality": "code",
+      "models": [
+        {
+          "id": "laguna-m-1",
+          "name": "Laguna M.1",
+          "released": "2026-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "225B-total / 23B-active MoE coding model with a 256K context, launched via API with base and post-trained weights opened later under Apache 2.0.",
+          "source": "https://poolside.ai/blog/introducing-laguna-xs2-m1",
+          "verified": true
+        },
+        {
+          "id": "laguna-xs-2",
+          "name": "Laguna XS.2",
+          "released": "2026-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "33B-total / 3B-active Apache 2.0 MoE coding model that runs on a single GPU.",
+          "source": "https://poolside.ai/blog/introducing-laguna-xs2-m1",
+          "verified": true
+        },
+        {
+          "id": "laguna-xs-2-1",
+          "name": "Laguna XS 2.1",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Incremental update to XS.2 with stronger multilingual coding and terminal-task results.",
+          "source": "https://docs.poolside.ai/release-notes/models",
+          "verified": true
+        },
+        {
+          "id": "laguna-s-2-1",
+          "name": "Laguna S 2.1",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "118B-total / 8B-active MoE with a 1M-token context released under OpenMDW-1.1.",
+          "source": "https://docs.poolside.ai/release-notes/models",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ai-sweden",
+  "name": "AI Sweden",
+  "country": "SE",
+  "founded": 2019,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.ai.se",
+  "families": [
+    {
+      "id": "gpt-sw3",
+      "name": "GPT-SW3",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-sw3",
+          "name": "GPT-SW3",
+          "released": "2023",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "126M",
+            "356M",
+            "1.3B",
+            "6.7B",
+            "20B",
+            "40B"
+          ],
+          "notes": "Generative models for the Nordic languages up to 40B parameters, built with RISE and WASP.",
+          "source": "https://huggingface.co/AI-Sweden-Models/gpt-sw3-6.7b",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "photoroom",
+  "name": "Photoroom",
+  "country": "FR",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.photoroom.com",
+  "families": [
+    {
+      "id": "prx",
+      "name": "PRX",
+      "modality": "image",
+      "models": [
+        {
+          "id": "prx",
+          "name": "PRX",
+          "released": "2025-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Lightweight text-to-image model trained from scratch and open-sourced under Apache 2.0 with its training process.",
+          "source": "https://huggingface.co/blog/Photoroom/prx-open-source-t2i-model",
+          "verified": true
+        },
+        {
+          "id": "prx-pixel",
+          "name": "PRX Pixel",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Apache 2.0 pixel-space text-to-image model that skips VAE compression.",
+          "source": "https://www.photoroom.com/blog/prx-pixel-photoroom-s-open-source-pixel-space-image-model",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

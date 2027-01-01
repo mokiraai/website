@@ -1,0 +1,117 @@
+{
+  "id": "wizardlm",
+  "name": "WizardLM team",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://github.com/nlpxucan/WizardLM",
+  "families": [
+    {
+      "id": "wizardlm",
+      "name": "WizardLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "wizardlm",
+          "name": "WizardLM",
+          "released": "2023-04-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B V1.0–V1.2",
+            "30B",
+            "70B V1.0"
+          ],
+          "notes": "LLaMA fine-tuned on Evol-Instruct data of rising complexity.",
+          "source": "https://arxiv.org/abs/2304.12244",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 7B",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2304.12244"
+            }
+          ]
+        },
+        {
+          "id": "wizardlm-2",
+          "name": "WizardLM-2",
+          "released": "2024-04-15",
+          "status": "retired",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "70B",
+            "8x22B"
+          ],
+          "notes": "Microsoft AI release of 7B, 70B and 8x22B models whose official weights were withdrawn shortly after publication.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "wizardcoder",
+      "name": "WizardCoder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "wizardcoder",
+          "name": "WizardCoder",
+          "released": "2023-06-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "15B V1.0",
+            "Python-34B V1.0",
+            "33B V1.1"
+          ],
+          "notes": "StarCoder fine-tuned with code-adapted Evol-Instruct.",
+          "source": "https://arxiv.org/abs/2306.08568",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "BigCode",
+              "name": "StarCoder",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2306.08568"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wizardmath",
+      "name": "WizardMath",
+      "modality": "language",
+      "models": [
+        {
+          "id": "wizardmath",
+          "name": "WizardMath",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "Llama 2 fine-tuned for mathematical reasoning with reinforced Evol-Instruct.",
+          "source": "https://arxiv.org/abs/2308.09583",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2308.09583"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

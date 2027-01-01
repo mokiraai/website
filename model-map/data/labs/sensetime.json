@@ -1,0 +1,326 @@
+{
+  "id": "sensetime",
+  "name": "SenseTime",
+  "country": "CN",
+  "founded": 2014,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.sensetime.com",
+  "families": [
+    {
+      "id": "sensenova",
+      "name": "SenseNova",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sensenova-1-0",
+          "name": "SenseNova 1.0",
+          "released": "2023-04-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First SenseNova foundation-model suite, launched with the SenseChat assistant.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-2-0",
+          "name": "SenseNova 2.0",
+          "released": "2023-07-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Upgrade announced at WAIC 2023.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-4-0",
+          "name": "SenseNova 4.0",
+          "released": "2024-02-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Broad update across language, vision and code models.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-5-0",
+          "name": "SenseNova 5.0",
+          "released": "2024-04-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "600B-parameter generation with cloud-edge deployment.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-5-5",
+          "name": "SenseNova 5.5",
+          "released": "2024-07-05",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "SenseNova 5o"
+          ],
+          "notes": "Added the real-time multimodal SenseNova 5o.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-v6",
+          "name": "SenseNova V6",
+          "released": "2025-04-10",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "V6 Pro",
+            "V6 Reasoner",
+            "V6 Turbo"
+          ],
+          "notes": "Natively multimodal reasoning model with long-video understanding.",
+          "source": "https://english.shanghai.gov.cn/en-IndustrialInnovation-Scitechcenter/20250418/319c7216c367475ca960d8eb97e1e49f.html",
+          "verified": true
+        },
+        {
+          "id": "sensenova-v6-5",
+          "name": "SenseNova V6.5",
+          "released": "2025-07-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "WAIC 2025 upgrade with better multimodal reasoning efficiency.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "interactiveomni",
+          "name": "InteractiveOmni",
+          "released": "2025-11-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "8B"
+          ],
+          "notes": "Open omni-modal model for multi-turn audio-visual interaction.",
+          "source": "https://huggingface.co/sensenova/InteractiveOmni-8B",
+          "verified": true
+        },
+        {
+          "id": "sensenova-6-7-flash-lite",
+          "name": "SenseNova 6.7 Flash-Lite",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lightweight multimodal agent model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sensenova-mars",
+          "name": "SenseNova-MARS",
+          "released": "2026-01-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "32B"
+          ],
+          "notes": "Agentic vision-language model that combines reasoning with search tools.",
+          "source": "https://huggingface.co/sensenova/SenseNova-MARS-32B",
+          "verified": true
+        },
+        {
+          "id": "sensenova-loop-9b",
+          "name": "SenseNova-Loop-9B",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open 9B vision-language model with a looped architecture.",
+          "source": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
+          "verified": true
+        },
+        {
+          "id": "sensenova-6-9-flash",
+          "name": "SenseNova 6.9 Flash",
+          "released": "2026-12-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multimodal model that builds 3D scenes and code-generated video.",
+          "source": "https://technode.com/2026/12/15/sensetime-launches-sensenova-6-9-flash-with-3d-creation-and-code-generated-video",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sensenova-u",
+      "name": "SenseNova U (unified generation)",
+      "modality": "image",
+      "models": [
+        {
+          "id": "sensenova-u1",
+          "name": "SenseNova U1",
+          "released": "2026-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B-MoT",
+            "A3B-MoT"
+          ],
+          "notes": "Unified understanding-and-generation models on the NEO-Unify architecture, without a visual encoder or VAE.",
+          "source": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT",
+          "verified": true
+        },
+        {
+          "id": "sensenova-vision",
+          "name": "SenseNova-Vision",
+          "released": "2026-07-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unified vision model that recasts perception tasks as generation.",
+          "source": "https://technode.com/2026/07/14/sensetime-open-sources-sensenova-vision-unified-vision-model/",
+          "verified": true
+        },
+        {
+          "id": "sensenova-u1-5",
+          "name": "SenseNova U1.5",
+          "released": "2026-08-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Second unified multimodal generation release.",
+          "source": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT",
+          "verified": true
+        },
+        {
+          "id": "sensenova-u1-6",
+          "name": "SenseNova U1.6",
+          "released": "2026-11-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Latest open unified generation model.",
+          "source": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sensenova-video",
+      "name": "SenseNova video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "sensenova-6-8-code2video",
+          "name": "SenseNova 6.8 Code2Video",
+          "released": "2026-10-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generates animated video by writing code.",
+          "source": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video",
+          "verified": true
+        },
+        {
+          "id": "sensenova-realita-v1-0",
+          "name": "SenseNova-Realita V1.0",
+          "released": "2026-12-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Real-time joint speech and motion generation for a character image.",
+          "source": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sensenova-si",
+      "name": "SenseNova spatial and embodied",
+      "modality": "world",
+      "models": [
+        {
+          "id": "sensenova-si",
+          "name": "SenseNova-SI",
+          "released": "2025-11-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SI-1.1",
+            "SI-1.2",
+            "SI-1.3",
+            "SI-1.4",
+            "SI-1.5"
+          ],
+          "notes": "Spatial-intelligence models built by scaling spatial data on existing multimodal bases.",
+          "source": "https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Shanghai AI Laboratory",
+              "name": "InternVL3-8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-8B"
+            }
+          ]
+        },
+        {
+          "id": "sensenova-roborsi",
+          "name": "SenseNova-RoboRSI",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "9B",
+            "27B"
+          ],
+          "notes": "Robot spatial-intelligence model.",
+          "source": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "piccolo",
+      "name": "piccolo",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "piccolo",
+          "name": "piccolo",
+          "released": "2023-09-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "base-zh",
+            "large-zh"
+          ],
+          "notes": "Chinese general text embedding models.",
+          "source": "https://huggingface.co/sensenova/piccolo-large-zh",
+          "verified": true
+        },
+        {
+          "id": "piccolo-large-zh-v2",
+          "name": "piccolo-large-zh-v2",
+          "released": "2024-04-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embedding model trained with multi-task hybrid loss.",
+          "source": "https://huggingface.co/sensenova/piccolo-large-zh-v2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sensetime-vision",
+      "name": "SenseTime vision research",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "deformable-detr",
+          "name": "Deformable DETR",
+          "released": "2020-10-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Detection transformer with deformable attention.",
+          "source": "https://arxiv.org/abs/2010.04159",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

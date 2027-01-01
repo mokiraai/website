@@ -1,0 +1,52 @@
+{
+  "id": "vinai",
+  "name": "VinAI",
+  "country": "VN",
+  "founded": 2019,
+  "kind": "company",
+  "parent": "Vingroup",
+  "url": "https://www.vinai.io",
+  "families": [
+    {
+      "id": "pho",
+      "name": "Pho models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "phobert",
+          "name": "PhoBERT",
+          "released": "2020-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pre-trained BERT for Vietnamese that became the standard baseline.",
+          "source": "https://arxiv.org/abs/2003.00744",
+          "verified": true
+        },
+        {
+          "id": "bartpho",
+          "name": "BARTpho",
+          "released": "2021-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pre-trained sequence-to-sequence models for Vietnamese.",
+          "source": "https://arxiv.org/abs/2109.09701",
+          "verified": true
+        },
+        {
+          "id": "phogpt",
+          "name": "PhoGPT",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "PhoGPT-4B",
+            "PhoGPT-4B-Chat"
+          ],
+          "notes": "Open 4B Vietnamese generative model trained from scratch, with a chat variant.",
+          "source": "https://arxiv.org/abs/2311.02945",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "llm-jp",
+  "name": "LLM-jp (National Institute of Informatics)",
+  "country": "JP",
+  "founded": 2023,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://llm-jp.nii.ac.jp",
+  "families": [
+    {
+      "id": "llm-jp",
+      "name": "LLM-jp",
+      "modality": "language",
+      "models": [
+        {
+          "id": "llm-jp-13b",
+          "name": "LLM-jp-13B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open Japanese model from the cross-institution LLM-jp collaboration.",
+          "source": "https://huggingface.co/llm-jp/llm-jp-13b-v1.0",
+          "verified": false
+        },
+        {
+          "id": "llm-jp-3",
+          "name": "LLM-jp-3",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "3.7B",
+            "13B",
+            "172B"
+          ],
+          "notes": "Apache 2.0 Japanese models from 150M up to 172B parameters.",
+          "source": "https://huggingface.co/llm-jp/llm-jp-3-13b",
+          "verified": false
+        },
+        {
+          "id": "llm-jp-4",
+          "name": "LLM-jp-4",
+          "released": "2026-04-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "LLM-jp-4 8B",
+            "LLM-jp-4 32B-A3B",
+            "LLM-jp-4 33B (2026-08-18)"
+          ],
+          "notes": "Open models trained on about 12 trillion tokens, first as 8B and 32B-A3B and then a dense 33B in August 2026.",
+          "source": "https://www.nii.ac.jp/en/news/release/2026/0403.html",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

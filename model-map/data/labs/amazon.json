@@ -1,0 +1,388 @@
+{
+  "id": "amazon",
+  "name": "Amazon",
+  "country": "US",
+  "founded": 1994,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.amazon.science",
+  "families": [
+    {
+      "id": "ergo",
+      "name": "Ergo",
+      "modality": "code",
+      "models": [
+        {
+          "id": "amazon-ergo",
+          "name": "Amazon Ergo",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Ergo Turbo Mode"
+          ],
+          "notes": "Amazon's first open-weight model, a 1.1T-parameter (55B active) mixture-of-experts for software engineering and agentic work with a 1M-token context.",
+          "source": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nova-micro",
+          "name": "Nova Micro",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Text-only, lowest-latency model of the first Nova generation.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        },
+        {
+          "id": "nova-lite",
+          "name": "Nova Lite",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Low-cost multimodal model accepting text, image and video.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        },
+        {
+          "id": "nova-pro",
+          "name": "Nova Pro",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Balanced multimodal model of the first Nova generation.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        },
+        {
+          "id": "nova-premier",
+          "name": "Nova Premier",
+          "released": "2024-12-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Most capable first-generation Nova, generally available April 2025 and listed for Bedrock end of life on 14 September 2026.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        },
+        {
+          "id": "nova-2-lite",
+          "name": "Nova 2 Lite",
+          "released": "2025-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast, low-cost reasoning model with built-in web grounding and code execution.",
+          "source": "https://press.aboutamazon.com/2025/12/amazon-introduces-four-new-frontier-nova-models-a-pioneering-nova-forge-service-for-organizations-to-build-their-own-models-and-nova-act-for-building-reliable-browser-agents",
+          "verified": true
+        },
+        {
+          "id": "nova-2-pro",
+          "name": "Nova 2 Pro",
+          "released": "2025-12-02",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Most capable Nova 2 model for complex multistep tasks, launched in preview; general availability not confirmed.",
+          "source": "https://press.aboutamazon.com/2025/12/amazon-introduces-four-new-frontier-nova-models-a-pioneering-nova-forge-service-for-organizations-to-build-their-own-models-and-nova-act-for-building-reliable-browser-agents",
+          "verified": true
+        },
+        {
+          "id": "nova-2-omni",
+          "name": "Nova 2 Omni",
+          "released": "2025-12-02",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "All-in-one multimodal reasoning and image generation model launched in preview and reportedly put in maintenance mode in 2026.",
+          "source": "https://press.aboutamazon.com/2025/12/amazon-introduces-four-new-frontier-nova-models-a-pioneering-nova-forge-service-for-organizations-to-build-their-own-models-and-nova-act-for-building-reliable-browser-agents",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nova-act",
+      "name": "Nova Act",
+      "modality": "world",
+      "models": [
+        {
+          "id": "nova-act",
+          "name": "Nova Act",
+          "released": "2025-03-31",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Browser-agent model and SDK from Amazon's AGI Lab, generally available as an AWS service since December 2025.",
+          "source": "https://techcrunch.com/2025/03/31/amazon-unveils-nova-act-an-ai-agent-that-uses-a-web-browser/?stream=top",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nova-sonic",
+      "name": "Nova Sonic",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "nova-sonic",
+          "name": "Nova Sonic",
+          "released": "2025-04-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Unified speech-to-speech model for real-time voice conversations.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nova-2-sonic",
+          "name": "Nova 2 Sonic",
+          "released": "2025-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second-generation speech-to-speech model, refreshed in place in March and May 2026.",
+          "source": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/release-notes.html",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nova-canvas",
+      "name": "Nova Canvas",
+      "modality": "image",
+      "models": [
+        {
+          "id": "nova-canvas",
+          "name": "Nova Canvas",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Image generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "nova-reel",
+      "name": "Nova Reel",
+      "modality": "video",
+      "models": [
+        {
+          "id": "nova-reel",
+          "name": "Nova Reel",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Nova Reel 1.1"
+          ],
+          "notes": "Video generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
+          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "nova-embeddings",
+      "name": "Nova Embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "nova-multimodal-embeddings",
+          "name": "Nova Multimodal Embeddings",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Unified embedding model for text, documents, images, video and audio.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "titan-text",
+      "name": "Titan Text",
+      "modality": "language",
+      "models": [
+        {
+          "id": "titan-text",
+          "name": "Titan Text",
+          "released": "2023-04-13",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Express",
+            "Lite"
+          ],
+          "notes": "First-party Bedrock LLMs announced with Bedrock, shipped as Titan Text Express and Lite in late 2023.",
+          "source": "https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/",
+          "verified": false
+        },
+        {
+          "id": "titan-text-premier",
+          "name": "Titan Text Premier",
+          "released": "2024-05-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Larger Titan text model optimised for RAG and agents on Bedrock.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "titan-embeddings",
+      "name": "Titan Embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "titan-text-embeddings",
+          "name": "Titan Text Embeddings",
+          "released": "2023-04-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Titan embedding model, generally available with Bedrock in September 2023.",
+          "source": "https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/",
+          "verified": false
+        },
+        {
+          "id": "titan-multimodal-embeddings",
+          "name": "Titan Multimodal Embeddings",
+          "released": "2023-11-29",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Joint text-image embedding model for search and recommendations.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "titan-text-embeddings-v2",
+          "name": "Titan Text Embeddings V2",
+          "released": "2024-04-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second-generation text embeddings with flexible dimensions, optimised for RAG.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "titan-image",
+      "name": "Titan Image Generator",
+      "modality": "image",
+      "models": [
+        {
+          "id": "titan-image-generator",
+          "name": "Titan Image Generator",
+          "released": "2023-11-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Text-to-image and editing model with invisible watermarking.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "titan-image-generator-v2",
+          "name": "Titan Image Generator v2",
+          "released": "2024-08-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Added image conditioning, subject consistency and background removal.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "alexa",
+      "name": "Alexa models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "alexatm-20b",
+          "name": "AlexaTM 20B",
+          "released": "2022-08-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "20B-parameter multilingual sequence-to-sequence model for few-shot learning, offered through SageMaker JumpStart.",
+          "source": "https://arxiv.org/abs/2208.01448",
+          "verified": false
+        },
+        {
+          "id": "alexa-llm",
+          "name": "Alexa LLM",
+          "released": "2023-09-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Custom conversational LLM demonstrated for Alexa in 2023; the later Alexa+ product runs on Amazon Nova and Anthropic models.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "chronos",
+      "name": "Chronos / forecasting",
+      "modality": "science",
+      "models": [
+        {
+          "id": "deepar",
+          "name": "DeepAR",
+          "released": "2017-04-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Autoregressive recurrent-network probabilistic forecasting method offered in SageMaker.",
+          "source": "https://arxiv.org/abs/1704.04110",
+          "verified": false
+        },
+        {
+          "id": "chronos",
+          "name": "Chronos",
+          "released": "2024-03-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tiny",
+            "mini",
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "T5-based pretrained time-series forecasting models that tokenise values like language.",
+          "source": "https://arxiv.org/abs/2403.07815",
+          "verified": false
+        },
+        {
+          "id": "chronos-bolt",
+          "name": "Chronos-Bolt",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tiny",
+            "mini",
+            "small",
+            "base"
+          ],
+          "notes": "Patch-based Chronos models that are much faster and more accurate.",
+          "source": "https://huggingface.co/amazon/chronos-bolt-base",
+          "verified": false
+        },
+        {
+          "id": "chronos-2",
+          "name": "Chronos-2",
+          "released": "2025-10-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Universal forecasting model handling univariate, multivariate and covariate-informed tasks zero-shot.",
+          "source": "https://huggingface.co/amazon/chronos-2",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

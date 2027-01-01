@@ -1,0 +1,28 @@
+{
+  "id": "periodic-labs",
+  "name": "Periodic Labs",
+  "country": "US",
+  "founded": 2025,
+  "kind": "company",
+  "parent": null,
+  "url": "https://periodic.com",
+  "families": [
+    {
+      "id": "neon",
+      "name": "Neon",
+      "modality": "science",
+      "models": [
+        {
+          "id": "neon",
+          "name": "Periodic Neon",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Roughly 1-trillion-parameter model post-trained on the company's lab data to analyse X-ray diffraction results in its autonomous labs.",
+          "source": "https://runtimewire.com/article/periodic-labs-neon-reinforcement-learning-infrastructure",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

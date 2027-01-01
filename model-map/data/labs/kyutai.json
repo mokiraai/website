@@ -1,0 +1,195 @@
+{
+  "id": "kyutai",
+  "name": "Kyutai",
+  "country": "FR",
+  "founded": 2023,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://kyutai.org",
+  "families": [
+    {
+      "id": "moshi",
+      "name": "Moshi",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "moshi",
+          "name": "Moshi",
+          "released": "2024-07-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Moshiko",
+            "Moshika",
+            "Mimi codec"
+          ],
+          "notes": "Full-duplex real-time speech-to-speech dialogue model, demoed in July 2024 and open-sourced in September 2024 with the Mimi codec.",
+          "source": "https://arxiv.org/abs/2410.00037",
+          "verified": true
+        },
+        {
+          "id": "moshivis",
+          "name": "MoshiVis",
+          "released": "2025-03-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Adds image understanding to Moshi so it can talk about pictures in real time.",
+          "source": "https://arxiv.org/abs/2503.15633",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hibiki",
+      "name": "Hibiki",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "hibiki",
+          "name": "Hibiki",
+          "released": "2025-02-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Simultaneous speech-to-speech translation model that preserves the speaker's voice.",
+          "source": "https://arxiv.org/abs/2502.03382",
+          "verified": true
+        },
+        {
+          "id": "hibiki-zero",
+          "name": "Hibiki-Zero",
+          "released": "2026-02-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3B simultaneous translation model trained without word-level aligned data using reinforcement learning.",
+          "source": "https://www.marktechpost.com/2026/02/13/kyutai-releases-hibiki-zero-a3b-parameter-simultaneous-speech-to-speech-translation-model-using-grpo-reinforcement-learning-without-any-word-level-aligned-data/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "helium",
+      "name": "Helium",
+      "modality": "language",
+      "models": [
+        {
+          "id": "helium-1",
+          "name": "Helium 1",
+          "released": "2025-01-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Helium 1 preview"
+          ],
+          "notes": "2B multilingual text model for edge devices, previewed in January 2025 and finalised in April 2025.",
+          "source": "https://huggingface.co/kyutai/helium-1-2b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech-stack",
+      "name": "Speech stack",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "unmute",
+          "name": "Unmute",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Modular voice system wrapping any text LLM with Kyutai's streaming STT and TTS, open-sourced in July 2025.",
+          "source": "https://unmute.sh",
+          "verified": false
+        },
+        {
+          "id": "kyutai-stt",
+          "name": "Kyutai STT",
+          "released": "2025-06-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "stt-1b-en_fr",
+            "stt-2.6b-en"
+          ],
+          "notes": "Streaming speech-to-text models with semantic voice activity detection.",
+          "source": "https://kyutai.org/2025/06/19/stt-open-source.html",
+          "verified": true
+        },
+        {
+          "id": "kyutai-tts-1-6b",
+          "name": "Kyutai TTS 1.6B",
+          "released": "2025-07-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Streaming text-to-speech model that starts speaking before the full text is known.",
+          "source": "https://kyutai.org/tts/",
+          "verified": false
+        },
+        {
+          "id": "pocket-tts",
+          "name": "Pocket TTS",
+          "released": "2026-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "100M-parameter text-to-speech model that runs in real time on a CPU.",
+          "source": "https://kyutai.org/tts/",
+          "verified": true
+        },
+        {
+          "id": "muscriptor",
+          "name": "MuScriptor",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weight model transcribing multi-instrument music to MIDI, developed with Mirelo.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voice-of-reason",
+          "name": "Voice of Reason",
+          "released": "2026-09",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Speech-native maths reasoning models that skip the text LLM.",
+          "source": "https://runtimewire.com/article/kyutai-voice-of-reason-speech-native-math-models",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "reki",
+      "name": "REKI",
+      "modality": "world",
+      "models": [
+        {
+          "id": "reki",
+          "name": "REKI",
+          "released": "2026-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "2.4B vision-language-action model for robotics released under a non-commercial licence.",
+          "source": "https://www.llmreference.com/model-family/reki",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "name": "AURA",
+      "modality": "video",
+      "models": [
+        {
+          "id": "aura",
+          "name": "AURA",
+          "released": "2026-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Streaming audio-driven avatar model in 1.3B and 5B sizes.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

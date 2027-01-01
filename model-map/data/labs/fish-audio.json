@@ -1,0 +1,141 @@
+{
+  "id": "fish-audio",
+  "name": "Fish Audio",
+  "country": "US",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://fish.audio",
+  "families": [
+    {
+      "id": "fish-speech",
+      "name": "Fish Speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "fish-speech-1-0",
+          "name": "Fish Speech 1.0",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.1"
+          ],
+          "notes": "First open-source release of the Fish Speech TTS system.",
+          "source": "https://github.com/fishaudio/fish-speech/releases",
+          "verified": false
+        },
+        {
+          "id": "fish-speech-1-2",
+          "name": "Fish Speech 1.2",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Trained on about 300,000 hours of English, Chinese and Japanese audio.",
+          "source": "https://github.com/fishaudio/fish-speech/releases",
+          "verified": false
+        },
+        {
+          "id": "fish-speech-1-4",
+          "name": "Fish Speech 1.4",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Extended training data to 700,000 hours and eight languages.",
+          "source": "https://github.com/fishaudio/fish-speech/releases",
+          "verified": false
+        },
+        {
+          "id": "fish-speech-1-5",
+          "name": "Fish Speech 1.5",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Trained on over a million hours across 13 languages.",
+          "source": "https://huggingface.co/fishaudio/fish-speech-1.5",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "s-series",
+      "name": "OpenAudio / S series",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "openaudio-s1",
+          "name": "OpenAudio S1",
+          "released": "2025-06",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "S1-mini (open weights)"
+          ],
+          "notes": "4B-parameter expressive TTS with emotion markers; the hosted s1 model was scheduled to retire on 31 December 2026.",
+          "source": "https://releasebot.io/updates/fish-audio",
+          "verified": false
+        },
+        {
+          "id": "s2",
+          "name": "Fish Audio S2",
+          "released": "2026-03-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "S2 Pro"
+          ],
+          "notes": "Open-sourced multi-speaker, multi-turn TTS with natural-language instruction control.",
+          "source": "https://arxiv.org/abs/2603.08823",
+          "verified": true
+        },
+        {
+          "id": "s2-1-pro",
+          "name": "S2.1 Pro",
+          "released": "2026-06-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted update to S2 Pro.",
+          "source": "https://docs.fish.audio/developer-guide/getting-started/changelog.md",
+          "verified": true
+        },
+        {
+          "id": "drama-3",
+          "name": "Drama 3",
+          "released": "2026-10-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Expressive performance model with open weights under a revenue-capped community licence.",
+          "source": "https://fish.audio/blog/fish-audio-drama-3/",
+          "verified": true
+        },
+        {
+          "id": "s3-pro",
+          "name": "S3 Pro",
+          "released": "2026-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "API-only flagship aimed at live voice agents, with tiered support for 68 languages.",
+          "source": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "transcribe",
+      "name": "Transcribe",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "transcribe-2-pro",
+          "name": "Transcribe 2 Pro",
+          "released": "2026-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech-to-text model for recordings, launched alongside S3 Pro.",
+          "source": "https://www.voiceaispace.com/articles/fish-audio-s3-pro-transcribe-stream-2",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

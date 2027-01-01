@@ -1,0 +1,106 @@
+{
+  "id": "novelai",
+  "name": "NovelAI (Anlatan)",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://novelai.net",
+  "families": [
+    {
+      "id": "nai-diffusion",
+      "name": "NovelAI Diffusion",
+      "modality": "image",
+      "models": [
+        {
+          "id": "novelai-diffusion-anime-v1",
+          "name": "NovelAI Diffusion Anime V1",
+          "released": "2022-10-03",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Curated",
+            "Full",
+            "Furry (Beta V1.3)"
+          ],
+          "notes": "Original anime image model launched with NovelAI image generation.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false
+        },
+        {
+          "id": "novelai-diffusion-anime-v2",
+          "name": "NovelAI Diffusion Anime V2",
+          "released": "2023-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second anime model, no longer in the model selection list.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false
+        },
+        {
+          "id": "novelai-diffusion-anime-v3",
+          "name": "NovelAI Diffusion Anime V3",
+          "released": "2023-11-15",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Furry V3"
+          ],
+          "notes": "SDXL-based anime model with much better prompt adherence.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Stability AI",
+              "name": "Stable Diffusion XL",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2409.15997"
+            }
+          ]
+        },
+        {
+          "id": "novelai-diffusion-v4",
+          "name": "NovelAI Diffusion V4",
+          "released": "2024-12-21",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "V4 Curated",
+            "V4 Full"
+          ],
+          "notes": "First fully in-house model with multi-character prompting; Curated Preview in December 2024 and Full on 2025-03-01.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false
+        },
+        {
+          "id": "novelai-diffusion-v4-5",
+          "name": "NovelAI Diffusion V4.5",
+          "released": "2025-05-21",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "V4.5 Curated",
+            "V4.5 Full"
+          ],
+          "notes": "Upgraded V4 released as Curated on 2025-05-21 and Full on 2025-05-29.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false
+        },
+        {
+          "id": "novelai-diffusion-v5",
+          "name": "NovelAI Diffusion V5",
+          "released": "2026-08-21",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "V5 Curated",
+            "V5 Full"
+          ],
+          "notes": "Current model supporting many-character scenes, manga panels and transparent backgrounds.",
+          "source": "https://docs.novelai.net/en/image/models",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

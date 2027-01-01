@@ -1,0 +1,121 @@
+{
+  "id": "openchat",
+  "name": "OpenChat",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://github.com/imoneoi/openchat",
+  "families": [
+    {
+      "id": "openchat",
+      "name": "OpenChat",
+      "modality": "language",
+      "models": [
+        {
+          "id": "openchat-v1",
+          "name": "OpenChat v1",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "LLaMA 13B fine-tuned on about 6k high-quality conversations.",
+          "source": "https://huggingface.co/openchat/openchat",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openchat/openchat"
+            }
+          ]
+        },
+        {
+          "id": "openchat-v2",
+          "name": "OpenChat v2",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v2",
+            "v2-w"
+          ],
+          "notes": "Adds conditional behaviour cloning on mixed-quality data.",
+          "source": "https://huggingface.co/openchat/openchat_v2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openchat/openchat_v2"
+            }
+          ]
+        },
+        {
+          "id": "openchat-v3-2",
+          "name": "OpenChat V3.2",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v3.1",
+            "v3.2",
+            "v3.2 Super"
+          ],
+          "notes": "Llama 2 13B trained with C-RLFT.",
+          "source": "https://huggingface.co/openchat/openchat_v3.2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openchat/openchat_v3.2"
+            }
+          ]
+        },
+        {
+          "id": "openchat-3-5",
+          "name": "OpenChat 3.5",
+          "released": "2023-11-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1210",
+            "0106"
+          ],
+          "notes": "7B model trained with C-RLFT that matched ChatGPT on the team's benchmarks.",
+          "source": "https://huggingface.co/openchat/openchat_3.5",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openchat/openchat_3.5"
+            }
+          ]
+        },
+        {
+          "id": "openchat-3-6",
+          "name": "OpenChat 3.6",
+          "released": "2024-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Llama 3 8B version of OpenChat.",
+          "source": "https://huggingface.co/openchat/openchat-3.6-8b-20240522",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openchat/openchat-3.6-8b-20240522"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

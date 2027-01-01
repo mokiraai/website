@@ -1,0 +1,221 @@
+{
+  "id": "cognitive-computations",
+  "name": "Cognitive Computations (Dolphin / Quixi AI)",
+  "country": "US",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://huggingface.co/dphn",
+  "families": [
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "modality": "language",
+      "models": [
+        {
+          "id": "dolphin-llama-13b",
+          "name": "Dolphin Llama 13B",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First Dolphin, an uncensored fine-tune on a dataset modelled on Microsoft's Orca paper.",
+          "source": "https://huggingface.co/dphn/dolphin-llama-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/dolphin-llama-13b"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-2-x-mistral-7b",
+          "name": "Dolphin 2.x Mistral 7B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2.0",
+            "2.1",
+            "2.2.1",
+            "2.6",
+            "2.8"
+          ],
+          "notes": "Dolphin 2 series on Mistral 7B with ChatML prompting.",
+          "source": "https://huggingface.co/dphn/dolphin-2.0-mistral-7b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/dolphin-2.0-mistral-7b"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-2-5-mixtral-8x7b",
+          "name": "Dolphin 2.5 Mixtral 8x7B",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2.5",
+            "2.6",
+            "2.7"
+          ],
+          "notes": "Popular uncensored Mixtral fine-tune with a coding focus.",
+          "source": "https://huggingface.co/dphn/dolphin-2.5-mixtral-8x7b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mixtral 8x7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/dolphin-2.5-mixtral-8x7b"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-2-9-llama-3",
+          "name": "Dolphin 2.9 Llama 3",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Llama 3 8B/70B",
+            "Mixtral 8x22B",
+            "Phi-3",
+            "Qwen2 72B",
+            "Mistral Nemo"
+          ],
+          "notes": "Dolphin 2.9 family with agentic and function-calling data, released across many base models.",
+          "source": "https://huggingface.co/dphn/dolphin-2.9-llama3-8b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/dolphin-2.9-llama3-8b"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-mistral-24b-venice-edition",
+          "name": "Dolphin Mistral 24B Venice Edition",
+          "released": "2025",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Uncensored Mistral Small fine-tune made with Venice.ai and served there as Venice Uncensored.",
+          "source": "https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral-Small-24B-Instruct-2501",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-3-0",
+          "name": "Dolphin 3.0",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Llama3.1 8B",
+            "Llama3.2 1B/3B",
+            "Qwen2.5 0.5B–3B",
+            "Mistral 24B"
+          ],
+          "notes": "General-purpose local model line released across Llama 3.1, Llama 3.2, Qwen 2.5 and Mistral bases.",
+          "source": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B"
+            }
+          ]
+        },
+        {
+          "id": "dolphin-3-0-r1-mistral-24b",
+          "name": "Dolphin 3.0 R1 Mistral 24B",
+          "released": "2025-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reasoning variant trained on 800k traces from the Dolphin-R1 dataset.",
+          "source": "https://huggingface.co/cognitivecomputations/Dolphin3.0-R1-Mistral-24B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral Small 24B (2501)",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/cognitivecomputations/Dolphin3.0-R1-Mistral-24B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncensored",
+      "name": "Uncensored re-trains",
+      "modality": "language",
+      "models": [
+        {
+          "id": "wizardlm-uncensored",
+          "name": "WizardLM Uncensored",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "30B"
+          ],
+          "notes": "WizardLM retrained on a dataset with refusals filtered out.",
+          "source": "https://huggingface.co/QuixiAI/WizardLM-7B-Uncensored",
+          "verified": true
+        },
+        {
+          "id": "wizard-vicuna-uncensored",
+          "name": "Wizard-Vicuna Uncensored",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "30B"
+          ],
+          "notes": "Wizard-Vicuna retrained with alignment responses removed.",
+          "source": "https://huggingface.co/QuixiAI/Wizard-Vicuna-13B-Uncensored",
+          "verified": true
+        },
+        {
+          "id": "samantha",
+          "name": "Samantha",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.1",
+            "1.11",
+            "1.2 Mistral 7B"
+          ],
+          "notes": "Companion-style assistant fine-tunes trained on philosophy and personal-relationship dialogue.",
+          "source": "https://huggingface.co/QuixiAI/samantha-1.1-llama-13b",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

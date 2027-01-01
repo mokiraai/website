@@ -1,0 +1,45 @@
+{
+  "id": "isomorphic-labs",
+  "name": "Isomorphic Labs",
+  "country": "GB",
+  "founded": 2021,
+  "kind": "company",
+  "parent": "Alphabet",
+  "url": "https://www.isomorphiclabs.com",
+  "families": [
+    {
+      "id": "alphafold",
+      "name": "AlphaFold",
+      "modality": "science",
+      "models": [
+        {
+          "id": "alphafold-3",
+          "name": "AlphaFold 3",
+          "released": "2024-05-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Co-developed with Google DeepMind; predicts structures and interactions of proteins, nucleic acids, ligands and ions.",
+          "source": "https://www.nature.com/articles/s41586-024-07487-w",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "isodde",
+      "name": "IsoDDE",
+      "modality": "science",
+      "models": [
+        {
+          "id": "isodde",
+          "name": "IsoDDE (Isomorphic Labs Drug Design Engine)",
+          "released": "2026-02-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary unified drug-design system covering structure, pocket and affinity prediction, used internally and with partners.",
+          "source": "https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

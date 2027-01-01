@@ -1,0 +1,169 @@
+{
+  "id": "deepgram",
+  "name": "Deepgram",
+  "country": "US",
+  "founded": 2015,
+  "kind": "company",
+  "parent": null,
+  "url": "https://deepgram.com",
+  "families": [
+    {
+      "id": "legacy-stt",
+      "name": "Base / Enhanced",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "deepgram-base",
+          "name": "Deepgram Base",
+          "released": "2018",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Original end-to-end deep learning speech recognition tier.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "deepgram-enhanced",
+          "name": "Deepgram Enhanced",
+          "released": "2022",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Higher-accuracy tier that preceded the Nova line.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "nova",
+          "name": "Nova",
+          "released": "2023-04-13",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Nova-1"
+          ],
+          "notes": "Transformer speech-to-text model that set Deepgram's price and accuracy position against Whisper.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nova-2",
+          "name": "Nova-2",
+          "released": "2023-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation model with lower word error rate and wider language coverage.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nova-3",
+          "name": "Nova-3",
+          "released": "2025-02-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Added real-time multilingual code-switching and self-serve keyterm prompting; a single 55-language multilingual model followed in November 2026.",
+          "source": "https://developers.deepgram.com/changelog",
+          "verified": false
+        },
+        {
+          "id": "nova-3-medical",
+          "name": "Nova-3 Medical",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "nova-3-pharma"
+          ],
+          "notes": "Nova-3 tuned for clinical vocabulary.",
+          "source": "https://developers.deepgram.com/changelog",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "name": "Aura",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "aura",
+          "name": "Aura",
+          "released": "2024-03-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Deepgram text-to-speech model, built for low-latency voice agents.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "aura-2",
+          "name": "Aura-2",
+          "released": "2025-04-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Enterprise-focused text-to-speech model, later extended to seven languages.",
+          "source": "https://developers.deepgram.com/changelog/2026/8/12",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "flux",
+          "name": "Flux",
+          "released": "2025-10-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Conversational speech recognition model with built-in turn detection for voice agents.",
+          "source": "https://developers.cloudflare.com/changelog/post/2025-10-02-deepgram-flux/",
+          "verified": true
+        },
+        {
+          "id": "flux-multilingual",
+          "name": "Flux Multilingual",
+          "released": "2026-04-29",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Extended Flux to ten languages with mid-call language switching.",
+          "source": "https://siliconangle.com/2026/04/29/deepgram-expands-flux-10-languages-mid-call-switching-voice-agents/",
+          "verified": true
+        },
+        {
+          "id": "flux-tts",
+          "name": "Flux TTS",
+          "released": "2026-08-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Conversation-aware text-to-speech model served on a new /v2/speak endpoint and made the default agent voice.",
+          "source": "https://developers.deepgram.com/changelog/2026/8/12",
+          "verified": true
+        },
+        {
+          "id": "flux-stt-v1-5",
+          "name": "Flux STT v1.5",
+          "released": "2026-12",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "English",
+            "Multilingual"
+          ],
+          "notes": "Added cross-turn context and 55 languages in new English and Multilingual models.",
+          "source": "https://developers.deepgram.com/changelog/speech-to-text-changelog",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

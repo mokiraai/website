@@ -1,0 +1,40 @@
+{
+  "id": "tinyllama",
+  "name": "TinyLlama",
+  "country": "SG",
+  "founded": 2023,
+  "kind": "academic",
+  "parent": "Singapore University of Technology and Design",
+  "url": "https://github.com/jzhang38/TinyLlama",
+  "families": [
+    {
+      "id": "tinyllama",
+      "name": "TinyLlama",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tinyllama-1-1b",
+          "name": "TinyLlama 1.1B",
+          "released": "2024-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Chat v0.1–v1.0",
+            "v1.1"
+          ],
+          "notes": "1.1B model pretrained on about 1 trillion tokens using the Llama 2 architecture and tokenizer.",
+          "source": "https://arxiv.org/abs/2401.02385",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "architecture",
+              "source": "https://arxiv.org/abs/2401.02385"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

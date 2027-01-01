@@ -1,0 +1,750 @@
+{
+  "id": "zhipu",
+  "name": "Zhipu AI (Z.ai)",
+  "country": "CN",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://z.ai",
+  "families": [
+    {
+      "id": "glm",
+      "name": "GLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "glm-pretrain",
+          "name": "GLM",
+          "released": "2021-03",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "glm-2b",
+            "glm-10b",
+            "glm-large-chinese"
+          ],
+          "notes": "General Language Model pretraining via autoregressive blank infilling, the origin of the GLM name.",
+          "source": "https://huggingface.co/zai-org/glm-10b",
+          "verified": true
+        },
+        {
+          "id": "glm-130b",
+          "name": "GLM-130B",
+          "released": "2022-08",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Open bilingual 130B-parameter model from the Tsinghua KEG group behind Zhipu.",
+          "source": "https://arxiv.org/abs/2210.02414",
+          "verified": false
+        },
+        {
+          "id": "chatglm",
+          "name": "ChatGLM",
+          "released": "2023-03-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Zhipu's first hosted conversational model, launched in closed beta alongside ChatGLM-6B.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "chatglm-6b",
+          "name": "ChatGLM-6B",
+          "released": "2023-03-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Small open bilingual chat model that became one of China's most downloaded LLMs.",
+          "source": "https://huggingface.co/zai-org/chatglm-6b",
+          "verified": true
+        },
+        {
+          "id": "chatglm2-6b",
+          "name": "ChatGLM2-6B",
+          "released": "2023-06-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "chatglm2-6b-32k"
+          ],
+          "notes": "Second-generation 6B chat model with longer context and faster inference.",
+          "source": "https://huggingface.co/zai-org/chatglm2-6b",
+          "verified": true
+        },
+        {
+          "id": "chatglm3-6b",
+          "name": "ChatGLM3-6B",
+          "released": "2023-10-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "chatglm3-6b-32k",
+            "chatglm3-6b-128k",
+            "chatglm3-6b-base"
+          ],
+          "notes": "Third-generation 6B model adding native tool calling and code interpreter.",
+          "source": "https://huggingface.co/zai-org/chatglm3-6b",
+          "verified": true
+        },
+        {
+          "id": "glm-4",
+          "name": "GLM-4",
+          "released": "2024-01-16",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "GLM-4-Air",
+            "GLM-4-AirX",
+            "GLM-4-Flash",
+            "GLM-4-Long"
+          ],
+          "notes": "First GLM-4 flagship, with 128K context, agents and multimodal tools.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "glm-4-9b",
+          "name": "GLM-4-9B",
+          "released": "2024-06-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "glm-4-9b-chat-1m"
+          ],
+          "notes": "Open 9B member of the GLM-4 generation with 1M-context variant.",
+          "source": "https://huggingface.co/zai-org/glm-4-9b-chat",
+          "verified": true
+        },
+        {
+          "id": "glm-4-plus",
+          "name": "GLM-4-Plus",
+          "released": "2024-08-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Upgraded closed flagship of the GLM-4 line.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "glm-edge",
+          "name": "GLM-Edge",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.5B-chat",
+            "4B-chat",
+            "V-2B",
+            "V-5B"
+          ],
+          "notes": "Small on-device chat and vision models.",
+          "source": "https://huggingface.co/zai-org/glm-edge-4b-chat",
+          "verified": true
+        },
+        {
+          "id": "glm-zero-preview",
+          "name": "GLM-Zero-Preview",
+          "released": "2024-12-31",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Zhipu's first reasoning model trained with extended RL.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "glm-4-32b-0414",
+          "name": "GLM-4-32B-0414",
+          "released": "2025-04-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GLM-4-9B-0414",
+            "GLM-4-32B-Base-0414"
+          ],
+          "notes": "Open 32B GLM-4 refresh released under MIT with the Z.ai rebrand.",
+          "source": "https://huggingface.co/zai-org/GLM-4-32B-0414",
+          "verified": true
+        },
+        {
+          "id": "glm-z1",
+          "name": "GLM-Z1",
+          "released": "2025-04-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GLM-Z1-9B-0414",
+            "GLM-Z1-Rumination-32B-0414",
+            "GLM-Z1-Air"
+          ],
+          "notes": "Open reasoning models including a deep-research 'Rumination' variant.",
+          "source": "https://huggingface.co/zai-org/GLM-Z1-32B-0414",
+          "verified": true
+        },
+        {
+          "id": "glm-4-5",
+          "name": "GLM-4.5",
+          "released": "2025-07-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GLM-4.5-Air",
+            "GLM-4.5-X",
+            "GLM-4.5-AirX",
+            "GLM-4.5-Flash"
+          ],
+          "notes": "355B MoE hybrid-reasoning model built for agents and coding.",
+          "source": "https://huggingface.co/zai-org/GLM-4.5",
+          "verified": true
+        },
+        {
+          "id": "glm-4-6",
+          "name": "GLM-4.6",
+          "released": "2025-09-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Coding flagship with a 200K context window.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-4-7",
+          "name": "GLM-4.7",
+          "released": "2025-12-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Improves coding, reasoning and agentic execution over GLM-4.6.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-4-7-flash",
+          "name": "GLM-4.7-Flash",
+          "released": "2026-01-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Lightweight open member of the GLM-4.7 generation.",
+          "source": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+          "verified": true
+        },
+        {
+          "id": "glm-5",
+          "name": "GLM-5",
+          "released": "2026-02-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "744B MoE (40B active) released under MIT for long-running agentic engineering.",
+          "source": "https://arxiv.org/abs/2602.15763",
+          "verified": true
+        },
+        {
+          "id": "glm-5-turbo",
+          "name": "GLM-5-Turbo",
+          "released": "2026-03-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster hosted variant of GLM-5.",
+          "source": "https://docs.z.ai/release-notes.md",
+          "verified": false
+        },
+        {
+          "id": "glm-5-1",
+          "name": "GLM-5.1",
+          "released": "2026-04-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Point release able to work autonomously for up to eight hours on long-horizon tasks.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-5-2",
+          "name": "GLM-5.2",
+          "released": "2026-06-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open model with a 1M-token context for coding and long-document work.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-5-3",
+          "name": "GLM-5.3",
+          "released": "2026-08-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Stronger coding and vulnerability-discovery capabilities.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-5-3-flash",
+          "name": "GLM-5.3-Flash",
+          "released": "2026-08-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Efficient hybrid-architecture MoE (320B total, 18B active) with vision input.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        },
+        {
+          "id": "glm-5-4",
+          "name": "GLM-5.4",
+          "released": "2026-11-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First flagship on the Loop Transformer architecture, which runs a block of layers twice; weights followed in December 2026.",
+          "source": "https://huggingface.co/zai-org/GLM-5.4",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "glm-v",
+      "name": "GLM-V / CogVLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "visualglm-6b",
+          "name": "VisualGLM-6B",
+          "released": "2023-05-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open multimodal chat model built on ChatGLM-6B.",
+          "source": "https://huggingface.co/zai-org/visualglm-6b",
+          "verified": true
+        },
+        {
+          "id": "cogvlm",
+          "name": "CogVLM",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Visual-expert vision-language model with strong grounding.",
+          "source": "https://huggingface.co/zai-org/cogvlm-chat-hf",
+          "verified": true
+        },
+        {
+          "id": "cogagent",
+          "name": "CogAgent",
+          "released": "2023-12-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "cogagent-9b-20241220"
+          ],
+          "notes": "High-resolution VLM specialised for GUI understanding and agents.",
+          "source": "https://huggingface.co/zai-org/cogagent-chat-hf",
+          "verified": true
+        },
+        {
+          "id": "glm-4v",
+          "name": "GLM-4V",
+          "released": "2024-01-16",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "GLM-4V-Plus",
+            "GLM-4V-Flash"
+          ],
+          "notes": "Hosted vision model launched with GLM-4.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "cogvlm2",
+          "name": "CogVLM2",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "cogvlm2-video-llama3",
+            "cogvlm2-llama3-caption"
+          ],
+          "notes": "Second-generation CogVLM with image and video understanding.",
+          "source": "https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama-3-8B-Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B"
+            }
+          ]
+        },
+        {
+          "id": "glm-4v-9b",
+          "name": "GLM-4V-9B",
+          "released": "2024-06-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open vision member of the GLM-4-9B family.",
+          "source": "https://huggingface.co/zai-org/glm-4v-9b",
+          "verified": true
+        },
+        {
+          "id": "glm-4-1v-9b-thinking",
+          "name": "GLM-4.1V-9B-Thinking",
+          "released": "2025-07-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GLM-4.1V-9B-Base"
+          ],
+          "notes": "Small open VLM with chain-of-thought reasoning.",
+          "source": "https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking",
+          "verified": true
+        },
+        {
+          "id": "glm-4-5v",
+          "name": "GLM-4.5V",
+          "released": "2025-08-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-reasoning model built on GLM-4.5-Air.",
+          "source": "https://huggingface.co/zai-org/GLM-4.5V",
+          "verified": true
+        },
+        {
+          "id": "glm-4-6v",
+          "name": "GLM-4.6V",
+          "released": "2025-12-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GLM-4.6V-Flash"
+          ],
+          "notes": "Multimodal model with native function calling.",
+          "source": "https://huggingface.co/zai-org/GLM-4.6V",
+          "verified": true
+        },
+        {
+          "id": "glm-5v-turbo",
+          "name": "GLM-5V-Turbo",
+          "released": "2026-04-01",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Vision-capable hosted variant of the GLM-5 generation.",
+          "source": "https://docs.z.ai/release-notes.md",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "glm-ocr",
+      "name": "GLM-OCR",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "glm-ocr",
+          "name": "GLM-OCR",
+          "released": "2026-01-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Compact open document-OCR model.",
+          "source": "https://huggingface.co/zai-org/GLM-OCR",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "glm-voice",
+      "name": "GLM speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "glm-4-voice",
+          "name": "GLM-4-Voice",
+          "released": "2024-10-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "End-to-end Chinese/English spoken dialogue model.",
+          "source": "https://huggingface.co/zai-org/glm-4-voice-9b",
+          "verified": true
+        },
+        {
+          "id": "glm-asr-nano-2512",
+          "name": "GLM-ASR-Nano-2512",
+          "released": "2025-12-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small open speech-recognition model.",
+          "source": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512",
+          "verified": true
+        },
+        {
+          "id": "glm-tts",
+          "name": "GLM-TTS",
+          "released": "2025-12-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open zero-shot text-to-speech model.",
+          "source": "https://huggingface.co/zai-org/GLM-TTS",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cogview",
+      "name": "CogView / GLM-Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "cogview",
+          "name": "CogView",
+          "released": "2021-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Early transformer text-to-image model from the Tsinghua group behind Zhipu.",
+          "source": "https://arxiv.org/abs/2105.13290",
+          "verified": false
+        },
+        {
+          "id": "cogview2",
+          "name": "CogView2",
+          "released": "2022-04",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Hierarchical transformer text-to-image model with faster generation.",
+          "source": "https://huggingface.co/zai-org/CogView2",
+          "verified": true
+        },
+        {
+          "id": "cogview3",
+          "name": "CogView3",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Relay-diffusion text-to-image model, open-sourced as CogView3-Plus-3B in October 2024.",
+          "source": "https://huggingface.co/zai-org/CogView3-Plus-3B",
+          "verified": true
+        },
+        {
+          "id": "cogview4",
+          "name": "CogView4",
+          "released": "2025-03-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "6B open text-to-image model with native Chinese text rendering.",
+          "source": "https://huggingface.co/zai-org/CogView4-6B",
+          "verified": true
+        },
+        {
+          "id": "glm-image",
+          "name": "GLM-Image",
+          "released": "2026-01-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Hybrid autoregressive-plus-diffusion image model with strong text rendering.",
+          "source": "https://docs.z.ai/release-notes/new-released.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cogvideo",
+      "name": "CogVideo",
+      "modality": "video",
+      "models": [
+        {
+          "id": "cogvideo",
+          "name": "CogVideo",
+          "released": "2022-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "One of the first open large-scale text-to-video transformers.",
+          "source": "https://huggingface.co/zai-org/CogVideo",
+          "verified": true
+        },
+        {
+          "id": "cogvideox",
+          "name": "CogVideoX",
+          "released": "2024-08-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "CogVideoX-2b",
+            "CogVideoX-5b",
+            "CogVideoX-5b-I2V"
+          ],
+          "notes": "Open diffusion-transformer video model that also underlies the Ying (Qingying) product.",
+          "source": "https://huggingface.co/zai-org/CogVideoX-5b",
+          "verified": true
+        },
+        {
+          "id": "cogvideox1-5",
+          "name": "CogVideoX1.5",
+          "released": "2024-11-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "CogVideoX1.5-5B-I2V"
+          ],
+          "notes": "Longer, higher-resolution CogVideoX update.",
+          "source": "https://huggingface.co/zai-org/CogVideoX1.5-5B",
+          "verified": true
+        },
+        {
+          "id": "kaleido",
+          "name": "Kaleido",
+          "released": "2025-10-27",
+          "status": "research",
+          "open_weights": true,
+          "notes": "14B subject-to-video generation model.",
+          "source": "https://huggingface.co/zai-org/Kaleido-14B-S2V",
+          "verified": true
+        },
+        {
+          "id": "scail",
+          "name": "SCAIL",
+          "released": "2025-12-08",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Character animation model, first released as SCAIL-Preview.",
+          "source": "https://huggingface.co/zai-org/SCAIL-Preview",
+          "verified": true
+        },
+        {
+          "id": "realvideo",
+          "name": "RealVideo",
+          "released": "2025-12-11",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Real-time streaming conversational video generation.",
+          "source": "https://huggingface.co/zai-org/RealVideo",
+          "verified": true
+        },
+        {
+          "id": "scail-2",
+          "name": "SCAIL-2",
+          "released": "2026-06-09",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Second version of the SCAIL character animation model.",
+          "source": "https://huggingface.co/zai-org/SCAIL-2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "codegeex",
+      "name": "CodeGeeX",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codegeex",
+          "name": "CodeGeeX",
+          "released": "2022-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "13B multilingual code generation model and IDE assistant.",
+          "source": "https://arxiv.org/abs/2303.17568",
+          "verified": false
+        },
+        {
+          "id": "codegeex2",
+          "name": "CodeGeeX2",
+          "released": "2023-07-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "6B code model built on ChatGLM2.",
+          "source": "https://huggingface.co/zai-org/codegeex2-6b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Zhipu AI",
+              "name": "ChatGLM2-6B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/zai-org/codegeex2-6b"
+            }
+          ]
+        },
+        {
+          "id": "codegeex4",
+          "name": "CodeGeeX4",
+          "released": "2024-07-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "All-in-one 9B code model trained from GLM-4-9B.",
+          "source": "https://huggingface.co/zai-org/codegeex4-all-9b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Zhipu AI",
+              "name": "GLM-4-9B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/zai-org/codegeex4-all-9b"
+            }
+          ]
+        },
+        {
+          "id": "swe-dev",
+          "name": "SWE-Dev",
+          "released": "2025-04",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "9B",
+            "32B"
+          ],
+          "notes": "Open software-engineering agent models in 7B, 9B and 32B sizes.",
+          "source": "https://huggingface.co/zai-org/SWE-Dev-32B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "autoglm",
+      "name": "AutoGLM / agents",
+      "modality": "world",
+      "models": [
+        {
+          "id": "agentlm",
+          "name": "AgentLM",
+          "released": "2023-10",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "Llama-2 models instruction-tuned on the AgentInstruct dataset for general agent tasks.",
+          "source": "https://huggingface.co/zai-org/agentlm-7b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama-2-chat",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/zai-org/agentlm-7b"
+            }
+          ]
+        },
+        {
+          "id": "autoglm",
+          "name": "AutoGLM",
+          "released": "2024-10-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Phone- and browser-operating agent launched as a product.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "autoglm-phone-9b",
+          "name": "AutoGLM-Phone-9B",
+          "released": "2025-12-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "AutoGLM-Phone-9B-Multilingual"
+          ],
+          "notes": "Open phone-use agent model.",
+          "source": "https://huggingface.co/zai-org/AutoGLM-Phone-9B",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

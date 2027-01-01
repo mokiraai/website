@@ -1,0 +1,91 @@
+{
+  "id": "speakleash",
+  "name": "SpeakLeash (Bielik.AI)",
+  "country": "PL",
+  "founded": 2022,
+  "kind": "community",
+  "parent": null,
+  "url": "https://bielik.ai",
+  "families": [
+    {
+      "id": "bielik",
+      "name": "Bielik",
+      "modality": "language",
+      "models": [
+        {
+          "id": "bielik-7b-v0-1",
+          "name": "Bielik 7B v0.1",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First Polish Bielik model, built on Mistral 7B with ACK Cyfronet AGH.",
+          "source": "https://arxiv.org/abs/2410.18565",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral-7B-v0.1",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2410.18565"
+            }
+          ]
+        },
+        {
+          "id": "bielik-11b-v2",
+          "name": "Bielik 11B v2",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v2.0",
+            "v2.1",
+            "v2.2",
+            "v2.3",
+            "v2.5",
+            "v2.6"
+          ],
+          "notes": "11B Polish model scaled up from Mistral 7B v0.2, with later v2.x refreshes.",
+          "source": "https://arxiv.org/abs/2505.02410",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B Instruct v0.2",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2505.02410"
+            }
+          ]
+        },
+        {
+          "id": "bielik-v3-small",
+          "name": "Bielik v3 small",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Bielik 1.5B v3",
+            "Bielik 4.5B v3"
+          ],
+          "notes": "Small 1.5B and 4.5B Polish models.",
+          "source": "https://arxiv.org/abs/2505.02550",
+          "verified": false
+        },
+        {
+          "id": "bielik-v3",
+          "name": "Bielik v3",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Bielik 7B v3",
+            "Bielik 11B v3",
+            "Bielik-One"
+          ],
+          "notes": "Apache 2.0 7B and 11B series with a Polish-optimised tokenizer, alongside the Bielik-One decision models; exact date not confirmed.",
+          "source": "https://arxiv.org/abs/2604.10799",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

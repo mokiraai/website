@@ -1,0 +1,61 @@
+{
+  "id": "compvis",
+  "name": "CompVis (Heidelberg University / LMU Munich)",
+  "country": "DE",
+  "founded": null,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://ommer-lab.com",
+  "families": [
+    {
+      "id": "vqgan",
+      "name": "VQGAN",
+      "modality": "image",
+      "models": [
+        {
+          "id": "vqgan",
+          "name": "VQGAN",
+          "released": "2020-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Taming Transformers model combining a convolutional VQGAN with an autoregressive transformer.",
+          "source": "https://arxiv.org/abs/2012.09841",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "latent-diffusion",
+      "name": "Latent Diffusion",
+      "modality": "image",
+      "models": [
+        {
+          "id": "latent-diffusion",
+          "name": "Latent Diffusion (LDM)",
+          "released": "2021-12-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Diffusion in a learned latent space, the architecture behind Stable Diffusion.",
+          "source": "https://arxiv.org/abs/2112.10752",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-v1",
+          "name": "Stable Diffusion v1",
+          "released": "2022-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1-1",
+            "v1-2",
+            "v1-3",
+            "v1-4"
+          ],
+          "notes": "First public Stable Diffusion checkpoints, trained with Stability AI and Runway on LAION data.",
+          "source": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

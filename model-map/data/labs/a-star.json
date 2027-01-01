@@ -1,0 +1,50 @@
+{
+  "id": "a-star",
+  "name": "A*STAR (Institute for Infocomm Research)",
+  "country": "SG",
+  "founded": 1991,
+  "kind": "government",
+  "parent": null,
+  "url": "https://www.a-star.edu.sg",
+  "families": [
+    {
+      "id": "meralion",
+      "name": "MERaLiON",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "meralion-audiollm",
+          "name": "MERaLiON-AudioLLM",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Speech-text LLM for Singapore's accents and languages, combining a Whisper-derived encoder with SEA-LION v3.",
+          "source": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "AI Singapore",
+              "name": "SEA-LION v3",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION"
+            }
+          ]
+        },
+        {
+          "id": "meralion-2",
+          "name": "MERaLiON-2",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MERaLiON-2-10B",
+            "MERaLiON-2-3B"
+          ],
+          "notes": "Second-generation audio LLM in 10B and 3B sizes.",
+          "source": "https://huggingface.co/MERaLiON/MERaLiON-2-10B",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

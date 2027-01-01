@@ -1,0 +1,204 @@
+{
+  "id": "tii",
+  "name": "Technology Innovation Institute (TII)",
+  "country": "AE",
+  "founded": 2020,
+  "kind": "government",
+  "parent": "Advanced Technology Research Council (ATRC)",
+  "url": "https://www.tii.ae",
+  "families": [
+    {
+      "id": "noor",
+      "name": "Noor",
+      "modality": "language",
+      "models": [
+        {
+          "id": "noor",
+          "name": "Noor",
+          "released": "2022-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "10B-parameter Arabic language model built with LightOn, billed at launch as the largest Arabic NLP model.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "falcon",
+      "name": "Falcon",
+      "modality": "language",
+      "models": [
+        {
+          "id": "falcon-40b",
+          "name": "Falcon 40B",
+          "released": "2023-05-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Falcon 7B",
+            "Falcon 40B Instruct",
+            "Falcon 7B Instruct"
+          ],
+          "notes": "Open model that topped the Hugging Face leaderboard at launch and moved to Apache 2.0, with a 7B sibling.",
+          "source": "https://huggingface.co/tiiuae/falcon-40b",
+          "verified": true
+        },
+        {
+          "id": "falcon-180b",
+          "name": "Falcon 180B",
+          "released": "2023-09-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "180B model trained on 3.5 trillion tokens, then the largest openly available LLM.",
+          "source": "https://huggingface.co/tiiuae/falcon-180B",
+          "verified": true
+        },
+        {
+          "id": "falcon-2-11b",
+          "name": "Falcon 2 11B",
+          "released": "2024-05-13",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Falcon 2 11B VLM"
+          ],
+          "notes": "Multilingual 11B model with a vision-language variant.",
+          "source": "https://huggingface.co/tiiuae/falcon-11B",
+          "verified": true
+        },
+        {
+          "id": "falcon-mamba-7b",
+          "name": "Falcon Mamba 7B",
+          "released": "2024-08-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First strong open state-space (Mamba) language model at 7B scale.",
+          "source": "https://arxiv.org/abs/2410.05355",
+          "verified": true
+        },
+        {
+          "id": "falcon-3",
+          "name": "Falcon 3",
+          "released": "2024-12-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Falcon3 1B",
+            "Falcon3 3B",
+            "Falcon3 7B",
+            "Falcon3 10B",
+            "Falcon3 Mamba 7B"
+          ],
+          "notes": "Family of efficient small models from 1B to 10B, including a Mamba variant.",
+          "source": "https://huggingface.co/tiiuae/Falcon3-10B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "falcon-e",
+          "name": "Falcon-E",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Falcon-E 1B",
+            "Falcon-E 3B"
+          ],
+          "notes": "1.58-bit ternary versions of Falcon 3 for extreme edge efficiency.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "falcon-arabic",
+          "name": "Falcon Arabic",
+          "released": "2025-05-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First Arabic model of the Falcon series, built on Falcon 3 7B.",
+          "source": "https://www.businesswire.com/news/home/20250521901857/en",
+          "verified": false
+        },
+        {
+          "id": "falcon-h1",
+          "name": "Falcon-H1",
+          "released": "2025-05-21",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Falcon-H1 0.5B",
+            "Falcon-H1 1.5B",
+            "Falcon-H1 1.5B Deep",
+            "Falcon-H1 3B",
+            "Falcon-H1 7B",
+            "Falcon-H1 34B"
+          ],
+          "notes": "Hybrid attention plus state-space (Mamba) family from 0.5B to 34B parameters.",
+          "source": "https://www.businesswire.com/news/home/20250521901857/en",
+          "verified": false
+        },
+        {
+          "id": "falcon-emirati",
+          "name": "Falcon-Emirati",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B model built for Emirati Arabic, launched with Arabic speech and OCR models; exact date not confirmed.",
+          "source": "https://www.zawya.com/en/press-release/companies-news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding-1523900",
+          "verified": false
+        },
+        {
+          "id": "falcon-h1-arabic",
+          "name": "Falcon-H1 Arabic",
+          "released": "2026-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Falcon-H1 Arabic 3B",
+            "Falcon-H1 Arabic 7B",
+            "Falcon-H1 Arabic 34B"
+          ],
+          "notes": "Arabic hybrid models in 3B, 7B and 34B sizes that topped the Open Arabic LLM Leaderboard.",
+          "source": "https://www.hpcwire.com/off-the-wire/uaes-tii-launches-falcon-h1-arabic-models-in-3b-7b-and-34b-configurations/",
+          "verified": true
+        },
+        {
+          "id": "falcon-h1r-7b",
+          "name": "Falcon-H1R 7B",
+          "released": "2026-01-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B hybrid reasoning model that TII says outperforms models several times its size.",
+          "source": "https://www.businesswire.com/news/home/20260105981339/en/TII-Launches-Falcon-Reasoning-Best-7B-AI-Model-Globally-Also-Outperforms-Larger-Models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "falcon-perception",
+      "name": "Falcon Perception",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "falcon-ocr-arabic",
+          "name": "Falcon-OCR-Arabic",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Lightweight Arabic OCR model launched with Falcon-Emirati; exact date not confirmed.",
+          "source": "https://www.zawya.com/en/press-release/companies-news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding-1523900",
+          "verified": false
+        },
+        {
+          "id": "falcon-perception",
+          "name": "Falcon Perception",
+          "released": "2026-05-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal perception model for detection and segmentation that TII positions against SAM 3.",
+          "source": "https://tii.ae/news/tii-launches-falcon-perception-new-multimodal-ai-model-helps-machines-see-and-understand-world",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "id": "hugging-face",
+  "name": "Hugging Face",
+  "country": "US",
+  "founded": 2016,
+  "kind": "company",
+  "parent": null,
+  "url": "https://huggingface.co",
+  "families": [
+    {
+      "id": "distilbert",
+      "name": "DistilBERT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "distilbert",
+          "name": "DistilBERT",
+          "released": "2019-10-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "DistilGPT2",
+            "DistilRoBERTa"
+          ],
+          "notes": "Distilled BERT that is 40% smaller and 60% faster, one of the most downloaded models ever.",
+          "source": "https://arxiv.org/abs/1910.01108",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "BERT base",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/1910.01108"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr",
+      "modality": "language",
+      "models": [
+        {
+          "id": "starchat",
+          "name": "StarChat",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "StarChat Alpha",
+            "StarChat Beta"
+          ],
+          "notes": "Coding-assistant fine-tunes of StarCoder from the H4 team.",
+          "source": "https://huggingface.co/HuggingFaceH4/starchat-beta",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "BigCode",
+              "name": "StarCoder",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/HuggingFaceH4/starchat-beta"
+            }
+          ]
+        },
+        {
+          "id": "zephyr-7b",
+          "name": "Zephyr 7B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Zephyr 7B Alpha",
+            "Zephyr 7B Beta"
+          ],
+          "notes": "Distilled-DPO fine-tune of Mistral 7B that popularised alignment without human preference data.",
+          "source": "https://arxiv.org/abs/2310.16944",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B v0.1",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta"
+            }
+          ]
+        },
+        {
+          "id": "zephyr-7b-gemma",
+          "name": "Zephyr 7B Gemma",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Zephyr recipe applied to Google's Gemma 7B.",
+          "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemma 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+            }
+          ]
+        },
+        {
+          "id": "zephyr-orpo-141b",
+          "name": "Zephyr ORPO 141B",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "ORPO fine-tune of Mixtral 8x22B made with Argilla and KAIST.",
+          "source": "https://huggingface.co/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mixtral 8x22B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idefics",
+      "name": "Idefics",
+      "modality": "language",
+      "models": [
+        {
+          "id": "idefics",
+          "name": "IDEFICS",
+          "released": "2023-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "IDEFICS 9B",
+            "IDEFICS 80B"
+          ],
+          "notes": "Open reproduction of DeepMind's Flamingo visual language model in 9B and 80B sizes.",
+          "source": "https://huggingface.co/HuggingFaceM4/idefics-80b",
+          "verified": true
+        },
+        {
+          "id": "idefics2",
+          "name": "Idefics2",
+          "released": "2024-04-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "8B vision-language model with much improved OCR and document understanding.",
+          "source": "https://huggingface.co/HuggingFaceM4/idefics2-8b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B v0.1",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/HuggingFaceM4/idefics2-8b"
+            }
+          ]
+        },
+        {
+          "id": "idefics3",
+          "name": "Idefics3",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Idefics3-8B-Llama3"
+          ],
+          "notes": "Llama-3-based successor focused on document understanding.",
+          "source": "https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 8B Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smollm",
+      "name": "SmolLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "smollm",
+          "name": "SmolLM",
+          "released": "2024-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SmolLM 135M",
+            "SmolLM 360M",
+            "SmolLM 1.7B"
+          ],
+          "notes": "Family of tiny on-device language models at 135M, 360M and 1.7B parameters.",
+          "source": "https://huggingface.co/blog/smollm",
+          "verified": true
+        },
+        {
+          "id": "smollm2",
+          "name": "SmolLM2",
+          "released": "2024-11-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SmolLM2 135M",
+            "SmolLM2 360M",
+            "SmolLM2 1.7B"
+          ],
+          "notes": "Second-generation small models with better instruction following and function calling.",
+          "source": "https://arxiv.org/abs/2502.02737",
+          "verified": true
+        },
+        {
+          "id": "smollm3",
+          "name": "SmolLM3",
+          "released": "2025-07-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3B multilingual long-context model with a dual-mode reasoning switch.",
+          "source": "https://huggingface.co/blog/smollm3",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "smolvlm",
+      "name": "SmolVLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "smolvlm",
+          "name": "SmolVLM",
+          "released": "2024-11-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2B vision-language model built for low memory use.",
+          "source": "https://huggingface.co/blog/smolvlm",
+          "verified": true
+        },
+        {
+          "id": "smolvlm-256m-500m",
+          "name": "SmolVLM 256M / 500M",
+          "released": "2025-01-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Billed as the smallest vision-language models, able to run in under 1 GB of memory.",
+          "source": "https://huggingface.co/blog/smolervlm",
+          "verified": true
+        },
+        {
+          "id": "smolvlm2",
+          "name": "SmolVLM2",
+          "released": "2025-02-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SmolVLM2 256M",
+            "SmolVLM2 500M",
+            "SmolVLM2 2.2B"
+          ],
+          "notes": "Extends the small VLM line to video understanding.",
+          "source": "https://huggingface.co/blog/smolvlm2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "smolvla",
+      "name": "SmolVLA",
+      "modality": "world",
+      "models": [
+        {
+          "id": "smolvla",
+          "name": "SmolVLA",
+          "released": "2025-06-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "450M vision-language-action model for affordable robots, trained on LeRobot community data.",
+          "source": "https://huggingface.co/blog/smolvla",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "distil-whisper",
+          "name": "Distil-Whisper",
+          "released": "2023-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Distilled Whisper that is about six times faster with near-equal English accuracy.",
+          "source": "https://arxiv.org/abs/2311.00430",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "Whisper large-v2",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/2311.00430"
+            }
+          ]
+        },
+        {
+          "id": "parler-tts",
+          "name": "Parler-TTS",
+          "released": "2024-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Parler-TTS Mini",
+            "Parler-TTS Large"
+          ],
+          "notes": "Open text-to-speech model controllable through natural-language voice descriptions.",
+          "source": "https://huggingface.co/parler-tts/parler_tts_mini_v0.1",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

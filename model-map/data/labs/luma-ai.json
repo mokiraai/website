@@ -1,0 +1,168 @@
+{
+  "id": "luma-ai",
+  "name": "Luma AI",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://lumalabs.ai",
+  "families": [
+    {
+      "id": "genie",
+      "name": "Genie",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "genie",
+          "name": "Genie",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Genie 1.0"
+          ],
+          "notes": "Text-to-3D model that generates textured meshes in seconds, first offered as a Discord research preview.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "ray",
+      "name": "Dream Machine / Ray",
+      "modality": "video",
+      "models": [
+        {
+          "id": "dream-machine",
+          "name": "Dream Machine",
+          "released": "2024-06",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Dream Machine 1.5"
+          ],
+          "notes": "Luma's first text- and image-to-video model, later referred to as Ray1.",
+          "source": "https://www.businesswire.com/news/home/20241204195190/en",
+          "verified": true
+        },
+        {
+          "id": "ray1-6",
+          "name": "Ray1.6",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Updated Dream Machine video model that added camera-motion control.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ray2",
+          "name": "Ray2",
+          "released": "2025-01-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Video model trained with roughly 10x the compute of Ray1, with more natural motion and physics.",
+          "source": "https://lumalabs.ai/changelog/introducing-ray2",
+          "verified": true
+        },
+        {
+          "id": "ray2-flash",
+          "name": "Ray2 Flash",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster and cheaper version of Ray2.",
+          "source": "https://cgworld.jp/flashnews/202503-Luma-Ray2-update.html",
+          "verified": true
+        },
+        {
+          "id": "ray3",
+          "name": "Ray3",
+          "released": "2025-09-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Video model with a reasoning mode and native HDR output.",
+          "source": "https://lumalabs.ai/news/ray3",
+          "verified": true
+        },
+        {
+          "id": "ray3-modify",
+          "name": "Ray3 Modify",
+          "released": "2025-12-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Ray3 model for modifying existing footage using character references and start/end frames.",
+          "source": "https://lumalabs.ai/news/ray3-modify",
+          "verified": true
+        },
+        {
+          "id": "ray3-14",
+          "name": "Ray3.14",
+          "released": "2026-01-26",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Ray3 update with native 1080p output, about 4x faster generation and 3x lower price.",
+          "source": "https://lumalabs.ai/news/ray3_14",
+          "verified": true
+        },
+        {
+          "id": "ray3-2",
+          "name": "Ray3.2",
+          "released": "2026-06-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Adds frame-level control and exposes the full Ray control surface through an API.",
+          "source": "https://lumalabs.ai/news/introducing-ray-3-2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "modality": "image",
+      "models": [
+        {
+          "id": "photon",
+          "name": "Photon",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Photon Flash"
+          ],
+          "notes": "Luma's first image generation model, launched alongside the redesigned Dream Machine.",
+          "source": "https://www.tomsguide.com/ai/ai-image-video/luma-labs-gives-dream-machine-a-huge-upgrade-alongside-new-image-model-creating-ai-video-just-got-easier",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "uni",
+      "name": "Uni (Unified Intelligence)",
+      "modality": "image",
+      "models": [
+        {
+          "id": "uni-1",
+          "name": "Uni-1",
+          "released": "2026-03-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First 'Unified Intelligence' model, reasoning in language and rendering images in one architecture; powers Luma Agents.",
+          "source": "https://techcrunch.com/2026/03/05/exclusive-luma-launches-creative-ai-agents-powered-by-its-new-unified-intelligence-models/",
+          "verified": true
+        },
+        {
+          "id": "uni-1-1",
+          "name": "Uni-1.1",
+          "released": "2026-05-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Updated Uni model released with a public API for image generation and natural-language editing.",
+          "source": "https://lumalabs.ai/news/uni-1-1-api",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

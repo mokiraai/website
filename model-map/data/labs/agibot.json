@@ -1,0 +1,74 @@
+{
+  "id": "agibot",
+  "name": "AgiBot",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.agibot.com",
+  "families": [
+    {
+      "id": "genie-operator",
+      "name": "Genie Operator",
+      "modality": "world",
+      "models": [
+        {
+          "id": "go-1",
+          "name": "GO-1",
+          "released": "2025-03-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GO-1-Air"
+          ],
+          "notes": "Generalist embodied foundation model with a vision-language-latent-action design.",
+          "source": "https://arxiv.org/abs/2503.06669",
+          "verified": true
+        },
+        {
+          "id": "enerverse-ac",
+          "name": "EnerVerse-AC",
+          "released": "2025-05-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Action-conditioned embodied world model.",
+          "source": "https://huggingface.co/agibot-world/EnerVerse-AC",
+          "verified": true
+        },
+        {
+          "id": "genie-envisioner",
+          "name": "Genie Envisioner",
+          "released": "2025-08-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Genie-Envisioner-Sim v2.0"
+          ],
+          "notes": "Unified world foundation platform for robotic manipulation.",
+          "source": "https://huggingface.co/agibot-world/Genie-Envisioner-v1.0",
+          "verified": true
+        },
+        {
+          "id": "go-2",
+          "name": "GO-2",
+          "released": "2026-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Successor that unifies reasoning and action through an action chain of thought.",
+          "source": "https://www.agibot.com/article/231/detail/56.html",
+          "verified": true
+        },
+        {
+          "id": "egocraft",
+          "name": "EgoCraft",
+          "released": "2026-12-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language-action model pre-trained on over 100,000 hours of egocentric human video.",
+          "source": "https://huggingface.co/agibot-world/EgoCraft-4B-Base",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

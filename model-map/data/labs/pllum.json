@@ -1,0 +1,52 @@
+{
+  "id": "pllum",
+  "name": "PLLuM consortium",
+  "country": "PL",
+  "founded": 2023,
+  "kind": "government",
+  "parent": null,
+  "url": "https://pllum.org.pl",
+  "families": [
+    {
+      "id": "pllum",
+      "name": "PLLuM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pllum",
+          "name": "PLLuM",
+          "released": "2025-02-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "PLLuM-8B",
+            "PLLuM-12B",
+            "PLLuM-8x7B",
+            "Llama-PLLuM-70B"
+          ],
+          "notes": "Polish government-backed model family in 8B, 12B and 70B sizes built on Llama and Mistral bases.",
+          "source": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral NeMo (12B variants)",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat"
+            }
+          ]
+        },
+        {
+          "id": "pllum-refresh",
+          "name": "PLLuM (11-model refresh)",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Eleven new open models including refreshed 8B, 12B and 70B versions and a new 4B class; exact date not confirmed.",
+          "source": "https://ispan.waw.pl/default/en/launch-of-the-new-pllum-language-models/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

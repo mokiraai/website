@@ -1,0 +1,260 @@
+{
+  "id": "nomic",
+  "name": "Nomic AI",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.nomic.ai",
+  "families": [
+    {
+      "id": "gpt4all",
+      "name": "GPT4All",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt4all",
+          "name": "GPT4All",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "gpt4all-lora"
+          ],
+          "notes": "LoRA assistant model trained on GPT-3.5-Turbo generations that launched the GPT4All local-LLM project.",
+          "source": "https://github.com/nomic-ai/gpt4all",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 7B",
+              "relation": "fine-tune",
+              "source": "https://github.com/nomic-ai/gpt4all"
+            }
+          ]
+        },
+        {
+          "id": "gpt4all-j",
+          "name": "GPT4All-J",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1.0",
+            "v1.1-breezy",
+            "v1.2-jazzy",
+            "v1.3-groovy"
+          ],
+          "notes": "Apache-2 licensed assistant model.",
+          "source": "https://huggingface.co/nomic-ai/gpt4all-j",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "GPT-J 6B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nomic-ai/gpt4all-j"
+            }
+          ]
+        },
+        {
+          "id": "gpt4all-13b-snoozy",
+          "name": "GPT4All-13B-snoozy",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "13B assistant fine-tune.",
+          "source": "https://huggingface.co/nomic-ai/gpt4all-13b-snoozy",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nomic-ai/gpt4all-13b-snoozy"
+            }
+          ]
+        },
+        {
+          "id": "gpt4all-mpt",
+          "name": "GPT4All-MPT",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Assistant fine-tune of MPT-7B.",
+          "source": "https://huggingface.co/nomic-ai/gpt4all-mpt",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "MosaicML",
+              "name": "MPT-7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nomic-ai/gpt4all-mpt"
+            }
+          ]
+        },
+        {
+          "id": "gpt4all-falcon",
+          "name": "GPT4All-Falcon",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Assistant fine-tune of Falcon 7B.",
+          "source": "https://huggingface.co/nomic-ai/gpt4all-falcon",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Technology Innovation Institute",
+              "name": "Falcon 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nomic-ai/gpt4all-falcon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomic-embed-text",
+      "name": "Nomic Embed Text",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "nomic-embed-text-v1-5",
+          "name": "Nomic Embed Text v1.5",
+          "released": "2024-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Adds Matryoshka resizable embedding dimensions.",
+          "source": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+          "verified": true
+        },
+        {
+          "id": "nomic-embed-text-v1",
+          "name": "Nomic Embed Text v1",
+          "released": "2024-02-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First fully reproducible open long-context (8192-token) text embedder.",
+          "source": "https://nomic.ai/news/nomic-embed-text-v1",
+          "verified": true
+        },
+        {
+          "id": "modernbert-embed",
+          "name": "ModernBERT Embed",
+          "released": "2024-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embedding model trained from ModernBERT-base on the Nomic Embed data.",
+          "source": "https://huggingface.co/nomic-ai/modernbert-embed-base",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Answer.AI / LightOn",
+              "name": "ModernBERT-base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nomic-ai/modernbert-embed-base"
+            }
+          ]
+        },
+        {
+          "id": "nomic-embed-text-v2",
+          "name": "Nomic Embed Text v2",
+          "released": "2025-02-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "nomic-embed-text-v2-moe"
+          ],
+          "notes": "Multilingual embedder and first general-purpose mixture-of-experts embedding model.",
+          "source": "https://simonwillison.net/2025/Feb/12/nomic-embed-text-v2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nomic-embed-vision",
+      "name": "Nomic Embed Vision / Multimodal",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "nomic-embed-vision-v1",
+          "name": "Nomic Embed Vision v1",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision encoder aligned to the Nomic Embed Text latent space.",
+          "source": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1",
+          "verified": false
+        },
+        {
+          "id": "nomic-embed-vision-v1-5",
+          "name": "Nomic Embed Vision v1.5",
+          "released": "2024-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision encoder aligned to Nomic Embed Text v1.5.",
+          "source": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5",
+          "verified": true
+        },
+        {
+          "id": "nomic-embed-multimodal",
+          "name": "Nomic Embed Multimodal",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3b",
+            "7b"
+          ],
+          "notes": "Dense embeddings for interleaved text and document images.",
+          "source": "https://huggingface.co/nomic-ai/nomic-embed-multimodal-7b",
+          "verified": false
+        },
+        {
+          "id": "colnomic-embed-multimodal",
+          "name": "ColNomic Embed Multimodal",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3b",
+            "7b"
+          ],
+          "notes": "Multi-vector late-interaction embeddings for visual documents.",
+          "source": "https://huggingface.co/nomic-ai/colnomic-embed-multimodal-7b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "nomic-embed-code",
+      "name": "Nomic Embed Code",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "coderankembed",
+          "name": "CodeRankEmbed",
+          "released": "2024-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "CodeRankLLM"
+          ],
+          "notes": "Compact code-retrieval embedder trained on CoRNStack, released with the CodeRankLLM reranker.",
+          "source": "https://huggingface.co/nomic-ai/CodeRankEmbed",
+          "verified": true
+        },
+        {
+          "id": "nomic-embed-code",
+          "name": "Nomic Embed Code",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B code-retrieval embedding model trained on CoRNStack.",
+          "source": "https://huggingface.co/nomic-ai/nomic-embed-code",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "trillion-labs",
+  "name": "Trillion Labs",
+  "country": "KR",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://trillionlabs.co",
+  "families": [
+    {
+      "id": "tri",
+      "name": "Tri",
+      "modality": "language",
+      "models": [
+        {
+          "id": "trida-7b",
+          "name": "Trida-7B",
+          "released": "2025",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Diffusion-based language model experiment; details not confirmed.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "trillion-7b-preview",
+          "name": "Trillion-7B-preview",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Korean-centric multilingual model trained with cross-lingual document attention.",
+          "source": "https://arxiv.org/abs/2504.15431",
+          "verified": false
+        },
+        {
+          "id": "tri-21b",
+          "name": "Tri-21B",
+          "released": "2025-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Tri-7B"
+          ],
+          "notes": "21B from-scratch Korean model, alongside a refreshed Tri-7B.",
+          "source": "https://huggingface.co/trillionlabs/Tri-21B",
+          "verified": false
+        },
+        {
+          "id": "tri-70b-preview-sft",
+          "name": "Tri-70B-preview-SFT",
+          "released": "2025-09",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Preview checkpoint of a 70B model.",
+          "source": "https://huggingface.co/collections/trillionlabs/tri-series",
+          "verified": false
+        },
+        {
+          "id": "tri-21b-think",
+          "name": "Tri-21B-Think",
+          "released": "2026-02-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Tri-21B-Think Preview"
+          ],
+          "notes": "Open-weight reasoning version of Tri-21B.",
+          "source": "https://artificialanalysis.ai/models/releases/tri-21b-think-v0-5",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

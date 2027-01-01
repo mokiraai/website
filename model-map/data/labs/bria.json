@@ -1,0 +1,187 @@
+{
+  "id": "bria",
+  "name": "Bria AI",
+  "country": "IL",
+  "founded": 2020,
+  "kind": "company",
+  "parent": null,
+  "url": "https://bria.ai",
+  "families": [
+    {
+      "id": "bria",
+      "name": "BRIA text-to-image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "bria-2-2-hd",
+          "name": "BRIA 2.2 HD",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Early source-available text-to-image model trained only on licensed data.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "bria-2-3",
+          "name": "BRIA 2.3",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "BRIA 2.3 Fast"
+          ],
+          "notes": "Licensed-data text-to-image model with ControlNet and background-generation companions.",
+          "source": "https://bria.ai/blog/introducing-bria-2-3-background-generation",
+          "verified": false
+        },
+        {
+          "id": "bria-3-1",
+          "name": "BRIA 3.1",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Third-generation text-to-image model preceding 3.2.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "bria-3-2",
+          "name": "BRIA 3.2",
+          "released": "2025-06-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "4B-parameter model with much-improved text rendering, released with source-available weights.",
+          "source": "https://www.prnewswire.com/il/news-releases/bria-launches-open-source-text-to-image-ai-model-that-matches-industry-leading-performance-at-one-third-the-size-302492468.html",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fibo",
+      "name": "FIBO",
+      "modality": "image",
+      "models": [
+        {
+          "id": "fibo",
+          "name": "FIBO",
+          "released": "2025-11-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Fibo-lite"
+          ],
+          "notes": "8B-parameter model trained on long structured JSON captions for deterministic, controllable generation.",
+          "source": "https://siliconangle.com/2025/11/03/bria-unveils-fibo-foundation-model-predictable-brand-safe-ai-generation",
+          "verified": true
+        },
+        {
+          "id": "fibo-edit",
+          "name": "FIBO Edit",
+          "released": "2026-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Fibo-Edit-RMBG"
+          ],
+          "notes": "JSON-driven image editing counterpart to FIBO.",
+          "source": "https://huggingface.co/briaai/models",
+          "verified": false
+        },
+        {
+          "id": "fibo-1-5",
+          "name": "FIBO 1.5",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Fibo-Edit-1.5-base",
+            "Fibo-Edit-1.5-turbo"
+          ],
+          "notes": "Updated FIBO generation model with matching Edit 1.5 base and turbo checkpoints.",
+          "source": "https://huggingface.co/briaai/models",
+          "verified": false
+        },
+        {
+          "id": "fibo-2-0",
+          "name": "FIBO 2.0",
+          "released": "2026-10-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Fibo-2.0-dev",
+            "Fibo-2.0-edit-turbo"
+          ],
+          "notes": "Single 8B model handling both image generation and editing with one set of weights.",
+          "source": "https://runware.ai/creators/bria",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rmbg",
+      "name": "RMBG",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "rmbg-1-4",
+          "name": "RMBG-1.4",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Widely downloaded background-removal model trained on licensed images.",
+          "source": "https://huggingface.co/briaai/RMBG-1.4",
+          "verified": false
+        },
+        {
+          "id": "rmbg-2-0",
+          "name": "RMBG-2.0",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Next-generation background removal that significantly improves on v1.4.",
+          "source": "https://bria.ai/introducing-the-rmbg-v2-0-model-the-next-generation-in-background-removal-from-images",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Nankai University",
+              "name": "BiRefNet",
+              "relation": "architecture",
+              "source": "https://huggingface.co/briaai/RMBG-2.0"
+            }
+          ]
+        },
+        {
+          "id": "rmbg-3-0",
+          "name": "RMBG-3.0",
+          "released": "2026-11-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Third-generation image background-removal model.",
+          "source": "https://www.llmreference.com/model/rmbg-3.0",
+          "verified": true
+        },
+        {
+          "id": "v-rmbg-2-0",
+          "name": "V-RMBG 2.0",
+          "released": "2025-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Video background-removal model.",
+          "source": "https://huggingface.co/briaai/models",
+          "verified": false
+        },
+        {
+          "id": "v-rmbg-3-0",
+          "name": "V-RMBG 3.0",
+          "released": "2026-06-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Temporally aware video background removal that avoids frame-by-frame flicker.",
+          "source": "https://www.prnewswire.com/il/news-releases/bria-launches-v-rmbg-3-0-state-of-the-art-video-background-removal-model-302796516.html",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

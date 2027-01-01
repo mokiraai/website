@@ -1,0 +1,95 @@
+{
+  "id": "bharatgen",
+  "name": "BharatGen",
+  "country": "IN",
+  "founded": 2024,
+  "kind": "government",
+  "parent": null,
+  "url": "https://bharatgen.com",
+  "families": [
+    {
+      "id": "param",
+      "name": "Param",
+      "modality": "language",
+      "models": [
+        {
+          "id": "param-1",
+          "name": "Param-1",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2.9B bilingual Hindi-English foundation model from the government-backed IIT Bombay-led consortium.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "param2-17b",
+          "name": "Param2 17B",
+          "released": "2026-02-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Param2 Thinking"
+          ],
+          "notes": "17B sovereign multilingual model for 22 Indian languages, launched at the India AI Impact Summit.",
+          "source": "https://www.businesstoday.in/amp/technology/news/story/most-real-world-use-cases-dont-need-trillion-parameter-ai-bharatgen-ceo-rishi-bal-on-param-2-launch-516374-2026-02-16",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "patram",
+      "name": "Patram",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "patram",
+          "name": "Patram",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-language document foundation model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "patram-1-5",
+          "name": "Patram 1.5",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Apache 2.0 document-processing model aimed at enterprises; exact date not confirmed.",
+          "source": "https://inc42.com/buzz/bharatgen-launches-patram-1-5-to-target-enterprise-document-processing/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "sooktam",
+          "name": "Sooktam",
+          "released": "2026-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multilingual text-to-speech model unveiled at the India AI Impact Summit.",
+          "source": "https://analyticsindiamag.com/ai-news/after-param2-bharatgen-unveils-patram-sooktam-shrutam-ai-models-at-india-ai-impact-summit",
+          "verified": false
+        },
+        {
+          "id": "shrutam",
+          "name": "Shrutam",
+          "released": "2026-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multilingual speech recognition model unveiled at the India AI Impact Summit.",
+          "source": "https://analyticsindiamag.com/ai-news/after-param2-bharatgen-unveils-patram-sooktam-shrutam-ai-models-at-india-ai-impact-summit",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

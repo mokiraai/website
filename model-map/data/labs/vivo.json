@@ -1,0 +1,43 @@
+{
+  "id": "vivo",
+  "name": "vivo",
+  "country": "CN",
+  "founded": 2009,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.vivo.com",
+  "families": [
+    {
+      "id": "bluelm",
+      "name": "BlueLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "bluelm",
+          "name": "BlueLM",
+          "released": "2023-11-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "BlueLM-7B",
+            "BlueLM-70B",
+            "BlueLM-175B"
+          ],
+          "notes": "vivo's in-house model matrix, with a 7B model opened on Hugging Face.",
+          "source": "https://huggingface.co/vivo-ai/BlueLM-7B-Chat",
+          "verified": true
+        },
+        {
+          "id": "bluelm-v-3b",
+          "name": "BlueLM-V-3B",
+          "released": "2024-11-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Algorithm-system co-design for multimodal LLMs on phones.",
+          "source": "https://arxiv.org/abs/2411.10640",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "laion",
+  "name": "LAION",
+  "country": "DE",
+  "founded": 2021,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://laion.ai",
+  "families": [
+    {
+      "id": "openclip",
+      "name": "OpenCLIP",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "openclip-vit-h-14-laion-2b",
+          "name": "OpenCLIP ViT-H/14 (LAION-2B)",
+          "released": "2022-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ViT-B/32",
+            "ViT-L/14",
+            "ViT-g/14"
+          ],
+          "notes": "Open CLIP model trained on LAION-2B, used as the text encoder of Stable Diffusion 2.",
+          "source": "https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "CLIP",
+              "relation": "architecture",
+              "source": "https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K"
+            }
+          ]
+        },
+        {
+          "id": "openclip-vit-bigg-14-laion-2b",
+          "name": "OpenCLIP ViT-bigG/14 (LAION-2B)",
+          "released": "2023-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Largest LAION CLIP model, later used as a text encoder in SDXL.",
+          "source": "https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "CLIP",
+              "relation": "architecture",
+              "source": "https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k"
+            }
+          ]
+        },
+        {
+          "id": "openclip-convnext-clip",
+          "name": "OpenCLIP ConvNeXt CLIP",
+          "released": "2023-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ConvNeXt-Base",
+            "ConvNeXt-Large",
+            "ConvNeXt-XXLarge"
+          ],
+          "notes": "CLIP models with ConvNeXt image towers trained on LAION-2B.",
+          "source": "https://huggingface.co/laion/CLIP-convnext_large_d.laion2B-s26B-b102K-augreg",
+          "verified": true
+        },
+        {
+          "id": "openclip-coca",
+          "name": "OpenCLIP CoCa",
+          "released": "2023-02",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ViT-B/32",
+            "ViT-L/14"
+          ],
+          "notes": "Open reproduction of Contrastive Captioners trained on LAION-2B.",
+          "source": "https://huggingface.co/laion/CoCa-ViT-L-14-laion2B-s13B-b90k",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "clap",
+      "name": "LAION-CLAP",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "laion-clap",
+          "name": "LAION-CLAP",
+          "released": "2022-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Contrastive language-audio pretraining model trained on LAION-Audio-630K.",
+          "source": "https://arxiv.org/abs/2211.06687",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "openflamingo",
+      "name": "OpenFlamingo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "openflamingo",
+          "name": "OpenFlamingo",
+          "released": "2023-03-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OpenFlamingo-9B",
+            "OpenFlamingo v2 3B/4B/9B"
+          ],
+          "notes": "Open-source reproduction of DeepMind's Flamingo vision-language model.",
+          "source": "https://laion.ai/blog/open-flamingo/",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "DeepMind",
+              "name": "Flamingo",
+              "relation": "architecture",
+              "source": "https://laion.ai/blog/open-flamingo/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-assistant",
+      "name": "Open Assistant",
+      "modality": "language",
+      "models": [
+        {
+          "id": "openassistant-sft-1-pythia-12b",
+          "name": "OpenAssistant SFT-1 Pythia-12B",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First released Open Assistant chat model, fine-tuned on crowd-sourced conversations.",
+          "source": "https://huggingface.co/OpenAssistant/oasst-sft-1-pythia-12b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "Pythia 12B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/OpenAssistant/oasst-sft-1-pythia-12b"
+            }
+          ]
+        },
+        {
+          "id": "openassistant-sft-6-llama-30b",
+          "name": "OpenAssistant SFT-6 LLaMA-30B",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "LLaMA-based Open Assistant model distributed as XOR weight deltas.",
+          "source": "https://huggingface.co/OpenAssistant/oasst-sft-6-llama-30b-xor",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 30B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/OpenAssistant/oasst-sft-6-llama-30b-xor"
+            }
+          ]
+        },
+        {
+          "id": "openassistant-llama2-70b-sft-v10",
+          "name": "OpenAssistant Llama2 70B SFT v10",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Final large Open Assistant model before the project concluded in October 2023.",
+          "source": "https://huggingface.co/OpenAssistant/llama2-70b-oasst-sft-v10",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 70B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/OpenAssistant/llama2-70b-oasst-sft-v10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leolm",
+      "name": "LeoLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "leolm",
+          "name": "LeoLM",
+          "released": "2023-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "German-language foundation models built with HessianAI on Llama 2.",
+          "source": "https://huggingface.co/LeoLM/leo-hessianai-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/LeoLM/leo-hessianai-13b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-sci-ref",
+      "name": "Open-sci-ref",
+      "modality": "language",
+      "models": [
+        {
+          "id": "open-sci-ref-0-01",
+          "name": "open-sci-ref 0.01",
+          "released": "2025-08",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "0.13B",
+            "0.4B",
+            "1.3B",
+            "1.7B"
+          ],
+          "notes": "Fully open dense transformer reference baselines for reproducible research.",
+          "source": "https://github.com/LAION-AI/open-sci-ref-0.01",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

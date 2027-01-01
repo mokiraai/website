@@ -1,0 +1,165 @@
+{
+  "id": "ai21-labs",
+  "name": "AI21 Labs",
+  "country": "IL",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.ai21.com",
+  "families": [
+    {
+      "id": "jurassic",
+      "name": "Jurassic",
+      "modality": "language",
+      "models": [
+        {
+          "id": "jurassic-1",
+          "name": "Jurassic-1",
+          "released": "2021-08",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "J1-Jumbo",
+            "J1-Grande",
+            "J1-Large"
+          ],
+          "notes": "AI21's first large language models, with the 178B-parameter J1-Jumbo launched alongside AI21 Studio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "jurassic-2",
+          "name": "Jurassic-2",
+          "released": "2023-03",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "J2-Ultra",
+            "J2-Mid",
+            "J2-Light"
+          ],
+          "notes": "Second-generation Jurassic models with instruction following, offered in Ultra, Mid and Light tiers.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "jamba",
+      "name": "Jamba",
+      "modality": "language",
+      "models": [
+        {
+          "id": "jamba-v0-1",
+          "name": "Jamba v0.1",
+          "released": "2024-03-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First production-grade hybrid SSM-Transformer (Mamba-based) language model with a 256K context window.",
+          "source": "https://www.ai21.com/blog/announcing-jamba",
+          "verified": true
+        },
+        {
+          "id": "jamba-instruct",
+          "name": "Jamba-Instruct",
+          "released": "2024-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Instruction-tuned commercial version of Jamba served through AI21 Studio and cloud partners.",
+          "source": "https://aws.amazon.com/blogs/machine-learning/ai21-labs-jamba-instruct-model-is-now-available-in-amazon-bedrock/",
+          "verified": false
+        },
+        {
+          "id": "jamba-1-5-mini",
+          "name": "Jamba 1.5 Mini",
+          "released": "2024-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "52B-total / 12B-active hybrid model with 256K context; API deprecated May 2025.",
+          "source": "https://venturebeat.com/ai/ai21-debuts-jamba-1-5-boosting-hybrid-ssm-transformer-model-to-enable-agentic-ai",
+          "verified": true
+        },
+        {
+          "id": "jamba-1-5-large",
+          "name": "Jamba 1.5 Large",
+          "released": "2024-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "398B-total / 94B-active hybrid model with 256K context; API deprecated May 2025.",
+          "source": "https://venturebeat.com/ai/ai21-debuts-jamba-1-5-boosting-hybrid-ssm-transformer-model-to-enable-agentic-ai",
+          "verified": true
+        },
+        {
+          "id": "jamba-1-6-mini",
+          "name": "Jamba 1.6 Mini",
+          "released": "2025-03-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Refresh of Jamba Mini with better accuracy and speed for private enterprise deployment; API deprecated August 2025.",
+          "source": "https://docs.ai21.com/changelog/",
+          "verified": true
+        },
+        {
+          "id": "jamba-1-6-large",
+          "name": "Jamba 1.6 Large",
+          "released": "2025-03-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Refresh of Jamba Large with better accuracy and speed for private enterprise deployment; API deprecated August 2025.",
+          "source": "https://docs.ai21.com/changelog/",
+          "verified": true
+        },
+        {
+          "id": "jamba-1-7-mini",
+          "name": "Jamba 1.7 Mini",
+          "released": "2025-07-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Jamba Mini update with improved grounding and instruction following; API deprecated February 2026.",
+          "source": "https://docs.ai21.com/changelog/",
+          "verified": true
+        },
+        {
+          "id": "jamba-1-7-large",
+          "name": "Jamba 1.7 Large",
+          "released": "2025-07-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Jamba Large update with improved grounding and instruction following; still the current jamba-large API model.",
+          "source": "https://docs.ai21.com/changelog/",
+          "verified": true
+        },
+        {
+          "id": "jamba-reasoning-3b",
+          "name": "Jamba Reasoning 3B",
+          "released": "2025-10-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Compact open-weight reasoning model with 256K context built for on-device use.",
+          "source": "https://docs.ai21.com/changelog/",
+          "verified": true
+        },
+        {
+          "id": "jamba2-mini",
+          "name": "Jamba2 Mini",
+          "released": "2026-01-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "52B-total / 12B-active Apache 2.0 model with 256K context; the current jamba-mini API model.",
+          "source": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini",
+          "verified": true
+        },
+        {
+          "id": "jamba2-3b",
+          "name": "Jamba2 3B",
+          "released": "2026-01-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Dense 3B Apache 2.0 model with 256K context for local deployment.",
+          "source": "https://huggingface.co/ai21labs/AI21-Jamba2-3B",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

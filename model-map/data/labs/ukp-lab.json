@@ -1,0 +1,133 @@
+{
+  "id": "ukp-lab",
+  "name": "UKP Lab / Sentence-Transformers",
+  "country": "DE",
+  "founded": 2009,
+  "kind": "academic",
+  "parent": "TU Darmstadt",
+  "url": "https://www.sbert.net",
+  "families": [
+    {
+      "id": "sbert",
+      "name": "Sentence-BERT",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "sbert",
+          "name": "Sentence-BERT (SBERT)",
+          "released": "2019-08-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Siamese BERT networks that made sentence embeddings practical for similarity search.",
+          "source": "https://arxiv.org/abs/1908.10084",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "BERT",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/1908.10084"
+            }
+          ]
+        },
+        {
+          "id": "paraphrase-multilingual-minilm-l12-v2",
+          "name": "paraphrase-multilingual-MiniLM-L12-v2",
+          "released": "2020-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "paraphrase-multilingual-mpnet-base-v2",
+            "distiluse-base-multilingual-cased"
+          ],
+          "notes": "Multilingual sentence embeddings made by distilling a monolingual teacher into a multilingual student.",
+          "source": "https://arxiv.org/abs/2004.09813",
+          "verified": true
+        },
+        {
+          "id": "ms-marco-minilm-cross-encoders",
+          "name": "ms-marco-MiniLM cross-encoders",
+          "released": "2021",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "L2",
+            "L4",
+            "L6",
+            "L12",
+            "TinyBERT-L2"
+          ],
+          "notes": "Widely used passage rerankers trained on MS MARCO.",
+          "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+          "verified": false
+        },
+        {
+          "id": "all-minilm-l6-v2",
+          "name": "all-MiniLM-L6-v2",
+          "released": "2021-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "all-MiniLM-L12-v2"
+          ],
+          "notes": "Tiny general-purpose embedding model trained on over 1 billion pairs, among the most downloaded models on Hugging Face.",
+          "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Microsoft",
+              "name": "MiniLM-L6-H384-uncased",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+            }
+          ]
+        },
+        {
+          "id": "all-mpnet-base-v2",
+          "name": "all-mpnet-base-v2",
+          "released": "2021-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Higher-quality general-purpose embedding model from the same 1B-pair training effort.",
+          "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Microsoft",
+              "name": "MPNet base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2"
+            }
+          ]
+        },
+        {
+          "id": "multi-qa-mpnet-base-dot-v1",
+          "name": "multi-qa-mpnet-base-dot-v1",
+          "released": "2021-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "multi-qa-MiniLM-L6-cos-v1",
+            "multi-qa-distilbert-cos-v1"
+          ],
+          "notes": "Semantic-search models trained on 215M question-answer pairs.",
+          "source": "https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1",
+          "verified": false
+        },
+        {
+          "id": "static-retrieval-mrl-en-v1",
+          "name": "static-retrieval-mrl-en-v1",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "static-similarity-mrl-multilingual-v1"
+          ],
+          "notes": "Static embedding model running hundreds of times faster on CPU than transformer encoders.",
+          "source": "https://huggingface.co/sentence-transformers/static-retrieval-mrl-en-v1",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

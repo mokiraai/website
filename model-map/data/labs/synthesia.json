@@ -1,0 +1,48 @@
+{
+  "id": "synthesia",
+  "name": "Synthesia",
+  "country": "GB",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.synthesia.io",
+  "families": [
+    {
+      "id": "express",
+      "name": "EXPRESS",
+      "modality": "video",
+      "models": [
+        {
+          "id": "express-1",
+          "name": "EXPRESS-1",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Avatar model behind 'Expressive Avatars', matching facial expression and tone to the script.",
+          "source": "https://www.synthesia.io/post/expressive-avatars-powered-by-synthesias-new-express1-model-are-here",
+          "verified": true
+        },
+        {
+          "id": "express-2",
+          "name": "EXPRESS-2",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Video and voice engine for full-body avatars with gestures, at 1080p and arbitrary length.",
+          "source": "https://www.synthesia.io/post/express-2-is-synthesias-next-chapter-for-full-body-expressive-ai-avatars",
+          "verified": true
+        },
+        {
+          "id": "express-3",
+          "name": "Express-3",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Avatar model Synthesia says beats Express-2 on lip sync, body motion and gestures, launched with its Assistant.",
+          "source": "https://www.synthesia.io/assistant-express-3",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

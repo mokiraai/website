@@ -1,0 +1,63 @@
+{
+  "id": "carnegie-mellon",
+  "name": "Carnegie Mellon University",
+  "country": "US",
+  "founded": 1900,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.cmu.edu",
+  "families": [
+    {
+      "id": "transformer-xl",
+      "name": "Transformer-XL / XLNet",
+      "modality": "language",
+      "models": [
+        {
+          "id": "transformer-xl",
+          "name": "Transformer-XL",
+          "released": "2019-01-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Segment-level recurrence and relative positions for long-context language modelling, with Google Brain.",
+          "source": "https://arxiv.org/abs/1901.02860",
+          "verified": true
+        },
+        {
+          "id": "xlnet",
+          "name": "XLNet",
+          "released": "2019-06-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Permutation-language-model pretraining built on Transformer-XL, with Google Brain.",
+          "source": "https://arxiv.org/abs/1906.08237",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Carnegie Mellon University / Google",
+              "name": "Transformer-XL",
+              "relation": "architecture",
+              "source": "https://arxiv.org/abs/1906.08237"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openpose",
+      "name": "OpenPose",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "openpose",
+          "name": "OpenPose",
+          "released": "2018-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Real-time multi-person 2D pose estimation with part affinity fields.",
+          "source": "https://arxiv.org/abs/1812.08008",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

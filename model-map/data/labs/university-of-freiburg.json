@@ -1,0 +1,72 @@
+{
+  "id": "university-of-freiburg",
+  "name": "University of Freiburg",
+  "country": "DE",
+  "founded": 1457,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://uni-freiburg.de",
+  "families": [
+    {
+      "id": "u-net",
+      "name": "U-Net",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "u-net",
+          "name": "U-Net",
+          "released": "2015-05-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Encoder-decoder CNN with skip connections for biomedical segmentation, later the backbone of diffusion models.",
+          "source": "https://arxiv.org/abs/1505.04597",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flownet",
+      "name": "FlowNet",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "flownet",
+          "name": "FlowNet",
+          "released": "2015-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First end-to-end CNN for optical flow.",
+          "source": "https://arxiv.org/abs/1504.06852",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tabpfn",
+      "name": "TabPFN",
+      "modality": "science",
+      "models": [
+        {
+          "id": "tabpfn",
+          "name": "TabPFN",
+          "released": "2022-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Prior-data fitted transformer that classifies small tabular datasets in one forward pass.",
+          "source": "https://arxiv.org/abs/2207.01848",
+          "verified": true
+        },
+        {
+          "id": "tabpfn-v2",
+          "name": "TabPFN v2",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Tabular foundation model for classification and regression, published in Nature and commercialised by spin-off Prior Labs.",
+          "source": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

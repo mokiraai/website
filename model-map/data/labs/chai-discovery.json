@@ -1,0 +1,58 @@
+{
+  "id": "chai-discovery",
+  "name": "Chai Discovery",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.chaidiscovery.com",
+  "families": [
+    {
+      "id": "chai",
+      "name": "Chai",
+      "modality": "science",
+      "models": [
+        {
+          "id": "chai-1",
+          "name": "Chai-1",
+          "released": "2024-09-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal biomolecular structure prediction model with code and weights under Apache 2.0.",
+          "source": "https://github.com/chaidiscovery/chai-lab",
+          "verified": true
+        },
+        {
+          "id": "chai-1r",
+          "name": "Chai-1r",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Improved Chai-1 revision offered for commercial use through partner platforms.",
+          "source": "https://www.tamarind.bio/blog/chai-1-alphafold3-level-performance-now-completely-open-source",
+          "verified": false
+        },
+        {
+          "id": "chai-2",
+          "name": "Chai-2",
+          "released": "2025-06-30",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Zero-shot de novo antibody design model with reported hit rates near 20%.",
+          "source": "https://www.businesswire.com/news/home/20250630307418/en",
+          "verified": true
+        },
+        {
+          "id": "chai-3",
+          "name": "Chai-3",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Next-generation design model first disclosed in the Pfizer licence deal and unveiled publicly in July 2026.",
+          "source": "https://www.businesswire.com/news/home/20260602498831/en/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

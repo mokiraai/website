@@ -1,0 +1,78 @@
+{
+  "id": "world-labs",
+  "name": "World Labs",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.worldlabs.ai",
+  "families": [
+    {
+      "id": "marble",
+      "name": "Marble",
+      "modality": "world",
+      "models": [
+        {
+          "id": "marble-1-0",
+          "name": "Marble 1.0",
+          "released": "2025-11-12",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Marble 1.0 Draft"
+          ],
+          "notes": "Multimodal world model that generates persistent 3D worlds from text, images and video; generally available from November 2025 after a September preview.",
+          "source": "https://worldlabs.ai/blog/marble-world-model",
+          "verified": true
+        },
+        {
+          "id": "marble-1-1",
+          "name": "Marble 1.1",
+          "released": "2026-04-02",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Marble 1.1 Plus"
+          ],
+          "notes": "Quality upgrade to Marble, with a Plus variant that automatically expands the spatial extent of generated worlds.",
+          "source": "https://docs.worldlabs.ai/marble/release-notes.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rtfm",
+      "name": "RTFM",
+      "modality": "world",
+      "models": [
+        {
+          "id": "rtfm",
+          "name": "RTFM (Real-Time Frame Model)",
+          "released": "2025-10-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research-preview real-time generative world model that renders frames interactively on a single GPU.",
+          "source": "https://www.worldlabs.ai/blog/rtfm",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "modality": "world",
+      "models": [
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "released": "2026-09-01",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Omni world model that generates, reconstructs and simulates 3D worlds in one model; announced 1 September 2026 and opened to everyone in November.",
+          "source": "https://worldlabs.ai/blog/atlas",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

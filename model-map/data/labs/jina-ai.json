@@ -1,0 +1,361 @@
+{
+  "id": "jina-ai",
+  "name": "Jina AI",
+  "country": "DE",
+  "founded": 2020,
+  "kind": "company",
+  "parent": "Elastic",
+  "url": "https://jina.ai",
+  "families": [
+    {
+      "id": "jina-embeddings",
+      "name": "jina-embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "jina-embedding-v1",
+          "name": "jina-embedding-v1",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "s",
+            "b",
+            "l"
+          ],
+          "notes": "First Jina English sentence-embedding set, built on T5 encoders.",
+          "source": "https://arxiv.org/abs/2307.11224",
+          "verified": true
+        },
+        {
+          "id": "jina-embeddings-v2",
+          "name": "jina-embeddings-v2",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small-en",
+            "base-en",
+            "base-de",
+            "base-zh",
+            "base-es",
+            "base-code"
+          ],
+          "notes": "First open embedding model with an 8192-token context.",
+          "source": "https://arxiv.org/abs/2310.19923",
+          "verified": true
+        },
+        {
+          "id": "jina-embeddings-v3",
+          "name": "jina-embeddings-v3",
+          "released": "2024-09-18",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual embeddings with task-specific LoRA adapters.",
+          "source": "https://arxiv.org/abs/2409.10173",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "XLM-RoBERTa",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2409.10173"
+            }
+          ]
+        },
+        {
+          "id": "jina-embeddings-v4",
+          "name": "jina-embeddings-v4",
+          "released": "2025-06-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Universal multimodal, multilingual embeddings with single- and multi-vector output.",
+          "source": "https://arxiv.org/abs/2506.18902",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-VL-3B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2506.18902"
+            }
+          ]
+        },
+        {
+          "id": "jina-code-embeddings",
+          "name": "jina-code-embeddings",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.5b",
+            "1.5b"
+          ],
+          "notes": "Code embeddings built from code-generation LLMs.",
+          "source": "https://arxiv.org/abs/2508.21290",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-Coder",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2508.21290"
+            }
+          ]
+        },
+        {
+          "id": "jina-embeddings-v5-text",
+          "name": "jina-embeddings-v5-text",
+          "released": "2026-02-18",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "nano"
+          ],
+          "notes": "Compact multilingual text embeddings distilled from a 4B teacher, released with Elastic.",
+          "source": "https://arxiv.org/abs/2602.15547",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-0.6B-Base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/jinaai/jina-embeddings-v5-text-small"
+            },
+            {
+              "lab": "EuroBERT",
+              "name": "EuroBERT-210m",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano"
+            }
+          ]
+        },
+        {
+          "id": "jina-embeddings-v5-omni",
+          "name": "jina-embeddings-v5-omni",
+          "released": "2026-05-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "nano"
+          ],
+          "notes": "Embeddings for text, image, audio and video in one model.",
+          "source": "https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video",
+          "verified": true
+        },
+        {
+          "id": "jina-embeddings-v5-1-omni",
+          "name": "jina-embeddings-v5.1-omni",
+          "released": "2026-12-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "nano"
+          ],
+          "notes": "Stronger image, audio and video embeddings at the same size with unchanged text embeddings.",
+          "source": "https://jina.ai/ru/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "jina-clip",
+      "name": "jina-clip",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "jina-clip-v1",
+          "name": "jina-clip-v1",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "CLIP model that is also a strong text-only retriever.",
+          "source": "https://arxiv.org/abs/2405.20204",
+          "verified": true
+        },
+        {
+          "id": "jina-clip-v2",
+          "name": "jina-clip-v2",
+          "released": "2024-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual multimodal embeddings for text and images.",
+          "source": "https://arxiv.org/abs/2412.08802",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "jina-colbert",
+      "name": "jina-colbert",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "jina-colbert-v1-en",
+          "name": "jina-colbert-v1-en",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "ColBERT-style late-interaction retriever with 8192-token context.",
+          "source": "https://huggingface.co/jinaai/jina-colbert-v1-en",
+          "verified": true
+        },
+        {
+          "id": "jina-colbert-v2",
+          "name": "jina-colbert-v2",
+          "released": "2024-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual late-interaction retriever.",
+          "source": "https://arxiv.org/abs/2408.16672",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "jina-reranker",
+      "name": "jina-reranker",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "jina-reranker-v1",
+          "name": "jina-reranker-v1",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "base-en",
+            "turbo-en",
+            "tiny-en"
+          ],
+          "notes": "First Jina cross-encoder rerankers.",
+          "source": "https://huggingface.co/jinaai/jina-reranker-v1-turbo-en",
+          "verified": false
+        },
+        {
+          "id": "jina-reranker-v2-base-multilingual",
+          "name": "jina-reranker-v2-base-multilingual",
+          "released": "2024-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual reranker with function-calling and code-search support.",
+          "source": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual",
+          "verified": true
+        },
+        {
+          "id": "jina-reranker-m0",
+          "name": "jina-reranker-m0",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual multimodal reranker for visual documents.",
+          "source": "https://huggingface.co/jinaai/jina-reranker-m0",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-VL-2B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/jinaai/jina-reranker-m0"
+            }
+          ]
+        },
+        {
+          "id": "jina-reranker-v3",
+          "name": "jina-reranker-v3",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "0.6B listwise reranker using last-but-not-late interaction.",
+          "source": "https://arxiv.org/abs/2509.25085",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-0.6B",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2509.25085"
+            }
+          ]
+        },
+        {
+          "id": "jina-reranker-v3-5",
+          "name": "jina-reranker-v3.5",
+          "released": "2026-08-03",
+          "status": "active",
+          "open_weights": null,
+          "notes": "0.6B listwise reranker with hybrid attention and self-distillation.",
+          "source": "https://jina.ai/news/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "reader-lm",
+      "name": "ReaderLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "reader-lm",
+          "name": "reader-lm",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5b",
+            "1.5b"
+          ],
+          "notes": "Small language models that convert raw HTML to Markdown.",
+          "source": "https://huggingface.co/jinaai/reader-lm-1.5b",
+          "verified": true
+        },
+        {
+          "id": "readerlm-v2",
+          "name": "ReaderLM-v2",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "1.5B model for HTML-to-Markdown and HTML-to-JSON conversion.",
+          "source": "https://huggingface.co/jinaai/ReaderLM-v2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-1.5B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/jinaai/ReaderLM-v2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jina-vlm",
+      "name": "jina-vlm",
+      "modality": "language",
+      "models": [
+        {
+          "id": "jina-vlm",
+          "name": "jina-vlm",
+          "released": "2025-12-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "2.4B multilingual vision-language model for visual question answering.",
+          "source": "https://huggingface.co/jinaai/jina-vlm",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-1.7B-Base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/jinaai/jina-vlm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

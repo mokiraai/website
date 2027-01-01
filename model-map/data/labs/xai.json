@@ -1,0 +1,371 @@
+{
+  "id": "xai",
+  "name": "xAI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": "SpaceX",
+  "url": "https://x.ai",
+  "families": [
+    {
+      "id": "grok",
+      "name": "Grok",
+      "modality": "language",
+      "models": [
+        {
+          "id": "grok-1",
+          "name": "Grok-1",
+          "released": "2023-11-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "xAI's first model, launched on X; weights and architecture were released openly on 2024-03-17.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-1-5",
+          "name": "Grok-1.5",
+          "released": "2024-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Update with better reasoning and a 128K context, rolled out to X Premium users in May 2024.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-1-5v",
+          "name": "Grok-1.5V",
+          "released": "2024-04-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Announced multimodal vision model that was never publicly released.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-2",
+          "name": "Grok-2",
+          "released": "2024-08-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "grok-2-1212",
+            "grok-2-vision-1212"
+          ],
+          "notes": "Second-generation model; weights (as Grok 2.5) were published in August 2025 under a restrictive community licence.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-2-mini",
+          "name": "Grok-2 mini",
+          "released": "2024-08-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smaller, faster sibling of Grok-2.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-3-mini",
+          "name": "Grok 3 mini",
+          "released": "2025-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smaller reasoning-capable Grok 3 tier.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-3",
+          "name": "Grok 3",
+          "released": "2025-02-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Model trained on the Colossus cluster, introducing Think and DeepSearch modes.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4",
+          "name": "Grok 4",
+          "released": "2025-07-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Reasoning-native flagship launched with the SuperGrok Heavy plan.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-heavy",
+          "name": "Grok 4 Heavy",
+          "released": "2025-07-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Multi-agent version of Grok 4 that runs several agents in parallel.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-fast",
+          "name": "Grok 4 Fast",
+          "released": "2025-09-19",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Cost-efficient Grok 4 tier with a 2M-token context.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-1-fast",
+          "name": "Grok 4.1 Fast",
+          "released": "2025-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Tool-calling-focused fast model released with the Agent Tools API.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-1",
+          "name": "Grok 4.1",
+          "released": "2025-11-17",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Grok 4.1 Thinking"
+          ],
+          "notes": "Update focused on emotional intelligence and lower hallucination rates.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-20",
+          "name": "Grok 4.20",
+          "released": "2026-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "grok-4.20-multi-agent-0309",
+            "grok-4.20-0309-reasoning",
+            "grok-4.20-0309-non-reasoning"
+          ],
+          "notes": "Multi-agent model that entered beta in mid-February 2026 and reached the API in March.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-3",
+          "name": "Grok 4.3",
+          "released": "2026-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Update with improved agentic performance and lower pricing.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-5",
+          "name": "Grok 4.5",
+          "released": "2026-07-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Model for coding and agentic tasks.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-4-6",
+          "name": "Grok 4.6",
+          "released": "2026-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Incremental update between Grok 4.5 and 4.7.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        },
+        {
+          "id": "grok-4-7",
+          "name": "Grok 4.7",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "xAI's recommended generally available model for text, reasoning and code.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-5",
+          "name": "Grok 5",
+          "released": "2026-12",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "grok-5-beta"
+          ],
+          "notes": "Next-generation model in beta, limited to selected enterprise teams.",
+          "source": "https://docs.grok.com/docs/models",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "grok-code",
+      "name": "Grok Code / Build",
+      "modality": "code",
+      "models": [
+        {
+          "id": "grok-code-fast-1",
+          "name": "Grok Code Fast 1",
+          "released": "2025-08-28",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Fast, low-cost reasoning model built for agentic coding.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-build-0-1",
+          "name": "Grok Build 0.1",
+          "released": "2026-05",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Coding model released in early access alongside the Grok Build coding agent.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-image",
+      "name": "Aurora / Grok Imagine (image)",
+      "modality": "image",
+      "models": [
+        {
+          "id": "aurora",
+          "name": "Aurora",
+          "released": "2024-12-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "xAI's first in-house image generator, an autoregressive model added to Grok on X.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-imagine-image-2-0",
+          "name": "Grok Imagine Image 2.0",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Grok Imagine image model.",
+          "source": "https://docs.grok.com/docs/models",
+          "verified": false
+        },
+        {
+          "id": "grok-imagine-image",
+          "name": "Grok Imagine Image",
+          "released": "2026-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Next-generation image model behind Grok Imagine, offered in the API as grok-imagine-image.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-video",
+      "name": "Grok Imagine (video)",
+      "modality": "video",
+      "models": [
+        {
+          "id": "grok-imagine-video",
+          "name": "Grok Imagine Video",
+          "released": "2025-07-28",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Grok Imagine 1.0",
+            "grok-imagine-video"
+          ],
+          "notes": "Video generator with audio launched in the Grok app; reached 1.0 and the API in early 2026.",
+          "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+          "verified": true
+        },
+        {
+          "id": "grok-imagine-video-1-5",
+          "name": "Grok Imagine Video 1.5",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "grok-imagine-video-1.5-lite"
+          ],
+          "notes": "Current Grok Imagine video model.",
+          "source": "https://docs.grok.com/docs/models",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "grok-voice",
+      "name": "Grok Voice",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "grok-voice-agent",
+          "name": "Grok Voice Agent (Speech to Speech)",
+          "released": "2025-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First speech-to-speech API from xAI.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        },
+        {
+          "id": "grok-voice-1-0",
+          "name": "Grok Voice 1.0",
+          "released": "2026-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First versioned Grok speech-to-speech model.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        },
+        {
+          "id": "grok-voice-2-0",
+          "name": "Grok Voice 2.0",
+          "released": "2026-07",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Grok Voice Think Fast 2.0"
+          ],
+          "notes": "Voice model with improved speech reasoning, now deprecated.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        },
+        {
+          "id": "grok-voice-transcribe-2-0",
+          "name": "Grok Voice Transcribe 2.0",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech-to-text model.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        },
+        {
+          "id": "grok-voice-3-0",
+          "name": "Grok Voice 3.0",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current speech-to-speech model, aimed at customer-support agents.",
+          "source": "https://docs.grok.com/docs/release-notes",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

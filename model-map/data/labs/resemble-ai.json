@@ -1,0 +1,129 @@
+{
+  "id": "resemble-ai",
+  "name": "Resemble AI",
+  "country": "US",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.resemble.ai",
+  "families": [
+    {
+      "id": "resemble-enhance",
+      "name": "Resemble Enhance",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "resemble-enhance",
+          "name": "Resemble Enhance",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-source speech denoiser and enhancer.",
+          "source": "https://github.com/resemble-ai/resemble-enhance",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "name": "Detect",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "detect-2b",
+          "name": "DETECT-2B",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Deepfake audio detection model.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "chatterbox",
+          "name": "Chatterbox",
+          "released": "2025-05-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "MIT-licensed zero-shot text-to-speech model with emotion exaggeration control and built-in watermarking.",
+          "source": "https://huggingface.co/ResembleAI/chatterbox",
+          "verified": false
+        },
+        {
+          "id": "chatterbox-multilingual",
+          "name": "Chatterbox Multilingual",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Extended Chatterbox to 23 languages.",
+          "source": "https://huggingface.co/ResembleAI/chatterbox",
+          "verified": false
+        },
+        {
+          "id": "chatterbox-turbo",
+          "name": "Chatterbox Turbo",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "350M-parameter English model with one-step decoding and paralinguistic tags.",
+          "source": "https://huggingface.co/ResembleAI/chatterbox-turbo",
+          "verified": false
+        },
+        {
+          "id": "chatterbox-multilingual-v3",
+          "name": "Chatterbox Multilingual v3",
+          "released": "2026-06-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "25-language release with embedded watermarking.",
+          "source": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
+          "verified": true
+        },
+        {
+          "id": "chatterbox-nano",
+          "name": "Chatterbox Nano",
+          "released": "2026-07-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small Chatterbox model for edge devices.",
+          "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
+          "verified": true
+        },
+        {
+          "id": "chatterbox-flash",
+          "name": "Chatterbox Flash",
+          "released": "2026-07-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Chatterbox model optimised for server throughput.",
+          "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "dramabox",
+      "name": "DramaBox",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "dramabox",
+          "name": "DramaBox",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "English-only expressive voice model.",
+          "source": "https://www.resemble.ai/resources/dramabox-tts-saving-drama-for-the-performance-not-the-security-review",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

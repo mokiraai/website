@@ -1,0 +1,66 @@
+{
+  "id": "playground",
+  "name": "Playground",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://playground.com",
+  "families": [
+    {
+      "id": "playground",
+      "name": "Playground",
+      "modality": "image",
+      "models": [
+        {
+          "id": "playground-v1",
+          "name": "Playground v1",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Playground's first in-house fine-tuned text-to-image model.",
+          "source": "https://blog.playgroundai.com/introducing-playground-v3/",
+          "verified": true
+        },
+        {
+          "id": "playground-v2",
+          "name": "Playground v2",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1024px-aesthetic",
+            "512px-base",
+            "256px-base"
+          ],
+          "notes": "SDXL-architecture model trained from scratch and released with open weights.",
+          "source": "https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic",
+          "verified": true
+        },
+        {
+          "id": "playground-v2-5",
+          "name": "Playground v2.5",
+          "released": "2024-02-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Improved colour, contrast and multi-aspect-ratio generation over v2.",
+          "source": "https://arxiv.org/abs/2402.17245",
+          "verified": true
+        },
+        {
+          "id": "playground-v3",
+          "name": "Playground v3",
+          "released": "2024-09-16",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "PGv3"
+          ],
+          "notes": "24B-parameter model deeply fused with an LLM for graphic design and text rendering; not released as weights.",
+          "source": "https://arxiv.org/abs/2409.10695",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

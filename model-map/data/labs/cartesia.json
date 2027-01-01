@@ -1,0 +1,136 @@
+{
+  "id": "cartesia",
+  "name": "Cartesia",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://cartesia.ai",
+  "families": [
+    {
+      "id": "sonic",
+      "name": "Sonic",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "sonic",
+          "name": "Sonic",
+          "released": "2024-05-31",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Sonic English",
+            "Sonic Multilingual"
+          ],
+          "notes": "Low-latency streaming text-to-speech model built on state space models.",
+          "source": "https://cartesia.ai/blog/sonic",
+          "verified": true
+        },
+        {
+          "id": "sonic-2",
+          "name": "Sonic 2",
+          "released": "2025-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second-generation model with better voice cloning and about 90 ms latency; shut off in October 2026.",
+          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models",
+          "verified": false
+        },
+        {
+          "id": "sonic-turbo",
+          "name": "Sonic Turbo",
+          "released": "2025-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Speed-optimised tier with roughly 40 ms latency; shut off in October 2026.",
+          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models",
+          "verified": false
+        },
+        {
+          "id": "sonic-3",
+          "name": "Sonic 3",
+          "released": "2025-10-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Added laughter, emotion tags and 42 languages.",
+          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/sonic-3",
+          "verified": false
+        },
+        {
+          "id": "sonic-3-5",
+          "name": "Sonic 3.5",
+          "released": "2026-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Sub-90 ms update to Sonic 3 that previewed in April 2026 and went GA in May.",
+          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/sonic-3-5.md",
+          "verified": true
+        },
+        {
+          "id": "sonic-3-6",
+          "name": "Sonic 3.6",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Backwards-compatible update to Sonic 3.5 that Cartesia now recommends as its default.",
+          "source": "https://cartesia.ai/blog/sonic-3.6/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "ink-whisper",
+          "name": "Ink-Whisper",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Streaming speech-to-text model described by Cartesia as a Whisper variant re-engineered for real-time conversation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ink-2",
+          "name": "Ink-2",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second-generation streaming speech-to-text model, later made multilingual.",
+          "source": "https://docs.cartesia.ai/changelog/2026.md",
+          "verified": false
+        },
+        {
+          "id": "ink-preview",
+          "name": "Ink (ink-preview)",
+          "released": "2026-11",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Preview streaming speech-to-text model covering 44 languages with mid-sentence language switching.",
+          "source": "https://docs.cartesia.ai/changelog/2026.md",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "rene",
+      "name": "Rene",
+      "modality": "language",
+      "models": [
+        {
+          "id": "rene",
+          "name": "Rene",
+          "released": "2024-08",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Open 1.3B-parameter state-space language model released to show on-device inference.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

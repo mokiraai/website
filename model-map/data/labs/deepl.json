@@ -1,0 +1,38 @@
+{
+  "id": "deepl",
+  "name": "DeepL",
+  "country": "DE",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.deepl.com",
+  "families": [
+    {
+      "id": "deepl-translation-models",
+      "name": "DeepL translation models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "deepl-translator-nmt",
+          "name": "DeepL Translator (NMT)",
+          "released": "2017-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Original convolutional then transformer neural machine translation system behind DeepL Translator.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "deepl-next-gen-llm",
+          "name": "DeepL next-gen LLM",
+          "released": "2024-07-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "In-house translation-specialised LLM that DeepL says beats GPT-4, Google and Microsoft on translation quality; extended to the API in January 2025.",
+          "source": "https://www.deepl.com/en/blog/next-gen-language-model",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

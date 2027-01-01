@@ -1,0 +1,52 @@
+{
+  "id": "manycore",
+  "name": "Manycore Tech",
+  "country": "CN",
+  "founded": 2011,
+  "kind": "company",
+  "parent": null,
+  "url": "https://manycore-research.github.io",
+  "families": [
+    {
+      "id": "spatiallm",
+      "name": "SpatialLM",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "spatiallm",
+          "name": "SpatialLM",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SpatialLM-Llama-1B",
+            "SpatialLM-Qwen-0.5B"
+          ],
+          "notes": "LLM that turns point clouds into structured 3D scene descriptions.",
+          "source": "https://huggingface.co/manycore-research/SpatialLM-Llama-1B",
+          "verified": true
+        },
+        {
+          "id": "spatiallm-1-1",
+          "name": "SpatialLM 1.1",
+          "released": "2025-06-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Update with better detection and user-specified categories.",
+          "source": "https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B",
+          "verified": true
+        },
+        {
+          "id": "spatialgen",
+          "name": "SpatialGen",
+          "released": "2025-08-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Layout-guided 3D indoor scene generation.",
+          "source": "https://huggingface.co/manycore-research/SpatialGen-1.0",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

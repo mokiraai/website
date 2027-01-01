@@ -1,0 +1,242 @@
+{
+  "id": "moonshot",
+  "name": "Moonshot AI",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.kimi.com",
+  "families": [
+    {
+      "id": "moonshot-v1",
+      "name": "Kimi / moonshot-v1 (closed)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kimi-moonshot-v1",
+          "name": "Kimi (moonshot-v1)",
+          "released": "2023-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "moonshot-v1-8k",
+            "moonshot-v1-32k",
+            "moonshot-v1-128k"
+          ],
+          "notes": "Moonshot's first chatbot and API model, notable for long 200K-character context handling.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kimi-k0-math",
+          "name": "Kimi k0-math",
+          "released": "2024-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Kimi reasoning model, focused on mathematics.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kimi-k1",
+          "name": "Kimi k1",
+          "released": "2024-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Visual reasoning model that extended k0-math to images.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kimi-k1-5",
+          "name": "Kimi k1.5",
+          "released": "2025-01",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Multimodal thinking model described in Moonshot's long-context RL scaling paper.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-k",
+      "name": "Kimi K-series",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kimi-k2",
+          "name": "Kimi K2",
+          "released": "2025-07-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Kimi-K2-Base",
+            "Kimi-K2-Instruct-0905",
+            "kimi-k2-turbo"
+          ],
+          "notes": "1T-parameter open MoE (32B active) built for agentic tool use and coding.",
+          "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+          "verified": true
+        },
+        {
+          "id": "kimi-k2-thinking",
+          "name": "Kimi K2 Thinking",
+          "released": "2025-11-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning version of K2 able to chain hundreds of tool calls.",
+          "source": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+          "verified": true
+        },
+        {
+          "id": "kimi-k2-5",
+          "name": "Kimi K2.5",
+          "released": "2026-01-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Natively multimodal K2 successor that introduced Agent Swarm orchestration.",
+          "source": "https://arxiv.org/abs/2602.02276",
+          "verified": true
+        },
+        {
+          "id": "kimi-k2-6",
+          "name": "Kimi K2.6",
+          "released": "2026-04-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open 1T MoE update with stronger long-horizon coding and larger agent swarms.",
+          "source": "https://siliconangle.com/2026/04/20/moonshot-ai-releases-kimi-k2-6-model-1t-parameters-attention-optimizations/",
+          "verified": true
+        },
+        {
+          "id": "kimi-k2-7-code",
+          "name": "Kimi K2.7 Code",
+          "released": "2026-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Coding-specialised 1T multimodal MoE with 256K context, released under a modified MIT licence.",
+          "source": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+          "verified": true
+        },
+        {
+          "id": "kimi-k3",
+          "name": "Kimi K3",
+          "released": "2026-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2.8T-parameter MoE with 1M context, the largest open-weight model at release (weights published 27 July 2026).",
+          "source": "https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html",
+          "verified": true
+        },
+        {
+          "id": "kimi-k3-1-pro",
+          "name": "Kimi K3.1 Pro",
+          "released": "2026-10-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Kimi K3.1 Pro Highspeed"
+          ],
+          "notes": "Post-trained from Kimi K3 with large-scale RL as the first K3.1 model, with open weights following in November 2026.",
+          "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "kimi-research",
+      "name": "Kimi open research models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "moonlight-16b-a3b",
+          "name": "Moonlight-16B-A3B",
+          "released": "2025-02-22",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "Instruct"
+          ],
+          "notes": "16B MoE trained with the Muon optimizer to demonstrate its scalability.",
+          "source": "https://huggingface.co/moonshotai/Moonlight-16B-A3B",
+          "verified": true
+        },
+        {
+          "id": "kimi-vl",
+          "name": "Kimi-VL",
+          "released": "2025-04-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Kimi-VL-A3B-Thinking",
+            "Kimi-VL-A3B-Thinking-2506"
+          ],
+          "notes": "Efficient 16B MoE vision-language model with a native-resolution MoonViT encoder.",
+          "source": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "kimi-linear-48b-a3b",
+          "name": "Kimi-Linear-48B-A3B",
+          "released": "2025-10-30",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "Base",
+            "Instruct"
+          ],
+          "notes": "Hybrid linear-attention (Kimi Delta Attention) model that cuts KV cache for long contexts.",
+          "source": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "kimi-dev",
+      "name": "Kimi-Dev",
+      "modality": "code",
+      "models": [
+        {
+          "id": "kimi-dev-72b",
+          "name": "Kimi-Dev-72B",
+          "released": "2025-06-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open software-engineering model that set an open-source SWE-bench Verified record at release.",
+          "source": "https://huggingface.co/moonshotai/Kimi-Dev-72B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-72B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/moonshotai/Kimi-Dev-72B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kimi-audio",
+      "name": "Kimi-Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "kimi-audio",
+          "name": "Kimi-Audio",
+          "released": "2025-04-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Kimi-Audio-7B",
+            "Kimi-Audio-7B-Instruct"
+          ],
+          "notes": "Open universal audio foundation model for speech recognition, audio understanding and voice chat.",
+          "source": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

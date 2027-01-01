@@ -1,0 +1,159 @@
+{
+  "id": "tavus",
+  "name": "Tavus",
+  "country": "US",
+  "founded": 2020,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.tavus.io",
+  "families": [
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "modality": "video",
+      "models": [
+        {
+          "id": "phoenix-1",
+          "name": "Phoenix-1",
+          "released": "2023",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Tavus's first replica rendering model for personalised talking-head video.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "phoenix-2",
+          "name": "Phoenix-2",
+          "released": "2024",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second-generation replica model with improved lip sync.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "phoenix-3",
+          "name": "Phoenix-3",
+          "released": "2025-03-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Full-face real-time rendering model, launched with Raven-0 and Sparrow-0.",
+          "source": "https://www.businesswire.com/news/home/20250306296766/en",
+          "verified": true
+        },
+        {
+          "id": "phoenix-4",
+          "name": "Phoenix-4",
+          "released": "2026-02-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time Gaussian-diffusion rendering model that generates emotional states and active-listening behaviour.",
+          "source": "https://www.businesswire.com/news/home/20260218278213/en",
+          "verified": true
+        },
+        {
+          "id": "phoenix-4-5",
+          "name": "Phoenix-4.5",
+          "released": "2026-09-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Newest face model with better emotions and fewer micro-twitches.",
+          "source": "https://docs.tavus.io/sections/changelog/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "raven",
+      "name": "Raven",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "raven-0",
+          "name": "Raven-0",
+          "released": "2025-03-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Perception model that lets conversational agents see and interpret the user.",
+          "source": "https://www.businesswire.com/news/home/20250306296766/en",
+          "verified": true
+        },
+        {
+          "id": "raven-1",
+          "name": "Raven-1",
+          "released": "2026-02-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multimodal perception model for real-time conversation.",
+          "source": "https://www.businesswire.com/news/home/20260211633777/en/",
+          "verified": true
+        },
+        {
+          "id": "raven-2",
+          "name": "Raven-2",
+          "released": "2026-10-23",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Faster perception model for camera and screen content, offered as an option alongside Raven-1.",
+          "source": "https://docs.tavus.io/sections/changelog/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sparrow",
+      "name": "Sparrow",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "sparrow-0",
+          "name": "Sparrow-0",
+          "released": "2025-03-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Turn-taking model for natural conversational timing.",
+          "source": "https://www.businesswire.com/news/home/20250306296766/en",
+          "verified": true
+        },
+        {
+          "id": "sparrow-1",
+          "name": "Sparrow-1",
+          "released": "2026-01-20",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Conversational-flow control model; deprecated after Sparrow-2.",
+          "source": "https://www.businesswire.com/news/home/20260120774715/en",
+          "verified": false
+        },
+        {
+          "id": "sparrow-2",
+          "name": "Sparrow-2",
+          "released": "2026-08-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Turn-detection model that became the default on 2026-09-08.",
+          "source": "https://docs.tavus.io/sections/changelog/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "griffin",
+      "name": "Griffin",
+      "modality": "video",
+      "models": [
+        {
+          "id": "griffin",
+          "name": "Griffin",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Announced by Tavus as a face-to-face human interaction model; details not confirmed.",
+          "source": "https://www.webull.com/news/15673923230041088",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

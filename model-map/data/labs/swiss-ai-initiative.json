@@ -1,0 +1,42 @@
+{
+  "id": "swiss-ai-initiative",
+  "name": "Swiss AI Initiative (ETH Zurich, EPFL, CSCS)",
+  "country": "CH",
+  "founded": 2023,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.swiss-ai.org",
+  "families": [
+    {
+      "id": "apertus",
+      "name": "Apertus",
+      "modality": "language",
+      "models": [
+        {
+          "id": "apertus",
+          "name": "Apertus",
+          "released": "2025-09-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Apertus 8B",
+            "Apertus 70B"
+          ],
+          "notes": "Fully open and transparent multilingual LLM in 8B and 70B sizes, trained on compliant data covering 1,000+ languages.",
+          "source": "https://betanews.com/2025/09/02/new-fully-open-and-transparent-large-language-model-launches-its-swiss-of-course/",
+          "verified": true
+        },
+        {
+          "id": "apertus-1-5",
+          "name": "Apertus 1.5",
+          "released": "2026-07-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Updated release incorporating feedback from the first version and adding new capabilities.",
+          "source": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

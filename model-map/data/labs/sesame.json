@@ -1,0 +1,38 @@
+{
+  "id": "sesame",
+  "name": "Sesame",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.sesame.com",
+  "families": [
+    {
+      "id": "csm",
+      "name": "CSM (Conversational Speech Model)",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "csm",
+          "name": "Conversational Speech Model",
+          "released": "2025-02-27",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Model behind the Maya and Miles voice demo; an updated version shipped with the general-availability mobile apps in October 2026.",
+          "source": "https://alphasignal.ai/news/sesame-launches-four-eerily-realistic-ai-voice-agents-ahead-of-smart-glasses",
+          "verified": false
+        },
+        {
+          "id": "csm-1b",
+          "name": "CSM-1B",
+          "released": "2025-03-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Apache-2.0 one-billion-parameter base model that generates Mimi audio codes from text and audio context.",
+          "source": "https://techcrunch.com/2025/03/13/sesame-the-startup-behind-the-viral-virtual-assistant-maya-releases-its-base-ai-model",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

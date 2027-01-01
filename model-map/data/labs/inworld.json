@@ -1,0 +1,65 @@
+{
+  "id": "inworld",
+  "name": "Inworld AI",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://inworld.ai",
+  "families": [
+    {
+      "id": "inworld-tts",
+      "name": "Inworld TTS",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "inworld-tts-1",
+          "name": "Inworld TTS-1",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "TTS-1-Max"
+          ],
+          "notes": "LLM-based text-to-speech model, now deprecated.",
+          "source": "https://docs.inworld.ai/release-notes/tts",
+          "verified": false
+        },
+        {
+          "id": "inworld-tts-1-5",
+          "name": "Inworld TTS-1.5",
+          "released": "2026-01-21",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "TTS-1.5 Max",
+            "TTS-1.5 Mini"
+          ],
+          "notes": "Real-time update in Max and Mini tiers, now deprecated.",
+          "source": "https://inworld.ai/blog/introducing-inworld-tts-1-5",
+          "verified": true
+        },
+        {
+          "id": "inworld-tts-2",
+          "name": "Realtime TTS-2",
+          "released": "2026-05-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship model with natural-language steering that uses audio context from the whole conversation.",
+          "source": "https://www.businesswire.com/news/home/20260505096579/en/Inworld-Launches-New-Frontier-Voice-Model-That-Gives-AI-Agents-Contextual-Empathy",
+          "verified": true
+        },
+        {
+          "id": "inworld-tts-2-flash",
+          "name": "Realtime TTS-2 Flash",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Lowest-latency TTS-2 tier.",
+          "source": "https://docs.inworld.ai/release-notes/tts",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

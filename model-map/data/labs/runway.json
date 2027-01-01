@@ -1,0 +1,259 @@
+{
+  "id": "runway",
+  "name": "Runway",
+  "country": "US",
+  "founded": 2018,
+  "kind": "company",
+  "parent": null,
+  "url": "https://runwayml.com",
+  "families": [
+    {
+      "id": "gen",
+      "name": "Gen (video)",
+      "modality": "video",
+      "models": [
+        {
+          "id": "gen-1",
+          "name": "Gen-1",
+          "released": "2023-02-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Structure-and-content-guided video-to-video diffusion model, Runway's first video generation model.",
+          "source": "https://arxiv.org/abs/2302.03011",
+          "verified": true
+        },
+        {
+          "id": "gen-2",
+          "name": "Gen-2",
+          "released": "2023-03-20",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Runway's first text-to-video and image-to-video model, opened to the public in June 2023.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gen-3-alpha",
+          "name": "Gen-3 Alpha",
+          "released": "2024-06-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "New base video model trained jointly on video and images, with markedly better fidelity and motion than Gen-2.",
+          "source": "https://runwayml.com/research/introducing-gen-3-alpha",
+          "verified": true
+        },
+        {
+          "id": "gen-3-alpha-turbo",
+          "name": "Gen-3 Alpha Turbo",
+          "released": "2024-08-14",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, cheaper variant of Gen-3 Alpha for image-to-video.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        },
+        {
+          "id": "gen-4",
+          "name": "Gen-4",
+          "released": "2025-03-31",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Video model focused on consistent characters, objects and locations across shots.",
+          "source": "https://runwayml.com/research/introducing-runway-gen-4",
+          "verified": true
+        },
+        {
+          "id": "gen-4-turbo",
+          "name": "Gen-4 Turbo",
+          "released": "2025-04-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, lower-cost version of Gen-4.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        },
+        {
+          "id": "gen-4-5",
+          "name": "Gen-4.5",
+          "released": "2025-12-01",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship video model that topped public text-to-video leaderboards at launch; native audio and multi-shot generation were added on 2025-12-11.",
+          "source": "https://runwayml.com/research/introducing-runway-gen-4.5",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "aleph",
+      "name": "Aleph",
+      "modality": "video",
+      "models": [
+        {
+          "id": "aleph",
+          "name": "Aleph",
+          "released": "2025-07-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "In-context video model for editing existing footage: adding, removing and transforming objects, and generating new angles.",
+          "source": "https://runwayml.com/research/introducing-runway-aleph",
+          "verified": false
+        },
+        {
+          "id": "aleph-2-0",
+          "name": "Aleph 2.0",
+          "released": "2026-05-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second-generation video editing model.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "act",
+      "name": "Act (performance capture)",
+      "modality": "video",
+      "models": [
+        {
+          "id": "act-one",
+          "name": "Act-One",
+          "released": "2024-10-22",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Transfers a driving facial performance from a single video onto a generated character.",
+          "source": "https://runwayml.com/research/introducing-act-one",
+          "verified": true
+        },
+        {
+          "id": "act-two",
+          "name": "Act-Two",
+          "released": "2025-07-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Next-generation motion capture model adding body, hand and head tracking to performance transfer.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "name": "Runway Characters",
+      "modality": "video",
+      "models": [
+        {
+          "id": "runway-characters",
+          "name": "Runway Characters",
+          "released": "2026-03-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Real-time conversational video avatars, which Runway later described as served by a 57B video diffusion transformer.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "modality": "video",
+      "models": [
+        {
+          "id": "runway-ruby",
+          "name": "Runway Ruby",
+          "released": "2026-08-20",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Runway's colour-grading model for video.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "name": "Frames / Gen-4 Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "frames",
+          "name": "Frames",
+          "released": "2024-11-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Runway's image generation model built for stylistic control and visual consistency; rolled out to users in January 2025.",
+          "source": "https://runwayml.com/research/introducing-frames",
+          "verified": true
+        },
+        {
+          "id": "gen-4-references",
+          "name": "Gen-4 References",
+          "released": "2025-04-30",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Gen-4 Image",
+            "Gen-4 Image Turbo"
+          ],
+          "notes": "Gen-4 image model that generates consistent images from reference characters, objects and locations.",
+          "source": "https://runway.com/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gwm",
+      "name": "General World Models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gwm-1",
+          "name": "GWM-1",
+          "released": "2025-12-11",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "GWM Worlds",
+            "GWM Avatars",
+            "GWM Robotics"
+          ],
+          "notes": "Runway's first general world model, which Runway says is built on Gen-4.5, generating interactive frame-by-frame simulation in real time.",
+          "source": "https://runwayml.com/research/introducing-runway-gwm-1",
+          "verified": true
+        },
+        {
+          "id": "solaris",
+          "name": "Solaris",
+          "released": "2026-08-31",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "First of Runway's 'Interface World Models', which Runway says builds on Gen-4.5.",
+          "source": "https://runway.com/news/research/introducing-solaris",
+          "verified": true
+        },
+        {
+          "id": "praxis-1",
+          "name": "Praxis-1",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Runway's first open-weight world action model for robot control, pretrained on video; made publicly available on 2026-11-11.",
+          "source": "https://runway.com/research/introducing-praxis-1",
+          "verified": true
+        },
+        {
+          "id": "gwm-worlds-2",
+          "name": "GWM Worlds 2",
+          "released": "2026-09-03",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Research-preview world model turning high-fidelity video and audio generation into real-time interactive simulation.",
+          "source": "https://runway.com/research/introducing-gwm-worlds-2",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

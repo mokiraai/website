@@ -1,0 +1,120 @@
+{
+  "id": "idea-research",
+  "name": "IDEA (International Digital Economy Academy)",
+  "country": "CN",
+  "founded": 2020,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.idea.edu.cn",
+  "families": [
+    {
+      "id": "grounding-dino",
+      "name": "DINO and Grounding DINO",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "dino",
+          "name": "DINO",
+          "released": "2022-03-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "DETR with improved denoising anchor boxes.",
+          "source": "https://arxiv.org/abs/2203.03605",
+          "verified": true
+        },
+        {
+          "id": "grounding-dino",
+          "name": "Grounding DINO",
+          "released": "2023-03-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-set object detector that grounds text prompts.",
+          "source": "https://arxiv.org/abs/2303.05499",
+          "verified": true
+        },
+        {
+          "id": "grounding-dino-1-5",
+          "name": "Grounding DINO 1.5",
+          "released": "2024-05-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Pro and Edge open-set detectors offered through an API.",
+          "source": "https://arxiv.org/abs/2405.10300",
+          "verified": true
+        },
+        {
+          "id": "dino-x",
+          "name": "DINO-X",
+          "released": "2024-11-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Unified open-world detection and understanding model.",
+          "source": "https://arxiv.org/abs/2411.14347",
+          "verified": true
+        },
+        {
+          "id": "rex-omni",
+          "name": "Rex-Omni",
+          "released": "2025-10-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal LLM that performs detection as next-point prediction.",
+          "source": "https://huggingface.co/IDEA-Research/Rex-Omni",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fengshenbang",
+      "name": "Fengshenbang",
+      "modality": "language",
+      "models": [
+        {
+          "id": "erlangshen",
+          "name": "Erlangshen",
+          "released": "2021-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Chinese BERT-style models that topped FewCLUE and ZeroCLUE.",
+          "source": "https://arxiv.org/abs/2209.02970",
+          "verified": false
+        },
+        {
+          "id": "ziya-llama-13b",
+          "name": "Ziya-LLaMA-13B",
+          "released": "2023-05-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Chinese-English general LLM built on LLaMA.",
+          "source": "https://huggingface.co/IDEA-CCNL/Ziya-LLaMA-13B-v1",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/IDEA-CCNL/Ziya-LLaMA-13B-v1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taiyi",
+      "name": "Taiyi",
+      "modality": "image",
+      "models": [
+        {
+          "id": "taiyi-stable-diffusion-1b-chinese",
+          "name": "Taiyi-Stable-Diffusion-1B-Chinese",
+          "released": "2022-10-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open Chinese Stable Diffusion model.",
+          "source": "https://huggingface.co/IDEA-CCNL/Taiyi-Stable-Diffusion-1B-Chinese-v0.1",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

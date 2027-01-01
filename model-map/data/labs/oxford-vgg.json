@@ -1,0 +1,49 @@
+{
+  "id": "oxford-vgg",
+  "name": "Visual Geometry Group, University of Oxford",
+  "country": "GB",
+  "founded": null,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.robots.ox.ac.uk/~vgg/",
+  "families": [
+    {
+      "id": "vgg",
+      "name": "VGG",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "vggnet",
+          "name": "VGGNet",
+          "released": "2014-09-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "VGG16",
+            "VGG19"
+          ],
+          "notes": "Very deep 16- and 19-layer CNNs built from 3x3 convolutions.",
+          "source": "https://arxiv.org/abs/1409.1556",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "vggt",
+      "name": "VGGT",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "vggt",
+          "name": "VGGT",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Feed-forward transformer that infers cameras, depth and point maps from many views, with Meta AI.",
+          "source": "https://arxiv.org/abs/2503.11651",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

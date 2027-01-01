@@ -1,0 +1,28 @@
+{
+  "id": "portugal-amalia",
+  "name": "AMÁLIA consortium",
+  "country": "PT",
+  "founded": 2024,
+  "kind": "government",
+  "parent": null,
+  "url": "https://amaliallm.pt",
+  "families": [
+    {
+      "id": "amalia",
+      "name": "Amália",
+      "modality": "language",
+      "models": [
+        {
+          "id": "amalia",
+          "name": "Amália",
+          "released": "2026-07-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Government-funded open Apache 2.0 LLM for European Portuguese at 9B scale.",
+          "source": "https://www.actuia.com/en/news/while-france-debates-ai-sovereignty-portugal-delivered-its-own-for-eur7-million/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

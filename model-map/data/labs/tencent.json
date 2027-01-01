@@ -1,0 +1,1103 @@
+{
+  "id": "tencent",
+  "name": "Tencent (Hunyuan / Hy)",
+  "country": "CN",
+  "founded": 1998,
+  "kind": "company",
+  "parent": null,
+  "url": "https://hunyuan.tencent.com",
+  "families": [
+    {
+      "id": "hunyuan",
+      "name": "Hunyuan / Hy LLMs",
+      "modality": "language",
+      "models": [
+        {
+          "id": "welm",
+          "name": "WeLM",
+          "released": "2022-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "WeChat's early Chinese pre-trained language model offered through an API playground.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan",
+          "name": "Hunyuan",
+          "released": "2023-09-07",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Hunyuan-Pro",
+            "Hunyuan-Standard",
+            "Hunyuan-Lite"
+          ],
+          "notes": "Tencent's first Hunyuan foundation model, launched at its Global Digital Ecosystem Summit and served via Tencent Cloud.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan-turbo",
+          "name": "Hunyuan-Turbo",
+          "released": "2024-09-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "MoE-based flagship that replaced Hunyuan-Pro with faster inference and lower prices.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan-large",
+          "name": "Hunyuan-Large",
+          "released": "2024-11-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "389B-parameter MoE model (52B active), Tencent's first large open-weight LLM.",
+          "source": "https://huggingface.co/tencent/Tencent-Hunyuan-Large",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-7b",
+          "name": "Hunyuan-7B",
+          "released": "2025-01-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Small dense open-weight Hunyuan model with pretrain and instruct checkpoints.",
+          "source": "https://huggingface.co/tencent/Hunyuan-7B-Instruct-0124",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-turbos",
+          "name": "Hunyuan-TurboS",
+          "released": "2025-02-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Fast-thinking flagship that combines quick responses with deliberate reasoning.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan-t1",
+          "name": "Hunyuan-T1",
+          "released": "2025-03-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Reasoning model built on the TurboS base with a hybrid Mamba-Transformer architecture.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan-a13b",
+          "name": "Hunyuan-A13B",
+          "released": "2025-06-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "80B-parameter MoE with 13B active parameters and switchable fast and slow thinking.",
+          "source": "https://huggingface.co/tencent/Hunyuan-A13B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-small-2025",
+          "name": "Hunyuan small models",
+          "released": "2025-08-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hunyuan-0.5B",
+            "Hunyuan-1.8B",
+            "Hunyuan-4B",
+            "Hunyuan-7B"
+          ],
+          "notes": "Family of edge-oriented open models from 0.5B to 7B parameters with 256K context.",
+          "source": "https://huggingface.co/tencent/Hunyuan-4B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-2-0",
+          "name": "Hunyuan 2.0",
+          "released": "2025-12-05",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "HY 2.0 Think",
+            "HY 2.0 Instruct"
+          ],
+          "notes": "406B-parameter MoE generation released as HY 2.0 Think and HY 2.0 Instruct with 256K context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "wedlm",
+          "name": "WeDLM",
+          "released": "2025-12-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "WeDLM-7B",
+            "WeDLM-8B"
+          ],
+          "notes": "WeChat's diffusion language model that decodes in parallel under causal attention.",
+          "source": "https://huggingface.co/tencent/WeDLM-8B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "youtu-llm",
+          "name": "Youtu-LLM",
+          "released": "2025-12-31",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Youtu-LLM-2B",
+            "Youtu-LLM-A7B-Base"
+          ],
+          "notes": "2B-parameter agent-oriented LLM from Tencent Youtu Lab with 128K context.",
+          "source": "https://huggingface.co/tencent/Youtu-LLM-2B",
+          "verified": true
+        },
+        {
+          "id": "hy3-preview",
+          "name": "Hy3 preview",
+          "released": "2026-04-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hy3-preview-Base"
+          ],
+          "notes": "295B MoE (21B active) preview, the first model after Tencent rebuilt its training infrastructure.",
+          "source": "https://www.tencent.com/en-us/articles/2202320.html",
+          "verified": true
+        },
+        {
+          "id": "hy3",
+          "name": "Hy3",
+          "released": "2026-07-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hy3-FP8"
+          ],
+          "notes": "Production release of the 295B reasoning-and-agent model, published with open weights.",
+          "source": "https://www.tencent.com/en-us/articles/2202386.html",
+          "verified": true
+        },
+        {
+          "id": "contextpilot",
+          "name": "ContextPilot",
+          "released": "2026-08-27",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "14B",
+            "E4B"
+          ],
+          "notes": "Agent models trained with reinforcement learning to manage their own context.",
+          "source": "https://huggingface.co/tencent/ContextPilot-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/tencent/ContextPilot-8B"
+            }
+          ]
+        },
+        {
+          "id": "hy4-preview",
+          "name": "Hy4 preview",
+          "released": "2026-08-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "770B-parameter MoE (49B active) with a context window above 1M tokens, released as an open preview.",
+          "source": "https://technode.com/2026/08/28/tencent-open-sources-hy4-preview-with-770b-parameters-and-a-1m-token-context/",
+          "verified": true
+        },
+        {
+          "id": "hy-memory-30b-a3b",
+          "name": "Hy-Memory-30B-A3B",
+          "released": "2026-10-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Compact model specialised in writing long-term memories for agent memory frameworks.",
+          "source": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+          "verified": true
+        },
+        {
+          "id": "hy4",
+          "name": "Hy4",
+          "released": "2026-11-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Hy4-base",
+            "Hy4-FP8"
+          ],
+          "notes": "Official release of the 770B flagship, with weights and a base checkpoint published afterwards.",
+          "source": "https://huggingface.co/tencent/Hy4",
+          "verified": true
+        },
+        {
+          "id": "wepocketmodel-1-0",
+          "name": "WePocketModel 1.0",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B"
+          ],
+          "notes": "On-device 2B and 4B models from the WeChat team.",
+          "source": "https://huggingface.co/tencent/WePocketModel1.0-2B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.5-2B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/tencent/WePocketModel1.0-2B"
+            }
+          ]
+        },
+        {
+          "id": "hy4-flash",
+          "name": "Hy4 flash",
+          "released": "2026-11-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hy4-flash-base"
+          ],
+          "notes": "Smaller, faster open-weight member of the Hy4 generation.",
+          "source": "https://huggingface.co/tencent/Hy4-flash",
+          "verified": true
+        },
+        {
+          "id": "hy4-1-flash",
+          "name": "Hy4.1 flash",
+          "released": "2026-12-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal-input update to the flash tier of the Hy4 line.",
+          "source": "https://huggingface.co/tencent/Hy4.1-flash",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-vision-language",
+      "name": "Hunyuan multimodal understanding",
+      "modality": "language",
+      "models": [
+        {
+          "id": "arc-hunyuan-video-7b",
+          "name": "ARC-Hunyuan-Video-7B",
+          "released": "2025-07-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "ARC Lab model for structured understanding of short videos.",
+          "source": "https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B",
+          "verified": true
+        },
+        {
+          "id": "points-reader",
+          "name": "POINTS-Reader",
+          "released": "2025-08-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "WeChat's compact document-conversion vision-language model.",
+          "source": "https://huggingface.co/tencent/POINTS-Reader",
+          "verified": true
+        },
+        {
+          "id": "hunyuanocr",
+          "name": "HunyuanOCR",
+          "released": "2025-11-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "1B-parameter end-to-end OCR vision-language model.",
+          "source": "https://huggingface.co/tencent/HunyuanOCR",
+          "verified": true
+        },
+        {
+          "id": "youtu-vl",
+          "name": "Youtu-VL",
+          "released": "2026-01-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "4B vision-language model from Youtu Lab.",
+          "source": "https://huggingface.co/tencent/Youtu-VL-4B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "penguin-vl",
+          "name": "Penguin-VL",
+          "released": "2026-03-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Vision-language models that use an LLM-based vision encoder.",
+          "source": "https://huggingface.co/tencent/Penguin-VL-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-8B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/tencent/Penguin-VL-8B"
+            }
+          ]
+        },
+        {
+          "id": "ui-mate",
+          "name": "UI-Mate",
+          "released": "2026-08-14",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "9B",
+            "27B"
+          ],
+          "notes": "Open-weight GUI agent that adapts a demonstrated workflow to new tasks.",
+          "source": "https://huggingface.co/tencent/UI-Mate-27B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.6-27B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/tencent/UI-Mate-27B"
+            }
+          ]
+        },
+        {
+          "id": "wemm-video",
+          "name": "WeMM-Video",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "9B",
+            "35B-A3B"
+          ],
+          "notes": "WeChat's video-understanding model family from 2B to 35B.",
+          "source": "https://huggingface.co/tencent/WeMM-Video-9B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-mt",
+      "name": "Hunyuan-MT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "hunyuan-mt-7b",
+          "name": "Hunyuan-MT-7B",
+          "released": "2025-09-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hunyuan-MT-Chimera-7B"
+          ],
+          "notes": "Translation model covering 33 languages that won most WMT25 tracks it entered.",
+          "source": "https://huggingface.co/tencent/Hunyuan-MT-7B",
+          "verified": true
+        },
+        {
+          "id": "hy-mt1-5",
+          "name": "HY-MT1.5",
+          "released": "2025-12-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "7B"
+          ],
+          "notes": "Second-generation translation models in 1.8B and 7B sizes.",
+          "source": "https://huggingface.co/tencent/HY-MT1.5-7B",
+          "verified": true
+        },
+        {
+          "id": "hy-mt2",
+          "name": "Hy-MT2",
+          "released": "2026-05-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "7B",
+            "30B-A3B"
+          ],
+          "notes": "Translation family that adds a 30B-A3B MoE model.",
+          "source": "https://huggingface.co/tencent/Hy-MT2-7B",
+          "verified": true
+        },
+        {
+          "id": "hy-simulmt-30b-a3b",
+          "name": "Hy-SimulMT-30B-A3B",
+          "released": "2026-10-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Simultaneous machine-translation model.",
+          "source": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B",
+          "verified": true
+        },
+        {
+          "id": "hy-mt3",
+          "name": "Hy-MT3",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1.8B",
+            "7B",
+            "30B-A3B"
+          ],
+          "notes": "Third-generation open translation models.",
+          "source": "https://huggingface.co/tencent/Hy-MT3-7B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-image",
+      "name": "HunyuanImage",
+      "modality": "image",
+      "models": [
+        {
+          "id": "t2i-adapter",
+          "name": "T2I-Adapter",
+          "released": "2023-02-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Lightweight adapters that add structural control to text-to-image diffusion models.",
+          "source": "https://arxiv.org/abs/2302.08453",
+          "verified": true
+        },
+        {
+          "id": "photomaker",
+          "name": "PhotoMaker",
+          "released": "2024-01-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "PhotoMaker-V2"
+          ],
+          "notes": "ARC Lab method for identity-preserving personalised image generation.",
+          "source": "https://huggingface.co/TencentARC/PhotoMaker",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-dit",
+          "name": "Hunyuan-DiT",
+          "released": "2024-05-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1.1",
+            "v1.2"
+          ],
+          "notes": "Bilingual diffusion-transformer text-to-image model, Tencent's first open image generator.",
+          "source": "https://arxiv.org/abs/2405.08748",
+          "verified": true
+        },
+        {
+          "id": "instantcharacter",
+          "name": "InstantCharacter",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Character-personalisation model built on a diffusion transformer.",
+          "source": "https://huggingface.co/tencent/InstantCharacter",
+          "verified": false
+        },
+        {
+          "id": "hunyuanimage-2-0",
+          "name": "HunyuanImage 2.0",
+          "released": "2025-05-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time image generation model with millisecond-level response.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuanimage-2-1",
+          "name": "HunyuanImage 2.1",
+          "released": "2025-09-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open text-to-image model producing native 2K images.",
+          "source": "https://huggingface.co/tencent/HunyuanImage-2.1",
+          "verified": true
+        },
+        {
+          "id": "hunyuanimage-3-0",
+          "name": "HunyuanImage 3.0",
+          "released": "2025-09-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "80B-parameter native multimodal autoregressive image model.",
+          "source": "https://huggingface.co/tencent/HunyuanImage-3.0",
+          "verified": true
+        },
+        {
+          "id": "hy-image-3-5-preview",
+          "name": "Hy Image 3.5 preview",
+          "released": "2026",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Preview of the next hosted HunyuanImage generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuanimage-3-0-instruct",
+          "name": "HunyuanImage 3.0 Instruct",
+          "released": "2026-01-26",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Instruct-Distil"
+          ],
+          "notes": "Instruction-following variant of HunyuanImage 3.0 for editing and reasoning-driven generation.",
+          "source": "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct",
+          "verified": false
+        },
+        {
+          "id": "hy-wu",
+          "name": "HY-WU",
+          "released": "2026-03-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Functional neural-memory framework instantiated for text-guided image editing.",
+          "source": "https://huggingface.co/tencent/HY-WU",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Tencent",
+              "name": "HunyuanImage-3.0-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/tencent/HY-WU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-video",
+      "name": "HunyuanVideo",
+      "modality": "video",
+      "models": [
+        {
+          "id": "mimicmotion",
+          "name": "MimicMotion",
+          "released": "2024-06-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pose-guided human motion video generation.",
+          "source": "https://arxiv.org/abs/2406.19680",
+          "verified": true
+        },
+        {
+          "id": "hunyuanvideo",
+          "name": "HunyuanVideo",
+          "released": "2024-12-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "HunyuanVideo-I2V"
+          ],
+          "notes": "13B-parameter open video generation model.",
+          "source": "https://arxiv.org/abs/2412.03603",
+          "verified": true
+        },
+        {
+          "id": "hunyuancustom",
+          "name": "HunyuanCustom",
+          "released": "2025-05-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal-conditioned customised video generation.",
+          "source": "https://huggingface.co/tencent/HunyuanCustom",
+          "verified": true
+        },
+        {
+          "id": "hunyuanportrait",
+          "name": "HunyuanPortrait",
+          "released": "2025-05-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Portrait animation from a single image and a driving video.",
+          "source": "https://huggingface.co/tencent/HunyuanPortrait",
+          "verified": true
+        },
+        {
+          "id": "hunyuanvideo-avatar",
+          "name": "HunyuanVideo-Avatar",
+          "released": "2025-05-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Audio-driven multi-character human animation.",
+          "source": "https://huggingface.co/tencent/HunyuanVideo-Avatar",
+          "verified": true
+        },
+        {
+          "id": "hunyuanvideo-1-5",
+          "name": "HunyuanVideo 1.5",
+          "released": "2025-11-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Lightweight 8.3B video model that runs on consumer GPUs.",
+          "source": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+          "verified": true
+        },
+        {
+          "id": "hy-omniweaving",
+          "name": "HY-OmniWeaving",
+          "released": "2026-03-31",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unified video generation with free-form composition and reasoning.",
+          "source": "https://huggingface.co/tencent/HY-OmniWeaving",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Tencent",
+              "name": "HunyuanVideo-1.5",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/tencent/HY-OmniWeaving"
+            }
+          ]
+        },
+        {
+          "id": "joi-c1-avatar",
+          "name": "Joi C1-Avatar",
+          "released": "2026-12-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Real-time streaming avatar model for a single consumer GPU.",
+          "source": "https://huggingface.co/tencent/Joi-C1-Avatar",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-audio",
+      "name": "Hunyuan audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "hunyuanvideo-foley",
+          "name": "HunyuanVideo-Foley",
+          "released": "2025-08-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generates synchronised sound effects for video.",
+          "source": "https://huggingface.co/tencent/HunyuanVideo-Foley",
+          "verified": true
+        },
+        {
+          "id": "songprep",
+          "name": "SongPrep",
+          "released": "2025-09-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Song pre-processing model for structure and lyric transcription.",
+          "source": "https://huggingface.co/tencent/SongPrep-7B",
+          "verified": true
+        },
+        {
+          "id": "covo-audio",
+          "name": "Covo-Audio",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B end-to-end audio language model for spoken dialogue.",
+          "source": "https://huggingface.co/tencent/Covo-Audio-Chat",
+          "verified": true
+        },
+        {
+          "id": "auk",
+          "name": "AuK",
+          "released": "2026-08-18",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "AuK-Flash"
+          ],
+          "notes": "Open foundation model for speech generation and editing.",
+          "source": "https://huggingface.co/tencent/AuK",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuan3d",
+      "name": "Hunyuan3D",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "instantmesh",
+          "name": "InstantMesh",
+          "released": "2024-04-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "ARC Lab feed-forward single-image-to-mesh model.",
+          "source": "https://arxiv.org/abs/2404.07191",
+          "verified": true
+        },
+        {
+          "id": "hunyuan3d-1-0",
+          "name": "Hunyuan3D 1.0",
+          "released": "2024-11-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open Hunyuan text- and image-to-3D model.",
+          "source": "https://arxiv.org/abs/2411.02293",
+          "verified": true
+        },
+        {
+          "id": "hunyuan3d-2-0",
+          "name": "Hunyuan3D 2.0",
+          "released": "2025-01-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Hunyuan3D-2mini",
+            "Hunyuan3D-2mv"
+          ],
+          "notes": "Two-stage shape and texture system for high-resolution 3D assets.",
+          "source": "https://arxiv.org/abs/2501.12202",
+          "verified": true
+        },
+        {
+          "id": "hunyuan3d-2-5",
+          "name": "Hunyuan3D 2.5",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted upgrade with finer geometry and 4K textures.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "hunyuan3d-2-1",
+          "name": "Hunyuan3D 2.1",
+          "released": "2025-06-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Fully open 3D generator with physically based rendering textures.",
+          "source": "https://huggingface.co/tencent/Hunyuan3D-2.1",
+          "verified": true
+        },
+        {
+          "id": "hunyuan3d-3-0",
+          "name": "Hunyuan3D 3.0",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted model with higher modelling precision and ultra-high-resolution geometry.",
+          "source": "https://www.notebookcheck.net/Tencent-s-new-Hunyuan-3D-3-0-brings-realistic-AI-model-generation-to-developers-and-creators.1116964.0.html",
+          "verified": false
+        },
+        {
+          "id": "hunyuan3d-omni",
+          "name": "Hunyuan3D-Omni",
+          "released": "2025-09-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Controllable 3D generation conditioned on point clouds, voxels, boxes and skeletons.",
+          "source": "https://huggingface.co/tencent/Hunyuan3D-Omni",
+          "verified": true
+        },
+        {
+          "id": "hunyuan3d-part",
+          "name": "Hunyuan3D-Part",
+          "released": "2025-09-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Part-level 3D shape generation.",
+          "source": "https://huggingface.co/tencent/Hunyuan3D-Part",
+          "verified": true
+        },
+        {
+          "id": "hy-motion-1-0",
+          "name": "HY-Motion 1.0",
+          "released": "2025-12-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Billion-parameter text-to-3D-human-motion model.",
+          "source": "https://huggingface.co/tencent/HY-Motion-1.0",
+          "verified": true
+        },
+        {
+          "id": "hy3d-3-6",
+          "name": "Hy3D 3.6",
+          "released": "2026-11-27",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Hosted model aimed at professional high-poly geometry and PBR assets.",
+          "source": "https://technode.com/2026/11/27/tencent-launches-hy3d-3-6-for-professional-3d-asset-generation/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hunyuanworld",
+      "name": "HunyuanWorld and embodied models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "hunyuanworld-1-0",
+          "name": "HunyuanWorld 1.0",
+          "released": "2025-07-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Generates explorable 3D worlds from text or a single image.",
+          "source": "https://huggingface.co/tencent/HunyuanWorld-1",
+          "verified": true
+        },
+        {
+          "id": "hunyuan-gamecraft",
+          "name": "Hunyuan-GameCraft",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Interactive game-video generation controlled by keyboard and mouse.",
+          "source": "https://huggingface.co/tencent/Hunyuan-GameCraft-1.0",
+          "verified": true
+        },
+        {
+          "id": "hunyuanworld-voyager",
+          "name": "HunyuanWorld-Voyager",
+          "released": "2025-09-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Camera-controlled RGB-D video diffusion for long-range world exploration.",
+          "source": "https://huggingface.co/tencent/HunyuanWorld-Voyager",
+          "verified": true
+        },
+        {
+          "id": "hunyuanworld-mirror",
+          "name": "HunyuanWorld-Mirror",
+          "released": "2025-10-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Feed-forward 3D reconstruction model that accepts varied geometric priors.",
+          "source": "https://huggingface.co/tencent/HunyuanWorld-Mirror",
+          "verified": true
+        },
+        {
+          "id": "hy-world-1-5-worldplay",
+          "name": "HY-World 1.5 (WorldPlay)",
+          "released": "2025-12-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Real-time interactive world model with long-term geometric consistency.",
+          "source": "https://huggingface.co/tencent/HY-WorldPlay",
+          "verified": true
+        },
+        {
+          "id": "hy-embodied-0-5",
+          "name": "HY-Embodied-0.5",
+          "released": "2026-04-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "HY-Embodied-0.5-X",
+            "VLA-UMI",
+            "VLA-RoboTwin"
+          ],
+          "notes": "Embodied foundation model family from Tencent Robotics X and the HY vision team.",
+          "source": "https://huggingface.co/tencent/HY-Embodied-0.5",
+          "verified": true
+        },
+        {
+          "id": "hy-world-2-0",
+          "name": "HY-World 2.0",
+          "released": "2026-04-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "WorldMirror 2.0",
+            "HY-Pano 2.0",
+            "WorldStereo 2.0"
+          ],
+          "notes": "Multimodal world model that generates, reconstructs and simulates editable 3D scenes.",
+          "source": "https://huggingface.co/tencent/HY-World-2.0",
+          "verified": true
+        },
+        {
+          "id": "hy-embodied-rxbrain-1-0",
+          "name": "Hy-Embodied-RxBrain-1.0",
+          "released": "2026-07-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embodied cognition model with joint language-visual reasoning and imagination.",
+          "source": "https://huggingface.co/tencent/Hy-Embodied-RxBrain-1.0",
+          "verified": true
+        },
+        {
+          "id": "hy-embodied-vlm-1-0",
+          "name": "Hy-Embodied-VLM-1.0",
+          "released": "2026-07-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language model for embodied perception and planning.",
+          "source": "https://huggingface.co/tencent/Hy-Embodied-VLM-1.0",
+          "verified": true
+        },
+        {
+          "id": "worldcrafter",
+          "name": "WorldCrafter",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "ARC Lab world-generation models in fast and base variants.",
+          "source": "https://huggingface.co/TencentARC/WorldCrafter-Base",
+          "verified": true
+        },
+        {
+          "id": "hy-nomas",
+          "name": "Hy-Nomas",
+          "released": "2026-10-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Interactive video world model steered by multi-turn text instructions and camera control.",
+          "source": "https://huggingface.co/tencent/Hy-Nomas",
+          "verified": true
+        },
+        {
+          "id": "hy-embodied-apexio-1-0",
+          "name": "Hy-Embodied-Apexio-1.0",
+          "released": "2026-11-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embodied action model family released in nano, small and medium sizes.",
+          "source": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tencent-embedding",
+      "name": "Tencent embedding models",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "youtu-embedding",
+          "name": "Youtu-Embedding",
+          "released": "2025-09-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "General-purpose text embedding model from Youtu Lab.",
+          "source": "https://huggingface.co/tencent/Youtu-Embedding",
+          "verified": true
+        },
+        {
+          "id": "kalm-embedding-gemma3-12b-2511",
+          "name": "KaLM-Embedding-Gemma3-12B-2511",
+          "released": "2025-11-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual embedding model built on Gemma 3 12B.",
+          "source": "https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511",
+          "verified": true
+        },
+        {
+          "id": "r3-embedding-and-rerank",
+          "name": "R3 embedding and rerank",
+          "released": "2026-07-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "R3-rerank-0.6b"
+          ],
+          "notes": "0.6B embedding and reranking pair.",
+          "source": "https://huggingface.co/tencent/R3-embedding-0.6b",
+          "verified": true
+        },
+        {
+          "id": "wemm-embedding",
+          "name": "WeMM-Embedding",
+          "released": "2026-08-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "9B",
+            "WeMM-Embedding-Omni"
+          ],
+          "notes": "WeChat multimodal embedding models, later extended to an omni-modal series.",
+          "source": "https://huggingface.co/tencent/WeMM-Embedding-4B",
+          "verified": true
+        },
+        {
+          "id": "evie",
+          "name": "EVIE",
+          "released": "2026-09-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "EVIE-4.5B",
+            "EVIE-8B",
+            "OmniEVIE-4B"
+          ],
+          "notes": "Late-interaction visual document retriever.",
+          "source": "https://huggingface.co/tencent/EVIE-4.5B",
+          "verified": true
+        },
+        {
+          "id": "tencent-yuanbao-reranker-v1-5",
+          "name": "Tencent-Yuanbao-Reranker v1.5",
+          "released": "2026-11-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.4B",
+            "2B"
+          ],
+          "notes": "Rerankers used in the Yuanbao assistant.",
+          "source": "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tencent-vision",
+      "name": "Tencent vision research",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "gfpgan",
+          "name": "GFPGAN",
+          "released": "2021-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Blind face-restoration model that uses a generative facial prior.",
+          "source": "https://arxiv.org/abs/2101.04061",
+          "verified": true
+        },
+        {
+          "id": "depthcrafter",
+          "name": "DepthCrafter",
+          "released": "2024-09-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Consistent long depth-sequence estimation for open-world video.",
+          "source": "https://arxiv.org/abs/2409.02095",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

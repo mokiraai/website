@@ -1,0 +1,1532 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "country": "US",
+  "founded": 2015,
+  "kind": "company",
+  "parent": null,
+  "url": "https://openai.com",
+  "families": [
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-1",
+          "name": "GPT-1",
+          "released": "2018-06-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First generative pre-trained transformer, a 117M-parameter model released with code and weights.",
+          "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+          "verified": true
+        },
+        {
+          "id": "gpt-2",
+          "name": "GPT-2",
+          "released": "2019-02-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "124M",
+            "355M",
+            "774M",
+            "1.5B"
+          ],
+          "notes": "1.5B-parameter language model released in stages through November 2019 over misuse concerns.",
+          "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+          "verified": true
+        },
+        {
+          "id": "gpt-3",
+          "name": "GPT-3",
+          "released": "2020-05-28",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "ada",
+            "babbage",
+            "curie",
+            "davinci"
+          ],
+          "notes": "175B-parameter model that launched the OpenAI API; base engines were shut down on 2024-01-04.",
+          "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+          "verified": true
+        },
+        {
+          "id": "instructgpt",
+          "name": "InstructGPT",
+          "released": "2022-01-27",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "text-davinci-001",
+            "text-curie-001",
+            "text-babbage-001",
+            "text-ada-001"
+          ],
+          "notes": "GPT-3 fine-tuned with human feedback to follow instructions, served as text-davinci-001.",
+          "source": "https://arxiv.org/abs/2203.02155",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "GPT-3",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2203.02155"
+            }
+          ]
+        },
+        {
+          "id": "gpt-3-5-text-davinci",
+          "name": "GPT-3.5 (text-davinci-002/003)",
+          "released": "2022-03-15",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "text-davinci-002",
+            "text-davinci-003"
+          ],
+          "notes": "Completion models later labelled GPT-3.5; text-davinci-003 followed in November 2022 and both were shut down on 2024-01-04.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": false
+        },
+        {
+          "id": "gpt-3-5-turbo",
+          "name": "GPT-3.5 Turbo",
+          "released": "2023-03-01",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gpt-3.5-turbo-16k",
+            "gpt-3.5-turbo-instruct"
+          ],
+          "notes": "The chat model behind the original ChatGPT (launched 2022-11-30), released in the API in March 2023 and shut down on 2026-10-23.",
+          "source": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+          "verified": false
+        },
+        {
+          "id": "gpt-4",
+          "name": "GPT-4",
+          "released": "2023-03-14",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "GPT-4-32k",
+            "GPT-4 with vision"
+          ],
+          "notes": "First GPT-4 generation model with image input; shut down in the API on 2026-10-23.",
+          "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+          "verified": true
+        },
+        {
+          "id": "davinci-002",
+          "name": "davinci-002",
+          "released": "2023-08",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "babbage-002"
+          ],
+          "notes": "Replacement GPT base completion models for the original GPT-3 engines, shut down on 2026-09-28.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": false
+        },
+        {
+          "id": "gpt-4-turbo",
+          "name": "GPT-4 Turbo",
+          "released": "2023-11-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Cheaper 128K-context GPT-4 announced at DevDay 2023; shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "released": "2024-05-13",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "chatgpt-4o-latest",
+            "gpt-4o-search-preview"
+          ],
+          "notes": "Natively multimodal 'omni' flagship; deprecated with API shutdown set for 2027-01-14.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o mini",
+          "released": "2024-07-18",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-4o-mini-search-preview"
+          ],
+          "notes": "Small low-cost multimodal model that replaced GPT-3.5 Turbo; shutdown set for 2027-01-14.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4-5",
+          "name": "GPT-4.5",
+          "released": "2025-02-27",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Large non-reasoning research-preview model, removed from the API on 2025-07-14.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4-1",
+          "name": "GPT-4.1",
+          "released": "2025-04-14",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "API-focused model with 1M-token context; shutdown set for 2027-01-14.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4-1-mini",
+          "name": "GPT-4.1 mini",
+          "released": "2025-04-14",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Mid-size GPT-4.1 tier; shutdown set for 2027-01-14.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4-1-nano",
+          "name": "GPT-4.1 nano",
+          "released": "2025-04-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smallest GPT-4.1 tier, shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5",
+          "name": "GPT-5",
+          "released": "2025-08-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Unified flagship combining fast and reasoning modes; API model shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "released": "2025-08-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Mid-size GPT-5 tier, shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-nano",
+          "name": "GPT-5 nano",
+          "released": "2025-08-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smallest GPT-5 tier, shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-pro",
+          "name": "GPT-5 pro",
+          "released": "2025-10-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Extended-reasoning GPT-5 tier (API release date; in ChatGPT since August 2025), shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-1",
+          "name": "GPT-5.1",
+          "released": "2025-11-13",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "GPT-5.1 Instant",
+            "GPT-5.1 Thinking"
+          ],
+          "notes": "GPT-5 update with adaptive reasoning; deprecated with shutdown set for 2027-04-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-2",
+          "name": "GPT-5.2",
+          "released": "2025-12-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-5.2-chat-latest"
+          ],
+          "notes": "Flagship update for professional knowledge work.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-2-pro",
+          "name": "GPT-5.2 Pro",
+          "released": "2025-12-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Extended-reasoning tier of GPT-5.2.",
+          "source": "https://developers.openai.com/api/docs/models/all",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-3-instant",
+          "name": "GPT-5.3 Instant",
+          "released": "2026-03-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "ChatGPT's fast default model, exposed in the API as gpt-5.3-chat-latest and shut down on 2026-08-10.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-4",
+          "name": "GPT-5.4",
+          "released": "2026-03-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flagship reasoning model released in March 2026.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-4-pro",
+          "name": "GPT-5.4 Pro",
+          "released": "2026-03-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Extended-reasoning tier of GPT-5.4.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-4-mini",
+          "name": "GPT-5.4 mini",
+          "released": "2026-03-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Mid-size GPT-5.4 tier.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-4-nano",
+          "name": "GPT-5.4 nano",
+          "released": "2026-03-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Smallest GPT-5.4 tier; deprecated with shutdown set for 2027-04-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-5",
+          "name": "GPT-5.5",
+          "released": "2026-04-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flagship announced 2026-04-23 and added to the API the next day.",
+          "source": "https://openai.com/index/introducing-gpt-5-5/",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-5-pro",
+          "name": "GPT-5.5 Pro",
+          "released": "2026-04-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Extended-reasoning tier of GPT-5.5.",
+          "source": "https://openai.com/index/introducing-gpt-5-5/",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-6-sol",
+          "name": "GPT-5.6 Sol",
+          "released": "2026-07-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Top tier of GPT-5.6, the first release to use the Sol/Terra/Luna tier names.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-6-terra",
+          "name": "GPT-5.6 Terra",
+          "released": "2026-07-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Mid tier of GPT-5.6.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-6-luna",
+          "name": "GPT-5.6 Luna",
+          "released": "2026-07-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Smallest, fastest tier of GPT-5.6.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "released": "2026-09-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-6-astra-healthcare"
+          ],
+          "notes": "First GPT-6 model, above Sol in the lineup; limited preview on 2026-09-03 and paid ChatGPT users the next day.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "released": "2026-09-22",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Sol tier of GPT-6.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "released": "2026-09-22",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "gpt-6-luna-healthcare"
+          ],
+          "notes": "Small, fast GPT-6 tier, the listed replacement for GPT-4o and GPT-4.1.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "name": "GPT-6.1 Sol",
+          "released": "2026-09-29",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-6.1-sol-healthcare"
+          ],
+          "notes": "Sol-tier update to GPT-6.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-instant",
+          "name": "GPT-6 Instant",
+          "released": "2026-10-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast ChatGPT default model of the GPT-6 generation, reaching free users a day after paid users.",
+          "source": "https://en.wikipedia.org/wiki/GPT-6",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-1-terra",
+          "name": "GPT-6.1 Terra",
+          "released": "2026-10-26",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "gpt-6.1-terra-healthcare"
+          ],
+          "notes": "Current mid-tier flagship model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-2-astra",
+          "name": "GPT-6.2 Astra",
+          "released": "2026-11-17",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-6.2-astra-healthcare"
+          ],
+          "notes": "Astra-tier update released with GPT-6.2 Sol.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-2-sol",
+          "name": "GPT-6.2 Sol",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "gpt-6.2-sol-healthcare"
+          ],
+          "notes": "Current Sol-tier flagship and the listed replacement for GPT-5 and o3.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
+          "released": "2026-12-11",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "gpt-6.3-astra-healthcare"
+          ],
+          "notes": "OpenAI's most capable generally listed model at the end of 2026.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "o-series",
+      "name": "o-series",
+      "modality": "language",
+      "models": [
+        {
+          "id": "o1-preview",
+          "name": "o1-preview",
+          "released": "2024-09-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First reasoning ('o-series') model, shut down on 2025-07-28.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o1-mini",
+          "name": "o1-mini",
+          "released": "2024-09-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Small, cheaper reasoning model, shut down on 2025-10-27.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o1",
+          "name": "o1",
+          "released": "2024-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Full o1 reasoning model (ChatGPT in early December, API on 2024-12-17), shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o1-pro",
+          "name": "o1-pro",
+          "released": "2024-12-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "o1 with more compute, launched with ChatGPT Pro and added to the API on 2025-03-19.",
+          "source": "https://openai.com/index/introducing-chatgpt-pro/",
+          "verified": false
+        },
+        {
+          "id": "o3-mini",
+          "name": "o3-mini",
+          "released": "2025-01-31",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Small reasoning model with selectable effort, shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o3",
+          "name": "o3",
+          "released": "2025-04-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Reasoning model with tool use and visual reasoning, shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o4-mini",
+          "name": "o4-mini",
+          "released": "2025-04-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Small reasoning model released alongside o3, shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o3-pro",
+          "name": "o3-pro",
+          "released": "2025-06-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "o3 with extended compute, shut down on 2026-12-11.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o3-deep-research",
+          "name": "o3-deep-research",
+          "released": "2025-06-24",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Deep-research model for multi-step web research in the API, shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "o4-mini-deep-research",
+          "name": "o4-mini-deep-research",
+          "released": "2025-06-24",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smaller deep-research model, shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codex-2021",
+          "name": "Codex (2021)",
+          "released": "2021-08-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "code-davinci-002",
+            "code-cushman-001"
+          ],
+          "notes": "GPT-3 descendant fine-tuned on code that powered GitHub Copilot; API models shut down in March 2023 and January 2024.",
+          "source": "https://arxiv.org/abs/2107.03374",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "GPT-3",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2107.03374"
+            }
+          ]
+        },
+        {
+          "id": "codex-mini",
+          "name": "codex-mini",
+          "released": "2025-05-15",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Version of o4-mini tuned for Codex CLI (codex-mini-latest), shut down on 2026-02-12.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "codex-1",
+          "name": "codex-1",
+          "released": "2025-05-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Version of o3 optimised for software engineering that powered the Codex cloud agent at launch.",
+          "source": "https://openai.com/index/introducing-codex/",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "o3",
+              "relation": "fine-tune",
+              "source": "https://openai.com/index/introducing-codex/"
+            }
+          ]
+        },
+        {
+          "id": "gpt-5-codex",
+          "name": "GPT-5-Codex",
+          "released": "2025-09",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "GPT-5-Codex-Mini"
+          ],
+          "notes": "GPT-5 version optimised for agentic coding (API on 2025-09-23), shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-1-codex",
+          "name": "GPT-5.1-Codex",
+          "released": "2025-11-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Coding-optimised GPT-5.1, shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-1-codex-mini",
+          "name": "GPT-5.1-Codex-Mini",
+          "released": "2025-11-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smaller, cheaper GPT-5.1 coding model, shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-1-codex-max",
+          "name": "GPT-5.1-Codex-Max",
+          "released": "2025-11-19",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Long-running agentic coding model with compaction (API on 2025-12-04), shut down on 2026-07-23.",
+          "source": "https://openai.com/index/gpt-5-1-codex-max/",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-2-codex",
+          "name": "GPT-5.2-Codex",
+          "released": "2025-12-18",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Coding-optimised GPT-5.2 (API on 2026-01-14), shut down on 2026-07-23.",
+          "source": "https://openai.com/index/introducing-gpt-5-2-codex/",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-3-codex",
+          "name": "GPT-5.3-Codex",
+          "released": "2026-02-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Agentic coding model (API on 2026-02-24); deprecated with shutdown set for 2027-04-01.",
+          "source": "https://openai.com/index/introducing-gpt-5-3-codex/",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-3-codex-spark",
+          "name": "GPT-5.3-Codex-Spark",
+          "released": "2026-02-12",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Smaller real-time coding model served on Cerebras hardware, launched as a research preview.",
+          "source": "https://openai.com/index/introducing-gpt-5-3-codex-spark/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "daybreak-cyber",
+      "name": "Daybreak / Cyber",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-5-5-cyber",
+          "name": "GPT-5.5-Cyber",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Preview cyber model (gpt-5.5-cyber-preview); shutdown set for 2027-02-01.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-4-cyber",
+          "name": "GPT-5.4-Cyber",
+          "released": "2026-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Cyber-permissive GPT-5.4 variant for vetted defenders, shut down on 2026-10-01.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": false
+        },
+        {
+          "id": "gpt-5-6-cyber",
+          "name": "GPT-5.6 Cyber",
+          "released": "2026-08-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First cyber model released under the OpenAI Daybreak programme.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "daybreak-blue",
+          "name": "Daybreak Blue",
+          "released": "2026-08-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Defensive-security Daybreak model, now deprecated.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "daybreak-red",
+          "name": "Daybreak Red",
+          "released": "2026-08-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Offensive-security-testing Daybreak model, now deprecated.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-cyber",
+          "name": "GPT-6 Cyber",
+          "released": "2026-11-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "GPT-6 generation cyber model for approved organisations.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-2-cyber",
+          "name": "GPT-6.2 Cyber",
+          "released": "2026-12-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Daybreak cyber model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gpt-oss",
+      "name": "gpt-oss and open-weight models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-oss",
+          "name": "gpt-oss",
+          "released": "2025-08-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "gpt-oss-120b",
+            "gpt-oss-20b"
+          ],
+          "notes": "OpenAI's first open-weight language models since GPT-2, released under Apache 2.0.",
+          "source": "https://developers.openai.com/api/docs/models/all",
+          "verified": false
+        },
+        {
+          "id": "gpt-oss-safeguard",
+          "name": "gpt-oss-safeguard",
+          "released": "2025-10-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "gpt-oss-safeguard-120b",
+            "gpt-oss-safeguard-20b"
+          ],
+          "notes": "Open-weight safety-classification reasoning models that apply a developer-supplied policy.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "gpt-oss",
+              "relation": "fine-tune",
+              "source": "https://openai.com/index/introducing-gpt-oss-safeguard/"
+            }
+          ]
+        },
+        {
+          "id": "openai-privacy-filter",
+          "name": "OpenAI Privacy Filter",
+          "released": "2026",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weight model that detects and redacts personally identifiable information in text.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "name": "Moderation",
+      "modality": "language",
+      "models": [
+        {
+          "id": "omni-moderation",
+          "name": "omni-moderation",
+          "released": "2024-09-26",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multimodal text-and-image moderation classifier that replaced the text-moderation models.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "csam-image-classifier",
+          "name": "CSAM Image Classifier",
+          "released": "2026-11-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Image classifier for child sexual abuse material, served as omni-moderation-csam-latest.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "dall-e-gpt-image",
+      "name": "DALL·E / GPT Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "image-gpt",
+          "name": "Image GPT",
+          "released": "2020-06-17",
+          "status": "research",
+          "open_weights": true,
+          "notes": "GPT-2-style transformer trained on pixel sequences, showing generative pre-training works for images.",
+          "source": "https://openai.com/index/image-gpt/",
+          "verified": false
+        },
+        {
+          "id": "dall-e",
+          "name": "DALL·E",
+          "released": "2021-01-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "First text-to-image transformer from OpenAI; never released as a product.",
+          "source": "https://arxiv.org/abs/2102.12092",
+          "verified": false
+        },
+        {
+          "id": "glide",
+          "name": "GLIDE",
+          "released": "2021-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Text-guided diffusion model; only a small filtered checkpoint was released.",
+          "source": "https://arxiv.org/abs/2112.10741",
+          "verified": false
+        },
+        {
+          "id": "dall-e-2",
+          "name": "DALL·E 2",
+          "released": "2022-04-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Diffusion image generator built on CLIP latents, shut down on 2026-05-12.",
+          "source": "https://arxiv.org/abs/2204.06125",
+          "verified": false
+        },
+        {
+          "id": "consistency-models",
+          "name": "Consistency Models",
+          "released": "2023-03",
+          "status": "research",
+          "open_weights": true,
+          "notes": "One-step generative image models released with open checkpoints.",
+          "source": "https://arxiv.org/abs/2303.01469",
+          "verified": false
+        },
+        {
+          "id": "dall-e-3",
+          "name": "DALL·E 3",
+          "released": "2023-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Image generator integrated with ChatGPT (API on 2023-11-06), shut down on 2026-05-12.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": false
+        },
+        {
+          "id": "gpt-image-1",
+          "name": "GPT Image 1",
+          "released": "2025-04-23",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "API release of the native GPT-4o image generation launched in ChatGPT in March 2025; shut down on 2026-10-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-1-mini",
+          "name": "GPT Image 1 mini",
+          "released": "2025-10-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Cheaper GPT Image 1 tier, shut down on 2026-12-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-1-5",
+          "name": "GPT Image 1.5",
+          "released": "2025-12-16",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "chatgpt-image-latest"
+          ],
+          "notes": "Faster image model with better editing, shut down on 2026-12-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-2",
+          "name": "GPT Image 2",
+          "released": "2026-04-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation image model; deprecated with shutdown set for 2027-02-10.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-2-5-sunburst",
+          "name": "GPT-Image-2.5 Sunburst",
+          "released": "2026-09-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Higher-quality tier of the GPT-Image-2.5 pair.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-2-5-flare",
+          "name": "GPT-Image-2.5 Flare",
+          "released": "2026-09-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster tier of the GPT-Image-2.5 pair.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-2-6-sunburst",
+          "name": "GPT-Image-2.6 Sunburst",
+          "released": "2026-11-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current higher-quality image model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-image-2-6-flare",
+          "name": "GPT-Image-2.6 Flare",
+          "released": "2026-11-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current faster image model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "modality": "video",
+      "models": [
+        {
+          "id": "sora",
+          "name": "Sora",
+          "released": "2024-02-15",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Sora Turbo"
+          ],
+          "notes": "Text-to-video model previewed in February 2024 and released to ChatGPT subscribers on 2024-12-09.",
+          "source": "https://openai.com/index/sora/",
+          "verified": false
+        },
+        {
+          "id": "sora-2",
+          "name": "Sora 2",
+          "released": "2025-09-30",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Video model with synchronised audio launched with the Sora app; app discontinued 2026-03-24 and API shut down 2026-09-24.",
+          "source": "https://openai.com/index/sora-2/",
+          "verified": false
+        },
+        {
+          "id": "sora-2-pro",
+          "name": "Sora 2 Pro",
+          "released": "2025-10-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Higher-quality Sora 2 tier (API release date), shut down on 2026-09-24.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Whisper, TTS, Realtime and music",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "musenet",
+          "name": "MuseNet",
+          "released": "2019-04-25",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Transformer that generates multi-instrument MIDI music.",
+          "source": "https://openai.com/index/musenet/",
+          "verified": false
+        },
+        {
+          "id": "jukebox",
+          "name": "Jukebox",
+          "released": "2020-04-30",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Raw-audio music generation model with singing, released with code and weights.",
+          "source": "https://arxiv.org/abs/2005.00341",
+          "verified": false
+        },
+        {
+          "id": "whisper",
+          "name": "Whisper",
+          "released": "2022-09-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "large-v2",
+            "large-v3",
+            "large-v3-turbo",
+            "whisper-1"
+          ],
+          "notes": "Open-source multilingual speech recognition model; the hosted whisper-1 is deprecated with shutdown set for 2027-02-26.",
+          "source": "https://arxiv.org/abs/2212.04356",
+          "verified": false
+        },
+        {
+          "id": "tts-1",
+          "name": "TTS-1",
+          "released": "2023-11-06",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "tts-1-hd"
+          ],
+          "notes": "First text-to-speech API models; shutdown set for 2027-01-06.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "voice-engine",
+          "name": "Voice Engine",
+          "released": "2024-03-29",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Voice-cloning model from a 15-second sample, shared only with a small group of partners.",
+          "source": "https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/",
+          "verified": false
+        },
+        {
+          "id": "gpt-4o-realtime",
+          "name": "GPT-4o Realtime",
+          "released": "2024-10-01",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gpt-4o-mini-realtime-preview"
+          ],
+          "notes": "Speech-to-speech preview model behind the Realtime API, shut down on 2026-05-07.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4o-audio",
+          "name": "GPT-4o Audio",
+          "released": "2024-10-17",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gpt-4o-mini-audio-preview"
+          ],
+          "notes": "Audio input/output preview model for Chat Completions, shut down on 2026-05-07.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4o-transcribe",
+          "name": "GPT-4o Transcribe",
+          "released": "2025-03-20",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gpt-4o-mini-transcribe",
+            "gpt-4o-transcribe-diarize"
+          ],
+          "notes": "Speech-to-text models that surpassed Whisper; shutdown set for 2027-02-26.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-4o-mini-tts",
+          "name": "GPT-4o mini TTS",
+          "released": "2025-03-20",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Steerable text-to-speech model; shutdown set for 2027-01-06.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime",
+          "name": "gpt-realtime",
+          "released": "2025-08-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First generally available speech-to-speech model; shutdown set for 2027-01-20.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": true
+        },
+        {
+          "id": "gpt-audio",
+          "name": "gpt-audio",
+          "released": "2025-08-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generally available audio chat model; shutdown set for 2027-01-20.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-mini",
+          "name": "gpt-realtime-mini",
+          "released": "2025-10-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Cheaper speech-to-speech tier; shutdown set for 2027-01-20.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-audio-mini",
+          "name": "gpt-audio-mini",
+          "released": "2025-10-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Cheaper audio chat tier; shutdown set for 2027-01-20.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-1-5",
+          "name": "GPT-Realtime-1.5",
+          "released": "2026-02-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Speech-to-speech update, superseded by GPT-Realtime-2.1.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-audio-1-5",
+          "name": "GPT-Audio-1.5",
+          "released": "2026-02-23",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current audio chat model and listed replacement for gpt-audio.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-2",
+          "name": "GPT-Realtime-2",
+          "released": "2026-05-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation realtime voice model; deprecated with shutdown set for 2027-06-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-translate",
+          "name": "GPT-Realtime-Translate",
+          "released": "2026-05-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Live speech-to-speech translation model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-whisper",
+          "name": "GPT-Realtime-Whisper",
+          "released": "2026-05-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Streaming transcription model for the Realtime API.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-2-1",
+          "name": "GPT-Realtime-2.1",
+          "released": "2026-07-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current realtime speech-to-speech model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-realtime-2-1-mini",
+          "name": "GPT-Realtime-2.1 mini",
+          "released": "2026-07-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Cheaper realtime tier and listed replacement for the TTS models.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-transcribe",
+          "name": "GPT-Transcribe",
+          "released": "2026-07-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current speech-to-text model replacing Whisper and GPT-4o Transcribe.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-live-transcribe",
+          "name": "GPT-Live-Transcribe",
+          "released": "2026-07-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Low-latency live transcription model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-live-1",
+          "name": "GPT-Live-1",
+          "released": "2026-09-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First GPT-Live conversational voice model (general-availability date); shutdown set for 2027-06-01.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-live-1-1",
+          "name": "GPT-Live-1.1",
+          "released": "2026-11-19",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Update to GPT-Live, superseded a month later.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-live-1-2",
+          "name": "GPT-Live-1.2",
+          "released": "2026-12-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current GPT-Live voice model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "name": "Embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "first-generation-embeddings",
+          "name": "First-generation embeddings",
+          "released": "2022-01-25",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "text-similarity-*-001",
+            "text-search-*-001",
+            "code-search-*-001"
+          ],
+          "notes": "text-similarity, text-search and code-search embedding models built on GPT-3 engines, shut down on 2024-01-04.",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "verified": false
+        },
+        {
+          "id": "text-embedding-ada-002",
+          "name": "text-embedding-ada-002",
+          "released": "2022-12-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Single unified embedding model that replaced the five first-generation families.",
+          "source": "https://developers.openai.com/api/docs/models/all",
+          "verified": false
+        },
+        {
+          "id": "text-embedding-3-small",
+          "name": "text-embedding-3-small",
+          "released": "2024-01-25",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Low-cost third-generation embedding model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "text-embedding-3-large",
+          "name": "text-embedding-3-large",
+          "released": "2024-01-25",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Highest-quality OpenAI embedding model with shortenable dimensions.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "CLIP",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "clip",
+          "name": "CLIP",
+          "released": "2021-01-05",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "RN50",
+            "ViT-B/32",
+            "ViT-L/14"
+          ],
+          "notes": "Contrastive image-text model enabling zero-shot classification, released with open weights.",
+          "source": "https://arxiv.org/abs/2103.00020",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "3d",
+      "name": "Point-E / Shap-E",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "point-e",
+          "name": "Point-E",
+          "released": "2022-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Text-to-3D point cloud diffusion model with open weights.",
+          "source": "https://arxiv.org/abs/2212.08751",
+          "verified": false
+        },
+        {
+          "id": "shap-e",
+          "name": "Shap-E",
+          "released": "2023-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Text-to-3D model generating implicit functions, with open weights.",
+          "source": "https://arxiv.org/abs/2305.02463",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Agents and RL",
+      "modality": "world",
+      "models": [
+        {
+          "id": "openai-five",
+          "name": "OpenAI Five",
+          "released": "2018-06-25",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Reinforcement-learning system that defeated the Dota 2 world champions in 2019.",
+          "source": "https://arxiv.org/abs/1912.06680",
+          "verified": false
+        },
+        {
+          "id": "vpt",
+          "name": "Video PreTraining (VPT)",
+          "released": "2022-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Minecraft agent trained on unlabeled video, released with open weights.",
+          "source": "https://arxiv.org/abs/2206.11795",
+          "verified": false
+        },
+        {
+          "id": "computer-using-agent",
+          "name": "Computer-Using Agent",
+          "released": "2025-01-23",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "computer-use-preview"
+          ],
+          "notes": "Model behind Operator, exposed in the API as computer-use-preview on 2025-03-11 and shut down on 2026-07-23.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "rosalind",
+      "name": "GPT-Rosalind",
+      "modality": "science",
+      "models": [
+        {
+          "id": "gpt-rosalind",
+          "name": "GPT-Rosalind",
+          "released": "2026-04-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Life-sciences research model for approved organisations, previewed in April 2026 and generally available from 2026-09-08.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gpt-6-rosalind",
+          "name": "GPT-6 Rosalind",
+          "released": "2026-10-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "GPT-6 generation of the Rosalind life-sciences model.",
+          "source": "https://developers.openai.com/api/docs/changelog",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

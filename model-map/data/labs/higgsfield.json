@@ -1,0 +1,71 @@
+{
+  "id": "higgsfield",
+  "name": "Higgsfield AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://higgsfield.ai",
+  "families": [
+    {
+      "id": "dop",
+      "name": "Higgsfield DoP",
+      "modality": "video",
+      "models": [
+        {
+          "id": "higgsfield-dop",
+          "name": "Higgsfield DoP",
+          "released": "2025-03-30",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "DoP I2V-01-preview"
+          ],
+          "notes": "Image-to-video model built around cinematic camera-motion control.",
+          "source": "https://higgsfield.ai/blog/Introducing-Higgsfield-DoP-preview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "soul",
+      "name": "Soul",
+      "modality": "image",
+      "models": [
+        {
+          "id": "higgsfield-soul",
+          "name": "Higgsfield Soul",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Soul ID"
+          ],
+          "notes": "Photorealistic, fashion-oriented image model, later extended with Soul ID for character consistency.",
+          "source": "https://higgsfield.ai/soul-intro",
+          "verified": false
+        },
+        {
+          "id": "soul-cinema",
+          "name": "Soul Cinema",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Cinematic-grade image model listed among Higgsfield's in-house models; release date not confirmed.",
+          "source": "https://higgsfield.ai/about",
+          "verified": false
+        },
+        {
+          "id": "soul-2-0",
+          "name": "Soul 2.0",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second-generation Soul image model for fashion and editorial imagery; sources disagree on the release date.",
+          "source": "https://higgsfield.ai/blog/SOUL-2.0-Realistic-AI-Image-Generator-for-Creative-Direction",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

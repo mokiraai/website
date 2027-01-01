@@ -1,0 +1,73 @@
+{
+  "id": "genmo",
+  "name": "Genmo",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.genmo.ai",
+  "families": [
+    {
+      "id": "replay",
+      "name": "Replay",
+      "modality": "video",
+      "models": [
+        {
+          "id": "replay",
+          "name": "Replay",
+          "released": "2023-12",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Replay v0.1",
+            "Replay v0.2"
+          ],
+          "notes": "Genmo's early text-to-video model offered through its web app.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mochi",
+      "name": "Mochi",
+      "modality": "video",
+      "models": [
+        {
+          "id": "mochi-1",
+          "name": "Mochi 1",
+          "released": "2024-10-22",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Mochi 1 preview"
+          ],
+          "notes": "10B-parameter open-weight text-to-video model (AsymmDiT) released as a preview under Apache 2.0.",
+          "source": "https://huggingface.co/genmo/mochi-1-preview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mochi-world",
+      "name": "Mochi 2",
+      "modality": "world",
+      "models": [
+        {
+          "id": "mochi-2",
+          "name": "Mochi 2",
+          "released": "2026-12-14",
+          "status": "research",
+          "open_weights": false,
+          "variants": [
+            "Mochi 2 Act",
+            "Mochi 2 Simulate"
+          ],
+          "notes": "45B-parameter next-frame-prediction world model for simulating and controlling robots; weights not released.",
+          "source": "https://alphasignal.ai/news/genmo-s-mochi-2-controls-real-robots-and-simulates-physics-with-one-45b-model",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

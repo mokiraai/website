@@ -1,0 +1,1576 @@
+{
+  "id": "alibaba",
+  "name": "Alibaba (Qwen / Tongyi Lab)",
+  "country": "CN",
+  "founded": 1999,
+  "kind": "company",
+  "parent": null,
+  "url": "https://qwen.ai",
+  "families": [
+    {
+      "id": "qwen",
+      "name": "Qwen (Tongyi Qianwen)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tongyi-qianwen-1-0",
+          "name": "Tongyi Qianwen 1.0",
+          "released": "2023-04-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Alibaba Cloud's first ChatGPT-style model, unveiled at its 2023 cloud summit.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "qwen-1",
+          "name": "Qwen",
+          "released": "2023-08-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen-1.8B",
+            "Qwen-7B",
+            "Qwen-14B",
+            "Qwen-72B"
+          ],
+          "notes": "First open-weight Qwen models, starting with Qwen-7B.",
+          "source": "https://huggingface.co/Qwen/Qwen-7B",
+          "verified": true
+        },
+        {
+          "id": "tongyi-qianwen-2-0",
+          "name": "Tongyi Qianwen 2.0",
+          "released": "2023-10-31",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Hosted upgrade announced at Apsara 2023, later served as qwen-max.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "qwen1-5",
+          "name": "Qwen1.5",
+          "released": "2024-02-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "1.8B",
+            "4B",
+            "7B",
+            "14B",
+            "32B",
+            "72B",
+            "110B"
+          ],
+          "notes": "Refreshed open family from 0.5B to 110B with 32K context.",
+          "source": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
+          "verified": true
+        },
+        {
+          "id": "tongyi-qianwen-2-5",
+          "name": "Tongyi Qianwen 2.5",
+          "released": "2024-05-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Hosted flagship (qwen-max) that accompanied a steep API price cut.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "qwen2",
+          "name": "Qwen2",
+          "released": "2024-06-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "1.5B",
+            "7B",
+            "57B-A14B",
+            "72B"
+          ],
+          "notes": "Open family from 0.5B to 72B with a 57B MoE variant.",
+          "source": "https://huggingface.co/Qwen/Qwen2-72B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen2-5",
+          "name": "Qwen2.5",
+          "released": "2024-09-19",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "1.5B",
+            "3B",
+            "7B",
+            "14B",
+            "32B",
+            "72B",
+            "Qwen2.5-Turbo (1M)",
+            "Qwen-Plus",
+            "Qwen2.5-Math"
+          ],
+          "notes": "Widely adopted open family (0.5B-72B) that became a common base for fine-tunes and distillations.",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwq-32b-preview",
+          "name": "QwQ-32B-Preview",
+          "released": "2024-11-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Experimental open reasoning model.",
+          "source": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+          "verified": true
+        },
+        {
+          "id": "qvq-72b-preview",
+          "name": "QVQ-72B-Preview",
+          "released": "2024-12-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "QVQ-Max (hosted, March 2025)"
+          ],
+          "notes": "Experimental visual reasoning model built on Qwen2-VL-72B.",
+          "source": "https://huggingface.co/Qwen/QVQ-72B-Preview",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-VL-72B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Qwen/QVQ-72B-Preview"
+            }
+          ]
+        },
+        {
+          "id": "qwen2-5-max",
+          "name": "Qwen2.5-Max",
+          "released": "2025-01-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Closed large-scale MoE flagship released during the DeepSeek R1 surge.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "qwq-32b",
+          "name": "QwQ-32B",
+          "released": "2025-03-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "32B RL-trained reasoning model claimed to rival DeepSeek-R1.",
+          "source": "https://huggingface.co/Qwen/QwQ-32B",
+          "verified": true
+        },
+        {
+          "id": "qwen3",
+          "name": "Qwen3",
+          "released": "2025-04-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.6B",
+            "1.7B",
+            "4B",
+            "8B",
+            "14B",
+            "32B",
+            "30B-A3B",
+            "235B-A22B",
+            "2507 refreshes"
+          ],
+          "notes": "Hybrid-thinking open family under Apache 2.0, with dense models from 0.6B to 32B and two MoEs.",
+          "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-max",
+          "name": "Qwen3-Max",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen3-Max-Preview",
+            "Qwen3-Max-Thinking"
+          ],
+          "notes": "Closed flagship with over 1T parameters, later extended with Qwen3-Max-Thinking.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": false
+        },
+        {
+          "id": "qwen3-next-80b-a3b",
+          "name": "Qwen3-Next-80B-A3B",
+          "released": "2025-09-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Instruct",
+            "Thinking"
+          ],
+          "notes": "Preview of a hybrid linear-attention, ultra-sparse MoE architecture.",
+          "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen3guard",
+          "name": "Qwen3Guard",
+          "released": "2025-09-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Gen 0.6B/4B/8B",
+            "Stream 0.6B/4B/8B"
+          ],
+          "notes": "Safety moderation models in generative and streaming variants.",
+          "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-5",
+          "name": "Qwen3.5",
+          "released": "2026-02-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen3.5-Plus",
+            "Qwen3.5-Flash",
+            "397B-A17B",
+            "122B-A10B",
+            "35B-A3B",
+            "27B",
+            "9B",
+            "4B",
+            "2B",
+            "0.8B"
+          ],
+          "notes": "Natively multimodal generation led by the open Qwen3.5-397B-A17B (hosted as Qwen3.5-Plus).",
+          "source": "https://www.alibabagroup.com/document-1960233590314762240",
+          "verified": true
+        },
+        {
+          "id": "qwen3-6-plus",
+          "name": "Qwen3.6-Plus",
+          "released": "2026-04-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen3.6-Flash"
+          ],
+          "notes": "Hosted flagship aimed at enterprise agentic coding and reasoning.",
+          "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic",
+          "verified": true
+        },
+        {
+          "id": "qwen3-6-35b-a3b",
+          "name": "Qwen3.6-35B-A3B",
+          "released": "2026-04-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen3.6-27B"
+          ],
+          "notes": "Open-weight Qwen3.6 models for agentic coding on local hardware.",
+          "source": "https://www.alibabacloud.com/blog/alibaba-open-sources-qwen3-6-35b-a3b-wan2-7-tops-design-arena_603042",
+          "verified": true
+        },
+        {
+          "id": "qwen3-6-max-preview",
+          "name": "Qwen3.6-Max-Preview",
+          "released": "2026-04-20",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Proprietary preview of the next Max-tier model.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-7-max",
+          "name": "Qwen3.7-Max",
+          "released": "2026-05-19",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen3.7-Max-Preview"
+          ],
+          "notes": "Closed agent-focused flagship ('The Agent Frontier') with no open weights.",
+          "source": "https://tech-insider.org/au/qwen3-7-max-launch-2026/",
+          "verified": true
+        },
+        {
+          "id": "qwen3-7-plus",
+          "name": "Qwen3.7-Plus",
+          "released": "2026-06-01",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Lighter, cheaper tier of the Qwen3.7 generation.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-7-flash",
+          "name": "Qwen3.7-Flash",
+          "released": "2026-07-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast low-cost Qwen3.7 tier.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-8-max",
+          "name": "Qwen3.8-Max",
+          "released": "2026-08-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen3.8-2.4T-A95B"
+          ],
+          "notes": "2.4T-parameter MoE (95B active) and the first Max-class Qwen released as open weights, as Qwen3.8-2.4T-A95B.",
+          "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-8-27b",
+          "name": "Qwen3.8-27B",
+          "released": "2026-08-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open 27B dense model of the Qwen3.8 generation.",
+          "source": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463",
+          "verified": true
+        },
+        {
+          "id": "qwen3-8-flash",
+          "name": "Qwen3.8-Flash",
+          "released": "2026-08-26",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Hosted fast tier of Qwen3.8.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-8-flash-next",
+          "name": "Qwen3.8-Flash-Next",
+          "released": "2026-08-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open experimental preview of the Qwen4 architecture.",
+          "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+          "verified": true
+        },
+        {
+          "id": "qwen4-max",
+          "name": "Qwen4-Max",
+          "released": "2026-11-16",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Qwen4-Max-Preview"
+          ],
+          "notes": "Ultra-sparse flagship of the Qwen4 series for long-horizon agentic work, preceded by a short Qwen4-Max-Preview.",
+          "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+          "verified": true
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First open-weight Qwen4 model, with hybrid linear/sparse attention and a native 1M-token context under Apache 2.0.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-vl",
+      "name": "Qwen-VL",
+      "modality": "language",
+      "models": [
+        {
+          "id": "qwen-vl",
+          "name": "Qwen-VL",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen-VL-Chat",
+            "Qwen-VL-Plus",
+            "Qwen-VL-Max"
+          ],
+          "notes": "First Qwen vision-language model with grounding and text reading.",
+          "source": "https://huggingface.co/Qwen/Qwen-VL",
+          "verified": true
+        },
+        {
+          "id": "qwen2-vl",
+          "name": "Qwen2-VL",
+          "released": "2024-08-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "7B",
+            "72B"
+          ],
+          "notes": "Dynamic-resolution VLM able to understand videos over 20 minutes long.",
+          "source": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen2-5-vl",
+          "name": "Qwen2.5-VL",
+          "released": "2025-01-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "32B",
+            "72B"
+          ],
+          "notes": "Adds document parsing, precise localisation and computer-use agent abilities.",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen3-vl",
+          "name": "Qwen3-VL",
+          "released": "2025-09-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "8B",
+            "32B",
+            "30B-A3B",
+            "235B-A22B",
+            "Qwen3-VL-Plus",
+            "Qwen3-VL-Flash"
+          ],
+          "notes": "Vision-language generation of Qwen3 with 256K context and visual agent skills.",
+          "source": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-omni",
+      "name": "Qwen-Omni",
+      "modality": "language",
+      "models": [
+        {
+          "id": "qwen2-5-omni",
+          "name": "Qwen2.5-Omni",
+          "released": "2025-03-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B"
+          ],
+          "notes": "End-to-end Thinker-Talker model that takes text, image, audio and video and streams speech.",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-omni",
+          "name": "Qwen3-Omni",
+          "released": "2025-09-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Instruct",
+            "Thinking",
+            "Captioner",
+            "Qwen3-Omni-Flash"
+          ],
+          "notes": "Natively omni-modal Qwen3 model with real-time speech output.",
+          "source": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen3-5-omni",
+          "name": "Qwen3.5-Omni",
+          "released": "2026-03-26",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen3.5-Omni-Plus",
+            "Qwen3.5-Omni-Flash"
+          ],
+          "notes": "Hosted omni-modal models in Plus and Flash tiers with realtime variants.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-8-omni-flash",
+          "name": "Qwen3.8-Omni-Flash",
+          "released": "2026-09-17",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Qwen3.8-Omni-Flash-Realtime"
+          ],
+          "notes": "Hosted omni-modal model of the Qwen3.8 generation.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-coder",
+      "name": "Qwen-Coder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codeqwen1-5",
+          "name": "CodeQwen1.5",
+          "released": "2024-04-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B code-specialised model built on Qwen1.5.",
+          "source": "https://huggingface.co/Qwen/CodeQwen1.5-7B",
+          "verified": true
+        },
+        {
+          "id": "qwen2-5-coder",
+          "name": "Qwen2.5-Coder",
+          "released": "2024-09-19",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "1.5B",
+            "3B",
+            "7B",
+            "14B",
+            "32B"
+          ],
+          "notes": "Open code family whose 32B model matched GPT-4o on coding benchmarks at release.",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen3-coder",
+          "name": "Qwen3-Coder",
+          "released": "2025-07-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "480B-A35B",
+            "30B-A3B",
+            "Qwen3-Coder-Plus",
+            "Qwen3-Coder-Flash"
+          ],
+          "notes": "480B MoE agentic coding model released with the Qwen Code CLI.",
+          "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "qwen3-coder-next",
+          "name": "Qwen3-Coder-Next",
+          "released": "2026-01-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Qwen3-Coder-Next-Base"
+          ],
+          "notes": "Open coding-agent model built for local development.",
+          "source": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-audio",
+      "name": "Qwen-Audio / speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "qwen-audio",
+          "name": "Qwen-Audio",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen-Audio-Chat"
+          ],
+          "notes": "Universal audio-understanding language model.",
+          "source": "https://huggingface.co/Qwen/Qwen-Audio",
+          "verified": true
+        },
+        {
+          "id": "qwen2-audio",
+          "name": "Qwen2-Audio",
+          "released": "2024-08-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen2-Audio-7B-Instruct"
+          ],
+          "notes": "Adds voice chat and audio analysis modes.",
+          "source": "https://huggingface.co/Qwen/Qwen2-Audio-7B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-livetranslate-flash",
+          "name": "Qwen3-LiveTranslate-Flash",
+          "released": "2025-12-04",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen3.5-LiveTranslate-Flash",
+            "Qwen3.8-LiveTranslate"
+          ],
+          "notes": "Real-time audio-video simultaneous interpretation model.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen3-tts",
+          "name": "Qwen3-TTS",
+          "released": "2026-01-22",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.6B",
+            "1.7B",
+            "Base",
+            "CustomVoice",
+            "VoiceDesign"
+          ],
+          "notes": "Open TTS family with voice cloning and voice design, after hosted Qwen3-TTS-Flash in 2025.",
+          "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "verified": true
+        },
+        {
+          "id": "qwen3-asr",
+          "name": "Qwen3-ASR",
+          "released": "2026-01-28",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.6B",
+            "1.7B",
+            "Qwen3-ForcedAligner-0.6B",
+            "Qwen3-ASR-Flash"
+          ],
+          "notes": "Open multilingual speech recognition models with a forced aligner.",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+          "verified": true
+        },
+        {
+          "id": "qwen-audio-3-0",
+          "name": "Qwen-Audio-3.0",
+          "released": "2026-07-14",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "TTS-Plus",
+            "TTS-Flash",
+            "ASR-Flash",
+            "Realtime-Plus",
+            "Realtime-Flash"
+          ],
+          "notes": "Hosted speech suite covering TTS, ASR and realtime voice.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen-audio-3-1",
+          "name": "Qwen-Audio-3.1",
+          "released": "2026-09-20",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "ASR",
+            "TTS",
+            "TTS-Next",
+            "Realtime",
+            "Live",
+            "Understanding"
+          ],
+          "notes": "Updated speech suite shown at Apsara 2026, including TTS-Next for cinematic soundscapes.",
+          "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy",
+          "verified": true
+        },
+        {
+          "id": "qwen-audio-4",
+          "name": "Qwen-Audio-4",
+          "released": "2026-12-30",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "ASR",
+            "TTS",
+            "Live"
+          ],
+          "notes": "Fourth-generation hosted speech models for ASR, TTS and live voice.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "funaudiollm",
+      "name": "FunAudioLLM (CosyVoice / SenseVoice / Fun-ASR)",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "paraformer",
+          "name": "Paraformer",
+          "released": "2022-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Non-autoregressive speech recognition model at the core of the FunASR toolkit.",
+          "source": "https://arxiv.org/abs/2206.08317",
+          "verified": false
+        },
+        {
+          "id": "cosyvoice",
+          "name": "CosyVoice",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "300M",
+            "300M-SFT",
+            "300M-Instruct"
+          ],
+          "notes": "Zero-shot multilingual TTS based on supervised semantic tokens.",
+          "source": "https://arxiv.org/abs/2407.05407",
+          "verified": false
+        },
+        {
+          "id": "sensevoice",
+          "name": "SenseVoice",
+          "released": "2024-07-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual speech understanding model with emotion and audio-event detection.",
+          "source": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+          "verified": true
+        },
+        {
+          "id": "cosyvoice-2",
+          "name": "CosyVoice 2",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Streaming-capable successor with lower latency.",
+          "source": "https://arxiv.org/abs/2412.10117",
+          "verified": false
+        },
+        {
+          "id": "thinksound",
+          "name": "ThinkSound",
+          "released": "2025-07-01",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Video-to-audio generation guided by chain-of-thought reasoning.",
+          "source": "https://huggingface.co/FunAudioLLM/ThinkSound",
+          "verified": true
+        },
+        {
+          "id": "cosyvoice-3",
+          "name": "CosyVoice 3",
+          "released": "2025-12-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "cosyvoice-v3-flash",
+            "cosyvoice-v3-plus"
+          ],
+          "notes": "In-the-wild zero-shot TTS, released as Fun-CosyVoice3-0.5B.",
+          "source": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+          "verified": true
+        },
+        {
+          "id": "fun-asr-nano",
+          "name": "Fun-ASR-Nano",
+          "released": "2025-12-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Fun-ASR-MLT-Nano-2512"
+          ],
+          "notes": "End-to-end speech recognition model trained on large-scale real-world audio.",
+          "source": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512",
+          "verified": true
+        },
+        {
+          "id": "fun-audio-chat",
+          "name": "Fun-Audio-Chat",
+          "released": "2025-12-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8B speech-to-speech conversational model.",
+          "source": "https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B",
+          "verified": true
+        },
+        {
+          "id": "fun-cineforge",
+          "name": "Fun-CineForge",
+          "released": "2026-03-13",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Film-dubbing speech generation model.",
+          "source": "https://huggingface.co/FunAudioLLM/Fun-CineForge",
+          "verified": true
+        },
+        {
+          "id": "prismaudio",
+          "name": "PrismAudio",
+          "released": "2026-03-23",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Video-to-audio generation successor to ThinkSound.",
+          "source": "https://huggingface.co/FunAudioLLM/PrismAudio",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-embedding",
+      "name": "Qwen3 Embedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "qwen3-embedding",
+          "name": "Qwen3-Embedding",
+          "released": "2025-06-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.6B",
+            "4B",
+            "8B",
+            "Qwen3-Reranker 0.6B/4B/8B"
+          ],
+          "notes": "Text embedding and reranker series built on Qwen3 that topped MTEB multilingual.",
+          "source": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-vl-embedding",
+          "name": "Qwen3-VL-Embedding",
+          "released": "2026-01-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B",
+            "Qwen3-VL-Reranker 2B/8B"
+          ],
+          "notes": "Multimodal embedding and reranking models built on Qwen3-VL.",
+          "source": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B",
+          "verified": true
+        },
+        {
+          "id": "qwen3-7-text-embedding",
+          "name": "Qwen3.7-Text-Embedding",
+          "released": "2026-07-31",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Hosted text embedding model of the Qwen3.7 generation.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gte",
+      "name": "GTE",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "gte",
+          "name": "GTE",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "General Text Embeddings trained with multi-stage contrastive learning.",
+          "source": "https://huggingface.co/thenlper/gte-large",
+          "verified": true
+        },
+        {
+          "id": "gte-qwen",
+          "name": "gte-Qwen",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "gte-Qwen1.5-7B-instruct",
+            "gte-Qwen2-1.5B-instruct",
+            "gte-Qwen2-7B-instruct"
+          ],
+          "notes": "LLM-based embedding models built on Qwen1.5 and Qwen2.",
+          "source": "https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct",
+          "verified": true
+        },
+        {
+          "id": "gte-v1-5",
+          "name": "gte v1.5",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "large"
+          ],
+          "notes": "Long-context (8192-token) English encoders.",
+          "source": "https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5",
+          "verified": true
+        },
+        {
+          "id": "mgte",
+          "name": "mGTE",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual long-context encoder and reranker covering 70+ languages.",
+          "source": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+          "verified": true
+        },
+        {
+          "id": "gte-modernbert",
+          "name": "gte-modernbert",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "English embedding and reranker models fine-tuned from ModernBERT.",
+          "source": "https://huggingface.co/Alibaba-NLP/gte-modernbert-base",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Answer.AI / LightOn",
+              "name": "ModernBERT-base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Alibaba-NLP/gte-modernbert-base"
+            }
+          ]
+        },
+        {
+          "id": "uembed",
+          "name": "UEmbed",
+          "released": "2026-07-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "9B"
+          ],
+          "notes": "Embedding models released in 2B, 4B and 9B sizes.",
+          "source": "https://huggingface.co/Alibaba-NLP/UEmbed-9B",
+          "verified": true
+        },
+        {
+          "id": "core-emb",
+          "name": "core-emb",
+          "released": "2026-08-31",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "core-emb-2b",
+            "core-emb-8b",
+            "core-reranker-2b",
+            "core-reranker-8b"
+          ],
+          "notes": "Embedding and reranker models in 2B and 8B sizes.",
+          "source": "https://huggingface.co/Alibaba-NLP/core-emb-8b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qwen-image",
+      "name": "Qwen-Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "qwen-image",
+          "name": "Qwen-Image",
+          "released": "2025-08-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Qwen-Image-2512"
+          ],
+          "notes": "20B MMDiT image model with state-of-the-art Chinese and English text rendering.",
+          "source": "https://huggingface.co/Qwen/Qwen-Image",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-edit",
+          "name": "Qwen-Image-Edit",
+          "released": "2025-08-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2509",
+            "2511"
+          ],
+          "notes": "Instruction-based image editing built on Qwen-Image.",
+          "source": "https://huggingface.co/Qwen/Qwen-Image-Edit",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-layered",
+          "name": "Qwen-Image-Layered",
+          "released": "2025-12-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Decomposes an image into editable RGBA layers.",
+          "source": "https://huggingface.co/Qwen/Qwen-Image-Layered",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-2-0",
+          "name": "Qwen-Image-2.0",
+          "released": "2026-03-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Qwen-Image-2.0-Pro"
+          ],
+          "notes": "Hosted unified generation-and-editing model (date is the Model Studio listing).",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-3-0",
+          "name": "Qwen-Image-3.0",
+          "released": "2026-07-20",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Qwen-Image-3.0-Pro"
+          ],
+          "notes": "Hosted third-generation image model, first released as the Pro tier.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-2-1",
+          "name": "Qwen-Image-2.1",
+          "released": "2026-09-14",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Turbo",
+            "Pro (hosted)"
+          ],
+          "notes": "Compact 7B open model unifying text-to-image, editing and transparent-layer generation.",
+          "source": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-3-1",
+          "name": "Qwen-Image 3.1",
+          "released": "2026-09-22",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Announced at Apsara 2026 for launch later in the year; a release was not confirmed.",
+          "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy",
+          "verified": true
+        },
+        {
+          "id": "qwen-image-3-5",
+          "name": "Qwen-Image-3.5",
+          "released": "2026-12-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Latest hosted Qwen image model.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "z-image",
+      "name": "Z-Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "z-image-turbo",
+          "name": "Z-Image-Turbo",
+          "released": "2025-11-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Distilled 6B single-stream DiT that generates photorealistic images in 8 steps.",
+          "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+          "verified": true
+        },
+        {
+          "id": "z-image",
+          "name": "Z-Image",
+          "released": "2026-01-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Full (non-distilled) base model of the Z-Image family.",
+          "source": "https://huggingface.co/Tongyi-MAI/Z-Image",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "wan",
+      "name": "Wan (Tongyi Wanxiang)",
+      "modality": "video",
+      "models": [
+        {
+          "id": "modelscope-text-to-video",
+          "name": "ModelScope Text-to-Video",
+          "released": "2023-03",
+          "status": "research",
+          "open_weights": true,
+          "notes": "1.7B diffusion model from DAMO that was among the first widely used open text-to-video models.",
+          "source": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b",
+          "verified": true
+        },
+        {
+          "id": "tongyi-wanxiang",
+          "name": "Tongyi Wanxiang",
+          "released": "2023-07-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Alibaba's first image-generation service, the origin of the Wan name.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "wan2-1",
+          "name": "Wan2.1",
+          "released": "2025-02-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "T2V-1.3B",
+            "T2V-14B",
+            "I2V-14B",
+            "FLF2V-14B",
+            "VACE"
+          ],
+          "notes": "Open-source video foundation models (1.3B and 14B) under Apache 2.0.",
+          "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+          "verified": true
+        },
+        {
+          "id": "wan2-2",
+          "name": "Wan2.2",
+          "released": "2025-07-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "T2V-A14B",
+            "I2V-A14B",
+            "TI2V-5B",
+            "S2V-14B",
+            "Animate-14B",
+            "Animate-2-14B"
+          ],
+          "notes": "MoE diffusion video models with cinematic aesthetic control, and the newest Wan generation with open weights.",
+          "source": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
+          "verified": true
+        },
+        {
+          "id": "wan2-5",
+          "name": "Wan2.5",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted preview adding native audio-synchronised video generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "wan2-6",
+          "name": "Wan2.6",
+          "released": "2025-12-16",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "T2V",
+            "I2V",
+            "R2V",
+            "Image"
+          ],
+          "notes": "Hosted series with multi-shot storytelling and reference-to-video.",
+          "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-wan2-6-series-enabling-everyone",
+          "verified": true
+        },
+        {
+          "id": "wan2-7",
+          "name": "Wan2.7",
+          "released": "2026-04-01",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Image",
+            "Image-Pro",
+            "T2V",
+            "I2V",
+            "R2V",
+            "VideoEdit"
+          ],
+          "notes": "Hosted image and video generation suite with editing and thinking mode.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "wan-dancer-14b",
+          "name": "Wan-Dancer-14B",
+          "released": "2026-07-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Open dance/character video generation model.",
+          "source": "https://huggingface.co/Wan-AI/Wan-Dancer-14B",
+          "verified": true
+        },
+        {
+          "id": "wan3-0",
+          "name": "Wan3.0",
+          "released": "2026-08-06",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "wan3.0-video",
+            "wan3.0-video-prime"
+          ],
+          "notes": "Hosted model producing videos up to 30 seconds from richer inputs including documents.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan",
+          "released": "2026-12-07",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "happywan-prime"
+          ],
+          "notes": "Video model listed on Model Studio in December 2026; details not confirmed.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "happyhorse",
+      "name": "HappyHorse",
+      "modality": "video",
+      "models": [
+        {
+          "id": "happyhorse-1-0",
+          "name": "HappyHorse 1.0",
+          "released": "2026-04-22",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "T2V",
+            "I2V",
+            "R2V",
+            "Video-Edit"
+          ],
+          "notes": "Hosted text-, image- and reference-to-video model with video editing.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "happyhorse-1-1",
+          "name": "HappyHorse 1.1",
+          "released": "2026-06-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update to the HappyHorse video model.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "happyoyster",
+      "name": "HappyOyster",
+      "modality": "world",
+      "models": [
+        {
+          "id": "happyoyster-1-0",
+          "name": "HappyOyster 1.0",
+          "released": "2026-09-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted interactive world-generation models in adventure, directing and acting modes.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        },
+        {
+          "id": "happyoyster-1-5",
+          "name": "HappyOyster 1.5",
+          "released": "2026-12-22",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update to the HappyOyster adventure model.",
+          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "damo-video-research",
+      "name": "Animate Anyone / EMO",
+      "modality": "video",
+      "models": [
+        {
+          "id": "animate-anyone",
+          "name": "Animate Anyone",
+          "released": "2023-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Character animation from a single image and a pose sequence.",
+          "source": "https://arxiv.org/abs/2311.17117",
+          "verified": false
+        },
+        {
+          "id": "emo",
+          "name": "EMO",
+          "released": "2024-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Audio-driven expressive portrait video generation.",
+          "source": "https://arxiv.org/abs/2402.17485",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "damo-language",
+      "name": "DAMO / Tongyi research LLMs",
+      "modality": "language",
+      "models": [
+        {
+          "id": "structbert",
+          "name": "StructBERT",
+          "released": "2019-08",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Pretrained language model incorporating word and sentence structure, core of the AliceMind suite.",
+          "source": "https://arxiv.org/abs/1908.04577",
+          "verified": false
+        },
+        {
+          "id": "mplug-owl",
+          "name": "mPLUG-Owl",
+          "released": "2023-04",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "mPLUG-Owl2",
+            "mPLUG-Owl3"
+          ],
+          "notes": "Modular multimodal LLM from DAMO Academy.",
+          "source": "https://arxiv.org/abs/2304.14178",
+          "verified": false
+        },
+        {
+          "id": "video-llama",
+          "name": "Video-LLaMA",
+          "released": "2023-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Audio-visual language model for video understanding.",
+          "source": "https://arxiv.org/abs/2306.02858",
+          "verified": false
+        },
+        {
+          "id": "videollama-3",
+          "name": "VideoLLaMA 3",
+          "released": "2025-01-21",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Vision-centric video and image understanding model.",
+          "source": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-7B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-7B-Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-7B"
+            }
+          ]
+        },
+        {
+          "id": "worldpm-72b",
+          "name": "WorldPM-72B",
+          "released": "2025-05-16",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Preference model trained on 15M forum samples for scalable human-preference modelling.",
+          "source": "https://huggingface.co/Qwen/WorldPM-72B",
+          "verified": true
+        },
+        {
+          "id": "tongyi-deepresearch",
+          "name": "Tongyi DeepResearch",
+          "released": "2025-09-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "30B agentic model trained for long-horizon deep-research tasks.",
+          "source": "https://huggingface.co/Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
+          "verified": true
+        },
+        {
+          "id": "qwenlong-l1-5",
+          "name": "QwenLong-L1.5",
+          "released": "2025-12-15",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "QwenLong-L1-32B"
+          ],
+          "notes": "Long-context reasoning model, after QwenLong-L1 in May 2025.",
+          "source": "https://huggingface.co/Tongyi-Zhiwen/QwenLong-L1.5-30B-A3B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "agents-embodied",
+      "name": "Agent, world and embodied models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "mai-ui",
+          "name": "MAI-UI",
+          "released": "2025-12-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "GUI agent foundation models for phone and computer use.",
+          "source": "https://huggingface.co/Tongyi-MAI/MAI-UI-8B",
+          "verified": true
+        },
+        {
+          "id": "rynnbrain",
+          "name": "RynnBrain",
+          "released": "2026-01-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "8B",
+            "30B-A3B",
+            "Plan",
+            "Nav",
+            "CoP"
+          ],
+          "notes": "Embodied-intelligence foundation model from DAMO Academy for perception, planning and navigation.",
+          "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-8B",
+          "verified": true
+        },
+        {
+          "id": "webworld",
+          "name": "WebWorld",
+          "released": "2026-02-13",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "14B",
+            "32B"
+          ],
+          "notes": "Open-web world models for training and evaluating browser agents.",
+          "source": "https://huggingface.co/Qwen/WebWorld-32B",
+          "verified": true
+        },
+        {
+          "id": "qwen-agentworld-35b-a3b",
+          "name": "Qwen-AgentWorld-35B-A3B",
+          "released": "2026-06-22",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Agent world model released by the Qwen team.",
+          "source": "https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B",
+          "verified": true
+        },
+        {
+          "id": "rynnworld",
+          "name": "RynnWorld",
+          "released": "2026-07-03",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "4D",
+            "Teleop",
+            "Teleop-Causal",
+            "Latent"
+          ],
+          "notes": "World models for robot teleoperation and 4D scenes.",
+          "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnWorld-4D",
+          "verified": true
+        },
+        {
+          "id": "rynnbrain-1-1",
+          "name": "RynnBrain 1.1",
+          "released": "2026-07-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "9B",
+            "122B-A10B"
+          ],
+          "notes": "Updated embodied brain models up to a 122B MoE.",
+          "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-9B",
+          "verified": true
+        },
+        {
+          "id": "qwen-drive-1-0-4b",
+          "name": "Qwen-Drive-1.0-4B",
+          "released": "2026-08-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Driving-oriented model from the Qwen team.",
+          "source": "https://huggingface.co/Qwen/Qwen-Drive-1.0-4B",
+          "verified": true
+        },
+        {
+          "id": "rynnunify",
+          "name": "RynnUnify",
+          "released": "2026-10-22",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "Base",
+            "Agentic-Reasoner",
+            "WAM-RoboCasa"
+          ],
+          "notes": "Unified embodied models for reasoning and world-action modelling.",
+          "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Base",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

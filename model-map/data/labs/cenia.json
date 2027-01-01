@@ -1,0 +1,28 @@
+{
+  "id": "cenia",
+  "name": "CENIA (Latam-GPT)",
+  "country": "CL",
+  "founded": 2021,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://cenia.cl",
+  "families": [
+    {
+      "id": "latam-gpt",
+      "name": "Latam-GPT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "latam-gpt",
+          "name": "Latam-GPT",
+          "released": "2026-02-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open regional model for Latin America and the Caribbean, launched in Chile with partners across the region.",
+          "source": "https://www.dawn.com/news/1972511",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

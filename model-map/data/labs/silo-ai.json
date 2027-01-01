@@ -1,0 +1,91 @@
+{
+  "id": "silo-ai",
+  "name": "Silo AI (AMD Silo AI)",
+  "country": "FI",
+  "founded": 2017,
+  "kind": "company",
+  "parent": "AMD",
+  "url": "https://www.silo.ai",
+  "families": [
+    {
+      "id": "poro",
+      "name": "Poro",
+      "modality": "language",
+      "models": [
+        {
+          "id": "poro-34b",
+          "name": "Poro 34B",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open Finnish-English model trained on the LUMI supercomputer with TurkuNLP and HPLT.",
+          "source": "https://huggingface.co/LumiOpen/Poro-34B",
+          "verified": false
+        },
+        {
+          "id": "poro-2",
+          "name": "Poro 2",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Llama-Poro-2-8B-Instruct",
+            "Llama-Poro-2-70B-Instruct"
+          ],
+          "notes": "Finnish models made by continued pretraining of Llama 3.1 8B and Llama 3.3 70B.",
+          "source": "https://www.amd.com/en/blogs/2025/silo-ai-continued-pretraining-provides-blueprint-for-gla.html",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 8B",
+              "relation": "fine-tune",
+              "source": "https://www.amd.com/en/blogs/2025/silo-ai-continued-pretraining-provides-blueprint-for-gla.html"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama 3.3 70B",
+              "relation": "fine-tune",
+              "source": "https://www.amd.com/en/blogs/2025/silo-ai-continued-pretraining-provides-blueprint-for-gla.html"
+            }
+          ]
+        },
+        {
+          "id": "poro-2-8b-long",
+          "name": "Poro 2 8B Long",
+          "released": "2026-08-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Poro 2 8B Math Reasoning (preview)"
+          ],
+          "notes": "Extends Poro 2 8B to a 131k context, with a preview maths-reasoning variant.",
+          "source": "https://www.amd.com/en/blogs/2026/extending-context-and-exploring-multilingual-reasoning-with-poro.html",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "viking",
+      "name": "Viking",
+      "modality": "language",
+      "models": [
+        {
+          "id": "viking",
+          "name": "Viking",
+          "released": "2024-05-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Viking 7B",
+            "Viking 13B",
+            "Viking 33B"
+          ],
+          "notes": "Open models for the Nordic languages, English and code in 7B, 13B and 33B sizes.",
+          "source": "https://www.amd.com/en/blogs/2024/viking-7b-the-first-open-llm-for-the-nordic-languages.html",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

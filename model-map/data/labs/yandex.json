@@ -1,0 +1,175 @@
+{
+  "id": "yandex",
+  "name": "Yandex",
+  "country": "RU",
+  "founded": 1997,
+  "kind": "company",
+  "parent": null,
+  "url": "https://yandex.com",
+  "families": [
+    {
+      "id": "yalm",
+      "name": "YaLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "yalm-100b",
+          "name": "YaLM 100B",
+          "released": "2022-06-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "100B-parameter GPT-style model, at release the largest openly available one, under Apache 2.0.",
+          "source": "https://github.com/yandex/YaLM-100B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "yandexgpt",
+      "name": "YandexGPT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "yandexgpt",
+          "name": "YandexGPT",
+          "released": "2023-05-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First-generation model launched inside the Alice assistant.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "yandexgpt-2",
+          "name": "YandexGPT 2",
+          "released": "2023-09-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second generation with better long-form answers, opened to businesses via Yandex Cloud.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "yandexgpt-3",
+          "name": "YandexGPT 3",
+          "released": "2024-03-28",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "YandexGPT 3 Pro",
+            "YandexGPT 3 Lite"
+          ],
+          "notes": "Third generation, starting with Pro and followed by a Lite tier.",
+          "source": "https://www.akm.ru/eng/press/yandex-has-introduced-yandexgpt-lite-of-the-third-generation/",
+          "verified": false
+        },
+        {
+          "id": "yandexgpt-4",
+          "name": "YandexGPT 4",
+          "released": "2024-10-24",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "YandexGPT 4 Pro",
+            "YandexGPT 4 Lite"
+          ],
+          "notes": "Fourth generation with 32k context and early chain-of-thought reasoning.",
+          "source": "https://www.yandex.com/company/press_center/press_releases/2024/24-10-2024",
+          "verified": true
+        },
+        {
+          "id": "yandexgpt-5-pro",
+          "name": "YandexGPT 5 Pro",
+          "released": "2025-02-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Fifth-generation flagship available in Yandex Cloud and Alice Pro.",
+          "source": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0",
+          "verified": false
+        },
+        {
+          "id": "yandexgpt-5-lite",
+          "name": "YandexGPT 5 Lite",
+          "released": "2025-02-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "YandexGPT-5-Lite-8B-pretrain",
+            "YandexGPT-5-Lite-8B-instruct"
+          ],
+          "notes": "8B model whose pretrain and later instruct weights were published, Yandex's first open LLM since YaLM.",
+          "source": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-pretrain",
+          "verified": false
+        },
+        {
+          "id": "yandexgpt-5-1-pro",
+          "name": "YandexGPT 5.1 Pro",
+          "released": "2025-08-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flagship update opened to business customers through the AI Studio API.",
+          "source": "https://yandex.cloud/ru/blog/yandexgpt-5-1-pro",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "alice-ai",
+      "name": "Alice AI",
+      "modality": "language",
+      "models": [
+        {
+          "id": "alice-ai-llm",
+          "name": "Alice AI LLM",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship of the Alice AI family that succeeded the YandexGPT brand, opened to all AI Studio users in November 2025.",
+          "source": "https://en.wikipedia.org/wiki/Alice_AI_(AI_model_family)",
+          "verified": true
+        },
+        {
+          "id": "alice-ai-vlm",
+          "name": "Alice AI VLM",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Vision-language model of the Alice AI family.",
+          "source": "https://en.wikipedia.org/wiki/Alice_AI_(AI_model_family)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "yandexart",
+      "name": "YandexART",
+      "modality": "image",
+      "models": [
+        {
+          "id": "yandexart",
+          "name": "YandexART",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "YandexART 1.3",
+            "YandexART 2.0"
+          ],
+          "notes": "Cascaded diffusion image generator (YaART) behind Shedevrum.",
+          "source": "https://arxiv.org/abs/2404.05666",
+          "verified": false
+        },
+        {
+          "id": "alice-ai-art",
+          "name": "Alice AI Art",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Image generation model of the Alice AI family.",
+          "source": "https://en.wikipedia.org/wiki/Alice_AI_(AI_model_family)",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "tripo",
+  "name": "Tripo AI (VAST)",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.tripo3d.ai",
+  "families": [
+    {
+      "id": "tripo",
+      "name": "Tripo",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "tripo-1-0",
+          "name": "Tripo 1.0",
+          "released": "2023-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First-generation text/image-to-3D model behind the original Tripo product.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "tripo-2-0",
+          "name": "Tripo 2.0",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation 3D generation model, launched September 2024 per VAST's own blog.",
+          "source": "https://www.tripo3d.ai/blog/vast-open-source-month",
+          "verified": true
+        },
+        {
+          "id": "tripo-2-5",
+          "name": "Tripo 2.5",
+          "released": "2025-01-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Improved geometry accuracy over 2.0, offered via web app and API.",
+          "source": "https://cgworld.jp/flashnews/202501-Tripo25.html",
+          "verified": true
+        },
+        {
+          "id": "tripo-3-0",
+          "name": "Tripo 3.0",
+          "released": "2025-08-20",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Tripo v3.0 Ultra"
+          ],
+          "notes": "Redesigned geometry and texture pipeline with standard and Ultra modes; the engine behind Tripo Studio.",
+          "source": "https://www.businesswire.com/news/home/20250820723593/en/Tripo-the-Frontrunner-of-3D-AI-Boom-Supercharges-New-Era-in-Content-Creation-with-3.0-Upgrade",
+          "verified": true
+        },
+        {
+          "id": "tripo-p1-0",
+          "name": "Tripo P1.0 (Smart Mesh P1.0)",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Structured mesh-generation model producing clean low-poly topology in about two seconds, debuted at GDC 2026.",
+          "source": "https://www.newsfilecorp.com/release/289194",
+          "verified": true
+        },
+        {
+          "id": "tripo-h3-1",
+          "name": "Tripo H3.1",
+          "released": "2026-03-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "High-fidelity image-to-3D model in the H series focused on geometry accuracy and texture detail.",
+          "source": "https://programminginsider.com/tripo-ai-introduces-h3-1-advancing-high-fidelity-ai-3d-generation-for-production/",
+          "verified": true
+        },
+        {
+          "id": "tripo-p2-0",
+          "name": "Tripo P2.0",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Production-series model that the company says is the first to generate quad meshes natively; previewed in August 2026.",
+          "source": "https://3dprintingindustry.com/news/native-quad-meshes-arrive-in-ai-3d-generation-with-tripo-p2-0-255368/",
+          "verified": true
+        },
+        {
+          "id": "tripo-h3-5",
+          "name": "Tripo H3.5",
+          "released": "2026-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Latest H-series model aimed at print-ready, high-poly reconstruction; previewed in Tripo Studio on 25 November 2026.",
+          "source": "https://gamesbeat.com/tripo-ai-unveils-h3-5-its-print-ready-true-fidelity-frontier-3d-native-foundation-model/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "open-research",
+      "name": "Open-source research models",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "triposr",
+          "name": "TripoSR",
+          "released": "2024-03-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fast feed-forward single-image 3D reconstruction model released jointly with Stability AI under the MIT licence.",
+          "source": "https://arxiv.org/abs/2403.02151",
+          "verified": false
+        },
+        {
+          "id": "triposg",
+          "name": "TripoSG",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.5B-parameter open-source rectified-flow image-to-3D shape model released in VAST's open-source month.",
+          "source": "https://www.tripo3d.ai/blog/vast-open-source-month",
+          "verified": true
+        },
+        {
+          "id": "triposf",
+          "name": "TripoSF",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-source high-resolution 3D shape model built on the SparseFlex representation.",
+          "source": "https://www.tripo3d.ai/blog/vast-open-source-month",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

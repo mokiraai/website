@@ -1,0 +1,71 @@
+{
+  "id": "waymo",
+  "name": "Waymo",
+  "country": "US",
+  "founded": 2009,
+  "kind": "company",
+  "parent": "Alphabet",
+  "url": "https://waymo.com",
+  "families": [
+    {
+      "id": "emma",
+      "name": "EMMA",
+      "modality": "world",
+      "models": [
+        {
+          "id": "emma",
+          "name": "EMMA",
+          "released": "2024-10-30",
+          "status": "research",
+          "open_weights": false,
+          "notes": "End-to-end multimodal research model that maps camera input directly to driving outputs.",
+          "source": "https://waymo.com/blog/2024/10/introducing-emma/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemini",
+              "relation": "fine-tune",
+              "source": "https://waymo.com/blog/2024/10/introducing-emma/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waymo-foundation-model",
+      "name": "Waymo Foundation Model",
+      "modality": "world",
+      "models": [
+        {
+          "id": "waymo-foundation-model",
+          "name": "Waymo Foundation Model",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Single underlying model that powers the Waymo Driver, Simulator and Critic.",
+          "source": "https://waymo.com/blog/2025/12/demonstrably-safe-ai-for-autonomous-driving",
+          "verified": true
+        },
+        {
+          "id": "waymo-world-model",
+          "name": "Waymo World Model",
+          "released": "2026-02-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generative driving simulator producing camera and lidar output, controllable by action, scene layout and language.",
+          "source": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google DeepMind",
+              "name": "Genie 3",
+              "relation": "fine-tune",
+              "source": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "replit",
+  "name": "Replit",
+  "country": "US",
+  "founded": 2016,
+  "kind": "company",
+  "parent": null,
+  "url": "https://replit.com",
+  "families": [
+    {
+      "id": "replit-code",
+      "name": "Replit Code",
+      "modality": "code",
+      "models": [
+        {
+          "id": "replit-code-v1-3b",
+          "name": "replit-code-v1-3b",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2.7B-parameter open code-completion model trained on 20 languages.",
+          "source": "https://huggingface.co/replit/replit-code-v1-3b",
+          "verified": false
+        },
+        {
+          "id": "replit-code-v1-5-3b",
+          "name": "replit-code-v1.5-3b",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "3.3B-parameter successor trained on 30 languages with a larger context.",
+          "source": "https://huggingface.co/replit/replit-code-v1_5-3b",
+          "verified": false
+        },
+        {
+          "id": "replit-code-repair",
+          "name": "Replit Code Repair",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B model fine-tuned to fix code from LSP diagnostics inside the Replit workspace.",
+          "source": "https://blog.replit.com/code-repair",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

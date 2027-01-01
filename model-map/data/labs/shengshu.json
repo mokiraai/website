@@ -1,0 +1,136 @@
+{
+  "id": "shengshu",
+  "name": "Shengshu Technology (Vidu)",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.vidu.com",
+  "families": [
+    {
+      "id": "vidu",
+      "name": "Vidu",
+      "modality": "video",
+      "models": [
+        {
+          "id": "unidiffuser",
+          "name": "UniDiffuser",
+          "released": "2023-03-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Single transformer diffusion model for all image-text distributions, from the Tsinghua group behind Shengshu.",
+          "source": "https://arxiv.org/abs/2303.06555",
+          "verified": true
+        },
+        {
+          "id": "vidu",
+          "name": "Vidu",
+          "released": "2024-04-27",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "U-ViT-based text-to-video model shown at the Zhongguancun Forum; public launch followed in July 2024.",
+          "source": "https://arxiv.org/abs/2405.04233",
+          "verified": true
+        },
+        {
+          "id": "vidu-1-5",
+          "name": "Vidu 1.5",
+          "released": "2024-11-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Introduced multi-entity reference consistency.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "vidu-2-0",
+          "name": "Vidu 2.0",
+          "released": "2025-01-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, cheaper generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "vidu-q1",
+          "name": "Vidu Q1",
+          "released": "2025-04-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "1080p model with first-and-last-frame control and sound effects.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "vidu-q2",
+          "name": "Vidu Q2",
+          "released": "2025-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Improved acting and camera language, with reference-to-video and an enterprise API.",
+          "source": "https://www.scmp.com/tech/tech-trends/article/3329800/chinese-ai-start-shengshu-unveils-vidu-q2-challenge-openais-sora",
+          "verified": false
+        },
+        {
+          "id": "turbodiffusion",
+          "name": "TurboDiffusion",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Acceleration framework built with Tsinghua for near-real-time video diffusion.",
+          "source": "https://www.finanzen.net/nachricht/aktien/shengshu-technology-and-tsinghua-university-unveil-turbodiffusion-ushering-in-the-era-of-real-time-ai-video-generation-15376784",
+          "verified": false
+        },
+        {
+          "id": "vidu-q3",
+          "name": "Vidu Q3",
+          "released": "2026-01-30",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Q3 Reference-to-Video"
+          ],
+          "notes": "Audio-video generation up to 16 seconds.",
+          "source": "https://cgworld.jp/flashnews/01-202602-ViduQ3.html",
+          "verified": true
+        },
+        {
+          "id": "vidu-s1",
+          "name": "Vidu S1",
+          "released": "2026-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time interactive video model at 540p and up to 42 fps.",
+          "source": "https://technode.global/prnasia/shengshu-technology-unveils-vidu-s1-bringing-real-time-interactive-generation-to-ai-video/",
+          "verified": true
+        },
+        {
+          "id": "vidu-q4-preview",
+          "name": "Vidu Q4 Preview",
+          "released": "2026-10",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "First preview of the next flagship with 4K output and stronger character performance.",
+          "source": "https://www.pandaily.com/shengshu-vidu-q4-preview-4k-video-model-reference-audio-0-09-yuan-per-second",
+          "verified": true
+        },
+        {
+          "id": "vidu-s3",
+          "name": "Vidu S3",
+          "released": "2026-12-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "S3-Avatar",
+            "S3-Editing",
+            "S3-Game"
+          ],
+          "notes": "Real-time 1080p model family for avatars and live editing, released with downloadable weights under a community licence.",
+          "source": "https://rits.shanghai.nyu.edu/ai/shengshu-opens-vidu-s3-while-its-q4-flagship-stays-closed/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

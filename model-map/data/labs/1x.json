@@ -1,0 +1,55 @@
+{
+  "id": "1x",
+  "name": "1X Technologies",
+  "country": "US",
+  "founded": 2014,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.1x.tech",
+  "families": [
+    {
+      "id": "redwood",
+      "name": "Redwood AI",
+      "modality": "world",
+      "models": [
+        {
+          "id": "redwood",
+          "name": "Redwood",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "160M-parameter vision-language-action transformer that runs on NEO's onboard GPU.",
+          "source": "https://www.1x.tech/discover/redwood-ai",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "1x-world-model",
+      "name": "1X World Model",
+      "modality": "world",
+      "models": [
+        {
+          "id": "1x-world-model-research",
+          "name": "1X World Model (research)",
+          "released": "2024-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Early action-conditioned video world model used to evaluate robot policies.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "1xwm",
+          "name": "1X World Model (1XWM)",
+          "released": "2026-01-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Physics-grounded video model that lets NEO turn a prompt into actions for tasks it was not trained on.",
+          "source": "https://techcrunch.com/2026/01/13/neo-humanoid-maker-1x-releases-world-model-to-help-bots-learn-what-they-see",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "reka",
+  "name": "Reka AI",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://reka.ai",
+  "families": [
+    {
+      "id": "yasa",
+      "name": "Yasa",
+      "modality": "language",
+      "models": [
+        {
+          "id": "yasa-1",
+          "name": "Yasa-1",
+          "released": "2023-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Reka's first multimodal assistant handling text, images, video and audio.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "reka",
+      "name": "Reka Core / Flash / Edge",
+      "modality": "language",
+      "models": [
+        {
+          "id": "reka-spark",
+          "name": "Reka Spark",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Smallest Reka model, aimed at on-device use.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "reka-flash",
+          "name": "Reka Flash",
+          "released": "2024-02-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "21B multimodal model launched in public beta.",
+          "source": "https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models",
+          "verified": true
+        },
+        {
+          "id": "reka-edge-2024",
+          "name": "Reka Edge (2024)",
+          "released": "2024-02-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Compact 7B multimodal model for local deployment.",
+          "source": "https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models",
+          "verified": true
+        },
+        {
+          "id": "reka-core",
+          "name": "Reka Core",
+          "released": "2024-04-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Reka's largest multimodal model at launch, with image, video and audio understanding.",
+          "source": "https://reka.ai/news/reka-core-our-frontier-class-multimodal-language-model",
+          "verified": true
+        },
+        {
+          "id": "reka-flash-3",
+          "name": "Reka Flash 3",
+          "released": "2025-03-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "21B open-weight reasoning model trained from scratch.",
+          "source": "https://reka.ai/news/introducing-reka-flash",
+          "verified": true
+        },
+        {
+          "id": "reka-flash-3-1",
+          "name": "Reka Flash 3.1",
+          "released": "2025-07-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Flash update with reinforcement-learning improvements and a 3.5-bit Reka Quant variant.",
+          "source": "https://reka.ai/news/reka-flash-3-1-and-reka-quant",
+          "verified": true
+        },
+        {
+          "id": "reka-edge",
+          "name": "Reka Edge",
+          "released": "2026-03-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Roughly 7B open vision-language model for physical AI and edge deployment.",
+          "source": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai",
+          "verified": true
+        },
+        {
+          "id": "reka-edgeq",
+          "name": "Reka EdgeQ",
+          "released": "2026-09-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Reka Edge optimised to run on Snapdragon 8 Elite devices.",
+          "source": "https://reka.ai/labs/research/reka-edgeq",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rho",
+      "name": "Rho",
+      "modality": "world",
+      "models": [
+        {
+          "id": "reka-inverse-dynamics-model",
+          "name": "Reka Inverse Dynamics Model",
+          "released": "2026-10-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Inverse dynamics model for labelling actions in video for interactive world models.",
+          "source": "https://reka.ai/labs/research/reka-inverse-dynamics-model-for-interactive-world-models",
+          "verified": true
+        },
+        {
+          "id": "rho-1",
+          "name": "Rho-1",
+          "released": "2026-10-05",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "Rho-1 Flash"
+          ],
+          "notes": "19B omni model research preview that generates text, images and video and outputs robot actions.",
+          "source": "https://the-decoder.com/reka-ais-omni-model-rho-1-handles-text-images-video-and-robot-control-in-a-single-model/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

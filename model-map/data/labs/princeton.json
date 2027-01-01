@@ -1,0 +1,83 @@
+{
+  "id": "princeton",
+  "name": "Princeton University",
+  "country": "US",
+  "founded": 1746,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://nlp.cs.princeton.edu",
+  "families": [
+    {
+      "id": "simcse",
+      "name": "SimCSE",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "simcse",
+          "name": "SimCSE",
+          "released": "2021-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Contrastive sentence embeddings using dropout as augmentation.",
+          "source": "https://arxiv.org/abs/2104.08821",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google / Meta",
+              "name": "BERT / RoBERTa",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2104.08821"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe",
+      "name": "SWE-bench models",
+      "modality": "code",
+      "models": [
+        {
+          "id": "swe-llama",
+          "name": "SWE-Llama",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "CodeLlama fine-tuned to produce repository patches, released with SWE-bench.",
+          "source": "https://arxiv.org/abs/2310.06770",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "CodeLlama-Python",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2310.06770"
+            }
+          ]
+        },
+        {
+          "id": "swe-agent-lm-32b",
+          "name": "SWE-agent-LM-32B",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Agentic coding model trained on SWE-smith trajectories.",
+          "source": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-Coder-32B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "naver",
+  "name": "Naver (Naver Cloud)",
+  "country": "KR",
+  "founded": 1999,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.navercorp.com",
+  "families": [
+    {
+      "id": "hyperclova",
+      "name": "HyperCLOVA",
+      "modality": "language",
+      "models": [
+        {
+          "id": "hyperclova",
+          "name": "HyperCLOVA",
+          "released": "2021-05-25",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Korea's first hyperscale Korean-language GPT-style model.",
+          "source": "https://arxiv.org/abs/2109.04650",
+          "verified": false
+        },
+        {
+          "id": "hyperclova-x",
+          "name": "HyperCLOVA X",
+          "released": "2023-08-24",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "HCX-003",
+            "HCX-DASH",
+            "HCX-005 (multimodal)"
+          ],
+          "notes": "Naver's flagship Korean-centric LLM family behind CLOVA X and CLOVA Studio, later given vision and a lighter DASH tier.",
+          "source": "https://arxiv.org/abs/2404.01954",
+          "verified": false
+        },
+        {
+          "id": "hyperclova-x-seed",
+          "name": "HyperCLOVA X SEED",
+          "released": "2025-04-24",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SEED Text Instruct 0.5B",
+            "SEED Text Instruct 1.5B",
+            "SEED Vision Instruct 3B"
+          ],
+          "notes": "First open-weight HyperCLOVA X models for commercial use, in 0.5B, 1.5B and 3B (vision) sizes.",
+          "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B",
+          "verified": true
+        },
+        {
+          "id": "hyperclova-x-think",
+          "name": "HyperCLOVA X THINK",
+          "released": "2025-06-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Naver's first reasoning model.",
+          "source": "https://arxiv.org/abs/2506.22403",
+          "verified": false
+        },
+        {
+          "id": "hyperclova-x-seed-14b-think",
+          "name": "HyperCLOVA X SEED 14B Think",
+          "released": "2025-07-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weight lightweight reasoning model.",
+          "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+          "verified": false
+        },
+        {
+          "id": "hyperclova-x-seed-8b-omni",
+          "name": "HyperCLOVA X SEED 8B Omni",
+          "released": "2025-12-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open natively omnimodal model taking and producing text, images and audio.",
+          "source": "https://arxiv.org/abs/2601.01792",
+          "verified": true
+        },
+        {
+          "id": "hyperclova-x-seed-32b-think",
+          "name": "HyperCLOVA X SEED 32B Think",
+          "released": "2025-12-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open reasoning model adding vision, voice and tool use.",
+          "source": "https://view.asiae.co.kr/en/article/2025122910004827673",
+          "verified": true
+        },
+        {
+          "id": "hyperclova-x-seed-4b",
+          "name": "HyperCLOVA X SEED 4B (defence omni)",
+          "released": "2026-06",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Lightweight omnimodal model optimised for defence environments, shown at a military science conference.",
+          "source": "https://en.sedaily.com/technology/2026/06/15/naver-unveils-defense-omnimodal-ai-for-real-time-drone",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "sdaia",
+  "name": "SDAIA (Saudi Data and AI Authority)",
+  "country": "SA",
+  "founded": 2019,
+  "kind": "government",
+  "parent": null,
+  "url": "https://sdaia.gov.sa",
+  "families": [
+    {
+      "id": "allam",
+      "name": "ALLaM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "allam-1",
+          "name": "ALLaM-1",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Arabic LLM series from SDAIA's National Center for AI, first offered on IBM watsonx.",
+          "source": "https://arxiv.org/abs/2407.15390",
+          "verified": false
+        },
+        {
+          "id": "allam-7b-instruct-preview",
+          "name": "ALLaM-7B-Instruct-preview",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open-weight ALLaM, a 7B Arabic-English model trained from scratch.",
+          "source": "https://huggingface.co/ALLaM-AI/ALLaM-7B-Instruct-preview",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

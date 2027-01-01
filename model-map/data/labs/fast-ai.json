@@ -1,0 +1,36 @@
+{
+  "id": "fast-ai",
+  "name": "fast.ai",
+  "country": "US",
+  "founded": 2016,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.fast.ai",
+  "families": [
+    {
+      "id": "ulmfit",
+      "name": "ULMFiT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ulmfit",
+          "name": "ULMFiT",
+          "released": "2018-01-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Introduced pretrain-then-fine-tune transfer learning for NLP.",
+          "source": "https://arxiv.org/abs/1801.06146",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Salesforce",
+              "name": "AWD-LSTM",
+              "relation": "architecture",
+              "source": "https://arxiv.org/abs/1801.06146"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

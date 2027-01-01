@@ -1,0 +1,163 @@
+{
+  "id": "lmsys",
+  "name": "LMSYS Org",
+  "country": "US",
+  "founded": 2023,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://lmsys.org",
+  "families": [
+    {
+      "id": "vicuna",
+      "name": "Vicuna",
+      "modality": "language",
+      "models": [
+        {
+          "id": "vicuna-v0",
+          "name": "Vicuna v0",
+          "released": "2023-03-30",
+          "status": "retired",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "LLaMA fine-tuned on 70k ShareGPT conversations, released as delta weights.",
+          "source": "https://lmsys.org/blog/2023-03-30-vicuna/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://lmsys.org/blog/2023-03-30-vicuna/"
+            }
+          ]
+        },
+        {
+          "id": "vicuna-v1-1",
+          "name": "Vicuna v1.1",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "Vicuna with a revised separator and tokenisation.",
+          "source": "https://huggingface.co/lmsys/vicuna-13b-v1.1",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/lmsys/vicuna-13b-v1.1"
+            }
+          ]
+        },
+        {
+          "id": "vicuna-v1-3",
+          "name": "Vicuna v1.3",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "33B"
+          ],
+          "notes": "Vicuna retrained on 125k ShareGPT conversations with merged weights.",
+          "source": "https://huggingface.co/lmsys/vicuna-13b-v1.3",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/lmsys/vicuna-13b-v1.3"
+            }
+          ]
+        },
+        {
+          "id": "vicuna-v1-5",
+          "name": "Vicuna v1.5",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "7B-16k",
+            "13B-16k"
+          ],
+          "notes": "Vicuna rebuilt on Llama 2, with 16k-context variants.",
+          "source": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/lmsys/vicuna-13b-v1.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastchat-t5",
+      "name": "FastChat-T5",
+      "modality": "language",
+      "models": [
+        {
+          "id": "fastchat-t5",
+          "name": "FastChat-T5",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compact commercial-friendly chatbot fine-tuned from Flan-T5-XL.",
+          "source": "https://huggingface.co/lmsys/fastchat-t5-3b-v1.0",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Flan-T5-XL",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/lmsys/fastchat-t5-3b-v1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longchat",
+      "name": "LongChat",
+      "modality": "language",
+      "models": [
+        {
+          "id": "longchat",
+          "name": "LongChat",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B-16k",
+            "13B-16k"
+          ],
+          "notes": "16k-context chat models made with condensed rotary embeddings.",
+          "source": "https://huggingface.co/lmsys/longchat-13b-16k",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/lmsys/longchat-13b-16k"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "arc-institute",
+  "name": "Arc Institute",
+  "country": "US",
+  "founded": 2021,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://arcinstitute.org",
+  "families": [
+    {
+      "id": "evo",
+      "name": "Evo",
+      "modality": "science",
+      "models": [
+        {
+          "id": "evo",
+          "name": "Evo",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Evo 1.5"
+          ],
+          "notes": "Genomic foundation model for prediction and design from molecular to genome scale, published in Science in November 2024.",
+          "source": "https://www.science.org/doi/10.1126/science.ado9336",
+          "verified": false
+        },
+        {
+          "id": "evo-2",
+          "name": "Evo 2",
+          "released": "2025-02-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Evo 2 1B",
+            "Evo 2 7B",
+            "Evo 2 20B",
+            "Evo 2 40B"
+          ],
+          "notes": "DNA foundation model trained across all domains of life, published in Nature in March 2026.",
+          "source": "https://arcinstitute.org/news/evo2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "virtual-cell",
+      "name": "Virtual cell models",
+      "modality": "science",
+      "models": [
+        {
+          "id": "state",
+          "name": "State",
+          "released": "2025-06-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Arc's first virtual cell model, predicting cellular responses to drug, cytokine and genetic perturbations; available for non-commercial use.",
+          "source": "https://arcinstitute.org/news/virtual-cell-model-state",
+          "verified": true
+        },
+        {
+          "id": "stack",
+          "name": "Stack",
+          "released": "2026-01",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Second Arc virtual cell model, described in a bioRxiv preprint.",
+          "source": "https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1",
+          "verified": true
+        },
+        {
+          "id": "bolero",
+          "name": "Bolero",
+          "released": "2026-10-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Cell-state-conditioned sequence model for context-specific gene regulation.",
+          "source": "https://arcinstitute.org/news/bolero",
+          "verified": true
+        },
+        {
+          "id": "devo",
+          "name": "Devo",
+          "released": "2026-12-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Spatiotemporal world model of cell-state transitions.",
+          "source": "https://arcinstitute.org/news/devo",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "protein-design",
+      "name": "Protein and antibody design",
+      "modality": "science",
+      "models": [
+        {
+          "id": "germinal",
+          "name": "Germinal",
+          "released": "2025-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Generative pipeline for de novo antibody design.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "antigen",
+          "name": "antiGen",
+          "released": "2026-11-17",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Model that forecasts viral mutations from a virus's evolutionary history.",
+          "source": "https://arcinstitute.org/news/antigen-and-germinal-multi",
+          "verified": true
+        },
+        {
+          "id": "germinal-multi",
+          "name": "Germinal Multi",
+          "released": "2026-11-17",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Designs a single antibody against several viral variants.",
+          "source": "https://arcinstitute.org/news/antigen-and-germinal-multi",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

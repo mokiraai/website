@@ -1,0 +1,103 @@
+{
+  "id": "krutrim",
+  "name": "Krutrim",
+  "country": "IN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": "Ola Group",
+  "url": "https://www.olakrutrim.com",
+  "families": [
+    {
+      "id": "krutrim",
+      "name": "Krutrim",
+      "modality": "language",
+      "models": [
+        {
+          "id": "krutrim",
+          "name": "Krutrim",
+          "released": "2023-12-15",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Krutrim Pro"
+          ],
+          "notes": "Ola's Indic LLM unveiled as India's first home-grown full-stack AI.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "krutrim-1",
+          "name": "Krutrim-1",
+          "released": "2025-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B Indic model open-sourced at the launch of Krutrim AI Labs.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "krutrim-2",
+          "name": "Krutrim-2",
+          "released": "2025-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "12B Indic model built on Mistral NeMo; Krutrim stopped foundation-model work in May 2026.",
+          "source": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral NeMo",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct"
+            }
+          ]
+        },
+        {
+          "id": "chitrarth-1",
+          "name": "Chitrarth-1",
+          "released": "2025-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-language model for Indian languages built on Krutrim-1.",
+          "source": "https://huggingface.co/krutrim-ai-labs/Chitrarth",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech and embeddings",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "dhwani-1",
+          "name": "Dhwani-1",
+          "released": "2025-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Speech LLM for Indic speech translation.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "vyakyarth",
+      "name": "Vyakyarth",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "vyakyarth-1",
+          "name": "Vyakyarth-1",
+          "released": "2025-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Indic sentence embedding model.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "gryphe",
+  "name": "Gryphe",
+  "country": "NL",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://huggingface.co/Gryphe",
+  "families": [
+    {
+      "id": "mytho",
+      "name": "Mytho merges",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mythomax-l2-13b",
+          "name": "MythoMax-L2-13B",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Tensor-level merge of MythoLogic-L2 and Huginn that became a long-running role-play favourite.",
+          "source": "https://huggingface.co/Gryphe/MythoMax-L2-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Gryphe",
+              "name": "MythoLogic-L2",
+              "relation": "merge",
+              "source": "https://huggingface.co/Gryphe/MythoMax-L2-13b"
+            },
+            {
+              "lab": "The-Face-Of-Goonery",
+              "name": "Huginn",
+              "relation": "merge",
+              "source": "https://huggingface.co/Gryphe/MythoMax-L2-13b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

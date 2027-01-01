@@ -1,0 +1,139 @@
+{
+  "id": "ai-singapore",
+  "name": "AI Singapore",
+  "country": "SG",
+  "founded": 2017,
+  "kind": "government",
+  "parent": null,
+  "url": "https://aisingapore.org",
+  "families": [
+    {
+      "id": "sea-lion",
+      "name": "SEA-LION",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sea-lion-v1",
+          "name": "SEA-LION v1",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SEA-LION 3B",
+            "SEA-LION 7B",
+            "SEA-LION 7B Instruct"
+          ],
+          "notes": "Southeast Asian languages model trained from scratch in 3B and 7B sizes.",
+          "source": "https://huggingface.co/aisingapore/sea-lion-7b",
+          "verified": false
+        },
+        {
+          "id": "sea-lion-v2",
+          "name": "SEA-LION v2",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SEA-LION v2.1"
+          ],
+          "notes": "Continued pre-training of Llama 3 8B on Southeast Asian data, with a v2.1 instruct refresh.",
+          "source": "https://huggingface.co/aisingapore/llama3-8b-cpt-sea-lionv2-base",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/aisingapore/llama3-8b-cpt-sea-lionv2-base"
+            }
+          ]
+        },
+        {
+          "id": "sea-lion-v3",
+          "name": "SEA-LION v3",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Gemma2 9B",
+            "Llama 3.1 8B",
+            "Llama 3.1 70B"
+          ],
+          "notes": "Gemma 2 9B-based generation, later joined by Llama 3.1 8B and 70B versions.",
+          "source": "https://huggingface.co/aisingapore/gemma2-9b-cpt-sea-lionv3-base",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemma 2 9B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/aisingapore/gemma2-9b-cpt-sea-lionv3-base"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2504.05747"
+            }
+          ]
+        },
+        {
+          "id": "sea-lion-v3-5",
+          "name": "SEA-LION v3.5",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B-R",
+            "70B-R"
+          ],
+          "notes": "Hybrid reasoning models built on the Llama-based v3.",
+          "source": "https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R",
+          "verified": false
+        },
+        {
+          "id": "sea-lion-v4",
+          "name": "SEA-LION v4",
+          "released": "2025-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Gemma-SEA-LION-v4-27B-IT",
+            "Qwen-SEA-LION-v4-32B-IT"
+          ],
+          "notes": "First multimodal generation, built on Gemma 3 27B and later a Qwen-based 32B with Alibaba Cloud.",
+          "source": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemma 3 27B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT"
+            }
+          ]
+        },
+        {
+          "id": "sea-lion-v4-5",
+          "name": "SEA-LION v4.5",
+          "released": "2026-05-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Agentic-focused refresh including a Qwen-based 27B instruct model.",
+          "source": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT",
+          "verified": false
+        },
+        {
+          "id": "sea-lion-v5",
+          "name": "SEA-LION v5",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reported generation spanning Qwen-, Nemotron- and Gemma-based models up to a 397B MoE; from an aggregator only.",
+          "source": "https://www.llmreference.com/model-family/sea-lion-5",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

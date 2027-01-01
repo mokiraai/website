@@ -1,0 +1,101 @@
+{
+  "id": "recraft",
+  "name": "Recraft",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.recraft.ai",
+  "families": [
+    {
+      "id": "recraft",
+      "name": "Recraft",
+      "modality": "image",
+      "models": [
+        {
+          "id": "recraft-v2",
+          "name": "Recraft V2",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Recraft 20B"
+          ],
+          "notes": "Also called Recraft 20B, the first Recraft model trained from scratch for raster and vector design output.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "recraft-v3",
+          "name": "Recraft V3",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Recraft V3 Vector"
+          ],
+          "notes": "Topped the Artificial Analysis arena under the codename red_panda and renders long text and vector art.",
+          "source": "https://www.recraft.ai/docs/recraft-models/recraft-v3",
+          "verified": true
+        },
+        {
+          "id": "recraft-v4",
+          "name": "Recraft V4",
+          "released": "2026-02-17",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Recraft V4 Vector"
+          ],
+          "notes": "Ground-up rebuild focused on design taste and prompt accuracy, in raster and native SVG versions.",
+          "source": "https://www.recraft.ai/blog/introducing-recraft-v4-design-taste-meets-image-generation",
+          "verified": true
+        },
+        {
+          "id": "recraft-v4-pro",
+          "name": "Recraft V4 Pro",
+          "released": "2026-02-17",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Recraft V4 Pro Vector"
+          ],
+          "notes": "Higher-resolution tier of V4 producing 2048x2048 raster output and more detailed vectors.",
+          "source": "https://www.recraft.ai/blog/introducing-recraft-v4-design-taste-meets-image-generation",
+          "verified": true
+        },
+        {
+          "id": "recraft-v4-1",
+          "name": "Recraft V4.1",
+          "released": "2026-05-14",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Recraft V4.1 Vector",
+            "Recraft V4.1 Utility",
+            "Recraft V4.1 Utility Vector",
+            "Recraft V4.1 Flash V2"
+          ],
+          "notes": "Revision of V4 improving people, backgrounds, gradients and vector and typography precision.",
+          "source": "https://www.recraft.ai/docs/recraft-models/recraft-V4-1",
+          "verified": true
+        },
+        {
+          "id": "recraft-v4-1-pro",
+          "name": "Recraft V4.1 Pro",
+          "released": "2026-05-14",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Recraft V4.1 Vector Pro",
+            "Recraft V4.1 Utility Pro",
+            "Recraft V4.1 Utility Pro Vector"
+          ],
+          "notes": "Higher-resolution, finer-detail tier of V4.1.",
+          "source": "https://www.recraft.ai/docs/recraft-models/recraft-V4-1",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "ai4bharat",
+  "name": "AI4Bharat (IIT Madras)",
+  "country": "IN",
+  "founded": 2019,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://ai4bharat.iitm.ac.in",
+  "families": [
+    {
+      "id": "indic-lm",
+      "name": "Indic language models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "indicbert",
+          "name": "IndicBERT",
+          "released": "2020",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "IndicBERT v2"
+          ],
+          "notes": "Multilingual ALBERT for 12 Indian languages, later followed by IndicBERT v2.",
+          "source": "https://huggingface.co/ai4bharat/indic-bert",
+          "verified": false
+        },
+        {
+          "id": "indicbart",
+          "name": "IndicBART",
+          "released": "2021-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pre-trained sequence-to-sequence model for 11 Indic languages.",
+          "source": "https://arxiv.org/abs/2109.02903",
+          "verified": true
+        },
+        {
+          "id": "airavata",
+          "name": "Airavata",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hindi instruction-tuned LLM fine-tuned from Sarvam's OpenHathi.",
+          "source": "https://arxiv.org/abs/2401.15006",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Sarvam AI",
+              "name": "OpenHathi",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2401.15006"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indictrans",
+      "name": "IndicTrans",
+      "modality": "language",
+      "models": [
+        {
+          "id": "indictrans",
+          "name": "IndicTrans",
+          "released": "2021-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Translation model trained on the Samanantar corpus for 11 Indic languages.",
+          "source": "https://arxiv.org/abs/2104.05596",
+          "verified": true
+        },
+        {
+          "id": "indictrans2",
+          "name": "IndicTrans2",
+          "released": "2023-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open translation model covering all 22 scheduled Indian languages.",
+          "source": "https://arxiv.org/abs/2305.16307",
+          "verified": true
+        },
+        {
+          "id": "indictrans3",
+          "name": "IndicTrans3",
+          "released": "2025-03",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "LLM-based document-level translation model, released as a beta.",
+          "source": "https://huggingface.co/ai4bharat/IndicTrans3-beta",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "indicwav2vec",
+          "name": "IndicWav2Vec",
+          "released": "2021-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Self-supervised speech model for 40 Indian languages.",
+          "source": "https://arxiv.org/abs/2111.03945",
+          "verified": true
+        },
+        {
+          "id": "indicwhisper",
+          "name": "IndicWhisper",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Whisper fine-tunes for 12 Indian languages from the Vistaar benchmark work.",
+          "source": "https://arxiv.org/abs/2305.15386",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "Whisper",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2305.15386"
+            }
+          ]
+        },
+        {
+          "id": "indicconformer",
+          "name": "IndicConformer",
+          "released": "2024",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Conformer ASR models for 22 Indian languages.",
+          "source": "https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual",
+          "verified": false
+        },
+        {
+          "id": "indic-parler-tts",
+          "name": "Indic Parler-TTS",
+          "released": "2024-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Describable text-to-speech for 21 languages, built on Parler-TTS with Hugging Face.",
+          "source": "https://huggingface.co/ai4bharat/indic-parler-tts",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Hugging Face",
+              "name": "Parler-TTS Mini",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/ai4bharat/indic-parler-tts"
+            }
+          ]
+        },
+        {
+          "id": "indicf5",
+          "name": "IndicF5",
+          "released": "2025-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Near-human polyglot TTS for 11 Indian languages.",
+          "source": "https://huggingface.co/ai4bharat/IndicF5",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

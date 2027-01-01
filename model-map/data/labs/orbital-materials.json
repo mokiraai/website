@@ -1,0 +1,72 @@
+{
+  "id": "orbital-materials",
+  "name": "Orbital Industries (formerly Orbital Materials)",
+  "country": "GB",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.orbitalindustries.com",
+  "families": [
+    {
+      "id": "orb",
+      "name": "Orb",
+      "modality": "science",
+      "models": [
+        {
+          "id": "orb",
+          "name": "Orb",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-source universal interatomic potential for simulating advanced materials.",
+          "source": "https://orbitalmaterials.com/post/introducing-orb",
+          "verified": true
+        },
+        {
+          "id": "orb-v2",
+          "name": "Orb-v2",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Second-generation Orb potentials described in the Orb paper.",
+          "source": "https://arxiv.org/abs/2410.22570",
+          "verified": true
+        },
+        {
+          "id": "orb-v3",
+          "name": "Orb-v3",
+          "released": "2025-04-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Family of potentials for atomistic simulation at scale, released under Apache 2.0.",
+          "source": "https://arxiv.org/abs/2504.06231",
+          "verified": true
+        },
+        {
+          "id": "orbmol",
+          "name": "OrbMol",
+          "released": "2025-08-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Extension of Orb-v3 to molecular systems trained on the OMol25 dataset.",
+          "source": "https://huggingface.co/Orbital-Materials/OrbMol",
+          "verified": true
+        },
+        {
+          "id": "orb-v4",
+          "name": "Orb-v4",
+          "released": "2026-12",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Orb-v4-r²SCAN",
+            "OrbMol-v4"
+          ],
+          "notes": "Reported newest generation, offered through the CurieOS platform, with an r²SCAN variant the company says leads MatCalc-Bench.",
+          "source": "https://digg.com/ai/malu5fpi",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

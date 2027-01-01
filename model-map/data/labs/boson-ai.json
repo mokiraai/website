@@ -1,0 +1,86 @@
+{
+  "id": "boson-ai",
+  "name": "Boson AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.boson.ai",
+  "families": [
+    {
+      "id": "higgs-llama",
+      "name": "Higgs-Llama",
+      "modality": "language",
+      "models": [
+        {
+          "id": "higgs-llama-3-70b",
+          "name": "Higgs-Llama-3-70B",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Role-play tuned language model.",
+          "source": "https://huggingface.co/bosonai/Higgs-Llama-3-70B",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 70B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/bosonai/Higgs-Llama-3-70B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "higgs-audio",
+      "name": "Higgs Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "higgs-audio-v2",
+          "name": "Higgs Audio V2",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open audio foundation model for expressive speech and multi-speaker dialogue.",
+          "source": "https://raw.githubusercontent.com/boson-ai/higgs-audio/HEAD/README.md",
+          "verified": false
+        },
+        {
+          "id": "higgs-audio-v3-tts",
+          "name": "Higgs Audio v3 TTS",
+          "released": "2026-06-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "higgs-audio-v3-tts-4b"
+          ],
+          "notes": "4B-parameter controllable TTS covering 100 languages, released under a research and non-commercial licence.",
+          "source": "https://www.lmsys.org/blog/2026-06-04-higgs-audio-v3-tts",
+          "verified": true
+        },
+        {
+          "id": "higgs-audio-v3-stt",
+          "name": "Higgs Audio v3 STT",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech-to-text model supporting more than 60 languages.",
+          "source": "https://ai.azure.com/catalog/models/bosonai-higgs-audio-v3-stt",
+          "verified": false
+        },
+        {
+          "id": "higgs-audio-3-instruct",
+          "name": "Higgs Audio 3 Instruct",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "14B instruction-tuned audio-language model.",
+          "source": "https://ai.azure.com/catalog/models/bosonai-higgs-audio-3-instruct",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

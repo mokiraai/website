@@ -1,0 +1,133 @@
+{
+  "id": "databricks",
+  "name": "Databricks (incl. MosaicML)",
+  "country": "US",
+  "founded": 2013,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.databricks.com",
+  "families": [
+    {
+      "id": "dolly",
+      "name": "Dolly",
+      "modality": "language",
+      "models": [
+        {
+          "id": "dolly-v1",
+          "name": "Dolly 1.0",
+          "released": "2023-03-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "dolly-v1-6b"
+          ],
+          "notes": "Instruction-following model made by fine-tuning a two-year-old 6B open model on the Alpaca dataset to show ChatGPT-like behaviour is cheap to reproduce.",
+          "source": "https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "GPT-J 6B",
+              "relation": "fine-tune",
+              "source": "https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html"
+            }
+          ]
+        },
+        {
+          "id": "dolly-v2",
+          "name": "Dolly 2.0",
+          "released": "2023-04-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "dolly-v2-3b",
+            "dolly-v2-7b",
+            "dolly-v2-12b"
+          ],
+          "notes": "Commercially licensed instruction-tuned LLM trained on the human-written databricks-dolly-15k dataset.",
+          "source": "https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "Pythia",
+              "relation": "fine-tune",
+              "source": "https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mpt",
+      "name": "MPT (MosaicML Pretrained Transformer)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mpt-7b",
+          "name": "MPT-7B",
+          "released": "2023-05-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MPT-7B-Instruct",
+            "MPT-7B-Chat",
+            "MPT-7B-StoryWriter-65k+"
+          ],
+          "notes": "MosaicML's commercially usable 6.7B decoder trained from scratch on 1T tokens, with Instruct, Chat and 65k-context StoryWriter fine-tunes.",
+          "source": "https://huggingface.co/mosaicml/mpt-7b",
+          "verified": false
+        },
+        {
+          "id": "mpt-30b",
+          "name": "MPT-30B",
+          "released": "2023-06-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MPT-30B-Instruct",
+            "MPT-30B-Chat"
+          ],
+          "notes": "Larger 30B MPT with 8k context, released shortly before Databricks announced its acquisition of MosaicML.",
+          "source": "https://huggingface.co/mosaicml/mpt-30b",
+          "verified": false
+        },
+        {
+          "id": "mpt-7b-8k",
+          "name": "MPT-7B-8K",
+          "released": "2023-07-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MPT-7B-8K-Instruct",
+            "MPT-7B-8K-Chat"
+          ],
+          "notes": "MPT-7B retrained for an 8k context window.",
+          "source": "https://huggingface.co/mosaicml/mpt-7b-8k",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "dbrx",
+      "name": "DBRX",
+      "modality": "language",
+      "models": [
+        {
+          "id": "dbrx",
+          "name": "DBRX",
+          "released": "2024-03-27",
+          "status": "retired",
+          "open_weights": true,
+          "variants": [
+            "DBRX Base",
+            "DBRX Instruct"
+          ],
+          "notes": "132B fine-grained mixture-of-experts LLM (36B active) trained from scratch; since retired from Databricks serving.",
+          "source": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

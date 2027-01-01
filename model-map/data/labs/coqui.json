@@ -1,0 +1,55 @@
+{
+  "id": "coqui",
+  "name": "Coqui",
+  "country": "DE",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://coqui.ai",
+  "families": [
+    {
+      "id": "yourtts",
+      "name": "YourTTS",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "yourtts",
+          "name": "YourTTS",
+          "released": "2021-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Zero-shot multi-speaker and multilingual TTS built on VITS, distributed through Coqui TTS.",
+          "source": "https://arxiv.org/abs/2112.02418",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "xtts",
+      "name": "XTTS",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "xtts-v1",
+          "name": "XTTS v1",
+          "released": "2023-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Voice-cloning multilingual TTS model from a few seconds of reference audio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "xtts-v2",
+          "name": "XTTS v2",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "17-language update that stayed widely used after Coqui shut down in January 2024.",
+          "source": "https://huggingface.co/coqui/XTTS-v2",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

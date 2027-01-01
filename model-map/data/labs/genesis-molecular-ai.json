@@ -1,0 +1,38 @@
+{
+  "id": "genesis-molecular-ai",
+  "name": "Genesis Molecular AI",
+  "country": "US",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://genesis.ml",
+  "families": [
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "modality": "science",
+      "models": [
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary diffusion foundation model for protein-ligand cofolding that feeds the company's GEMS platform.",
+          "source": "https://genesis.ml/news/introducing-pearl",
+          "verified": true
+        },
+        {
+          "id": "decaf-pearl",
+          "name": "DeCAF-Pearl",
+          "released": "2026-06-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Reported flow-map distillation of Pearl that jumps along the diffusion trajectory instead of taking many denoising steps.",
+          "source": "https://latent.space/wiki/genesis-molecular-ai/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

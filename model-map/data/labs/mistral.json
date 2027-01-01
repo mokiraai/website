@@ -1,0 +1,889 @@
+{
+  "id": "mistral",
+  "name": "Mistral AI",
+  "country": "FR",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://mistral.ai",
+  "families": [
+    {
+      "id": "mistral-7b",
+      "name": "Mistral 7B",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-7b",
+          "name": "Mistral 7B",
+          "released": "2023-09-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral 7B v0.1",
+            "Mistral 7B v0.2 (2023-12)",
+            "Mistral 7B v0.3 (2024-05)",
+            "Mistral Tiny (API name)"
+          ],
+          "notes": "Mistral's first model, a 7.3B Apache 2.0 transformer that established the company; v0.2 and v0.3 followed and the API endpoint was retired in March 2025.",
+          "source": "https://mistral.ai/news/announcing-mistral-7b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mixtral",
+      "name": "Mixtral",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mixtral-8x7b",
+          "name": "Mixtral 8x7B",
+          "released": "2023-12-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sparse mixture-of-experts model released under Apache 2.0; API endpoint retired March 2025.",
+          "source": "https://mistral.ai/news/mixtral-of-experts",
+          "verified": true
+        },
+        {
+          "id": "mixtral-8x22b",
+          "name": "Mixtral 8x22B",
+          "released": "2024-04-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Larger 141B-total-parameter open mixture-of-experts model with native function calling; API endpoint retired March 2025.",
+          "source": "https://mistral.ai/news/mixtral-8x22b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "Mistral NeMo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-nemo",
+          "name": "Mistral NeMo",
+          "released": "2024-07-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral NeMo 12B (24.07)"
+          ],
+          "notes": "12B Apache 2.0 model built with NVIDIA and the Tekken tokenizer; API retired 31 July 2026.",
+          "source": "https://mistral.ai/news/mistral-nemo",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-small",
+      "name": "Mistral Small",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-small-1-0",
+          "name": "Mistral Small 1.0",
+          "released": "2024-02-26",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "mistral-small-2402"
+          ],
+          "notes": "First dedicated Mistral Small (24.02) API model, launched alongside Mistral Large; retired June 2025.",
+          "source": "https://mistral.ai/news/mistral-large",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-2-0",
+          "name": "Mistral Small 2.0",
+          "released": "2024-09-17",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral Small 24.09"
+          ],
+          "notes": "22B model (24.09) with weights under the Mistral Research License; API retired November 2025.",
+          "source": "https://mistral.ai/news/september-24-release",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-3",
+          "name": "Mistral Small 3",
+          "released": "2025-01-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral Small 3.0 (25.01)"
+          ],
+          "notes": "24B Apache 2.0 model positioned against much larger models for low-latency use; API retired November 2025.",
+          "source": "https://mistral.ai/news/mistral-small-3",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-3-1",
+          "name": "Mistral Small 3.1",
+          "released": "2025-03-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds vision input and a 128k context window to the 24B Apache 2.0 Small line.",
+          "source": "https://mistral.ai/news/mistral-small-3-1",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-3-2",
+          "name": "Mistral Small 3.2",
+          "released": "2025-06-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Minor update improving instruction following and function calling; API retired 31 July 2026.",
+          "source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-creative",
+          "name": "Mistral Small Creative",
+          "released": "2025-12-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Experimental Labs model tuned for creative writing and role-play; retired 30 April 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "mistral-small-4",
+          "name": "Mistral Small 4",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Apache 2.0 hybrid model unifying instruct, reasoning (reasoning_effort) and coding, replacing Small 3.x, Magistral Small and Devstral Small.",
+          "source": "https://mistral.ai/news/mistral-small-4",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-medium",
+      "name": "Mistral Medium",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-medium-1-0",
+          "name": "Mistral Medium 1.0",
+          "released": "2023-12-11",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "mistral-medium-2312"
+          ],
+          "notes": "Prototype API-only model (23.12) launched with La Plateforme; retired June 2025.",
+          "source": "https://mistral.ai/news/la-plateforme",
+          "verified": true
+        },
+        {
+          "id": "mistral-next",
+          "name": "Mistral Next",
+          "released": "2024-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Prototype model briefly exposed for testing ahead of Mistral Large.",
+          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+          "verified": false
+        },
+        {
+          "id": "mistral-medium-3",
+          "name": "Mistral Medium 3",
+          "released": "2025-05-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Mid-tier multimodal model aimed at frontier-class performance at much lower cost; retired 31 August 2026.",
+          "source": "https://mistral.ai/news/mistral-medium-3",
+          "verified": true
+        },
+        {
+          "id": "mistral-medium-3-1",
+          "name": "Mistral Medium 3.1",
+          "released": "2025-08-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Update to Medium 3 with improved tone and performance; retired 31 August 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "mistral-medium-3-5",
+          "name": "Mistral Medium 3.5",
+          "released": "2026-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "128B dense multimodal model with 256k context that became the default in Le Chat and Vibe; deprecated October 2026 in favour of Large 4, with open weights not confirmed here.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-large",
+      "name": "Mistral Large",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-large-1-0",
+          "name": "Mistral Large 1.0",
+          "released": "2024-02-26",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "mistral-large-2402"
+          ],
+          "notes": "First flagship API model (24.02); retired June 2025.",
+          "source": "https://mistral.ai/news/mistral-large",
+          "verified": true
+        },
+        {
+          "id": "mistral-large-2",
+          "name": "Mistral Large 2",
+          "released": "2024-07-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral Large 24.07"
+          ],
+          "notes": "123B flagship (24.07) released with weights under the Mistral Research License; API retired March 2025.",
+          "source": "https://mistral.ai/news/mistral-large-2407",
+          "verified": true
+        },
+        {
+          "id": "mistral-large-2-1",
+          "name": "Mistral Large 2.1",
+          "released": "2024-11-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral Large 24.11"
+          ],
+          "notes": "24.11 refresh of Large 2 with better long-context and function calling; API retired 31 May 2026.",
+          "source": "https://mistral.ai/news/pixtral-large",
+          "verified": true
+        },
+        {
+          "id": "mistral-large-3",
+          "name": "Mistral Large 3",
+          "released": "2025-12-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Apache 2.0 multimodal mixture-of-experts flagship of the Mistral 3 launch; deprecated October 2026 with API retirement set for 30 April 2027.",
+          "source": "https://mistral.ai/news/mistral-3",
+          "verified": true
+        },
+        {
+          "id": "mistral-large-4",
+          "name": "Mistral Large 4",
+          "released": "2026-10-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Roughly 1-trillion-parameter multimodal MoE flagship for agentic coding and cybersecurity; public preview on 6 October 2026, open weights followed on 29 October.",
+          "source": "https://mistral.ai/news/mistral-large-4-oss",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-5",
+      "name": "Mistral 5",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-5-nano",
+          "name": "Mistral 5 Nano",
+          "released": "2026-12-17",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Compact open-weight MoE (about 95B total parameters) with 1M-token context, in public preview and co-pretrained with NVIDIA.",
+          "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "verified": true
+        },
+        {
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "released": "2026-12-17",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Open-weight MoE (about 422B total parameters) with 1M-token context balancing capability, speed and cost, in public preview.",
+          "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ministral",
+      "name": "Ministral",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ministral-3b",
+          "name": "Ministral 3B",
+          "released": "2024-10-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Edge-focused API model from the 'les Ministraux' launch; retired 31 December 2025.",
+          "source": "https://mistral.ai/news/ministraux",
+          "verified": true
+        },
+        {
+          "id": "ministral-8b",
+          "name": "Ministral 8B",
+          "released": "2024-10-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Edge model with weights under the Mistral Research License; API retired 31 December 2025.",
+          "source": "https://mistral.ai/news/ministraux",
+          "verified": true
+        },
+        {
+          "id": "ministral-3",
+          "name": "Ministral 3",
+          "released": "2025-12-02",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Ministral 3 3B",
+            "Ministral 3 8B",
+            "Ministral 3 14B"
+          ],
+          "notes": "Apache 2.0 edge family with base, instruct and reasoning variants and image understanding.",
+          "source": "https://mistral.ai/news/mistral-3",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pixtral",
+      "name": "Pixtral",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pixtral-12b",
+          "name": "Pixtral 12B",
+          "released": "2024-09-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Mistral's first multimodal model, built on Mistral NeMo with a new vision encoder; API retired 31 December 2025.",
+          "source": "https://mistral.ai/news/pixtral-12b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral NeMo",
+              "relation": "initialised-from",
+              "source": "https://mistral.ai/news/pixtral-12b"
+            }
+          ]
+        },
+        {
+          "id": "pixtral-large",
+          "name": "Pixtral Large",
+          "released": "2024-11-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "124B multimodal model built on Mistral Large 2; API retired 31 May 2026.",
+          "source": "https://mistral.ai/news/pixtral-large",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral Large 2",
+              "relation": "initialised-from",
+              "source": "https://mistral.ai/news/pixtral-large"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magistral",
+      "name": "Magistral",
+      "modality": "language",
+      "models": [
+        {
+          "id": "magistral-small-1-0",
+          "name": "Magistral Small 1.0",
+          "released": "2025-06-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Magistral Small 1.1 (2025-07-24)"
+          ],
+          "notes": "First open (Apache 2.0) Mistral reasoning model, 24B; 1.1 followed in July 2025.",
+          "source": "https://mistral.ai/news/magistral",
+          "verified": true
+        },
+        {
+          "id": "magistral-medium-1-0",
+          "name": "Magistral Medium 1.0",
+          "released": "2025-06-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Magistral Medium 1.1 (2025-07-24)"
+          ],
+          "notes": "Enterprise reasoning model with transparent chain-of-thought; 1.1 followed in July 2025.",
+          "source": "https://mistral.ai/news/magistral",
+          "verified": true
+        },
+        {
+          "id": "magistral-small-1-2",
+          "name": "Magistral Small 1.2",
+          "released": "2025-09-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds vision input to the open 24B reasoning model; API retired 31 July 2026 in favour of Small 4.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "magistral-medium-1-2",
+          "name": "Magistral Medium 1.2",
+          "released": "2025-09-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Multimodal update of the hosted reasoning model; retired 31 July 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-saba",
+      "name": "Mistral Saba",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-saba",
+          "name": "Mistral Saba",
+          "released": "2025-02-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "24B regional model for Middle Eastern and South Asian languages; retired 30 September 2025.",
+          "source": "https://mistral.ai/news/mistral-saba",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "codestral",
+      "name": "Codestral",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codestral-24-05",
+          "name": "Codestral 24.05",
+          "released": "2024-05-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Codestral 22B"
+          ],
+          "notes": "22B code model released under the Mistral Non-Production License; API retired June 2025.",
+          "source": "https://mistral.ai/news/codestral",
+          "verified": true
+        },
+        {
+          "id": "codestral-mamba",
+          "name": "Codestral Mamba",
+          "released": "2024-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B Apache 2.0 code model on the Mamba state-space architecture; API retired June 2025.",
+          "source": "https://mistral.ai/news/codestral-mamba",
+          "verified": true
+        },
+        {
+          "id": "codestral-25-01",
+          "name": "Codestral 25.01",
+          "released": "2025-01-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Faster fill-in-the-middle code completion model; retired November 2025.",
+          "source": "https://mistral.ai/news/codestral-2501",
+          "verified": true
+        },
+        {
+          "id": "codestral-25-08",
+          "name": "Codestral 25.08",
+          "released": "2025-07-30",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Code completion model at the centre of Mistral's enterprise coding stack; API retirement scheduled for 31 December 2026.",
+          "source": "https://mistral.ai/news/codestral-25-08",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "devstral",
+      "name": "Devstral",
+      "modality": "code",
+      "models": [
+        {
+          "id": "devstral-small-1-0",
+          "name": "Devstral Small 1.0",
+          "released": "2025-05-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Devstral Small 1.1 (2025-07-10)"
+          ],
+          "notes": "24B Apache 2.0 agentic coding model built with All Hands AI; 1.1 followed in July 2025.",
+          "source": "https://mistral.ai/news/devstral",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral Small 3.1",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/mistralai/Devstral-Small-2505"
+            }
+          ]
+        },
+        {
+          "id": "devstral-medium-1-0",
+          "name": "Devstral Medium 1.0",
+          "released": "2025-07-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Hosted agentic coding model; retired 31 May 2026.",
+          "source": "https://mistral.ai/news/devstral-2507",
+          "verified": true
+        },
+        {
+          "id": "devstral-2",
+          "name": "Devstral 2",
+          "released": "2025-12-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "123B open-weight agentic coding model launched with the Mistral Vibe CLI; API retired 31 July 2026.",
+          "source": "https://mistral.ai/news/devstral-2-vibe-cli",
+          "verified": true
+        },
+        {
+          "id": "devstral-small-2",
+          "name": "Devstral Small 2",
+          "released": "2025-12-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "24B Apache 2.0 agentic coding model; API retired 31 March 2026.",
+          "source": "https://mistral.ai/news/devstral-2-vibe-cli",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "voxtral",
+      "name": "Voxtral",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "voxtral-small",
+          "name": "Voxtral Small",
+          "released": "2025-07-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "24B Apache 2.0 speech-understanding model, Mistral's first with audio input.",
+          "source": "https://mistral.ai/news/voxtral",
+          "verified": true
+        },
+        {
+          "id": "voxtral-mini",
+          "name": "Voxtral Mini",
+          "released": "2025-07-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Voxtral Mini Transcribe"
+          ],
+          "notes": "3B open speech-understanding model, with a hosted Voxtral Mini Transcribe endpoint; API retired 31 May 2026.",
+          "source": "https://mistral.ai/news/voxtral",
+          "verified": true
+        },
+        {
+          "id": "voxtral-mini-transcribe-2",
+          "name": "Voxtral Mini Transcribe 2",
+          "released": "2026-02-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Transcription model with diarization and context biasing; deprecated October 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "voxtral-mini-transcribe-realtime",
+          "name": "Voxtral Mini Transcribe Realtime",
+          "released": "2026-02-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Voxtral Realtime"
+          ],
+          "notes": "Streaming transcription model with configurable latency; deprecated October 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "voxtral-tts",
+          "name": "Voxtral TTS",
+          "released": "2026-03-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "voxtral-mini-tts-2603"
+          ],
+          "notes": "Mistral's first text-to-speech model with voice cloning; deprecated October 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "voxtral-3",
+          "name": "Voxtral 3",
+          "released": "2026-10-20",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "Voxtral Mini Transcribe 3",
+            "Voxtral Small Transcribe 3",
+            "Voxtral Mini Transcribe Realtime 3",
+            "Voxtral Mini TTS 3"
+          ],
+          "notes": "Audio family in public preview spanning transcription, realtime transcription and TTS; weight availability not confirmed.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "voxtral-3-1",
+          "name": "Voxtral 3.1",
+          "released": "2026-12-21",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "Voxtral Mini Transcribe 3.1",
+            "Voxtral Small Transcribe 3.1",
+            "Voxtral Mini Transcribe Realtime 3.1",
+            "Voxtral Mini TTS 3.1"
+          ],
+          "notes": "Refresh of the Voxtral 3 audio family covering 50+ transcription languages and 39 TTS languages; weight availability not confirmed.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mistral-ocr",
+      "name": "Mistral OCR",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "mistral-ocr",
+          "name": "Mistral OCR",
+          "released": "2025-03-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Document-understanding OCR API (25.03); retired 31 December 2025.",
+          "source": "https://mistral.ai/news/mistral-ocr",
+          "verified": true
+        },
+        {
+          "id": "mistral-ocr-2",
+          "name": "Mistral OCR 2",
+          "released": "2025-05",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "mistral-ocr-2505"
+          ],
+          "notes": "25.05 update adding document annotations; retired 31 May 2026.",
+          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+          "verified": false
+        },
+        {
+          "id": "mistral-ocr-3",
+          "name": "Mistral OCR 3",
+          "released": "2025-12-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Third-generation OCR with improved handwriting, forms and tables; still supported for existing integrations.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "mistral-ocr-4",
+          "name": "Mistral OCR 4",
+          "released": "2026-06-23",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Adds block extraction and flexible page ranges; retired 30 September 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "mistral-ocr-4-1",
+          "name": "Mistral OCR 4.1",
+          "released": "2026-07-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current document extraction model with block-level confidence scores; generally available 31 August 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "name": "Embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "mistral-embed",
+          "name": "Mistral Embed",
+          "released": "2023-12-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "General-purpose 1024-dimension text embedding model launched with La Plateforme.",
+          "source": "https://mistral.ai/news/la-plateforme",
+          "verified": true
+        },
+        {
+          "id": "codestral-embed",
+          "name": "Codestral Embed",
+          "released": "2025-05-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Embedding model specialised for code retrieval.",
+          "source": "https://mistral.ai/news/codestral-embed",
+          "verified": true
+        },
+        {
+          "id": "clipstral",
+          "name": "Clipstral",
+          "released": "2026-11-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Mistral Multimodal Embed"
+          ],
+          "notes": "Open-weight multimodal embedding model placing images, video and multilingual text in one space.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "name": "Moderation",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mistral-moderation",
+          "name": "Mistral Moderation",
+          "released": "2024-11-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Multilingual text moderation classifier (24.11); retired 30 June 2026.",
+          "source": "https://mistral.ai/news/mistral-moderation",
+          "verified": true
+        },
+        {
+          "id": "shieldstral",
+          "name": "Shieldstral",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Compact multimodal moderation model for text and image safety; exact release date not confirmed.",
+          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+          "verified": false
+        },
+        {
+          "id": "mistral-moderation-2",
+          "name": "Mistral Moderation 2",
+          "released": "2026-03-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Moderation model with 128k context and jailbreak detection.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science and specialist models",
+      "modality": "science",
+      "models": [
+        {
+          "id": "mathstral",
+          "name": "Mathstral",
+          "released": "2024-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B Apache 2.0 maths and science model built on Mistral 7B for Project Numina.",
+          "source": "https://mistral.ai/news/mathstral",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://mistral.ai/news/mathstral"
+            }
+          ]
+        },
+        {
+          "id": "timestral",
+          "name": "Timestral",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Timestral 1.0 5M",
+            "Timestral 1.0 28M",
+            "Timestral 1.0 123M",
+            "Timestral 1.0 209M"
+          ],
+          "notes": "Time-series forecasting foundation models from 5M to 209M parameters; release date and weight availability not confirmed.",
+          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
+          "verified": false
+        },
+        {
+          "id": "leanstral",
+          "name": "Leanstral",
+          "released": "2026-03-16",
+          "status": "retired",
+          "open_weights": true,
+          "notes": "Model for Lean 4 proof engineering released in Labs; retired 30 June 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "leanstral-1-5",
+          "name": "Leanstral 1.5",
+          "released": "2026-06-30",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Updated Lean 4 proof model; retired 30 September 2026.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        },
+        {
+          "id": "crashstral",
+          "name": "Crashstral",
+          "released": "2026-12-03",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "1.5B physics model predicting frontal crash behaviour, in early preview as Mistral Crash Dynamics.",
+          "source": "https://docs.mistral.ai/getting-started/changelog/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

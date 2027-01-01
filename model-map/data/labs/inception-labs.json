@@ -1,0 +1,109 @@
+{
+  "id": "inception-labs",
+  "name": "Inception Labs",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.inceptionlabs.ai",
+  "families": [
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mercury",
+          "name": "Mercury",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "General-purpose chat version of Inception's diffusion LLM.",
+          "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-our-general-chat-model",
+          "verified": false
+        },
+        {
+          "id": "mercury-decide",
+          "name": "Mercury Decide",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Decision model for high-volume classification with calibrated probabilities.",
+          "source": "https://www.inceptionlabs.ai/models",
+          "verified": false
+        },
+        {
+          "id": "mercury-2",
+          "name": "Mercury 2",
+          "released": "2026-02-24",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First reasoning-capable diffusion LLM, generating about 1,000 tokens per second.",
+          "source": "https://www.businesswire.com/news/home/20260224034496/en",
+          "verified": true
+        },
+        {
+          "id": "mercury-2-5",
+          "name": "Mercury 2.5",
+          "released": "2026-09-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Update to Mercury 2, withdrawn in November 2026 after Mercury 3.",
+          "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2-5",
+          "verified": true
+        },
+        {
+          "id": "mercury-voice",
+          "name": "Mercury Voice",
+          "released": "2026-09-29",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Low-latency diffusion LLM for voice applications.",
+          "source": "https://www.inceptionlabs.ai/models",
+          "verified": false
+        },
+        {
+          "id": "mercury-3",
+          "name": "Mercury 3",
+          "released": "2026-10-19",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship diffusion LLM with a 1M-token context window.",
+          "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mercury-coder",
+      "name": "Mercury Coder / Edit",
+      "modality": "code",
+      "models": [
+        {
+          "id": "mercury-coder",
+          "name": "Mercury Coder",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Mercury Coder Small",
+            "Mercury Coder Mini"
+          ],
+          "notes": "First commercial-scale diffusion LLM, aimed at code generation.",
+          "source": "https://arxiv.org/abs/2506.17298",
+          "verified": false
+        },
+        {
+          "id": "mercury-edit-2",
+          "name": "Mercury Edit 2",
+          "released": "2026-03-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Coding diffusion model for next-edit prediction.",
+          "source": "https://www.inceptionlabs.ai/blog",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

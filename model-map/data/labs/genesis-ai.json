@@ -1,0 +1,28 @@
+{
+  "id": "genesis-ai",
+  "name": "Genesis AI",
+  "country": "US",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://genesis-ai.company",
+  "families": [
+    {
+      "id": "gene",
+      "name": "GENE",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gene-26-5",
+          "name": "GENE-26.5",
+          "released": "2026-05-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Robotics foundation model for dexterous manipulation with a human-sized robotic hand.",
+          "source": "https://techcrunch.com/2026/05/06/khosla-backed-robotics-startup-genesis-ai-has-gone-full-stack-demo-shows/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

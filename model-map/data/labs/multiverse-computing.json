@@ -1,0 +1,140 @@
+{
+  "id": "multiverse-computing",
+  "name": "Multiverse Computing",
+  "country": "ES",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://multiversecomputing.com",
+  "families": [
+    {
+      "id": "model-zoo",
+      "name": "Model Zoo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "superfly",
+          "name": "SuperFly",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": false,
+          "notes": "94M-parameter compressed version of SmolLM2-135M for embedded devices.",
+          "source": "https://techcrunch.com/2025/08/14/buzzy-ai-startup-multiverse-creates-two-of-the-smallest-high-performing-models-ever/?rand=23331",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Hugging Face",
+              "name": "SmolLM2 135M",
+              "relation": "initialised-from",
+              "source": "https://techcrunch.com/2025/08/14/buzzy-ai-startup-multiverse-creates-two-of-the-smallest-high-performing-models-ever/?rand=23331"
+            }
+          ]
+        },
+        {
+          "id": "chickbrain",
+          "name": "ChickBrain",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": false,
+          "notes": "3.2B reasoning-capable compressed version of Llama 3.1 8B.",
+          "source": "https://techcrunch.com/2025/08/14/buzzy-ai-startup-multiverse-creates-two-of-the-smallest-high-performing-models-ever/?rand=23331",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 8B",
+              "relation": "initialised-from",
+              "source": "https://techcrunch.com/2025/08/14/buzzy-ai-startup-multiverse-creates-two-of-the-smallest-high-performing-models-ever/?rand=23331"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hypernova",
+      "name": "HyperNova",
+      "modality": "language",
+      "models": [
+        {
+          "id": "hypernova-60b",
+          "name": "HyperNova 60B",
+          "released": "2026-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Tensor-network-compressed version of OpenAI's gpt-oss-120b at about half the size.",
+          "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "gpt-oss-120b",
+              "relation": "initialised-from",
+              "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face"
+            }
+          ]
+        },
+        {
+          "id": "hypernova-60b-2602",
+          "name": "HyperNova 60B 2602",
+          "released": "2026-02-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Updated free release on Hugging Face with much stronger tool-calling and agentic scores.",
+          "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "OpenAI",
+              "name": "gpt-oss-120b",
+              "relation": "initialised-from",
+              "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nvidia-based",
+      "name": "NVIDIA-based compressed models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pulsar-16b",
+          "name": "Pulsar 16B",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Compressed and optimised version of NVIDIA Nemotron 3 Nano.",
+          "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "NVIDIA",
+              "name": "Nemotron 3 Nano",
+              "relation": "initialised-from",
+              "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/"
+            }
+          ]
+        },
+        {
+          "id": "comet-60b",
+          "name": "Comet 60B",
+          "released": "2026-10-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open multimodal model compressed from NVIDIA Nemotron 3.5 Super VL for agentic workloads.",
+          "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "NVIDIA",
+              "name": "Nemotron 3.5 Super VL",
+              "relation": "initialised-from",
+              "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

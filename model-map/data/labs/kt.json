@@ -1,0 +1,42 @@
+{
+  "id": "kt",
+  "name": "KT",
+  "country": "KR",
+  "founded": 1981,
+  "kind": "company",
+  "parent": null,
+  "url": "https://corp.kt.com",
+  "families": [
+    {
+      "id": "mi-dm",
+      "name": "Mi:dm",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mi-dm-2-0",
+          "name": "Mi:dm 2.0",
+          "released": "2025-07-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Mi:dm 2.0 Base",
+            "Mi:dm 2.0 Mini"
+          ],
+          "notes": "MIT-licensed Korean models in 11.5B Base and 2.3B Mini sizes.",
+          "source": "https://huggingface.co/K-intelligence/Midm-2.0-Base-Instruct",
+          "verified": true
+        },
+        {
+          "id": "mi-dm-k-2-5-pro",
+          "name": "Mi:dm K 2.5 Pro",
+          "released": "2026-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "32B enterprise reasoning model previewed at MWC26 and shipped in KT's NPU LLM Station appliance.",
+          "source": "https://koreatimes.co.kr/business/companies/20260819/kt-puts-korean-ai-chips-language-model-into-one-enterprise-server",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

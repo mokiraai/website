@@ -1,0 +1,48 @@
+{
+  "id": "academia-sinica",
+  "name": "Academia Sinica",
+  "country": "TW",
+  "founded": 1928,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.iis.sinica.edu.tw",
+  "families": [
+    {
+      "id": "yolo",
+      "name": "YOLOv4 / v7 / v9",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "yolov4",
+          "name": "YOLOv4",
+          "released": "2020-04-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Continuation of Darknet YOLO by Bochkovskiy, Wang and Liao with CSPDarknet53.",
+          "source": "https://arxiv.org/abs/2004.10934",
+          "verified": true
+        },
+        {
+          "id": "yolov7",
+          "name": "YOLOv7",
+          "released": "2022-07-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Trainable bag-of-freebies detector with E-ELAN.",
+          "source": "https://arxiv.org/abs/2207.02696",
+          "verified": true
+        },
+        {
+          "id": "yolov9",
+          "name": "YOLOv9",
+          "released": "2024-02-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Introduces programmable gradient information and GELAN.",
+          "source": "https://arxiv.org/abs/2402.13616",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

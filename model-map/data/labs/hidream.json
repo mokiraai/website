@@ -1,0 +1,146 @@
+{
+  "id": "hidream",
+  "name": "HiDream.ai",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://hidream.ai",
+  "families": [
+    {
+      "id": "hidream-i1",
+      "name": "HiDream-I1",
+      "modality": "image",
+      "models": [
+        {
+          "id": "hidream-i1",
+          "name": "HiDream-I1",
+          "released": "2025-04-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "HiDream-I1-Full",
+            "HiDream-I1-Dev",
+            "HiDream-I1-Fast"
+          ],
+          "notes": "17B-parameter open-source text-to-image model released under MIT.",
+          "source": "https://github.com/HiDream-ai/HiDream-I1",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hidream-e1",
+      "name": "HiDream-E1",
+      "modality": "image",
+      "models": [
+        {
+          "id": "hidream-e1",
+          "name": "HiDream-E1",
+          "released": "2025-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "HiDream-E1-Full"
+          ],
+          "notes": "Instruction-based image editing model built on HiDream-I1.",
+          "source": "https://huggingface.co/HiDream-ai/HiDream-E1-Full",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "HiDream.ai",
+              "name": "HiDream-I1",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/HiDream-ai/HiDream-E1-Full"
+            }
+          ]
+        },
+        {
+          "id": "hidream-e1-1",
+          "name": "HiDream-E1.1",
+          "released": "2025-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Updated editing model supporting dynamic resolutions up to one megapixel.",
+          "source": "https://huggingface.co/HiDream-ai/HiDream-E1-Full",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1",
+      "name": "HiDream-O1",
+      "modality": "image",
+      "models": [
+        {
+          "id": "hidream-o1-image",
+          "name": "HiDream-O1-Image",
+          "released": "2026-05-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "HiDream-O1-Image-Dev",
+            "HiDream-O1-Image-Dev-2604"
+          ],
+          "notes": "8B native omni-modal image model open-sourced in undistilled and distilled Dev variants.",
+          "source": "https://huggingface.co/HiDream-ai/HiDream-O1-Image",
+          "verified": true
+        },
+        {
+          "id": "hidream-o1-image-pro",
+          "name": "HiDream-O1-Image-Pro",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Closed 200B+-parameter sibling listed in the O1-Image evaluation tables.",
+          "source": "https://huggingface.co/HiDream-ai/HiDream-O1-Image",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-video",
+      "name": "HiDream-O1-Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "hidream-o1-video-1-0",
+          "name": "HiDream-O1-Video-1.0",
+          "released": "2026-09-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Native omni-modal video model generating 1080p clips with synchronised audio.",
+          "source": "https://www.zawya.com/en/press-release/asia-press-releases/hidream-unveils-hidream-o1-video-1.0-a-native-omnimodal-video-model-built-for-physical-consistency-878755",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-world",
+      "name": "HiDream-O1 world models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "hidream-o1-world",
+          "name": "HiDream-O1-World",
+          "released": "2026-08-24",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Interactive world model generating explorable 3D worlds from text, image or controls.",
+          "source": "https://www.zawya.com/en/press-release/asia-press-releases/hidream.ai-advances-its-native-omni-modal-roadmap-with-hidream-o1-world-an-interactive-world-model-465453",
+          "verified": true
+        },
+        {
+          "id": "hidream-o1-embodied",
+          "name": "HiDream-O1-Embodied",
+          "released": "2026-09-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Embodied world model extending the O1 line to physical robot interaction.",
+          "source": "https://www.zawya.com/en/press-release/asia-press-releases/hidream.ai-launches-hidream-o1-embodied-extending-its-native-omni-modal-world-model-strategy-into-physical-interaction-481207",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

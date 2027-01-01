@@ -1,0 +1,58 @@
+{
+  "id": "haiper",
+  "name": "Haiper",
+  "country": "GB",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://haiper.ai",
+  "families": [
+    {
+      "id": "haiper",
+      "name": "Haiper",
+      "modality": "video",
+      "models": [
+        {
+          "id": "haiper-1-0",
+          "name": "Haiper 1.0",
+          "released": "2024-03-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First video model from the DeepMind-alumni startup, launched out of stealth.",
+          "source": "https://techcrunch.com/2024/03/05/competition-in-ai-video-generation-heats-up-as-deepmind-alums-unveil-haiper",
+          "verified": true
+        },
+        {
+          "id": "haiper-1-5",
+          "name": "Haiper 1.5",
+          "released": "2024-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Extended clips to 8 seconds and added an upscaler.",
+          "source": "https://venturebeat.com/ai/exclusive-meet-haiper-1-5-the-new-ai-video-generation-model-challenging-sora-runway",
+          "verified": false
+        },
+        {
+          "id": "haiper-2-0",
+          "name": "Haiper 2.0",
+          "released": "2024-10-21",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Flagship model with faster generation and greater realism.",
+          "source": "https://siliconangle.com/2024/10/21/haiper-debuts-new-flagship-video-generation-model/",
+          "verified": true
+        },
+        {
+          "id": "haiper-2-5",
+          "name": "Haiper 2.5",
+          "released": "2024-12-18",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Added keyframe conditioning; the consumer app reportedly shut down in 2025.",
+          "source": "https://awesomeagents.ai/models/haiper-2-x/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "reflection-ai",
+  "name": "Reflection AI",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://reflection.ai",
+  "families": [
+    {
+      "id": "beam",
+      "name": "Beam",
+      "modality": "language",
+      "models": [
+        {
+          "id": "beam",
+          "name": "Beam",
+          "released": "2026-10-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First open-weight model, a reported 501B-total / 23B-active MoE for coding, reasoning and agents, with Apache 2.0 weights following on 2026-10-16.",
+          "source": "https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/",
+          "verified": true
+        },
+        {
+          "id": "beam-2-0-base",
+          "name": "Beam 2.0 Base",
+          "released": "2026-12-21",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "839B-total / 39B-active base model licensed to approved enterprises through a Trusted Access Program ahead of an openly released Beam 2.0.",
+          "source": "https://venturebeat.com/ai/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

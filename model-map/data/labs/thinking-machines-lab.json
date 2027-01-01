@@ -1,0 +1,88 @@
+{
+  "id": "thinking-machines-lab",
+  "name": "Thinking Machines Lab",
+  "country": "US",
+  "founded": 2025,
+  "kind": "company",
+  "parent": null,
+  "url": "https://thinkingmachines.ai",
+  "families": [
+    {
+      "id": "interaction",
+      "name": "Interaction models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tml-interaction-small",
+          "name": "TML-Interaction-Small",
+          "released": "2026-05-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research preview of the lab's first in-house model, a 276B-total / 12B-active MoE built for real-time multimodal interaction.",
+          "source": "https://thinkingmachines.ai/blog/interaction-models/",
+          "verified": true
+        },
+        {
+          "id": "inkling-interaction",
+          "name": "Inkling Interaction",
+          "released": "2026-12-17",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Inkling 2-family interaction model (about 410B total, 11.6B active) offered via a US playground and a design-partner API preview.",
+          "source": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "inkling",
+      "name": "Inkling",
+      "modality": "language",
+      "models": [
+        {
+          "id": "inkling",
+          "name": "Inkling",
+          "released": "2026-07-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First open-weight foundation model, a 975B-total / 41B-active multimodal MoE with a 1M-token context, positioned for fine-tuning on Tinker.",
+          "source": "https://thinkingmachines.ai/news/introducing-inkling/",
+          "verified": true
+        },
+        {
+          "id": "inkling-small",
+          "name": "Inkling-Small",
+          "released": "2026-07-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-weight 276B-total / 12B-active multimodal MoE sibling of Inkling.",
+          "source": "https://the-decoder.com/thinking-machines-bets-on-efficiency-over-size-with-its-second-model-inkling-small/",
+          "verified": true
+        },
+        {
+          "id": "inkling-2-small",
+          "name": "Inkling 2 Small",
+          "released": "2026-11-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "594B-total / 17B-active MoE with image input, launched on Tinker with weights released on Hugging Face on 2026-11-12.",
+          "source": "https://thinkingmachines.ai/news/inkling-2-small/",
+          "verified": true
+        },
+        {
+          "id": "inkling-2-mini",
+          "name": "Inkling 2 Mini",
+          "released": "2026-11-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "TML-d24-varloop-research"
+          ],
+          "notes": "26.4B-total / 3.4B-active open-weight MoE made by pruning experts from a larger model and healing with distillation.",
+          "source": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

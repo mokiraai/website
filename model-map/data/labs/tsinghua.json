@@ -1,0 +1,124 @@
+{
+  "id": "tsinghua",
+  "name": "Tsinghua University",
+  "country": "CN",
+  "founded": 1911,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.tsinghua.edu.cn",
+  "families": [
+    {
+      "id": "ernie-thu",
+      "name": "ERNIE (THU)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ernie-tsinghua",
+          "name": "ERNIE (Tsinghua)",
+          "released": "2019-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Language representation model enhanced with knowledge-graph entities.",
+          "source": "https://arxiv.org/abs/1905.07129",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "BERT",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/1905.07129"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpm",
+      "name": "CPM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "cpm",
+          "name": "CPM",
+          "released": "2020-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Large-scale generative Chinese pre-trained model built with BAAI.",
+          "source": "https://arxiv.org/abs/2012.00413",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "glm-130b",
+      "name": "GLM-130B",
+      "modality": "language",
+      "models": [
+        {
+          "id": "glm-130b",
+          "name": "GLM-130B",
+          "released": "2022-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open bilingual 130B-parameter model from Tsinghua KEG and Zhipu.",
+          "source": "https://arxiv.org/abs/2210.02414",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lcm",
+      "name": "Latent Consistency Models",
+      "modality": "image",
+      "models": [
+        {
+          "id": "lcm",
+          "name": "LCM",
+          "released": "2023-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "LCM Dreamshaper v7",
+            "LCM-LoRA"
+          ],
+          "notes": "Consistency distillation of latent diffusion models for 2–4 step image generation.",
+          "source": "https://arxiv.org/abs/2310.04378",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Stability AI / Runway",
+              "name": "Stable Diffusion",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/2310.04378"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yolov10",
+      "name": "YOLOv10",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "yolov10",
+          "name": "YOLOv10",
+          "released": "2024-05-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "N",
+            "S",
+            "M",
+            "B",
+            "L",
+            "X"
+          ],
+          "notes": "NMS-free real-time end-to-end object detector.",
+          "source": "https://arxiv.org/abs/2405.14458",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "magic",
+  "name": "Magic",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://magic.dev",
+  "families": [
+    {
+      "id": "ltm",
+      "name": "LTM",
+      "modality": "code",
+      "models": [
+        {
+          "id": "ltm-1",
+          "name": "LTM-1",
+          "released": "2023-06-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Prototype coding model with a 5M-token context window, shown via a waitlisted alpha.",
+          "source": "https://magic.dev/blog/ltm-1",
+          "verified": false
+        },
+        {
+          "id": "ltm-2-mini",
+          "name": "LTM-2-mini",
+          "released": "2024-08-29",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research model with a 100M-token context window that was never generally released.",
+          "source": "https://the-decoder.com/ltm-2-mini-sets-new-record-for-ai-context-processing-handling-10-million-lines-of-code/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

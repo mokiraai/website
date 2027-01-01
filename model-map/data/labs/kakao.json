@@ -1,0 +1,161 @@
+{
+  "id": "kakao",
+  "name": "Kakao",
+  "country": "KR",
+  "founded": 2010,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.kakaocorp.com",
+  "families": [
+    {
+      "id": "kogpt",
+      "name": "KoGPT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kogpt",
+          "name": "KoGPT",
+          "released": "2021-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "6B Korean GPT-3-style model from Kakao Brain.",
+          "source": "https://github.com/kakaobrain/kogpt",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "karlo",
+      "name": "Karlo",
+      "modality": "image",
+      "models": [
+        {
+          "id": "karlo",
+          "name": "Karlo",
+          "released": "2022-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "unCLIP-based text-to-image model from Kakao Brain.",
+          "source": "https://github.com/kakaobrain/karlo",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "kanana",
+      "name": "Kanana",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kanana",
+          "name": "Kanana",
+          "released": "2024-10-22",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Kanana Flag",
+            "Kanana Essence",
+            "Kanana Nano"
+          ],
+          "notes": "In-house model line-up (Flag, Essence, Nano) unveiled at if(kakaoAI) 2024.",
+          "source": "https://arxiv.org/abs/2502.18934",
+          "verified": false
+        },
+        {
+          "id": "kanana-nano-2-1b",
+          "name": "Kanana Nano 2.1B",
+          "released": "2025-02-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open-weight Kanana model.",
+          "source": "https://huggingface.co/kakaocorp/kanana-nano-2.1b-instruct",
+          "verified": false
+        },
+        {
+          "id": "kanana-safeguard",
+          "name": "Kanana Safeguard",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open guardrail models for Korean harmful-content detection.",
+          "source": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+          "verified": false
+        },
+        {
+          "id": "kanana-o",
+          "name": "Kanana-o",
+          "released": "2025-05-01",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Kanana-a",
+            "Kanana-v"
+          ],
+          "notes": "Integrated omnimodal model handling text, speech and images; its speech generation was upgraded in August 2026.",
+          "source": "https://www.kakaocorp.com/page/detail/12101",
+          "verified": false
+        },
+        {
+          "id": "kanana-1-5",
+          "name": "Kanana 1.5",
+          "released": "2025-05-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Kanana 1.5 8B",
+            "Kanana 1.5 2.1B"
+          ],
+          "notes": "Four models released as open source under a commercial-use licence.",
+          "source": "https://www.kakaocorp.com/page/detail/11654",
+          "verified": false
+        },
+        {
+          "id": "kanana-1-5-v-3b",
+          "name": "Kanana-1.5-v-3b",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open lightweight multimodal model.",
+          "source": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct",
+          "verified": false
+        },
+        {
+          "id": "kanana-2",
+          "name": "Kanana-2",
+          "released": "2025-12-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Kanana-2 30B-A3B base",
+            "Kanana-2 instruct",
+            "Kanana-2 thinking",
+            "January 2026 update"
+          ],
+          "notes": "Open generation optimised for agentic AI with base, instruct and first open reasoning variants; four upgraded versions followed on 20 January 2026.",
+          "source": "https://www.kakaocorp.com/page/detail/11918",
+          "verified": true
+        },
+        {
+          "id": "kanana-2-slms",
+          "name": "Kanana-2 SLMs",
+          "released": "2026-07-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Four open small models for on-device use.",
+          "source": "https://www.kakaocorp.com/page/detail/12102?lang=ENG",
+          "verified": true
+        },
+        {
+          "id": "kanana-2-o-1-3b",
+          "name": "Kanana-2-o-1.3b",
+          "released": "2026-12-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open on-device omnimodal model understanding text, images and voice.",
+          "source": "https://www.kakaocorp.com/page/detail/12224",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

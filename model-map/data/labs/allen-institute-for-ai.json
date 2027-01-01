@@ -1,0 +1,790 @@
+{
+  "id": "allen-institute-for-ai",
+  "name": "Allen Institute for AI (Ai2)",
+  "country": "US",
+  "founded": 2014,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://allenai.org",
+  "families": [
+    {
+      "id": "elmo",
+      "name": "ELMo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "elmo",
+          "name": "ELMo",
+          "released": "2018-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Deep contextualised word representations from a bidirectional LSTM language model, a precursor of the pretrain-then-transfer era.",
+          "source": "https://arxiv.org/abs/1802.05365",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "scibert",
+      "name": "SciBERT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "scibert",
+          "name": "SciBERT",
+          "released": "2019-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "BERT-architecture encoder pretrained on 1.14M scientific papers from Semantic Scholar.",
+          "source": "https://arxiv.org/abs/1903.10676",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "grover",
+      "name": "Grover",
+      "modality": "language",
+      "models": [
+        {
+          "id": "grover",
+          "name": "Grover",
+          "released": "2019-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Grover-Base",
+            "Grover-Large",
+            "Grover-Mega"
+          ],
+          "notes": "Generator and detector of neural fake news built on a GPT-2-style architecture.",
+          "source": "https://arxiv.org/abs/1905.12616",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "commonsense",
+      "name": "COMET / Delphi",
+      "modality": "language",
+      "models": [
+        {
+          "id": "comet",
+          "name": "COMET",
+          "released": "2019-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Commonsense transformers that generate knowledge-graph tuples for ATOMIC and ConceptNet.",
+          "source": "https://arxiv.org/abs/1906.05317",
+          "verified": false
+        },
+        {
+          "id": "delphi",
+          "name": "Delphi",
+          "released": "2021-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research prototype trained to output descriptive moral judgements on everyday situations.",
+          "source": "https://arxiv.org/abs/2110.07574",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "longformer",
+      "name": "Longformer",
+      "modality": "language",
+      "models": [
+        {
+          "id": "longformer",
+          "name": "Longformer",
+          "released": "2020-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "longformer-base-4096",
+            "longformer-large-4096",
+            "LED"
+          ],
+          "notes": "Transformer with linear-scaling sparse attention for long documents, with an encoder-decoder LED variant.",
+          "source": "https://arxiv.org/abs/2004.05150",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "RoBERTa",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2004.05150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specter",
+      "name": "SPECTER",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "specter",
+          "name": "SPECTER",
+          "released": "2020-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Document-level embeddings of scientific papers trained with citation-informed contrastive learning.",
+          "source": "https://arxiv.org/abs/2004.07180",
+          "verified": false
+        },
+        {
+          "id": "specter2",
+          "name": "SPECTER2",
+          "released": "2022-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multi-task scientific document embeddings with task adapters, introduced with the SciRepEval benchmark.",
+          "source": "https://arxiv.org/abs/2211.13308",
+          "verified": false
+        },
+        {
+          "id": "specter3",
+          "name": "SPECTER3",
+          "released": "2026-12-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "specter3-small",
+            "specter3-base",
+            "specter3-large",
+            "specter3-late"
+          ],
+          "notes": "Third-generation scientific document embedding family published on Hugging Face in small, base, large and late-interaction variants.",
+          "source": "https://huggingface.co/allenai/specter3-base",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "unifiedqa",
+      "name": "UnifiedQA / Macaw",
+      "modality": "language",
+      "models": [
+        {
+          "id": "unifiedqa",
+          "name": "UnifiedQA",
+          "released": "2020-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Single T5-based QA model trained across four question-answering formats.",
+          "source": "https://arxiv.org/abs/2005.00700",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "T5",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2005.00700"
+            }
+          ]
+        },
+        {
+          "id": "macaw",
+          "name": "Macaw",
+          "released": "2021-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "macaw-large",
+            "macaw-3b",
+            "macaw-11b"
+          ],
+          "notes": "Versatile generative QA model that handles any permutation of question, answer, context and explanation.",
+          "source": "https://arxiv.org/abs/2109.02593",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "unified-io",
+      "name": "Unified-IO",
+      "modality": "language",
+      "models": [
+        {
+          "id": "unified-io",
+          "name": "Unified-IO",
+          "released": "2022-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Single sequence-to-sequence model covering vision, language and vision-language tasks with one architecture.",
+          "source": "https://arxiv.org/abs/2206.08916",
+          "verified": false
+        },
+        {
+          "id": "unified-io-2",
+          "name": "Unified-IO 2",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Autoregressive multimodal model that understands and generates text, image, audio and action.",
+          "source": "https://arxiv.org/abs/2312.17172",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "olmo",
+      "name": "OLMo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "olmo",
+          "name": "OLMo",
+          "released": "2024-02-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OLMo-1B",
+            "OLMo-7B",
+            "OLMo-7B-Twin-2T",
+            "OLMo-7B-Instruct",
+            "OLMo 0424",
+            "OLMo 0724"
+          ],
+          "notes": "First fully open Ai2 language model with released weights, Dolma training data, code and checkpoints.",
+          "source": "https://arxiv.org/abs/2402.00838",
+          "verified": false
+        },
+        {
+          "id": "olmoe",
+          "name": "OLMoE",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OLMoE-1B-7B-0924",
+            "OLMoE-1B-7B-0125",
+            "Instruct"
+          ],
+          "notes": "Fully open sparse mixture-of-experts model with 7B total and 1B active parameters.",
+          "source": "https://huggingface.co/allenai/OLMoE-1B-7B-0924",
+          "verified": true
+        },
+        {
+          "id": "olmo-2",
+          "name": "OLMo 2",
+          "released": "2024-11-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OLMo 2 1B",
+            "OLMo 2 7B",
+            "OLMo 2 13B",
+            "OLMo 2 32B",
+            "Instruct"
+          ],
+          "notes": "Second-generation fully open models with improved training stability and Tulu 3 post-training.",
+          "source": "https://arxiv.org/abs/2501.00656",
+          "verified": false
+        },
+        {
+          "id": "olmo-3",
+          "name": "Olmo 3",
+          "released": "2025-11-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Olmo 3-Base 7B",
+            "Olmo 3-Base 32B",
+            "Olmo 3-Think 7B",
+            "Olmo 3-Think 32B",
+            "Olmo 3-Instruct 7B",
+            "Olmo 3 RL-Zero"
+          ],
+          "notes": "Fully open 7B and 32B family released with its complete model flow, including the Olmo 3-Think reasoning models.",
+          "source": "https://allenai.org/blog/olmo3",
+          "verified": true
+        },
+        {
+          "id": "bolmo",
+          "name": "Bolmo",
+          "released": "2025-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Bolmo-1B",
+            "Bolmo-7B"
+          ],
+          "notes": "Byte-level variants of Olmo created by byteifying subword models.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "olmo-3-1",
+          "name": "Olmo 3.1",
+          "released": "2025-12-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Olmo 3.1 Think 32B",
+            "Olmo 3.1 Instruct 32B"
+          ],
+          "notes": "Update adding Olmo 3.1 Think 32B from an extended reinforcement-learning run and Olmo 3.1 Instruct 32B.",
+          "source": "https://allenai.org/blog/olmo3",
+          "verified": true
+        },
+        {
+          "id": "olmo-hybrid",
+          "name": "Olmo Hybrid",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Fully open 7B model combining transformer attention with linear RNN layers for better data efficiency.",
+          "source": "https://allenai.org/blog/omai-compute-now-live",
+          "verified": true
+        },
+        {
+          "id": "olmicro",
+          "name": "olmicro",
+          "released": "2026-11-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "275m",
+            "450m",
+            "810m",
+            "1.4b",
+            "2.7b"
+          ],
+          "notes": "Family of small base models from 275M to 2.7B parameters published on Hugging Face.",
+          "source": "https://huggingface.co/allenai/olmicro-2.7b-base",
+          "verified": true
+        },
+        {
+          "id": "olmo-research-preview-72b-a4b",
+          "name": "Olmo Research Preview 72B-A4B",
+          "released": "2026-12-15",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Research-preview base model whose name indicates 72B total and 4B active parameters.",
+          "source": "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tulu",
+      "name": "Tulu",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tulu",
+          "name": "Tulu",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tulu-7b",
+            "tulu-13b",
+            "tulu-30b",
+            "tulu-65b"
+          ],
+          "notes": "LLaMA models instruction-tuned on a mixture of human and GPT-generated datasets.",
+          "source": "https://arxiv.org/abs/2306.04751",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2306.04751"
+            }
+          ]
+        },
+        {
+          "id": "tulu-2",
+          "name": "Tulu 2",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tulu-2-7b",
+            "tulu-2-13b",
+            "tulu-2-70b",
+            "tulu-2-dpo"
+          ],
+          "notes": "Llama 2 fine-tunes on an updated instruction mixture, including DPO-trained variants.",
+          "source": "https://arxiv.org/abs/2311.10702",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2311.10702"
+            }
+          ]
+        },
+        {
+          "id": "tulu-2-5",
+          "name": "Tulu 2.5",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Suite of preference-tuned models and reward models used to study DPO versus PPO.",
+          "source": "https://arxiv.org/abs/2406.09279",
+          "verified": false
+        },
+        {
+          "id": "tulu-3",
+          "name": "Tulu 3",
+          "released": "2024-11-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Llama-3.1-Tulu-3-8B",
+            "Llama-3.1-Tulu-3-70B",
+            "Llama-3.1-Tulu-3-405B"
+          ],
+          "notes": "Open post-training recipe (SFT, DPO, RLVR) applied to Llama 3.1.",
+          "source": "https://arxiv.org/abs/2411.15124",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2411.15124"
+            }
+          ]
+        },
+        {
+          "id": "dr-tulu",
+          "name": "DR Tulu",
+          "released": "2025-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "DR Tulu-8B"
+          ],
+          "notes": "Open model trained for long-form deep research with search tools.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "dr-tulu-2",
+          "name": "DR Tulu 2",
+          "released": "2026-11-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "DR-Tulu2-4B"
+          ],
+          "notes": "Second-generation open deep-research model published as a 4B checkpoint.",
+          "source": "https://huggingface.co/allenai/DR-Tulu2-4B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "molmo",
+      "name": "Molmo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "molmo",
+          "name": "Molmo",
+          "released": "2024-09-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Molmo-72B",
+            "Molmo-7B-D",
+            "Molmo-7B-O",
+            "MolmoE-1B"
+          ],
+          "notes": "Open vision-language models trained on PixMo that can point at what they describe.",
+          "source": "https://arxiv.org/abs/2409.17146",
+          "verified": false
+        },
+        {
+          "id": "molmo-2",
+          "name": "Molmo 2",
+          "released": "2025-12-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Molmo 2 4B",
+            "Molmo 2 8B",
+            "Molmo 2-O 7B",
+            "Molmo2-ER"
+          ],
+          "notes": "Open multimodal family adding video and multi-image understanding and grounding.",
+          "source": "https://www.businesswire.com/news/home/20251216910167/en",
+          "verified": true
+        },
+        {
+          "id": "molmopoint",
+          "name": "MolmoPoint",
+          "released": "2026-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Pointing architecture that grounds with dedicated tokens instead of text coordinates.",
+          "source": "https://allenai.org/blog/omai-compute-now-live",
+          "verified": true
+        },
+        {
+          "id": "molmoweb",
+          "name": "MolmoWeb",
+          "released": "2026-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open web-browsing agent model extending Molmo from visual understanding to action.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "molmoweb-2",
+          "name": "MolmoWeb 2",
+          "released": "2026-11-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "9B",
+            "27B"
+          ],
+          "notes": "Second-generation web agent models published in 2B to 27B sizes.",
+          "source": "https://huggingface.co/allenai/molmoweb2_9B",
+          "verified": true
+        },
+        {
+          "id": "molmo-3",
+          "name": "Molmo 3",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Molmo3-4B",
+            "Molmo3-8B"
+          ],
+          "notes": "Open vision-language family combining 3D perception, grounding and spatial reasoning.",
+          "source": "https://cryptobriefing.com/allen-institute-ai-molmo-3-3d-vision/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "molmoact",
+      "name": "MolmoAct / MolmoBot",
+      "modality": "world",
+      "models": [
+        {
+          "id": "molmoact",
+          "name": "MolmoAct",
+          "released": "2025-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Action reasoning model for robots that plans in 3D space before acting.",
+          "source": "https://arxiv.org/abs/2508.07917",
+          "verified": false
+        },
+        {
+          "id": "molmobot",
+          "name": "MolmoBot",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Simulation-first open manipulation stack released with the MolmoSpaces environments.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "molmoact-2",
+          "name": "MolmoAct 2",
+          "released": "2026-05-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MolmoAct2-Think",
+            "MolmoAct2-DROID",
+            "MolmoAct2-LIBERO"
+          ],
+          "notes": "Second-generation robot action model released with a large bimanual demonstration dataset.",
+          "source": "https://allenai.org/blog/molmoact2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "olmocr",
+      "name": "olmOCR",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "olmocr",
+          "name": "olmOCR",
+          "released": "2025-02-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "olmOCR-7B-0225-preview",
+            "olmOCR-7B-0725",
+            "olmOCR-7B-0825"
+          ],
+          "notes": "Open vision-language model and toolkit for converting PDFs to clean text.",
+          "source": "https://huggingface.co/allenai/olmOCR-7B-0225-preview",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-VL-7B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/allenai/olmOCR-7B-0225-preview"
+            }
+          ]
+        },
+        {
+          "id": "olmocr-2",
+          "name": "olmOCR 2",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "olmOCR-2-7B-1025"
+          ],
+          "notes": "Second-generation OCR model trained with synthetic data and unit-test rewards.",
+          "source": "https://huggingface.co/allenai/olmOCR-2-7B-1025",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "olmoasr",
+      "name": "OLMoASR",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "olmoasr",
+          "name": "OLMoASR",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open speech-recognition models trained on a curated large-scale weakly supervised dataset.",
+          "source": "https://huggingface.co/allenai/OLMoASR",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "olmoearth",
+      "name": "OlmoEarth",
+      "modality": "science",
+      "models": [
+        {
+          "id": "olmoearth-v1",
+          "name": "OlmoEarth v1",
+          "released": "2025-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Nano",
+            "Tiny",
+            "Base",
+            "Large"
+          ],
+          "notes": "Earth-observation foundation model family for multi-sensor satellite data.",
+          "source": "https://huggingface.co/allenai/OlmoEarth-v1-Base",
+          "verified": true
+        },
+        {
+          "id": "olmoearth-v1-1",
+          "name": "OlmoEarth v1.1",
+          "released": "2026-05-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Nano",
+            "Tiny",
+            "Base"
+          ],
+          "notes": "Updated OlmoEarth checkpoints in Nano, Tiny and Base sizes.",
+          "source": "https://huggingface.co/allenai/OlmoEarth-v1_1-Base",
+          "verified": true
+        },
+        {
+          "id": "olmoearth-v1-2",
+          "name": "OlmoEarth v1.2",
+          "released": "2026-06-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Nano",
+            "Tiny",
+            "Small",
+            "Base"
+          ],
+          "notes": "Updated OlmoEarth checkpoints in Nano to Base sizes.",
+          "source": "https://huggingface.co/allenai/OlmoEarth-v1_2-Base",
+          "verified": true
+        },
+        {
+          "id": "olmoearth-v1-3",
+          "name": "OlmoEarth v1.3",
+          "released": "2026-09-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Base"
+          ],
+          "notes": "Latest OlmoEarth Base checkpoint.",
+          "source": "https://huggingface.co/allenai/OlmoEarth-v1_3-Base",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ace",
+      "name": "ACE (Ai2 Climate Emulator)",
+      "modality": "science",
+      "models": [
+        {
+          "id": "ace",
+          "name": "ACE",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Neural emulator of a global atmospheric model that runs stable decade-long climate simulations.",
+          "source": "https://arxiv.org/abs/2310.02074",
+          "verified": false
+        },
+        {
+          "id": "ace2",
+          "name": "ACE2",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ACE2-ERA5",
+            "ACE2-SHiELD"
+          ],
+          "notes": "Second-generation climate emulator trained on ERA5 and SHiELD for weather-to-climate timescales.",
+          "source": "https://arxiv.org/abs/2411.11268",
+          "verified": false
+        },
+        {
+          "id": "ace2-5",
+          "name": "ACE2.5",
+          "released": "2026-11-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ACE2.5-ERA5"
+          ],
+          "notes": "Updated climate emulator checkpoint trained on ERA5.",
+          "source": "https://huggingface.co/allenai/ACE2.5-ERA5",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

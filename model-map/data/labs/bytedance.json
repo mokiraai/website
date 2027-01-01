@@ -1,0 +1,1025 @@
+{
+  "id": "bytedance",
+  "name": "ByteDance (Seed / Doubao)",
+  "country": "CN",
+  "founded": 2012,
+  "kind": "company",
+  "parent": null,
+  "url": "https://seed.bytedance.com",
+  "families": [
+    {
+      "id": "doubao",
+      "name": "Doubao / Seed LLMs",
+      "modality": "language",
+      "models": [
+        {
+          "id": "skylark",
+          "name": "Skylark",
+          "released": "2023-08-17",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Skylark-lite",
+            "Skylark-plus",
+            "Skylark-pro"
+          ],
+          "notes": "ByteDance's first LLM family, served through Volcano Engine and the Doubao chatbot.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "doubao-pro",
+          "name": "Doubao-pro",
+          "released": "2024-05-15",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Doubao-lite",
+            "Doubao-pro-32k",
+            "Doubao-pro-128k",
+            "Doubao-pro-256k"
+          ],
+          "notes": "Renamed and upgraded model family launched with aggressive pricing at Volcano Engine's Force event.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "doubao-vision-pro",
+          "name": "Doubao-vision-pro",
+          "released": "2024-12-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Doubao vision-understanding model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "valley",
+          "name": "Valley",
+          "released": "2024-12-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Valley-Eagle-7B",
+            "Valley2-DPO",
+            "Valley2.5"
+          ],
+          "notes": "E-commerce and short-video oriented vision-language model line.",
+          "source": "https://huggingface.co/bytedance-research/Valley-Eagle-7B",
+          "verified": true
+        },
+        {
+          "id": "sa2va",
+          "name": "Sa2VA",
+          "released": "2025-01-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unifies SAM 2 with a vision-language model for grounded image and video understanding.",
+          "source": "https://arxiv.org/abs/2501.04001",
+          "verified": true
+        },
+        {
+          "id": "doubao-1-5-pro",
+          "name": "Doubao-1.5-pro",
+          "released": "2025-01-22",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Doubao-1.5-lite",
+            "Doubao-1.5-vision-pro",
+            "Doubao-1.5-realtime-voice-pro"
+          ],
+          "notes": "Sparse-MoE generation with vision and real-time voice siblings.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "doubao-1-5-thinking-pro",
+          "name": "Doubao-1.5-thinking-pro",
+          "released": "2025-04-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Deep-thinking model with a multimodal variant.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "seed1-5-vl",
+          "name": "Seed1.5-VL",
+          "released": "2025-05-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Vision-language foundation model reporting state of the art on many multimodal benchmarks.",
+          "source": "https://arxiv.org/abs/2505.07062",
+          "verified": true
+        },
+        {
+          "id": "dolphin",
+          "name": "Dolphin",
+          "released": "2025-05-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Dolphin-1.5",
+            "Dolphin-v2"
+          ],
+          "notes": "Document image parsing model using an analyse-then-parse approach.",
+          "source": "https://huggingface.co/ByteDance/Dolphin",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-1-6",
+          "name": "Doubao-Seed-1.6",
+          "released": "2025-06-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Doubao-Seed-1.6-thinking",
+            "Doubao-Seed-1.6-flash",
+            "Doubao-Seed-1.6-lite",
+            "Doubao-Seed-1.6-vision"
+          ],
+          "notes": "All-in-one multimodal generation with thinking and flash variants and 256K context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "seed-x",
+          "name": "Seed-X",
+          "released": "2025-07-17",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Seed-X-Instruct-7B",
+            "Seed-X-PPO-7B"
+          ],
+          "notes": "7B multilingual translation models covering 28 languages.",
+          "source": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B",
+          "verified": true
+        },
+        {
+          "id": "seed-oss-36b",
+          "name": "Seed-OSS-36B",
+          "released": "2025-08-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weight 36B model with a controllable thinking budget and 512K context.",
+          "source": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "ouro",
+          "name": "Ouro",
+          "released": "2025-10-28",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "1.4B",
+            "2.6B"
+          ],
+          "notes": "Looped language models that reason by iterating in latent space.",
+          "source": "https://huggingface.co/ByteDance/Ouro-2.6B",
+          "verified": true
+        },
+        {
+          "id": "vidi",
+          "name": "Vidi",
+          "released": "2025-11-21",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Vidi-7B",
+            "Vidi1.5-9B"
+          ],
+          "notes": "Multimodal models for video understanding and editing.",
+          "source": "https://huggingface.co/bytedance-research/Vidi-7B",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-1-8",
+          "name": "Doubao-Seed-1.8",
+          "released": "2025-12-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generalised agentic model with stronger multimodal and tool-use ability.",
+          "source": "https://seed.bytedance.com/en/blog/official-release-of-seed1-8-a-generalized-agentic-model",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-2-0",
+          "name": "Doubao-Seed-2.0",
+          "released": "2026-02-14",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Pro",
+            "Lite",
+            "Mini",
+            "Code"
+          ],
+          "notes": "Agent-era generation with Pro, Lite, Mini and Code models.",
+          "source": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
+          "verified": true
+        },
+        {
+          "id": "valley3",
+          "name": "Valley3",
+          "released": "2026-04-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "32B"
+          ],
+          "notes": "Third-generation Valley vision-language models with instruct and thinking versions.",
+          "source": "https://huggingface.co/bytedance-research/Valley3-32B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-2-1",
+          "name": "Doubao-Seed-2.1",
+          "released": "2026-06-23",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Pro",
+            "Turbo"
+          ],
+          "notes": "Flagship update with large coding and agent gains, sold as Pro and a cheaper Turbo.",
+          "source": "https://seed.bytedance.com/blog/seed2-1-officially-released-advancing-ai-productivity",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-2-2-turbo",
+          "name": "Doubao-Seed-2.2 Turbo",
+          "released": "2026-12-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Turbo-tier update announced at the December 2026 FORCE conference.",
+          "source": "https://news.10jqka.com.cn/20261216/c682939308.shtml",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seed-code",
+      "name": "Seed code models",
+      "modality": "code",
+      "models": [
+        {
+          "id": "seed-coder",
+          "name": "Seed-Coder",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Base",
+            "Instruct",
+            "Reasoning"
+          ],
+          "notes": "8B code models trained on a model-curated data pipeline.",
+          "source": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "seed-diffusion-preview",
+          "name": "Seed Diffusion Preview",
+          "released": "2025-07-31",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Discrete-diffusion code model reaching 2,146 tokens per second.",
+          "source": "https://arxiv.org/abs/2508.02193",
+          "verified": true
+        },
+        {
+          "id": "doubao-seed-code",
+          "name": "Doubao-Seed-Code",
+          "released": "2025-11-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Hosted coding model positioned for agentic programming tools.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-diffcoder",
+          "name": "Stable-DiffCoder",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open diffusion-based code model.",
+          "source": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seedream",
+      "name": "Seedream and image models",
+      "modality": "image",
+      "models": [
+        {
+          "id": "sdxl-lightning",
+          "name": "SDXL-Lightning",
+          "released": "2024-02-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Progressive adversarial distillation for few-step SDXL generation.",
+          "source": "https://arxiv.org/abs/2402.13929",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Stability AI",
+              "name": "Stable Diffusion XL",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/2402.13929"
+            }
+          ]
+        },
+        {
+          "id": "hyper-sd",
+          "name": "Hyper-SD",
+          "released": "2024-04-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Trajectory-segmented consistency distillation for few-step image synthesis.",
+          "source": "https://arxiv.org/abs/2404.13686",
+          "verified": true
+        },
+        {
+          "id": "seededit",
+          "name": "SeedEdit",
+          "released": "2024-11-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "SeedEdit 3.0"
+          ],
+          "notes": "Instruction-based image editing model.",
+          "source": "https://arxiv.org/abs/2411.06686",
+          "verified": true
+        },
+        {
+          "id": "seedream-2-0",
+          "name": "Seedream 2.0",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Chinese-English bilingual image foundation model deployed in Doubao and Jimeng.",
+          "source": "https://arxiv.org/abs/2503.07703",
+          "verified": false
+        },
+        {
+          "id": "infiniteyou",
+          "name": "InfiniteYou",
+          "released": "2025-03-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Identity-preserving photo generation built on FLUX.",
+          "source": "https://arxiv.org/abs/2503.16418",
+          "verified": true
+        },
+        {
+          "id": "uno",
+          "name": "UNO",
+          "released": "2025-04-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Subject-driven generation that scales from single to multiple subjects.",
+          "source": "https://arxiv.org/abs/2504.02160",
+          "verified": true
+        },
+        {
+          "id": "seedream-3-0",
+          "name": "Seedream 3.0",
+          "released": "2025-04-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Native 2K generation with better text rendering.",
+          "source": "https://arxiv.org/abs/2504.11346",
+          "verified": true
+        },
+        {
+          "id": "dreamo",
+          "name": "DreamO",
+          "released": "2025-04-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unified framework for image customisation.",
+          "source": "https://arxiv.org/abs/2504.16915",
+          "verified": true
+        },
+        {
+          "id": "bagel",
+          "name": "BAGEL",
+          "released": "2025-05-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B open unified model for multimodal understanding and generation.",
+          "source": "https://arxiv.org/abs/2505.14683",
+          "verified": true
+        },
+        {
+          "id": "seedream-4-0",
+          "name": "Seedream 4.0",
+          "released": "2025-09-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Unified generation and editing model with 4K output.",
+          "source": "https://arxiv.org/abs/2509.20427",
+          "verified": true
+        },
+        {
+          "id": "seedream-4-5",
+          "name": "Seedream 4.5",
+          "released": "2025-12-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Upgrade improving multi-image consistency and typography.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "seedream-5-0-lite",
+          "name": "Seedream 5.0 Lite",
+          "released": "2026-02-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Adds real-time web retrieval and reasoning to image generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "lance",
+          "name": "Lance",
+          "released": "2026-05-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Unified multimodal model trained for multi-task synergy.",
+          "source": "https://huggingface.co/bytedance-research/Lance",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-VL-3B-Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/bytedance-research/Lance"
+            }
+          ]
+        },
+        {
+          "id": "seedream-5-0-pro",
+          "name": "Seedream 5.0 Pro",
+          "released": "2026-06-23",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generates editable layered designs and complex infographics with native multilingual text.",
+          "source": "https://www.news.cn/tech/20260623/acd6f2f27fc34459a7d1684c03278431/c.html",
+          "verified": true
+        },
+        {
+          "id": "dreamlite2",
+          "name": "DreamLite2",
+          "released": "2026-12-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "0.39B hybrid diffusion transformer for on-device image generation and editing.",
+          "source": "https://huggingface.co/ByteDance/DreamLite2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seedance",
+      "name": "Seedance and video models",
+      "modality": "video",
+      "models": [
+        {
+          "id": "magicvideo",
+          "name": "MagicVideo",
+          "released": "2022-11-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Early latent-diffusion text-to-video model.",
+          "source": "https://arxiv.org/abs/2211.11018",
+          "verified": true
+        },
+        {
+          "id": "magicanimate",
+          "name": "MagicAnimate",
+          "released": "2023-11-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Temporally consistent human image animation.",
+          "source": "https://arxiv.org/abs/2311.16498",
+          "verified": true
+        },
+        {
+          "id": "magicvideo-v2",
+          "name": "MagicVideo-V2",
+          "released": "2024-01-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Multi-stage high-aesthetic video generation pipeline.",
+          "source": "https://arxiv.org/abs/2401.04468",
+          "verified": true
+        },
+        {
+          "id": "animatediff-lightning",
+          "name": "AnimateDiff-Lightning",
+          "released": "2024-03-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Cross-model distillation for few-step video generation.",
+          "source": "https://arxiv.org/abs/2403.12706",
+          "verified": true
+        },
+        {
+          "id": "pixeldance",
+          "name": "PixelDance",
+          "released": "2024-09-24",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Doubao-PixelDance",
+            "Doubao-Seaweed"
+          ],
+          "notes": "First Doubao video generation model, launched alongside Seaweed.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "latentsync",
+          "name": "LatentSync",
+          "released": "2024-12-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1.5",
+            "1.6"
+          ],
+          "notes": "Audio-conditioned latent diffusion model for lip sync.",
+          "source": "https://arxiv.org/abs/2412.09262",
+          "verified": true
+        },
+        {
+          "id": "omnihuman-1",
+          "name": "OmniHuman-1",
+          "released": "2025-02-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generates realistic human video from one image and motion signals such as audio.",
+          "source": "https://arxiv.org/abs/2502.01061",
+          "verified": true
+        },
+        {
+          "id": "goku",
+          "name": "Goku",
+          "released": "2025-02-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Rectified-flow transformer family for joint image and video generation.",
+          "source": "https://arxiv.org/abs/2502.04896",
+          "verified": true
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "released": "2025-02-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Subject-consistent video generation through cross-modal alignment.",
+          "source": "https://arxiv.org/abs/2502.11079",
+          "verified": true
+        },
+        {
+          "id": "dreamactor-m1",
+          "name": "DreamActor-M1",
+          "released": "2025-04-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Holistic, expressive human image animation with hybrid guidance.",
+          "source": "https://arxiv.org/abs/2504.01724",
+          "verified": true
+        },
+        {
+          "id": "seaweed-7b",
+          "name": "Seaweed-7B",
+          "released": "2025-04-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Cost-efficiently trained 7B video foundation model.",
+          "source": "https://arxiv.org/abs/2504.08685",
+          "verified": true
+        },
+        {
+          "id": "contentv",
+          "name": "ContentV",
+          "released": "2025-06-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8B open text-to-video model trained with limited compute.",
+          "source": "https://huggingface.co/ByteDance/ContentV-8B",
+          "verified": true
+        },
+        {
+          "id": "seedance-1-0",
+          "name": "Seedance 1.0",
+          "released": "2025-06-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "pro",
+            "lite",
+            "pro-fast"
+          ],
+          "notes": "Multi-shot text- and image-to-video model offered in pro and lite tiers.",
+          "source": "https://arxiv.org/abs/2506.09113",
+          "verified": true
+        },
+        {
+          "id": "seedvr2",
+          "name": "SeedVR2",
+          "released": "2025-06-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SeedVR",
+            "3B",
+            "7B"
+          ],
+          "notes": "One-step diffusion video restoration.",
+          "source": "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
+          "verified": true
+        },
+        {
+          "id": "waver-1-0",
+          "name": "Waver 1.0",
+          "released": "2025-08-21",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Unified image and video generation foundation model.",
+          "source": "https://arxiv.org/abs/2508.15761",
+          "verified": true
+        },
+        {
+          "id": "omnihuman-1-5",
+          "name": "OmniHuman-1.5",
+          "released": "2025-08-26",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Adds cognitive simulation so avatars act with contextual intent.",
+          "source": "https://arxiv.org/abs/2508.19209",
+          "verified": true
+        },
+        {
+          "id": "humo",
+          "name": "HuMo",
+          "released": "2025-09-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Human-centric video generation with text, image and audio conditioning.",
+          "source": "https://huggingface.co/bytedance-research/HuMo",
+          "verified": true
+        },
+        {
+          "id": "lynx",
+          "name": "Lynx",
+          "released": "2025-09-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "High-fidelity personalised video generation from a single image.",
+          "source": "https://huggingface.co/ByteDance/lynx",
+          "verified": true
+        },
+        {
+          "id": "seedance-1-5-pro",
+          "name": "Seedance 1.5 pro",
+          "released": "2025-12-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Adds native joint audio-video generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "seedance-2-0",
+          "name": "Seedance 2.0",
+          "released": "2026-02-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Unified multimodal audio-video generation model.",
+          "source": "https://eweek.com/news/bytedance-seedance-2-ai-video-race",
+          "verified": true
+        },
+        {
+          "id": "bernini",
+          "name": "Bernini",
+          "released": "2026-06-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Bernini-R",
+            "Bernini v2"
+          ],
+          "notes": "Video diffusion with latent semantic planning.",
+          "source": "https://huggingface.co/ByteDance/Bernini-R",
+          "verified": true
+        },
+        {
+          "id": "seedance-2-5",
+          "name": "Seedance 2.5",
+          "released": "2026-07-31",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Produces 30-second native 4K clips and accepts up to 50 reference inputs.",
+          "source": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "verified": true
+        },
+        {
+          "id": "seedance-2-6",
+          "name": "Seedance 2.6",
+          "released": "2026-12-16",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "Flagship",
+            "Flash"
+          ],
+          "notes": "Flagship and Flash versions adding editing and extension, announced before general API access.",
+          "source": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seed-audio",
+      "name": "Seed audio models",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "make-an-audio-2",
+          "name": "Make-An-Audio 2",
+          "released": "2023-05-29",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Temporal-enhanced text-to-audio generation.",
+          "source": "https://arxiv.org/abs/2305.18474",
+          "verified": true
+        },
+        {
+          "id": "seed-tts",
+          "name": "Seed-TTS",
+          "released": "2024-06-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Family of high-quality speech generation models behind Doubao voices.",
+          "source": "https://arxiv.org/abs/2406.02430",
+          "verified": true
+        },
+        {
+          "id": "seed-asr",
+          "name": "Seed-ASR",
+          "released": "2024-07-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "LLM-based speech recognition model.",
+          "source": "https://arxiv.org/abs/2407.04675",
+          "verified": true
+        },
+        {
+          "id": "seed-music",
+          "name": "Seed-Music",
+          "released": "2024-09-13",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Unified framework for music generation and editing.",
+          "source": "https://arxiv.org/abs/2409.09214",
+          "verified": true
+        },
+        {
+          "id": "megatts-3",
+          "name": "MegaTTS 3",
+          "released": "2025-03-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Lightweight zero-shot speech synthesis with a sparse-alignment diffusion transformer.",
+          "source": "https://huggingface.co/ByteDance/MegaTTS3",
+          "verified": true
+        },
+        {
+          "id": "seed-liveinterpret-2-0",
+          "name": "Seed LiveInterpret 2.0",
+          "released": "2025-07-24",
+          "status": "active",
+          "open_weights": false,
+          "notes": "End-to-end simultaneous speech-to-speech interpretation with voice cloning.",
+          "source": "https://arxiv.org/abs/2507.17527",
+          "verified": true
+        },
+        {
+          "id": "seed-audio-1-0",
+          "name": "Seed-Audio 1.0",
+          "released": "2026-06-23",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generates multi-character dialogue, music and sound effects in one pass.",
+          "source": "https://www.news.cn/tech/20260623/acd6f2f27fc34459a7d1684c03278431/c.html",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "depth-anything",
+      "name": "Depth Anything",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "depth-anything",
+          "name": "Depth Anything",
+          "released": "2024-01-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Monocular depth foundation model trained on 62M unlabelled images.",
+          "source": "https://arxiv.org/abs/2401.10891",
+          "verified": true
+        },
+        {
+          "id": "depth-anything-v2",
+          "name": "Depth Anything V2",
+          "released": "2024-06-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "More robust and detailed successor trained with synthetic labels.",
+          "source": "https://arxiv.org/abs/2406.09414",
+          "verified": true
+        },
+        {
+          "id": "depth-anything-3",
+          "name": "Depth Anything 3",
+          "released": "2025-11-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Recovers consistent geometry from any number of views.",
+          "source": "https://arxiv.org/abs/2511.10647",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seed3d",
+      "name": "Seed3D",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "seed3d-1-0",
+          "name": "Seed3D 1.0",
+          "released": "2025-10-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generates simulation-ready 3D assets from a single image.",
+          "source": "https://arxiv.org/abs/2510.19944",
+          "verified": true
+        },
+        {
+          "id": "seed3d-3-0",
+          "name": "Seed3D 3.0",
+          "released": "2026-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "3D generator with up to 4K geometry and 8K textures.",
+          "source": "https://letsdatascience.com/news/bytedance-releases-seed3d-30-with-4k-geometry-and-8k-texture-8829498e",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ui-tars",
+      "name": "UI-TARS, GR and world models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gr-1",
+          "name": "GR-1",
+          "released": "2023-12-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "GPT-style robot manipulation policy pre-trained on video.",
+          "source": "https://arxiv.org/abs/2312.13139",
+          "verified": true
+        },
+        {
+          "id": "gr-2",
+          "name": "GR-2",
+          "released": "2024-10-08",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Generalist robot agent pre-trained on web-scale video.",
+          "source": "https://arxiv.org/abs/2410.06158",
+          "verified": true
+        },
+        {
+          "id": "ui-tars",
+          "name": "UI-TARS",
+          "released": "2025-01-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "7B",
+            "72B"
+          ],
+          "notes": "Native GUI agent model that perceives screenshots and performs actions end to end.",
+          "source": "https://arxiv.org/abs/2501.12326",
+          "verified": true
+        },
+        {
+          "id": "ui-tars-1-5",
+          "name": "UI-TARS-1.5",
+          "released": "2025-04-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Adds reinforcement-learning-based reasoning and strong game-playing results.",
+          "source": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
+          "verified": true
+        },
+        {
+          "id": "gr-3",
+          "name": "GR-3",
+          "released": "2025-07-22",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Large vision-language-action model for generalist robots.",
+          "source": "https://arxiv.org/abs/2507.15493",
+          "verified": true
+        },
+        {
+          "id": "ui-tars-2",
+          "name": "UI-TARS-2",
+          "released": "2025-09-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "GUI-centred agent trained with multi-turn reinforcement learning in a hybrid environment.",
+          "source": "https://arxiv.org/abs/2509.02544",
+          "verified": true
+        },
+        {
+          "id": "seedworld-1-0-preview",
+          "name": "SeedWorld 1.0 Preview",
+          "released": "2026-12-16",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Programmable world model opened first to invited enterprise partners.",
+          "source": "https://letsdatascience.com/news/bytedance-seed-launches-seedworld-a-programmable-world-model-32744a38",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "seed-science",
+      "name": "Seed science models",
+      "modality": "science",
+      "models": [
+        {
+          "id": "chatts",
+          "name": "ChatTS",
+          "released": "2024-12-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ChatTS-14B",
+            "ChatTS-8B"
+          ],
+          "notes": "Multimodal LLM that treats time series as a native modality.",
+          "source": "https://huggingface.co/bytedance-research/ChatTS-14B",
+          "verified": true
+        },
+        {
+          "id": "bfs-prover",
+          "name": "BFS-Prover",
+          "released": "2025-02-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "V1-7B",
+            "V2-7B",
+            "V2-32B"
+          ],
+          "notes": "Lean 4 theorem-proving models using best-first search.",
+          "source": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V1-7B",
+          "verified": true
+        },
+        {
+          "id": "timer-s1",
+          "name": "Timer-S1",
+          "released": "2026-04-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8.3B-parameter sparse time-series foundation model.",
+          "source": "https://huggingface.co/bytedance-research/Timer-S1",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "assemblyai",
+  "name": "AssemblyAI",
+  "country": "US",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.assemblyai.com",
+  "families": [
+    {
+      "id": "conformer",
+      "name": "Conformer",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "conformer-1",
+          "name": "Conformer-1",
+          "released": "2023-03-15",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Conformer speech recognition model trained on 650,000 hours of audio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "conformer-2",
+          "name": "Conformer-2",
+          "released": "2023-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Follow-up trained on 1.1 million hours with better proper-noun and number handling.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "universal",
+      "name": "Universal",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "universal-1",
+          "name": "Universal-1",
+          "released": "2024-04-03",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Best",
+            "Nano"
+          ],
+          "notes": "Multilingual model trained on 12.5 million hours of audio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "universal-2",
+          "name": "Universal-2",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Improved formatting, proper nouns and alphanumerics over Universal-1.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "slam-1",
+          "name": "Slam-1",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Promptable speech language model that pairs an audio encoder with an LLM decoder.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "universal-streaming",
+          "name": "Universal-Streaming",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Low-latency streaming model with immutable transcripts for voice agents.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "universal-3-pro",
+          "name": "Universal-3 Pro",
+          "released": "2026-02-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Promptable speech model that changes behaviour from natural-language instructions; deprecated in November 2026.",
+          "source": "https://www.assemblyai.com/blog/introducing-universal-3-pro",
+          "verified": true
+        },
+        {
+          "id": "universal-3-pro-streaming",
+          "name": "Universal-3 Pro Streaming",
+          "released": "2026-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Real-time version of Universal-3 Pro, since retired with requests routed to Universal-3.6 Pro Realtime.",
+          "source": "https://assemblyai.com/blog/universal-3-pro-streaming",
+          "verified": false
+        },
+        {
+          "id": "universal-3-5-pro",
+          "name": "Universal-3.5 Pro",
+          "released": "2026-06-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Pre-recorded flagship update to Universal-3 Pro.",
+          "source": "https://www.assemblyai.com/blog/universal-3-5-pro-async",
+          "verified": true
+        },
+        {
+          "id": "universal-3-5-pro-realtime",
+          "name": "Universal-3.5 Pro Realtime",
+          "released": "2026-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time flagship covering 18 languages.",
+          "source": "https://www.assemblyai.com/blog/universal-3-5-pro-realtime",
+          "verified": false
+        },
+        {
+          "id": "universal-3-6-pro",
+          "name": "Universal-3.6 Pro",
+          "released": "2026-09-29",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Universal-3.6 Pro Realtime"
+          ],
+          "notes": "Update with lower error rates on noisy audio, first shipped as a realtime model.",
+          "source": "https://www.assemblyai.com/blog/universal-3-6-pro-realtime",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "assemblyai-stt",
+      "name": "AssemblyAI-STT",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "assemblyai-stt-3-7",
+          "name": "AssemblyAI-STT-3.7",
+          "released": "2026-11-18",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "AssemblyAI-STT-3.7-Realtime",
+            "AssemblyAI-STT-3.7-Realtime-Agent"
+          ],
+          "notes": "Three-model family for recorded audio, live conversation and voice agents covering 32 languages.",
+          "source": "https://assemblyai.com/blog/introducing-assemblyai-stt-3-7",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "assemblyai-tts",
+      "name": "AssemblyAI-TTS",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "assemblyai-tts-1",
+          "name": "AssemblyAI-TTS-1",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "AssemblyAI's first text-to-speech model.",
+          "source": "https://assemblyai.com/blog/introducing-assemblyai-stt-3-7",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

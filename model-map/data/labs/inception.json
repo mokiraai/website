@@ -1,0 +1,90 @@
+{
+  "id": "inception",
+  "name": "Inception (G42)",
+  "country": "AE",
+  "founded": 2018,
+  "kind": "company",
+  "parent": "G42",
+  "url": "https://www.inceptionai.ai",
+  "families": [
+    {
+      "id": "jais",
+      "name": "Jais",
+      "modality": "language",
+      "models": [
+        {
+          "id": "jais-13b",
+          "name": "Jais 13B",
+          "released": "2023-08-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Jais 13B Chat"
+          ],
+          "notes": "Arabic-centric bilingual LLM developed with MBZUAI and Cerebras.",
+          "source": "https://arxiv.org/abs/2308.16149",
+          "verified": true
+        },
+        {
+          "id": "jais-30b",
+          "name": "Jais 30B",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Jais 30B Chat"
+          ],
+          "notes": "Larger 30B Arabic-English model.",
+          "source": "https://huggingface.co/core42/jais-30b-v1",
+          "verified": false
+        },
+        {
+          "id": "jais-family",
+          "name": "Jais family",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Jais family 590M-30B",
+            "Jais adapted 7B/13B/70B"
+          ],
+          "notes": "Twenty open models from 590M to 70B, comprising from-scratch models and Llama-2-adapted ones.",
+          "source": "https://huggingface.co/inceptionai/jais-family-30b-16k-chat",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 (Jais-adapted variants only)",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/inceptionai/jais-adapted-70b-chat"
+            }
+          ]
+        },
+        {
+          "id": "jais-2",
+          "name": "Jais 2",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Jais 2 8B",
+            "Jais 2 70B"
+          ],
+          "notes": "70B open-weight Arabic-first model built with MBZUAI and Cerebras.",
+          "source": "https://www.zawya.com/en/press-release/companies-news/inception-cerebras-and-mbzuai-release-jais-2-the-next-generation-of-the-worlds-leading-arabic-open-weight-llm-p4t3stm0",
+          "verified": true
+        },
+        {
+          "id": "jais-3",
+          "name": "Jais 3",
+          "released": "2026-10-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reported release of six open Arabic models from 900M to 375B parameters with MBZUAI; single-source.",
+          "source": "https://www.mediaoffice.abudhabi/en/abu-dhabi-emerging-global-ai-hub/developing-open-source-ai-models-in-abu-dhabi-through-advanced-research-and-international-partnerships/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "bigscience",
+  "name": "BigScience",
+  "country": "US",
+  "founded": 2021,
+  "kind": "community",
+  "parent": "Hugging Face",
+  "url": "https://bigscience.huggingface.co",
+  "families": [
+    {
+      "id": "t0",
+      "name": "T0",
+      "modality": "language",
+      "models": [
+        {
+          "id": "t0",
+          "name": "T0",
+          "released": "2021-10-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "T0",
+            "T0+",
+            "T0++",
+            "T0 3B"
+          ],
+          "notes": "Prompted multitask T5 fine-tune showing zero-shot task generalisation.",
+          "source": "https://arxiv.org/abs/2110.08207",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "T5 (LM-adapted)",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2110.08207"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bloom",
+      "name": "BLOOM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "bloom",
+          "name": "BLOOM",
+          "released": "2022-07-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "560M",
+            "1.1B",
+            "1.7B",
+            "3B",
+            "7.1B",
+            "176B"
+          ],
+          "notes": "176B-parameter open multilingual LLM built by over 1000 volunteer researchers.",
+          "source": "https://huggingface.co/bigscience/bloom",
+          "verified": false
+        },
+        {
+          "id": "bloomz",
+          "name": "BLOOMZ",
+          "released": "2022-11-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "BLOOM fine-tuned on crosslingual task mixture xP3 for zero-shot instruction following.",
+          "source": "https://arxiv.org/abs/2211.01786",
+          "verified": true
+        },
+        {
+          "id": "mt0",
+          "name": "mT0",
+          "released": "2022-11-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "mT5 fine-tuned on the xP3 multitask mixture alongside BLOOMZ.",
+          "source": "https://arxiv.org/abs/2211.01786",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "mT5",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2211.01786"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

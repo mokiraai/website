@@ -1,0 +1,663 @@
+{
+  "id": "stability-ai",
+  "name": "Stability AI",
+  "country": "GB",
+  "founded": 2019,
+  "kind": "company",
+  "parent": null,
+  "url": "https://stability.ai",
+  "families": [
+    {
+      "id": "stable-diffusion",
+      "name": "Stable Diffusion",
+      "modality": "image",
+      "models": [
+        {
+          "id": "stable-diffusion-v1-4",
+          "name": "Stable Diffusion v1.4",
+          "released": "2022-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1.1",
+            "v1.2",
+            "v1.3"
+          ],
+          "notes": "First public Stable Diffusion release, a latent diffusion model built with CompVis and Runway and funded by Stability AI.",
+          "source": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+          "verified": false
+        },
+        {
+          "id": "stable-diffusion-v1-5",
+          "name": "Stable Diffusion v1.5",
+          "released": "2022-10-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Further-trained v1 checkpoint published by Runway; the most widely fine-tuned Stable Diffusion base.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-diffusion-2-0",
+          "name": "Stable Diffusion 2.0",
+          "released": "2022-11-24",
+          "status": "retired",
+          "open_weights": true,
+          "variants": [
+            "x4 upscaler",
+            "depth2img",
+            "inpainting"
+          ],
+          "notes": "Retrained with an OpenCLIP text encoder and 768px output; the official Hugging Face repository is no longer public.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-diffusion-2-1",
+          "name": "Stable Diffusion 2.1",
+          "released": "2022-12-07",
+          "status": "retired",
+          "open_weights": true,
+          "notes": "Fine-tune of 2.0 with a relaxed dataset filter; the official Hugging Face repository is no longer public.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sdxl-0-9",
+          "name": "SDXL 0.9",
+          "released": "2023-06-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Research-licence preview of the larger SDXL architecture.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9",
+          "verified": true
+        },
+        {
+          "id": "sdxl-1-0",
+          "name": "SDXL 1.0",
+          "released": "2023-07-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Refiner 1.0"
+          ],
+          "notes": "1024px base-plus-refiner model that became the standard open image model of 2023-24.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+          "verified": true
+        },
+        {
+          "id": "japanese-stable-diffusion-xl",
+          "name": "Japanese Stable Diffusion XL",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "SDXL variant specialised for Japanese prompts and styles.",
+          "source": "https://huggingface.co/stabilityai/japanese-stable-diffusion-xl",
+          "verified": true
+        },
+        {
+          "id": "sdxl-turbo",
+          "name": "SDXL Turbo",
+          "released": "2023-11-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SD Turbo"
+          ],
+          "notes": "One-step SDXL distilled with adversarial diffusion distillation.",
+          "source": "https://huggingface.co/stabilityai/sdxl-turbo",
+          "verified": true
+        },
+        {
+          "id": "stable-cascade",
+          "name": "Stable Cascade",
+          "released": "2024-02-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Three-stage model built on the Würstchen architecture with a highly compressed latent space.",
+          "source": "https://huggingface.co/stabilityai/stable-cascade",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-3",
+          "name": "Stable Diffusion 3",
+          "released": "2024-02-22",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "SD3 Large",
+            "SD3 Large Turbo"
+          ],
+          "notes": "Rectified-flow multimodal diffusion transformer family, first shown as a preview and later served through the API as SD3 Large.",
+          "source": "https://techcrunch.com/2024/02/22/stable-diffusion-3-arrives-to-solidify-early-lead-in-ai-imagery-against-sora-and-gemini",
+          "verified": true
+        },
+        {
+          "id": "cosxl",
+          "name": "CosXL",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "CosXL Edit"
+          ],
+          "notes": "SDXL fine-tune using a cosine-continuous EDM v-prediction objective, with an instruction-editing variant.",
+          "source": "https://huggingface.co/stabilityai/cosxl",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-3-medium",
+          "name": "Stable Diffusion 3 Medium",
+          "released": "2024-06-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2B-parameter open-weights SD3 model.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-3-5-large",
+          "name": "Stable Diffusion 3.5 Large",
+          "released": "2024-10-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8B-parameter flagship open image model released under the Stability Community Licence.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-3-5-large-turbo",
+          "name": "Stable Diffusion 3.5 Large Turbo",
+          "released": "2024-10-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Four-step distilled version of SD 3.5 Large.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo",
+          "verified": true
+        },
+        {
+          "id": "stable-diffusion-3-5-medium",
+          "name": "Stable Diffusion 3.5 Medium",
+          "released": "2024-10-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "2.5B-parameter MMDiT-X model for consumer hardware.",
+          "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stable-image",
+      "name": "Stable Image (API services)",
+      "modality": "image",
+      "models": [
+        {
+          "id": "stable-image-core",
+          "name": "Stable Image Core",
+          "released": "2024-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast, low-cost hosted text-to-image service.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-image-ultra",
+          "name": "Stable Image Ultra",
+          "released": "2024-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Top-tier hosted image service, later powered by Stable Diffusion 3.5 Large.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "deepfloyd-if",
+      "name": "DeepFloyd IF",
+      "modality": "image",
+      "models": [
+        {
+          "id": "deepfloyd-if",
+          "name": "DeepFloyd IF",
+          "released": "2023-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Cascaded pixel-space diffusion model from Stability's DeepFloyd lab, notable for legible text rendering.",
+          "source": "https://huggingface.co/DeepFloyd/IF-I-XL-v1.0",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "stable-video",
+      "name": "Stable Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "stable-video-diffusion",
+          "name": "Stable Video Diffusion",
+          "released": "2023-11-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SVD-XT"
+          ],
+          "notes": "Image-to-video latent diffusion model in 14-frame and 25-frame (XT) versions.",
+          "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid",
+          "verified": true
+        },
+        {
+          "id": "stable-video-diffusion-1-1",
+          "name": "Stable Video Diffusion XT 1.1",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fine-tuned SVD-XT with more consistent motion.",
+          "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1",
+          "verified": true
+        },
+        {
+          "id": "stable-video-4d",
+          "name": "Stable Video 4D",
+          "released": "2024-07-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Generates multi-view videos of an object from a single input video.",
+          "source": "https://huggingface.co/stabilityai/sv4d",
+          "verified": true
+        },
+        {
+          "id": "stable-video-4d-2-0",
+          "name": "Stable Video 4D 2.0",
+          "released": "2025-05-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Upgraded video-to-4D model with higher-fidelity novel views.",
+          "source": "https://stability.ai/news-updates/stable-video-4d-20-new-upgrades-for-high-fidelity-novel-views-and-4d-generation-from-a-single-video",
+          "verified": true
+        },
+        {
+          "id": "stable-virtual-camera",
+          "name": "Stable Virtual Camera",
+          "released": "2025-03-18",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multi-view diffusion model that turns 2D images into videos with controllable camera paths; research preview.",
+          "source": "https://techcrunch.com/2025/03/18/stability-ais-new-ai-model-turns-photos-into-3d-scenes",
+          "verified": true
+        },
+        {
+          "id": "stable-part-diffusion-4d",
+          "name": "Stable Part Diffusion 4D (SP4D)",
+          "released": "2025-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generates multi-view RGB and part-segmentation videos for animatable 3D assets.",
+          "source": "https://huggingface.co/stabilityai/sp4d",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Stability AI",
+              "name": "Stable Video 4D 2.0",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/stabilityai/sp4d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stable-3d",
+      "name": "Stable 3D",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "stable-zero123",
+          "name": "Stable Zero123",
+          "released": "2023-12-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Novel-view synthesis model for image-to-3D, based on Zero123.",
+          "source": "https://huggingface.co/stabilityai/stable-zero123",
+          "verified": true
+        },
+        {
+          "id": "triposr",
+          "name": "TripoSR",
+          "released": "2024-03-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fast single-image 3D reconstruction model developed jointly with Tripo AI.",
+          "source": "https://huggingface.co/stabilityai/TripoSR",
+          "verified": true
+        },
+        {
+          "id": "stable-video-3d",
+          "name": "Stable Video 3D (SV3D)",
+          "released": "2024-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SV3D_u",
+            "SV3D_p"
+          ],
+          "notes": "Generates orbital multi-view video of an object from one image.",
+          "source": "https://huggingface.co/stabilityai/sv3d",
+          "verified": true
+        },
+        {
+          "id": "stable-fast-3d",
+          "name": "Stable Fast 3D",
+          "released": "2024-08-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Produces a textured, UV-unwrapped mesh from a single image in about half a second.",
+          "source": "https://huggingface.co/stabilityai/stable-fast-3d",
+          "verified": true
+        },
+        {
+          "id": "spar3d",
+          "name": "Stable Point Aware 3D (SPAR3D)",
+          "released": "2025-01-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Image-to-3D model that combines point-cloud diffusion with mesh regression and allows editing.",
+          "source": "https://huggingface.co/stabilityai/stable-point-aware-3d",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stable-audio",
+      "name": "Stable Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "dance-diffusion",
+          "name": "Dance Diffusion",
+          "released": "2022-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unconditional audio diffusion models from Stability's Harmonai community lab.",
+          "source": "https://huggingface.co/harmonai/unlocked-250k",
+          "verified": false
+        },
+        {
+          "id": "stable-audio-1-0",
+          "name": "Stable Audio 1.0",
+          "released": "2023-09-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First commercial text-to-music latent diffusion product, generating up to 90 seconds.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-audio-2-0",
+          "name": "Stable Audio 2.0",
+          "released": "2024-04-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generates full three-minute structured tracks and adds audio-to-audio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "stable-audio-open-1-0",
+          "name": "Stable Audio Open 1.0",
+          "released": "2024-06-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-weights text-to-audio model for samples and sound effects up to 47 seconds.",
+          "source": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+          "verified": true
+        },
+        {
+          "id": "stable-codec",
+          "name": "Stable Codec",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Transformer speech codec for very low bitrate 16 kHz audio.",
+          "source": "https://huggingface.co/stabilityai/stable-codec-speech-16k",
+          "verified": true
+        },
+        {
+          "id": "stable-audio-open-small",
+          "name": "Stable Audio Open Small",
+          "released": "2025-05-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "341M-parameter text-to-audio model optimised with Arm for on-device use.",
+          "source": "https://stability.ai/news-updates/stability-ai-and-arm-release-stable-audio-open-small-enabling-real-world-deployment-for-on-device-audio-control",
+          "verified": true
+        },
+        {
+          "id": "stable-audio-2-5",
+          "name": "Stable Audio 2.5",
+          "released": "2025-09-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Enterprise audio model with fast inference and audio inpainting.",
+          "source": "https://stability.ai/news-updates/stability-ai-introduces-stable-audio-25-the-first-audio-model-built-for-enterprise-sound-production-at-scale",
+          "verified": true
+        },
+        {
+          "id": "stable-audio-3-0",
+          "name": "Stable Audio 3.0",
+          "released": "2026-05-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Small SFX",
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "notes": "Licensed-data audio family generating tracks over six minutes; Small SFX, Small and Medium are open weights while Large is API and enterprise only.",
+          "source": "https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models",
+          "verified": true
+        },
+        {
+          "id": "same",
+          "name": "SAME",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SAME-S",
+            "SAME-L"
+          ],
+          "notes": "Semantically-aligned music autoencoder with 4096x temporal compression, used by Stable Audio 3.",
+          "source": "https://huggingface.co/stabilityai/SAME-L",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stablelm",
+      "name": "StableLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "stablelm-alpha",
+          "name": "StableLM Alpha",
+          "released": "2023-04-19",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "Tuned Alpha",
+            "Alpha v2"
+          ],
+          "notes": "Stability's first open language models, at 3B and 7B parameters.",
+          "source": "https://huggingface.co/stabilityai/stablelm-base-alpha-7b",
+          "verified": true
+        },
+        {
+          "id": "stablevicuna",
+          "name": "StableVicuna",
+          "released": "2023-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "RLHF-tuned open chatbot released as delta weights by Stability's CarperAI lab.",
+          "source": "https://huggingface.co/CarperAI/stable-vicuna-13b-delta",
+          "verified": false
+        },
+        {
+          "id": "stablebeluga",
+          "name": "StableBeluga",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "StableBeluga1",
+            "StableBeluga2",
+            "7B",
+            "13B"
+          ],
+          "notes": "Instruction-tuned Llama-family models, first published as FreeWilly.",
+          "source": "https://huggingface.co/stabilityai/StableBeluga2",
+          "verified": true
+        },
+        {
+          "id": "japanese-stablelm",
+          "name": "Japanese StableLM",
+          "released": "2023-08-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Alpha 7B",
+            "Beta 7B/70B",
+            "Gamma 7B",
+            "3B-4E1T",
+            "2 1.6B"
+          ],
+          "notes": "Japanese-language model series spanning Alpha, Beta, Gamma and later 3B and 1.6B releases.",
+          "source": "https://huggingface.co/stabilityai/japanese-stablelm-base-alpha-7b",
+          "verified": true
+        },
+        {
+          "id": "stablelm-3b-4e1t",
+          "name": "StableLM 3B 4E1T",
+          "released": "2023-09-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "3B-parameter base model trained for four epochs on 1T tokens.",
+          "source": "https://huggingface.co/stabilityai/stablelm-3b-4e1t",
+          "verified": true
+        },
+        {
+          "id": "japanese-stable-vlm",
+          "name": "Japanese Stable VLM",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Japanese InstructBLIP Alpha",
+            "Japanese Stable CLIP"
+          ],
+          "notes": "Japanese vision-language captioning model, released with Japanese Stable CLIP.",
+          "source": "https://huggingface.co/stabilityai/japanese-stable-vlm",
+          "verified": true
+        },
+        {
+          "id": "stablelm-zephyr-3b",
+          "name": "StableLM Zephyr 3B",
+          "released": "2023-11-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "3B chat model tuned with the Zephyr recipe for edge devices.",
+          "source": "https://huggingface.co/stabilityai/stablelm-zephyr-3b",
+          "verified": true
+        },
+        {
+          "id": "stablelm-2-1-6b",
+          "name": "Stable LM 2 1.6B",
+          "released": "2024-01-19",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Zephyr 1.6B",
+            "Chat 1.6B"
+          ],
+          "notes": "Small multilingual language model in base, Zephyr and chat versions.",
+          "source": "https://huggingface.co/stabilityai/stablelm-2-1_6b",
+          "verified": true
+        },
+        {
+          "id": "stablelm-2-12b",
+          "name": "Stable LM 2 12B",
+          "released": "2024-04-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "12B Chat"
+          ],
+          "notes": "12B-parameter multilingual model with a chat variant.",
+          "source": "https://huggingface.co/stabilityai/stablelm-2-12b",
+          "verified": true
+        },
+        {
+          "id": "arabic-stablelm-2",
+          "name": "Arabic Stable LM 2 1.6B",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Chat"
+          ],
+          "notes": "Arabic-language version of Stable LM 2 1.6B.",
+          "source": "https://huggingface.co/stabilityai/ar-stablelm-2-base",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stable-code",
+      "name": "Stable Code",
+      "modality": "code",
+      "models": [
+        {
+          "id": "stablecode-alpha",
+          "name": "StableCode Alpha 3B",
+          "released": "2023-08-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Completion",
+            "Completion 4K",
+            "Instruct"
+          ],
+          "notes": "First Stability code models, for completion and instruction.",
+          "source": "https://huggingface.co/stabilityai/stablecode-completion-alpha-3b",
+          "verified": true
+        },
+        {
+          "id": "stable-code-3b",
+          "name": "Stable Code 3B",
+          "released": "2024-01-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "3B code-completion model that runs offline on laptops.",
+          "source": "https://huggingface.co/stabilityai/stable-code-3b",
+          "verified": true
+        },
+        {
+          "id": "stable-code-instruct-3b",
+          "name": "Stable Code Instruct 3B",
+          "released": "2024-03-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Instruction-tuned version of Stable Code 3B.",
+          "source": "https://huggingface.co/stabilityai/stable-code-instruct-3b",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

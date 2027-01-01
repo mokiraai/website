@@ -1,0 +1,95 @@
+---
+// /learn/model-map/: a sourced map of AI labs and the models they have released.
+// The page is a frame for a small client-side app: its script, styles, data and
+// poster live in public/model-map/, and the data is built from model-map/data/
+// by `npm run model-map` (see model-map/README.md).
+import Stealth from '../../../layouts/Stealth.astro';
+
+// Stamped onto the map's script and stylesheet so a new build is never served from a browser's cache.
+const v = Date.now().toString(36);
+---
+<Stealth current="/learn/model-map/" banner={false} title="Model Map · Mokira" description="A sourced map of AI labs and the models they have released: labs by region, every model with its release date, status and source, and only the lineage that labs declare themselves.">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={`/model-map/style.css?v=${v}`}>
+  <div class="mm">
+<div class="mm-pin" id="mm-pin">
+<header class="mm-top">
+  <div class="brand">
+    <h1>Model map</h1>
+    <p id="counts" class="counts">Loading the catalog…</p>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <a href="#map" data-view="map">Map</a>
+    <a href="#catalog" data-view="catalog">Catalog</a>
+    <a href="#lineage" data-view="lineage">Lineage</a>
+    <a href="#method" data-view="method">Method</a>
+  </nav>
+</header>
+
+<form class="filters" id="filters" aria-label="Filter models">
+  <label class="f-search"><span>Search</span><input id="f-q" type="search" placeholder="Model, family or lab" autocomplete="off"></label>
+  <label><span>Region</span><select id="f-region"><option value="">All regions</option></select></label>
+  <label><span>Type</span><select id="f-modality"><option value="">All types</option></select></label>
+  <label><span>Status</span><select id="f-status"><option value="">Any status</option></select></label>
+  <label class="f-check"><input id="f-open" type="checkbox"><span>Open weights only</span></label>
+  <button type="button" id="f-reset" class="btn quiet">Clear filters</button>
+  <output id="f-count" class="f-count" for="f-q f-region f-modality f-status f-open"></output>
+</form>
+</div>
+
+<div class="mm-main">
+  <section id="v-map" class="view" aria-label="Map">
+    <div id="map" class="map" tabindex="0" aria-label="Map of labs. Drag to pan, scroll to zoom, click a lab to open its tree of models."></div>
+    <div class="map-tools">
+      <a href="#map" class="btn" id="m-back" aria-label="Back to the map of labs" hidden><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button type="button" class="btn" id="z-in" aria-label="Zoom in">+</button>
+      <button type="button" class="btn" id="z-out" aria-label="Zoom out">−</button>
+      <button type="button" class="btn" id="z-fit">Fill</button>
+      <label class="m-select" id="m-scope"><span>Labs shown</span><select id="m-top"><option value="world">World view</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="all">All labs, as dots</option></select></label>
+      <label class="m-select" id="m-by-wrap"><span>In</span><select id="m-region"><option value="">All regions</option></select></label>
+      <label class="f-check" id="m-current-wrap"><input id="m-current" type="checkbox" checked><span>Current models only</span></label>
+      <button type="button" class="btn quiet" id="m-reset">Reset to defaults</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="map-hint" id="map-hint">Each dot is a lab. Click a lab to open its tree.</p>
+  </section>
+
+  <section id="v-catalog" class="view" hidden aria-label="Catalog">
+    <div class="cat">
+      <nav id="cat-labs" class="cat-labs" aria-label="Labs"></nav>
+      <div id="cat-body" class="cat-body"></div>
+    </div>
+  </section>
+
+  <section id="v-lineage" class="view" hidden aria-label="Lineage">
+    <div class="prose">
+      <h2>Declared lineage</h2>
+      <p>This table lists only derivations that the lab itself states, in a model card, paper or announcement: fine-tunes, distillations, merges and declared initialisations. Suspected or alleged derivation is not recorded anywhere on this map.</p>
+    </div>
+    <div id="lin-body" class="table-wrap"></div>
+  </section>
+
+  <section id="v-method" class="view" hidden aria-label="Method">
+    <div class="prose">
+      <h2>How this map is kept</h2>
+      <div id="method-stats" class="mm-stats"></div>
+      <h3>Rules</h3>
+      <ul>
+        <li><strong>Facts only.</strong> Each model links to an official announcement, model card, documentation page or paper. Entries without a confirmed source are marked <span class="flag">Unconfirmed</span> until someone adds one.</li>
+        <li><strong>Lineage only when declared.</strong> A derivation is recorded when the lab names the base model. Rumoured distillation between labs is left out.</li>
+        <li><strong>One entry per named model.</strong> Named tiers count. Dated snapshots, quantisations and size variants of one release are folded into the entry.</li>
+        <li><strong>Top labs first.</strong> The map opens on a world view: the leading labs from every region (five from North America, four from China, three each from Europe and Asia-Pacific, two from the Middle East and Africa, one from Latin America) with their current models. Change it with the Labs shown control, pick one region to see its top labs, or narrow it with the filters. The order of prominence is an editorial list in <code>model-map/data/ranking.json</code>; labs not on it follow by model count.</li>
+        <li><strong>The tree is a layout, not a claim.</strong> Labs are grouped by headquarters region for readability. Sharing a branch does not mean sharing an ancestor.</li>
+      </ul>
+      <h3>Status marks</h3>
+      <div id="method-key" class="key-list"></div>
+      <h3>Updating</h3>
+      <p>The data lives in one JSON file per lab under <code>model-map/data/labs/</code>, described in <code>model-map/SCHEMA.md</code>. Edit a file, run <code>npm run model-map</code>, and the build checks every entry, rebuilds this site's data and redraws the poster (<a href="/model-map/poster.svg" target="_blank" rel="noopener">poster.svg</a>).</p>
+    </div>
+  </section>
+</div>
+
+<aside id="detail" class="detail" hidden aria-label="Model details"></aside>
+  </div>
+  <script is:inline type="module" src={`/model-map/app.js?v=${v}`}></script>
+</Stealth>

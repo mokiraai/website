@@ -1,0 +1,173 @@
+{
+  "id": "llava",
+  "name": "LLaVA team",
+  "country": "US",
+  "founded": 2023,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://llava-vl.github.io",
+  "families": [
+    {
+      "id": "llava",
+      "name": "LLaVA",
+      "modality": "language",
+      "models": [
+        {
+          "id": "llava",
+          "name": "LLaVA",
+          "released": "2023-04-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Connects a CLIP vision encoder to Vicuna with a projection layer for visual instruction following.",
+          "source": "https://arxiv.org/abs/2304.08485",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "LMSYS",
+              "name": "Vicuna",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2304.08485"
+            },
+            {
+              "lab": "OpenAI",
+              "name": "CLIP ViT-L/14",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2304.08485"
+            }
+          ]
+        },
+        {
+          "id": "llava-1-5",
+          "name": "LLaVA-1.5",
+          "released": "2023-10-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "Improved baseline with an MLP connector and higher-resolution CLIP encoder.",
+          "source": "https://arxiv.org/abs/2310.03744",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "LMSYS",
+              "name": "Vicuna v1.5",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2310.03744"
+            }
+          ]
+        },
+        {
+          "id": "llava-next",
+          "name": "LLaVA-NeXT (LLaVA-1.6)",
+          "released": "2024-01-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral 7B",
+            "Vicuna 7B/13B",
+            "34B",
+            "Llama-3 8B",
+            "Qwen 72B/110B"
+          ],
+          "notes": "Adds dynamic high resolution and stronger LLM backbones.",
+          "source": "https://llava-vl.github.io/blog/2024-01-30-llava-next/",
+          "verified": true
+        },
+        {
+          "id": "llava-next-video",
+          "name": "LLaVA-NeXT-Video",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "7B-DPO",
+            "34B"
+          ],
+          "notes": "Extends LLaVA-NeXT to zero-shot and fine-tuned video understanding.",
+          "source": "https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B",
+          "verified": true
+        },
+        {
+          "id": "llava-next-interleave",
+          "name": "LLaVA-NeXT-Interleave",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Handles multi-image, video and 3D inputs through an interleaved format.",
+          "source": "https://arxiv.org/abs/2407.07895",
+          "verified": true
+        },
+        {
+          "id": "llava-onevision",
+          "name": "LLaVA-OneVision",
+          "released": "2024-08-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "7B",
+            "72B"
+          ],
+          "notes": "Single model covering single-image, multi-image and video tasks.",
+          "source": "https://arxiv.org/abs/2408.03326",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2408.03326"
+            },
+            {
+              "lab": "Google",
+              "name": "SigLIP",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2408.03326"
+            }
+          ]
+        },
+        {
+          "id": "llava-video",
+          "name": "LLaVA-Video",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "72B"
+          ],
+          "notes": "Video model trained on the synthetic LLaVA-Video-178K dataset.",
+          "source": "https://arxiv.org/abs/2410.02713",
+          "verified": true
+        },
+        {
+          "id": "llava-onevision-1-5",
+          "name": "LLaVA-OneVision-1.5",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "8B"
+          ],
+          "notes": "Fully open training framework and models from the EvolvingLMMs-Lab continuation of the series.",
+          "source": "https://arxiv.org/abs/2509.23661",
+          "verified": true
+        },
+        {
+          "id": "llava-onevision-2",
+          "name": "LLaVA-OneVision-2",
+          "released": "2026-05-25",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "8B model unifying image, long-video and spatial understanding, with some checkpoints still listed as coming soon.",
+          "source": "https://arxiv.org/abs/2605.25979",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

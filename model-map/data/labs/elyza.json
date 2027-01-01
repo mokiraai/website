@@ -1,0 +1,96 @@
+{
+  "id": "elyza",
+  "name": "ELYZA",
+  "country": "JP",
+  "founded": 2018,
+  "kind": "company",
+  "parent": "KDDI",
+  "url": "https://elyza.ai",
+  "families": [
+    {
+      "id": "elyza-llm",
+      "name": "ELYZA LLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "elyza-japanese-llama-2",
+          "name": "ELYZA-japanese-Llama-2",
+          "released": "2023-08-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7b",
+            "7b-fast",
+            "13b",
+            "ELYZA-japanese-CodeLlama-7b"
+          ],
+          "notes": "Japanese fine-tunes of Llama 2 in 7B and later 13B sizes, plus a CodeLlama variant.",
+          "source": "https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 7B Chat",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b"
+            }
+          ]
+        },
+        {
+          "id": "llama-3-elyza-jp",
+          "name": "Llama-3-ELYZA-JP",
+          "released": "2024-06-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Llama-3-ELYZA-JP-8B",
+            "Llama-3-ELYZA-JP-70B"
+          ],
+          "notes": "Japanese Llama 3 models, with the 8B released openly and the 70B offered as a demo and API.",
+          "source": "https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B"
+            }
+          ]
+        },
+        {
+          "id": "elyza-thinking-1-0-qwen-32b",
+          "name": "ELYZA-Thinking-1.0-Qwen-32B",
+          "released": "2025-05-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ELYZA-Shortcut-1.0-Qwen-32B",
+            "ELYZA-Shortcut-1.0-Qwen-7B"
+          ],
+          "notes": "Japanese reasoning model with a non-reasoning Shortcut sibling, both based on Qwen2.5-32B.",
+          "source": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-32B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B"
+            }
+          ]
+        },
+        {
+          "id": "elyza-llm-diffusion",
+          "name": "ELYZA-LLM-Diffusion",
+          "released": "2026-01",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Japanese text-diffusion language model; reported by a secondary source only.",
+          "source": "https://pdpspectra.com/blog/japan-llms-elyza-sakana-rinna-2026",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

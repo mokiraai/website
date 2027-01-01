@@ -1,0 +1,151 @@
+{
+  "id": "character-ai",
+  "name": "Character.AI",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://character.ai",
+  "families": [
+    {
+      "id": "chat-models",
+      "name": "Chat models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "c1-2",
+          "name": "C1.2",
+          "released": "2023-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "In-house conversational model announced alongside the company's Series A.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "roar",
+          "name": "Roar",
+          "released": "2025",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Chat style model on the Character.AI platform, removed on 28 April 2026.",
+          "source": "https://www.roborhythms.com/character-ai-pulled-roar-soft-launch-april-2026/",
+          "verified": false
+        },
+        {
+          "id": "meow",
+          "name": "Meow",
+          "released": "2025",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Fast chat style model, retired in May 2026.",
+          "source": "https://www.roborhythms.com/character-ai-chat-styles/",
+          "verified": false
+        },
+        {
+          "id": "nyan",
+          "name": "Nyan",
+          "released": "2025",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Chat style model, retired in May 2026.",
+          "source": "https://www.roborhythms.com/character-ai-chat-styles/",
+          "verified": false
+        },
+        {
+          "id": "soft-launch",
+          "name": "Soft Launch",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Chat style model moved to the legacy menu in April 2026 and reported as kept for c.ai+ subscribers.",
+          "source": "https://piunikaweb.com/2026/04/29/character-ai-soft-launch-removal-backlash/",
+          "verified": false
+        },
+        {
+          "id": "deepsqueak",
+          "name": "DeepSqueak",
+          "released": "2025",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Larger flagship chat style model, later restricted to c.ai+ subscribers.",
+          "source": "https://www.roborhythms.com/deepsqueak-character-ai/",
+          "verified": false
+        },
+        {
+          "id": "pipsqueak",
+          "name": "PipSqueak",
+          "released": "2025-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Lighter sibling of DeepSqueak introduced in the August 2025 update.",
+          "source": "https://www.roborhythms.com/pipsqueak-appears-in-character-ai/",
+          "verified": false
+        },
+        {
+          "id": "pipsqueak-2",
+          "name": "PipSqueak 2",
+          "released": "2026-04-14",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "PipSqueak 2 Yap"
+          ],
+          "notes": "Replaced PipSqueak as the default free chat model, with migration completed on 8 May 2026.",
+          "source": "https://piunikaweb.com/2026/05/15/pipsqueak-2-yap-experimental-fix-dialogue/",
+          "verified": false
+        },
+        {
+          "id": "pipsqueak-3",
+          "name": "PipSqueak 3",
+          "released": "2026-09-28",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "ShortSqueak"
+          ],
+          "notes": "Reported default chat style for new chats, rolled out with a ShortSqueak style.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "avatarfx",
+      "name": "AvatarFX",
+      "modality": "video",
+      "models": [
+        {
+          "id": "avatarfx",
+          "name": "AvatarFX",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Video generation model that animates characters from images, rolled out to users in June 2025.",
+          "source": "https://techcrunch.com/2025/06/02/chatbot-platform-character-ai-unveils-video-generation-social-feeds",
+          "verified": false
+        },
+        {
+          "id": "talkingmachines",
+          "name": "TalkingMachines",
+          "released": "2025-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research model for real-time audio-driven FaceTime-style video generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ovi",
+          "name": "Ovi",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weights twin-backbone model generating synchronised video and audio.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

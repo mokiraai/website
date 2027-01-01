@@ -1,0 +1,128 @@
+{
+  "id": "netease",
+  "name": "NetEase (Youdao / Fuxi)",
+  "country": "CN",
+  "founded": 1997,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.youdao.com",
+  "families": [
+    {
+      "id": "confucius",
+      "name": "Ziyue / Confucius",
+      "modality": "language",
+      "models": [
+        {
+          "id": "yuyan",
+          "name": "Yuyan",
+          "released": "2023",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "NetEase Fuxi's in-house LLM used in games and internal tools.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ziyue",
+          "name": "Ziyue",
+          "released": "2023-07-26",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Youdao's education-focused LLM.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "confucius-o1-14b",
+          "name": "Confucius-o1-14B",
+          "released": "2025-01-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Lightweight open reasoning model for education.",
+          "source": "https://huggingface.co/netease-youdao/Confucius-o1-14B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-14B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/netease-youdao/Confucius-o1-14B"
+            }
+          ]
+        },
+        {
+          "id": "confucius3-math",
+          "name": "Confucius3-Math",
+          "released": "2025-06-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open reasoning model for K-12 mathematics.",
+          "source": "https://huggingface.co/netease-youdao/Confucius3-Math",
+          "verified": true
+        },
+        {
+          "id": "confucius4",
+          "name": "Confucius4",
+          "released": "2026-05-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal reasoning model trained with iterative SFT-RL and compact chain-of-thought.",
+          "source": "https://huggingface.co/netease-youdao/Confucius4",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.5-27B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/netease-youdao/Confucius4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netease-audio",
+      "name": "NetEase audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "emotivoice",
+          "name": "EmotiVoice",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open multi-voice, prompt-controlled TTS engine.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "confucius4-tts",
+          "name": "Confucius4-TTS",
+          "released": "2026-06-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Speech synthesis model released with Confucius4.",
+          "source": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "bce",
+      "name": "BCEmbedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "bcembedding",
+          "name": "BCEmbedding",
+          "released": "2024-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Bilingual and cross-lingual embedding and reranker models for RAG.",
+          "source": "https://huggingface.co/maidalun1020/bce-embedding-base_v1",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

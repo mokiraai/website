@@ -1,0 +1,105 @@
+{
+  "id": "china-telecom",
+  "name": "China Telecom (TeleAI)",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": "China Telecom",
+  "url": "https://github.com/Tele-AI",
+  "families": [
+    {
+      "id": "telechat",
+      "name": "TeleChat",
+      "modality": "language",
+      "models": [
+        {
+          "id": "telechat",
+          "name": "TeleChat",
+          "released": "2024-01-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "12B",
+            "52B"
+          ],
+          "notes": "First open LLM from a Chinese state-owned carrier.",
+          "source": "https://huggingface.co/Tele-AI/telechat-7B",
+          "verified": true
+        },
+        {
+          "id": "telechat2",
+          "name": "TeleChat2",
+          "released": "2024-09-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "35B",
+            "115B"
+          ],
+          "notes": "Second generation trained on domestic hardware.",
+          "source": "https://huggingface.co/Tele-AI/TeleChat2-115B",
+          "verified": true
+        },
+        {
+          "id": "t1",
+          "name": "T1",
+          "released": "2025-04-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "35B",
+            "115B"
+          ],
+          "notes": "Reasoning models.",
+          "source": "https://huggingface.co/Tele-AI/T1-115B",
+          "verified": true
+        },
+        {
+          "id": "telechat2-5",
+          "name": "TeleChat2.5",
+          "released": "2025-05-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Incremental update in 35B and 115B sizes.",
+          "source": "https://huggingface.co/Tele-AI/TeleChat2.5-115B",
+          "verified": true
+        },
+        {
+          "id": "telechat3",
+          "name": "TeleChat3",
+          "released": "2025-12-23",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "36B-Thinking",
+            "105B-A4.7B-Thinking",
+            "Coder-36B-Thinking"
+          ],
+          "notes": "Third generation with thinking models and a coder variant.",
+          "source": "https://huggingface.co/Tele-AI/TeleChat3-36B-Thinking",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "telespeech",
+      "name": "TeleSpeech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "telespeech-asr-1-0",
+          "name": "TeleSpeech-ASR 1.0",
+          "released": "2024-05-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Speech recognition model covering 30 Chinese dialects.",
+          "source": "https://huggingface.co/Tele-AI/TeleSpeech-ASR1.0",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.perplexity.ai",
+  "families": [
+    {
+      "id": "pplx-online",
+      "name": "pplx online models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pplx-online",
+          "name": "pplx-7b-online / pplx-70b-online",
+          "released": "2023-11-29",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "pplx-7b-online",
+            "pplx-70b-online",
+            "pplx-7b-chat",
+            "pplx-70b-chat"
+          ],
+          "notes": "First in-house search-grounded LLMs offered through pplx-api.",
+          "source": "https://www.perplexity.ai/hub/blog/introducing-pplx-online-llms",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://www.perplexity.ai/hub/blog/introducing-pplx-online-llms"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama 2 70B",
+              "relation": "fine-tune",
+              "source": "https://www.perplexity.ai/hub/blog/introducing-pplx-online-llms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonar",
+      "name": "Sonar",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sonar-small-medium",
+          "name": "Sonar Small / Medium",
+          "released": "2024-02",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "sonar-small-chat",
+            "sonar-small-online",
+            "sonar-medium-chat",
+            "sonar-medium-online"
+          ],
+          "notes": "First Sonar-branded chat and online models, replacing the pplx-online models.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "llama-3-sonar",
+          "name": "Llama 3 Sonar",
+          "released": "2024-05",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "llama-3-sonar-small-32k",
+            "llama-3-sonar-large-32k"
+          ],
+          "notes": "Sonar models rebuilt on Llama 3 with 32k context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "llama-3-1-sonar",
+          "name": "Llama 3.1 Sonar",
+          "released": "2024-07",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "llama-3.1-sonar-small-128k-online",
+            "llama-3.1-sonar-large-128k-online",
+            "llama-3.1-sonar-huge-128k-online"
+          ],
+          "notes": "Sonar online models based on Llama 3.1 in small, large and huge sizes.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sonar",
+          "name": "Sonar",
+          "released": "2025-01-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lightweight search-grounded answer model; moved to the Agent API when Sonar chat completions were shut down in September 2026.",
+          "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
+          "verified": false
+        },
+        {
+          "id": "sonar-pro",
+          "name": "Sonar Pro",
+          "released": "2025-01-21",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Larger search-grounded model with more citations and a bigger context window.",
+          "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
+          "verified": false
+        },
+        {
+          "id": "sonar-reasoning",
+          "name": "Sonar Reasoning",
+          "released": "2025-01-29",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Search-grounded chain-of-thought model, removed from the API on 15 December 2025.",
+          "source": "https://docs.perplexity.ai/changelog/changelog",
+          "verified": false
+        },
+        {
+          "id": "sonar-reasoning-pro",
+          "name": "Sonar Reasoning Pro",
+          "released": "2025-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Higher-tier reasoning search model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sonar-deep-research",
+          "name": "Sonar Deep Research",
+          "released": "2025-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "API model that runs multi-step research and returns long cited reports.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "r1-1776",
+          "name": "R1 1776",
+          "released": "2025-02-18",
+          "status": "retired",
+          "open_weights": true,
+          "notes": "Post-trained DeepSeek-R1 intended to remove Chinese-government censorship, released with open weights.",
+          "source": "https://www.perplexity.ai/hub/blog/open-sourcing-r1-1776",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-R1",
+              "relation": "fine-tune",
+              "source": "https://www.perplexity.ai/hub/blog/open-sourcing-r1-1776"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pplx-embed",
+      "name": "pplx-embed",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "pplx-embed-v1",
+          "name": "pplx-embed-v1",
+          "released": "2026-02-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "pplx-embed-v1-0.6b",
+            "pplx-embed-v1-4b"
+          ],
+          "notes": "Dense text embedding models for web-scale retrieval that need no instruction prefix.",
+          "source": "https://research.perplexity.ai/articles/pplx-embed-state-of-the-art-embedding-models-for-web-scale-retrieval",
+          "verified": true
+        },
+        {
+          "id": "pplx-embed-context-v1",
+          "name": "pplx-embed-context-v1",
+          "released": "2026-02-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.6b",
+            "4b"
+          ],
+          "notes": "Contextual embeddings that encode passages with their surrounding document.",
+          "source": "https://research.perplexity.ai/articles/pplx-embed-state-of-the-art-embedding-models-for-web-scale-retrieval",
+          "verified": true
+        },
+        {
+          "id": "pplx-embed-v1-late",
+          "name": "pplx-embed-v1-late",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "0.6b"
+          ],
+          "notes": "Late-interaction variant of pplx-embed-v1.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-embed-v1-late-0.6b",
+          "verified": true
+        },
+        {
+          "id": "pplx-embed-v2-context",
+          "name": "pplx-embed-v2-context",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.6b",
+            "9b"
+          ],
+          "notes": "Second-generation contextual embedding models.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-embed-v2-context-9b",
+          "verified": true
+        },
+        {
+          "id": "pplx-embed-v2-late",
+          "name": "pplx-embed-v2-late",
+          "released": "2026-10-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.6b",
+            "9b"
+          ],
+          "notes": "Late-interaction multimodal embeddings for text, images and visual documents.",
+          "source": "https://cryptobriefing.com/perplexity-pplx-embed-v2-late-multimodal-models/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "BrowseSafe / PII-Tracer",
+      "modality": "language",
+      "models": [
+        {
+          "id": "browsesafe",
+          "name": "BrowseSafe",
+          "released": "2025-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open detector of prompt injection in web content for browser agents.",
+          "source": "https://huggingface.co/perplexity-ai/browsesafe",
+          "verified": true
+        },
+        {
+          "id": "pii-tracer",
+          "name": "PII-Tracer",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open model for detecting personal information.",
+          "source": "https://huggingface.co/perplexity-ai/PII-Tracer",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pplx-computer",
+      "name": "pplx-computer",
+      "modality": "world",
+      "models": [
+        {
+          "id": "pplx-computer",
+          "name": "pplx-computer",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "qwen-3-6-35b-a3b",
+            "qwen-3-8-27b"
+          ],
+          "notes": "Open-weight computer-use model checkpoints whose repository names reference Qwen 3.6 and Qwen 3.8 bases.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-computer-qwen-3-8-27b-dflash2-20260824",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "decider",
+      "name": "Decider",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pplx-decider-v1",
+          "name": "pplx-decider-v1",
+          "released": "2026-10-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1-27b",
+            "v1.1-27b"
+          ],
+          "notes": "First decision model checkpoint, a 27B open release.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b",
+          "verified": true
+        },
+        {
+          "id": "pplx-decider-v1-2",
+          "name": "pplx-decider-v1.2",
+          "released": "2026-10-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "pplx-decider-flash-v1.2"
+          ],
+          "notes": "Decision model update with a smaller flash tier.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
+          "verified": true
+        },
+        {
+          "id": "pplx-decider-v1-3",
+          "name": "pplx-decider-v1.3",
+          "released": "2026-11-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "pplx-decider-flash-v1.3"
+          ],
+          "notes": "Current decision model served through the Decisions API.",
+          "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3",
+          "verified": true
+        },
+        {
+          "id": "guardian-1-decider",
+          "name": "guardian-1-decider",
+          "released": "2026-12-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Cybersecurity decision model on the Decisions API.",
+          "source": "https://releases.sh/perplexity/api-changelog.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "modality": "language",
+      "models": [
+        {
+          "id": "hydra-1-flash",
+          "name": "Hydra 1 Flash",
+          "released": "2026-12-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Model with a 1M-token context introduced on the Agent and Orchestrator APIs.",
+          "source": "https://releases.sh/perplexity/api-changelog.md",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

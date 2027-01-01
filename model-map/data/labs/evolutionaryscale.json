@@ -1,0 +1,57 @@
+{
+  "id": "evolutionaryscale",
+  "name": "EvolutionaryScale",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.evolutionaryscale.ai",
+  "families": [
+    {
+      "id": "esm",
+      "name": "ESM",
+      "modality": "science",
+      "models": [
+        {
+          "id": "esm3",
+          "name": "ESM3",
+          "released": "2024-06-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ESM3-open",
+            "ESM3 98B"
+          ],
+          "notes": "Generative protein model reasoning over sequence, structure and function; a small open version is downloadable and the 98B model is served via Forge.",
+          "source": "https://www.businesswire.com/news/home/20240625717839/en",
+          "verified": true
+        },
+        {
+          "id": "esm-c",
+          "name": "ESM C (ESM Cambrian)",
+          "released": "2024-12-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ESM C 300M",
+            "ESM C 600M",
+            "ESM C 6B"
+          ],
+          "notes": "Protein representation-learning model family succeeding ESM-2.",
+          "source": "https://evolutionaryscale.ai/blog/esm-cambrian",
+          "verified": true
+        },
+        {
+          "id": "esmfold2",
+          "name": "ESMFold2",
+          "released": "2026-05-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Structure prediction and design model built on ESM C, released open source by Biohub after it absorbed the EvolutionaryScale team.",
+          "source": "https://github.com/Biohub/esm",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

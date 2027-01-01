@@ -1,0 +1,42 @@
+{
+  "id": "bsc",
+  "name": "Barcelona Supercomputing Center (BSC)",
+  "country": "ES",
+  "founded": 2005,
+  "kind": "government",
+  "parent": null,
+  "url": "https://www.bsc.es",
+  "families": [
+    {
+      "id": "salamandra-alia",
+      "name": "Salamandra / ALIA",
+      "modality": "language",
+      "models": [
+        {
+          "id": "salamandra",
+          "name": "Salamandra",
+          "released": "2024-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Salamandra 2B",
+            "Salamandra 7B"
+          ],
+          "notes": "Open multilingual models for Spanish, Catalan and 33 other European languages in 2B, 7B and 40B sizes.",
+          "source": "https://arxiv.org/abs/2502.08489",
+          "verified": false
+        },
+        {
+          "id": "alia-40b",
+          "name": "ALIA-40b",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "40B model of Spain's public ALIA AI infrastructure.",
+          "source": "https://huggingface.co/BSC-LT/ALIA-40b",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

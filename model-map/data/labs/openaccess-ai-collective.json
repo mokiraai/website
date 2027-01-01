@@ -1,0 +1,118 @@
+{
+  "id": "openaccess-ai-collective",
+  "name": "OpenAccess AI Collective",
+  "country": "US",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://huggingface.co/openaccess-ai-collective",
+  "families": [
+    {
+      "id": "oaic",
+      "name": "OpenAccess AI Collective fine-tunes",
+      "modality": "language",
+      "models": [
+        {
+          "id": "wizard-mega-13b",
+          "name": "Wizard Mega 13B",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "LLaMA 13B trained on combined ShareGPT, WizardLM and Wizard-Vicuna data.",
+          "source": "https://huggingface.co/openaccess-ai-collective/wizard-mega-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openaccess-ai-collective/wizard-mega-13b"
+            }
+          ]
+        },
+        {
+          "id": "manticore-13b",
+          "name": "Manticore 13B",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Successor to Wizard Mega trained on a wider set of instruction datasets.",
+          "source": "https://huggingface.co/openaccess-ai-collective/manticore-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openaccess-ai-collective/manticore-13b"
+            }
+          ]
+        },
+        {
+          "id": "hippogriff-30b-chat",
+          "name": "Hippogriff 30B Chat",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Chat-focused 30B LLaMA fine-tune.",
+          "source": "https://huggingface.co/openaccess-ai-collective/hippogriff-30b-chat",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 30B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openaccess-ai-collective/hippogriff-30b-chat"
+            }
+          ]
+        },
+        {
+          "id": "minotaur-13b",
+          "name": "Minotaur 13B",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Instruction model trained only on fully open datasets.",
+          "source": "https://huggingface.co/openaccess-ai-collective/minotaur-13b",
+          "verified": true
+        },
+        {
+          "id": "minotaur-15b",
+          "name": "Minotaur 15B",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Minotaur variant trained on StarCoderPlus.",
+          "source": "https://huggingface.co/openaccess-ai-collective/minotaur-15b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "BigCode",
+              "name": "StarCoderPlus",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openaccess-ai-collective/minotaur-15b"
+            }
+          ]
+        },
+        {
+          "id": "jackalope-7b",
+          "name": "Jackalope 7B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Mistral 7B trained on SlimOrca plus multi-turn datasets.",
+          "source": "https://huggingface.co/openaccess-ai-collective/jackalope-7b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/openaccess-ai-collective/jackalope-7b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

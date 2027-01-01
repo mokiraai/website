@@ -1,0 +1,48 @@
+{
+  "id": "heygen",
+  "name": "HeyGen",
+  "country": "US",
+  "founded": 2020,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.heygen.com",
+  "families": [
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "modality": "video",
+      "models": [
+        {
+          "id": "avatar-3-0",
+          "name": "Avatar 3.0",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Avatar model generation adding expressive full-body motion and emotion.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "avatar-iv",
+          "name": "Avatar IV",
+          "released": "2025-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generates an expressive talking avatar video from a single photo and a voice script.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "avatar-v",
+          "name": "Avatar V",
+          "released": "2026-04-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Avatar model that separates a recorded performance from appearance, needing about 15 seconds of reference footage.",
+          "source": "https://www.heygen.com/blog/announcing-avatar-v",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

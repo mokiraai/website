@@ -1,0 +1,279 @@
+{
+  "id": "xiaomi",
+  "name": "Xiaomi",
+  "country": "CN",
+  "founded": 2010,
+  "kind": "company",
+  "parent": null,
+  "url": "https://mimo.xiaomi.com",
+  "families": [
+    {
+      "id": "milm",
+      "name": "MiLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "milm-6b",
+          "name": "MiLM-6B",
+          "released": "2023-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Xiaomi's first in-house LLM, with 6.4B parameters.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "milm2",
+          "name": "MiLM2",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation model matrix from 0.3B to 30B for cloud and device.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mimo",
+      "name": "MiMo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gemmax2-28",
+          "name": "GemmaX2-28",
+          "released": "2024-11-28",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "9B"
+          ],
+          "notes": "Many-to-many translation models for 28 languages.",
+          "source": "https://huggingface.co/xiaomi-research/GemmaX2-28-9B-v0.1",
+          "verified": true
+        },
+        {
+          "id": "mimo-7b",
+          "name": "MiMo-7B",
+          "released": "2025-04-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning model trained from scratch, released as base, SFT and RL checkpoints.",
+          "source": "https://arxiv.org/abs/2505.07608",
+          "verified": true
+        },
+        {
+          "id": "mimo-vl-7b",
+          "name": "MiMo-VL-7B",
+          "released": "2025-05-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open vision-language models.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-flash",
+          "name": "MiMo-V2-Flash",
+          "released": "2025-12-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open MoE model aimed at fast agentic coding.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+          "verified": true
+        },
+        {
+          "id": "milmmt-46",
+          "name": "MiLMMT-46",
+          "released": "2026-01-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "4B",
+            "12B"
+          ],
+          "notes": "Translation models covering 46 languages.",
+          "source": "https://huggingface.co/xiaomi-research/MiLMMT-46-12B-v0.1",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-pro",
+          "name": "MiMo-V2-Pro",
+          "released": "2026-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Flagship agent model with 1M-token context, previously listed anonymously as Hunter Alpha.",
+          "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-omni",
+          "name": "MiMo-V2-Omni",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Multimodal model handling image, video and audio input.",
+          "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-5",
+          "name": "MiMo-V2.5",
+          "released": "2026-04-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MiMo-V2.5-Base"
+          ],
+          "notes": "Sparse-MoE generation with million-token context, released with open weights.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-5-pro",
+          "name": "MiMo-V2.5-Pro",
+          "released": "2026-04-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Larger sibling of MiMo-V2.5.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MiMo-V2.6-Pro-RL",
+            "MiMo-V2.6-Pro-MOPD"
+          ],
+          "notes": "Open-weight flagship trained with scaled reinforcement learning, released under MIT.",
+          "source": "https://technode.com/2026/09/22/xiaomi-open-sources-mimo-v2-6-models-after-scaling-reinforcement-learning/",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-6-flash",
+          "name": "MiMo-V2.6-Flash",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Faster member of the V2.6 series.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-6-distill-qwen-9b",
+          "name": "MiMo-V2.6-Distill-Qwen-9B",
+          "released": "2026-09-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "9B agentic model made by fine-tuning Qwen3.5-9B on MiMo-generated data.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.5-9B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
+            },
+            {
+              "lab": "Xiaomi",
+              "name": "MiMo-V2.6",
+              "relation": "distillation",
+              "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
+            }
+          ]
+        },
+        {
+          "id": "xiaomi-ocr-0",
+          "name": "Xiaomi-OCR-0",
+          "released": "2026-09-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open OCR model.",
+          "source": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mimo-audio",
+      "name": "MiMo audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "mimo-audio",
+          "name": "MiMo-Audio",
+          "released": "2025-09-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "7B audio language model showing few-shot generalisation.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-5-tts",
+          "name": "MiMo-V2.5-TTS",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech synthesis series in the V2.5 generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "mimo-v2-tts",
+          "name": "MiMo-V2-TTS",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Speech synthesis model trained on over 100 million hours of audio.",
+          "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
+          "verified": true
+        },
+        {
+          "id": "mimo-v2-5-asr",
+          "name": "MiMo-V2.5-ASR",
+          "released": "2026-04-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Speech recognition model.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mimo-embodied",
+      "name": "MiMo embodied and driving",
+      "modality": "world",
+      "models": [
+        {
+          "id": "mimo-embodied",
+          "name": "MiMo-Embodied",
+          "released": "2025-11-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Cross-embodied foundation model for autonomous driving and embodied AI.",
+          "source": "https://huggingface.co/XiaomiMiMo/MiMo-Embodied-7B",
+          "verified": true
+        },
+        {
+          "id": "onevl",
+          "name": "OneVL",
+          "released": "2026-05-01",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Vision-language model for driving evaluated on NAVSIM.",
+          "source": "https://huggingface.co/xiaomi-research/OneVL_NAVSIM",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

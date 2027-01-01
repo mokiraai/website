@@ -1,0 +1,55 @@
+{
+  "id": "gladia",
+  "name": "Gladia",
+  "country": "FR",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.gladia.io",
+  "families": [
+    {
+      "id": "whisper-zero",
+      "name": "Whisper-Zero",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "whisper-zero",
+          "name": "Whisper-Zero",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Gladia's reworked Whisper-based transcription system aimed at removing hallucinations.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "solaria",
+      "name": "Solaria",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "solaria-1",
+          "name": "Solaria-1",
+          "released": "2025-04-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Multilingual real-time speech-to-text model covering 100 languages.",
+          "source": "https://gladia.io/blog/introducing-solaria-the-first-truly-universal-speech-to-text-model",
+          "verified": true
+        },
+        {
+          "id": "solaria-3",
+          "name": "Solaria-3",
+          "released": "2026-06-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech-to-text model focused on accuracy in European languages.",
+          "source": "https://dev.to/gladia-io/introducing-solaria-3-the-most-accurate-speech-to-text-model-for-european-languages-1b86",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "lightricks",
+  "name": "Lightricks",
+  "country": "IL",
+  "founded": 2013,
+  "kind": "company",
+  "parent": null,
+  "url": "https://ltx.io",
+  "families": [
+    {
+      "id": "ltx",
+      "name": "LTX",
+      "modality": "video",
+      "models": [
+        {
+          "id": "ltx-video",
+          "name": "LTX-Video",
+          "released": "2024-11-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "LTX-Video 0.9",
+            "0.9.1",
+            "0.9.5",
+            "0.9.6",
+            "0.9.6 distilled"
+          ],
+          "notes": "Open-weight DiT video model (about 2B parameters) able to generate faster than real time.",
+          "source": "https://huggingface.co/Lightricks/LTX-Video",
+          "verified": true
+        },
+        {
+          "id": "ltxv-13b",
+          "name": "LTXV 13B",
+          "released": "2025-05-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "LTXV 13B 0.9.7",
+            "LTXV 13B 0.9.8",
+            "LTXV 13B distilled"
+          ],
+          "notes": "13B-parameter LTX-Video model (0.9.7) with multiscale rendering, followed by 0.9.8 for long-form generation.",
+          "source": "https://huggingface.co/Lightricks/LTX-Video",
+          "verified": false
+        },
+        {
+          "id": "ltx-2",
+          "name": "LTX-2",
+          "released": "2025-10-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "dev",
+            "distilled"
+          ],
+          "notes": "Joint audio-video foundation model with native 4K, announced October 2025 and released with open weights on 2026-01-06.",
+          "source": "https://ltx.io/blog/ltx-2-is-now-open-source",
+          "verified": true
+        },
+        {
+          "id": "ltx-2-3",
+          "name": "LTX-2.3",
+          "released": "2026-03-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ltx-2.3-22b-dev",
+            "ltx-2.3-22b-distilled"
+          ],
+          "notes": "Refinement of LTX-2 with sharper video, native portrait and cleaner audio.",
+          "source": "https://huggingface.co/Lightricks/LTX-2.3",
+          "verified": true
+        },
+        {
+          "id": "ltx-2-5",
+          "name": "LTX-2.5",
+          "released": "2026-08-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "dev",
+            "distilled"
+          ],
+          "notes": "Adds native multi-shot generation, a diffusion video decoder and a Gemma-based text encoder.",
+          "source": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified": true
+        },
+        {
+          "id": "ltx-alphagen",
+          "name": "LTX Alphagen",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "LTX model listed in Runway's changelog on 2026-11-13; no Lightricks announcement was found.",
+          "source": "https://runway.com/changelog",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

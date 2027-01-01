@@ -1,0 +1,185 @@
+{
+  "id": "iflytek",
+  "name": "iFlytek",
+  "country": "CN",
+  "founded": 1999,
+  "kind": "company",
+  "parent": null,
+  "url": "https://xinghuo.xfyun.cn",
+  "families": [
+    {
+      "id": "spark",
+      "name": "Spark (Xinghuo)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "spark-v1-0",
+          "name": "Spark V1.0",
+          "released": "2023-05-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First iFlytek Spark cognitive model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-v1-5",
+          "name": "Spark V1.5",
+          "released": "2023-06-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Upgrade to open-domain Q&A and multi-turn dialogue.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-v2-0",
+          "name": "Spark V2.0",
+          "released": "2023-08-15",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Added code generation and multimodal abilities.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-v3-0",
+          "name": "Spark V3.0",
+          "released": "2023-10-24",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Release iFlytek benchmarked against ChatGPT in Chinese.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-v3-5",
+          "name": "Spark V3.5",
+          "released": "2024-01-30",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "iFlytekSpark-13B"
+          ],
+          "notes": "First Spark trained on domestic compute, alongside the open iFlytekSpark-13B.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-v4-0",
+          "name": "Spark V4.0",
+          "released": "2024-06-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flagship benchmarked against GPT-4 Turbo.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-4-0-turbo",
+          "name": "Spark 4.0 Turbo",
+          "released": "2024-10-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster flagship update at the 1024 developer festival.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-x1",
+          "name": "Spark X1",
+          "released": "2025-01-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Deep-reasoning model trained on fully domestic compute.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-x1-5",
+          "name": "Spark X1.5",
+          "released": "2025-11-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "MoE reasoning model with improved efficiency.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "spark-x2",
+          "name": "Spark X2",
+          "released": "2026-02-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "293B sparse MoE trained entirely on domestic compute.",
+          "source": "https://stock.10jqka.com.cn/20260212/c674744993.shtml",
+          "verified": true
+        },
+        {
+          "id": "spark-x2-5",
+          "name": "Spark X2.5",
+          "released": "2026-09-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "293B-A30B MoE text model with 256K context.",
+          "source": "https://stock.10jqka.com.cn/20260907/c679649499.shtml",
+          "verified": true
+        },
+        {
+          "id": "spark-x2-6",
+          "name": "Spark X2.6",
+          "released": "2026-10-22",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Device-cloud family led by a 293B-A30B cloud model with 1M-token context.",
+          "source": "https://www.pandaily.com/iflytek-spark-x2-6-domestic-compute-training-open-source-4b-on-device-sparkaudio",
+          "verified": true
+        },
+        {
+          "id": "spark-x2-6-4b",
+          "name": "Spark X2.6-4B",
+          "released": "2026-10-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-source 4B on-device model released under Apache 2.0.",
+          "source": "https://www.pandaily.com/iflytek-spark-x2-6-domestic-compute-training-open-source-4b-on-device-sparkaudio",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "spark-audio",
+      "name": "SparkAudio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "sparkaudio-1-0",
+          "name": "SparkAudio 1.0",
+          "released": "2026-10-22",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech model released with the Spark X2.6 family.",
+          "source": "https://www.pandaily.com/iflytek-spark-x2-6-domestic-compute-training-open-source-4b-on-device-sparkaudio",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "spark-science",
+      "name": "Spark science models",
+      "modality": "science",
+      "models": [
+        {
+          "id": "spark-chemistry-x1-13b",
+          "name": "Spark Chemistry-X1-13B",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Chemistry-specialised LLM built on the Spark X1 base.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

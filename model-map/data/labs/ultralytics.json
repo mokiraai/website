@@ -1,0 +1,96 @@
+{
+  "id": "ultralytics",
+  "name": "Ultralytics",
+  "country": "US",
+  "founded": 2014,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.ultralytics.com",
+  "families": [
+    {
+      "id": "yolo",
+      "name": "Ultralytics YOLO",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "yolov5",
+          "name": "YOLOv5",
+          "released": "2020-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "n",
+            "s",
+            "m",
+            "l",
+            "x"
+          ],
+          "notes": "PyTorch-native YOLO that became the most widely deployed detector.",
+          "source": "https://github.com/ultralytics/yolov5",
+          "verified": false
+        },
+        {
+          "id": "yolov8",
+          "name": "YOLOv8",
+          "released": "2023-01-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "n",
+            "s",
+            "m",
+            "l",
+            "x"
+          ],
+          "notes": "Anchor-free detector with unified detect, segment, pose and classify tasks.",
+          "source": "https://github.com/ultralytics/ultralytics",
+          "verified": false
+        },
+        {
+          "id": "yolo11",
+          "name": "YOLO11",
+          "released": "2024-09-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "n",
+            "s",
+            "m",
+            "l",
+            "x"
+          ],
+          "notes": "Refined architecture with fewer parameters than YOLOv8 at higher accuracy.",
+          "source": "https://docs.ultralytics.com/models/yolo11/",
+          "verified": false
+        },
+        {
+          "id": "yolo26",
+          "name": "YOLO26",
+          "released": "2026-01-14",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "n",
+            "s",
+            "m",
+            "l",
+            "x"
+          ],
+          "notes": "NMS-free edge-first model announced at YOLO Vision 2025 and released in January 2026.",
+          "source": "https://www.businesswire.com/news/home/20260114168538/en",
+          "verified": true
+        },
+        {
+          "id": "yolo27",
+          "name": "YOLO27",
+          "released": "2026-09-13",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Next flagship generation unveiled at YOLO Vision 2026, with weights not yet released.",
+          "source": "https://docs.ultralytics.com/models/yolo27",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

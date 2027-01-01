@@ -1,0 +1,36 @@
+{
+  "id": "goto-sahabat-ai",
+  "name": "Sahabat-AI (GoTo / Indosat)",
+  "country": "ID",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://sahabat-ai.com",
+  "families": [
+    {
+      "id": "sahabat-ai",
+      "name": "Sahabat-AI",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sahabat-ai-v1",
+          "name": "Sahabat-AI v1",
+          "released": "2024-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open Indonesian and regional-language models built on SEA-LION's Gemma 2 and Llama 3 checkpoints.",
+          "source": "https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "AI Singapore",
+              "name": "SEA-LION v3 (Gemma 2 9B)",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

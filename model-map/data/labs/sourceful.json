@@ -1,0 +1,54 @@
+{
+  "id": "sourceful",
+  "name": "Sourceful",
+  "country": "GB",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.sourceful.com",
+  "families": [
+    {
+      "id": "riverflow",
+      "name": "Riverflow",
+      "modality": "image",
+      "models": [
+        {
+          "id": "riverflow-1",
+          "name": "Riverflow 1",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Sourceful's first image generation and editing model for design and packaging work.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "riverflow-2",
+          "name": "Riverflow 2",
+          "released": "2025-12-08",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Riverflow V2 Fast",
+            "Riverflow V2 Standard",
+            "Riverflow V2 Pro",
+            "Riverflow V2 Max"
+          ],
+          "notes": "Unified text-to-image and editing family, previewed in December 2025 with Pro released 2026-02-02.",
+          "source": "https://openrouter.ai/sourceful/riverflow-v2-pro",
+          "verified": true
+        },
+        {
+          "id": "riverflow-2-6-pro",
+          "name": "Riverflow 2.6 Pro",
+          "released": "2026-10-29",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Later revision of the Riverflow 2 family.",
+          "source": "https://openrouter.ai/sourceful/riverflow-v2.6-pro-20261029",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

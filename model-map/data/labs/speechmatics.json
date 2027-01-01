@@ -1,0 +1,106 @@
+{
+  "id": "speechmatics",
+  "name": "Speechmatics",
+  "country": "GB",
+  "founded": 2006,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.speechmatics.com",
+  "families": [
+    {
+      "id": "ursa",
+      "name": "Ursa",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "ursa",
+          "name": "Ursa",
+          "released": "2023-03-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Self-supervised speech-to-text model that claimed leading accuracy across accents.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ursa-2",
+          "name": "Ursa 2",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Accuracy update across more than 50 languages.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "Flow",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "flow",
+          "name": "Flow",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Conversational voice agent API combining speech recognition, an LLM and speech output.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "melia",
+      "name": "Melia",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "melia",
+          "name": "Melia",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Single multilingual speech-to-text model covering every supported language.",
+          "source": "https://www.speechmatics.com/company/articles-and-news/introducing-melia-multilingual-speech-to-text-model",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "linden",
+      "name": "Linden",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "linden",
+          "name": "Linden",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Model behind Agent STT, tuned for semantic accuracy in voice-agent conversations.",
+          "source": "https://www.techdogs.com/tech-news/globe-newswire/speechmatics-launches-agent-stt-for-the-speech-errors-that-derail-voice-agents",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "oak",
+      "name": "Oak",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "oak-1",
+          "name": "Oak 1",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Medical transcription model.",
+          "source": "https://speechmatics.featurebase.app/en/changelog",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

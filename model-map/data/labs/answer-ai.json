@@ -1,0 +1,60 @@
+{
+  "id": "answer-ai",
+  "name": "Answer.AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.answer.ai",
+  "families": [
+    {
+      "id": "modernbert",
+      "name": "ModernBERT",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "answerai-colbert-small-v1",
+          "name": "answerai-colbert-small-v1",
+          "released": "2024-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "33M-parameter ColBERT model trained with the JaColBERTv2.5 recipe.",
+          "source": "https://huggingface.co/answerdotai/answerai-colbert-small-v1",
+          "verified": true
+        },
+        {
+          "id": "modernbert",
+          "name": "ModernBERT",
+          "released": "2024-12-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "large"
+          ],
+          "notes": "Modernised encoder-only model with 8192-token context, built with LightOn.",
+          "source": "https://arxiv.org/abs/2412.13663",
+          "verified": true
+        },
+        {
+          "id": "modernbert-large-instruct",
+          "name": "ModernBERT-Large-Instruct",
+          "released": "2025-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "ModernBERT tuned to do zero-shot tasks through its masked-LM head.",
+          "source": "https://huggingface.co/answerdotai/ModernBERT-Large-Instruct",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Answer.AI",
+              "name": "ModernBERT-large",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/answerdotai/ModernBERT-Large-Instruct"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

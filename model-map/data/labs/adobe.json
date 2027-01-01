@@ -1,0 +1,166 @@
+{
+  "id": "adobe",
+  "name": "Adobe",
+  "country": "US",
+  "founded": 1982,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.adobe.com",
+  "families": [
+    {
+      "id": "firefly-image",
+      "name": "Firefly Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "firefly-image-1",
+          "name": "Firefly Image 1",
+          "released": "2023-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Original Firefly text-to-image model, trained on Adobe Stock and licensed content and launched in public beta.",
+          "source": "https://en.wikipedia.org/wiki/Adobe_Firefly",
+          "verified": true
+        },
+        {
+          "id": "firefly-image-2",
+          "name": "Firefly Image 2",
+          "released": "2023-10-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation model with higher quality and Generative Match, announced at MAX 2023.",
+          "source": "https://news.adobe.com/news/news-details/2023/adobe-releases-next-generation-of-firefly-models",
+          "verified": true
+        },
+        {
+          "id": "firefly-image-3",
+          "name": "Firefly Image 3",
+          "released": "2024-04-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Foundation model with better photorealism plus Style and Structure Reference, debuted at MAX London.",
+          "source": "https://news.adobe.com/news/news-details/2024/adobe-introduces-firefly-image-3-foundation-model-to-take-creative-exploration-and-ideation-to-new-heights",
+          "verified": true
+        },
+        {
+          "id": "firefly-image-4",
+          "name": "Firefly Image 4",
+          "released": "2025-04-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster model with improved realism and control, launched with the redesigned Firefly app.",
+          "source": "https://blog.adobe.com/en/publish/2025/04/24/adobe-firefly-next-evolution-creative-ai-is-here",
+          "verified": true
+        },
+        {
+          "id": "firefly-image-4-ultra",
+          "name": "Firefly Image 4 Ultra",
+          "released": "2025-04-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Higher-detail tier of Image 4 for complex scenes and small structures.",
+          "source": "https://blog.adobe.com/en/publish/2025/04/24/adobe-firefly-next-evolution-creative-ai-is-here",
+          "verified": true
+        },
+        {
+          "id": "firefly-image-5",
+          "name": "Firefly Image 5",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Native 4MP generation with prompt-based and layered editing; public beta at MAX 2025 and generally available by March 2026.",
+          "source": "https://news.adobe.com/news/2025/10/adobe-max-2025-firefly",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "firefly-vector",
+      "name": "Firefly Vector",
+      "modality": "image",
+      "models": [
+        {
+          "id": "firefly-vector-model",
+          "name": "Firefly Vector Model",
+          "released": "2023-10-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generative model for editable vector graphics, powering Text to Vector Graphic in Illustrator.",
+          "source": "https://news.adobe.com/news/news-details/2023/adobe-releases-next-generation-of-firefly-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "firefly-design",
+      "name": "Firefly Design",
+      "modality": "image",
+      "models": [
+        {
+          "id": "firefly-design-model",
+          "name": "Firefly Design Model",
+          "released": "2023-10-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Generates editable template designs, powering Text to Template in Adobe Express.",
+          "source": "https://news.adobe.com/news/news-details/2023/adobe-releases-next-generation-of-firefly-models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "firefly-video",
+      "name": "Firefly Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "firefly-video-model",
+          "name": "Firefly Video Model",
+          "released": "2024-10-14",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Commercially safe text- and image-to-video model, in beta from October 2024 and launched in the Firefly app in February 2025.",
+          "source": "https://www.businesswire.com/news/home/20241014237239/en/Adobe-Launches-Firefly-Video-Model-and-Enhances-Image-Vector-and-Design-Models",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "firefly-audio",
+      "name": "Firefly Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "firefly-sound-effects",
+          "name": "Generate Sound Effects",
+          "released": "2025-07-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Firefly feature model that creates sound effects from text and voice performance, launched in beta.",
+          "source": "https://blog.adobe.com/en/publish/2025/07/17/firefly-adds-new-video-capabilities-industry-leading-ai-models-generate-sound-effects-feature",
+          "verified": true
+        },
+        {
+          "id": "firefly-audio-model",
+          "name": "Firefly Audio Model",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Powers Generate Soundtrack, producing licensed instrumental tracks of up to five minutes synced to video.",
+          "source": "https://news.adobe.com/news/2025/10/adobe-max-2025-firefly",
+          "verified": true
+        },
+        {
+          "id": "firefly-speech-model",
+          "name": "Firefly Speech Model",
+          "released": "2025-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Powers Generate Speech text-to-speech voiceovers alongside partner voices.",
+          "source": "https://news.adobe.com/news/2025/10/adobe-max-2025-firefly",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

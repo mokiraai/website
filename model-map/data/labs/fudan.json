@@ -1,0 +1,55 @@
+{
+  "id": "fudan",
+  "name": "Fudan University (OpenMOSS / FuXi)",
+  "country": "CN",
+  "founded": 1905,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://github.com/OpenMOSS",
+  "families": [
+    {
+      "id": "moss",
+      "name": "MOSS",
+      "modality": "language",
+      "models": [
+        {
+          "id": "moss",
+          "name": "MOSS",
+          "released": "2023-02-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First ChatGPT-style Chinese conversational model opened to the public; 16B weights released in April 2023.",
+          "source": "https://huggingface.co/OpenMOSS-Team/moss-moon-003-sft",
+          "verified": false
+        },
+        {
+          "id": "speechgpt",
+          "name": "SpeechGPT",
+          "released": "2023-05-18",
+          "status": "research",
+          "open_weights": true,
+          "notes": "LLM with intrinsic cross-modal speech conversation ability.",
+          "source": "https://arxiv.org/abs/2305.11000",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fuxi",
+      "name": "FuXi",
+      "modality": "science",
+      "models": [
+        {
+          "id": "fuxi",
+          "name": "FuXi",
+          "released": "2023-06-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Cascade machine-learning system for 15-day global weather forecasts.",
+          "source": "https://arxiv.org/abs/2306.12873",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

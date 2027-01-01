@@ -1,0 +1,162 @@
+{
+  "id": "lg-ai-research",
+  "name": "LG AI Research",
+  "country": "KR",
+  "founded": 2020,
+  "kind": "company",
+  "parent": "LG",
+  "url": "https://www.lgresearch.ai",
+  "families": [
+    {
+      "id": "exaone",
+      "name": "EXAONE",
+      "modality": "language",
+      "models": [
+        {
+          "id": "exaone-1-0",
+          "name": "EXAONE 1.0",
+          "released": "2021-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "LG's first multimodal hyperscale model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "exaone-2-0",
+          "name": "EXAONE 2.0",
+          "released": "2023-07-19",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Bilingual multimodal generation with Universe, Discovery and Atelier platforms.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "exaone-3-0",
+          "name": "EXAONE 3.0",
+          "released": "2024-08-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7.8B instruction-tuned model, LG's first open-weight release.",
+          "source": "https://arxiv.org/abs/2408.03541",
+          "verified": true
+        },
+        {
+          "id": "exaone-3-5",
+          "name": "EXAONE 3.5",
+          "released": "2024-12-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "EXAONE 3.5 2.4B",
+            "EXAONE 3.5 7.8B",
+            "EXAONE 3.5 32B"
+          ],
+          "notes": "Open models in 2.4B, 7.8B and 32B sizes with 32k context.",
+          "source": "https://arxiv.org/abs/2412.04862",
+          "verified": true
+        },
+        {
+          "id": "exaone-deep",
+          "name": "EXAONE Deep",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "EXAONE Deep 2.4B",
+            "EXAONE Deep 7.8B",
+            "EXAONE Deep 32B"
+          ],
+          "notes": "Open reasoning models for maths, science and coding.",
+          "source": "https://arxiv.org/abs/2503.12524",
+          "verified": true
+        },
+        {
+          "id": "exaone-4-0",
+          "name": "EXAONE 4.0",
+          "released": "2025-07-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "EXAONE 4.0 32B",
+            "EXAONE 4.0 1.2B"
+          ],
+          "notes": "Hybrid model unifying general and reasoning modes in 32B and 1.2B sizes.",
+          "source": "https://arxiv.org/abs/2507.11407",
+          "verified": true
+        },
+        {
+          "id": "exaone-4-5",
+          "name": "EXAONE 4.5",
+          "released": "2026-04-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "LG's first open-weight vision-language model, aimed at industrial and physical AI.",
+          "source": "https://arxiv.org/abs/2604.08644",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "k-exaone",
+      "name": "K-EXAONE",
+      "modality": "language",
+      "models": [
+        {
+          "id": "k-exaone-2-0",
+          "name": "K-EXAONE 2.0",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "750B second model of the sovereign AI project, described as Korea's largest; exact date not confirmed.",
+          "source": "https://lg.co.kr/media/release/30411",
+          "verified": false
+        },
+        {
+          "id": "k-exaone",
+          "name": "K-EXAONE",
+          "released": "2026-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "K-EXAONE 236B-A23B"
+          ],
+          "notes": "236B mixture-of-experts model (23B active) built for Korea's sovereign AI foundation model project and released on Hugging Face.",
+          "source": "https://arxiv.org/abs/2601.01739",
+          "verified": true
+        },
+        {
+          "id": "k-exaone-2-5",
+          "name": "K-EXAONE 2.5",
+          "released": "2026-11-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Further-trained version of K-EXAONE 2.0 with large agentic gains, offered through a free API; weight release not confirmed.",
+          "source": "https://www.koreatimes.co.kr/business/companies/20261109/lg-ai-research-opens-k-exaone-25-api-free-of-charge",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "exaone-path",
+      "name": "EXAONE Path",
+      "modality": "science",
+      "models": [
+        {
+          "id": "exaone-path",
+          "name": "EXAONE Path",
+          "released": "2024-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "EXAONE Path 2.0"
+          ],
+          "notes": "Open pathology foundation model for whole-slide images, followed by 2.0 in 2025.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

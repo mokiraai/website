@@ -1,0 +1,991 @@
+{
+  "id": "microsoft",
+  "name": "Microsoft",
+  "country": "US",
+  "founded": 1975,
+  "kind": "company",
+  "parent": null,
+  "url": "https://microsoft.ai",
+  "families": [
+    {
+      "id": "mai-text",
+      "name": "MAI (reasoning & language)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mai-ds-r1",
+          "name": "MAI-DS-R1",
+          "released": "2025-04-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "DeepSeek R1 post-trained by Microsoft AI for safety and to remove censorship.",
+          "source": "https://huggingface.co/microsoft/MAI-DS-R1",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-R1",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/microsoft/MAI-DS-R1"
+            }
+          ]
+        },
+        {
+          "id": "mai-1-preview",
+          "name": "MAI-1-preview",
+          "released": "2025-08-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Microsoft AI's first in-house end-to-end trained foundation model, tested publicly on LMArena.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "mai-thinking-1",
+          "name": "MAI Thinking 1",
+          "released": "2026-06-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Microsoft's first reasoning model, a 35B-active-parameter mixture-of-experts with 256K context trained without distillation.",
+          "source": "https://microsoft.ai/news/introducing-mai-thinking-1/",
+          "verified": true
+        },
+        {
+          "id": "decision-1-1",
+          "name": "Decision 1.1",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Model-routing model that sends work to larger models only when needed.",
+          "source": "https://microsoft.ai/news/microsoft-ignite-2026/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mai-code",
+      "name": "MAI Code / Cyber",
+      "modality": "code",
+      "models": [
+        {
+          "id": "mai-cyber-1-1-flash",
+          "name": "MAI Cyber 1.1 Flash",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Predecessor security model referenced in the MAI Cyber 2 Flash launch; release date not confirmed.",
+          "source": "https://microsoft.ai/news/microsoft-ignite-2026/",
+          "verified": false
+        },
+        {
+          "id": "mai-code-1-flash",
+          "name": "MAI Code 1 Flash",
+          "released": "2026-06-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lightweight 5B-parameter coding model tuned for VS Code and the GitHub Copilot CLI.",
+          "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
+          "verified": true
+        },
+        {
+          "id": "mai-code-1-1-flash",
+          "name": "MAI Code 1.1 Flash",
+          "released": "2026-08-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, cheaper update to MAI Code 1 Flash.",
+          "source": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
+          "verified": true
+        },
+        {
+          "id": "mai-cyber-1-flash",
+          "name": "MAI Cyber 1 Flash",
+          "released": "2026-08-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First MAI security model, introduced inside Microsoft's MDASH defence system.",
+          "source": "https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/",
+          "verified": true
+        },
+        {
+          "id": "mai-code-2",
+          "name": "MAI Code 2",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Coding model for everyday enterprise tasks, available in GitHub Copilot.",
+          "source": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+          "verified": true
+        },
+        {
+          "id": "mai-code-2-flash",
+          "name": "MAI Code 2 Flash",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Lower-cost coding model for high-volume routine tasks.",
+          "source": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+          "verified": true
+        },
+        {
+          "id": "mai-cyber-2-flash",
+          "name": "MAI Cyber 2 Flash",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Security model for agentic defence at codebase scale, priced for continuous use.",
+          "source": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mai-image",
+      "name": "MAI Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "mai-image-1",
+          "name": "MAI-Image-1",
+          "released": "2025-10-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Microsoft AI's first in-house text-to-image model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "mai-image-2",
+          "name": "MAI-Image-2",
+          "released": "2026-04-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "MAI-Image-2-Efficient"
+          ],
+          "notes": "Second-generation image model; date is its Microsoft Foundry availability.",
+          "source": "https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/",
+          "verified": true
+        },
+        {
+          "id": "mai-image-2-5",
+          "name": "MAI Image 2.5",
+          "released": "2026-06-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "High-fidelity image generation and editing model launched at Build 2026.",
+          "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
+          "verified": true
+        },
+        {
+          "id": "mai-image-2-5-flash",
+          "name": "MAI Image 2.5 Flash",
+          "released": "2026-06-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, cheaper variant of MAI Image 2.5 for high-volume work.",
+          "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
+          "verified": true
+        },
+        {
+          "id": "mai-image-2-5-pro",
+          "name": "MAI Image 2.5 Pro",
+          "released": "2026-07-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Highest-fidelity tier of the MAI Image 2.5 line.",
+          "source": "https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/",
+          "verified": true
+        },
+        {
+          "id": "mai-image-2-6",
+          "name": "MAI Image 2.6",
+          "released": "2026-08-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Image model that debuted at No. 2 on the Arena leaderboard.",
+          "source": "https://microsoft.ai/news/mai-image-2-6-launches-at-no-2-on-arena-ahead-of-google-meta-and-xai/",
+          "verified": true
+        },
+        {
+          "id": "mai-image-2-7",
+          "name": "MAI Image 2.7",
+          "released": "2026-10-27",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "MAI Image 2.7 Flash"
+          ],
+          "notes": "Current MAI image generation and editing model, with a Flash variant for high volume.",
+          "source": "https://microsoft.ai/news/mai-image-2-7-debut/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mai-audio",
+      "name": "MAI Voice / Transcribe",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "mai-voice-1",
+          "name": "MAI-Voice-1",
+          "released": "2025-08-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Microsoft AI's first expressive speech generation model, used in Copilot Daily and Podcasts.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "mai-transcribe-1",
+          "name": "MAI-Transcribe-1",
+          "released": "2026-04-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First MAI speech-to-text model, launched in Microsoft Foundry.",
+          "source": "https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/",
+          "verified": true
+        },
+        {
+          "id": "mai-transcribe-1-5",
+          "name": "MAI Transcribe 1.5",
+          "released": "2026-06-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Batch speech-to-text model covering 43 languages.",
+          "source": "https://microsoft.ai/news/mai-transcribe-1-5more-accurate-context-aware-and-built-for-production/",
+          "verified": true
+        },
+        {
+          "id": "mai-voice-2",
+          "name": "MAI Voice 2",
+          "released": "2026-06-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Speech generation model with emotional control in 15 languages.",
+          "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
+          "verified": true
+        },
+        {
+          "id": "mai-voice-2-flash",
+          "name": "MAI Voice 2 Flash",
+          "released": "2026-06-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Low-latency voice model for real-time agents, announced at Build and in public preview from July 2026.",
+          "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
+          "verified": true
+        },
+        {
+          "id": "mai-transcribe-2",
+          "name": "MAI Transcribe 2",
+          "released": "2026-09-03",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multilingual transcription model that also underpins Dragon Copilot Transcribe.",
+          "source": "https://microsoft.ai/news/mai-transcribe-2-is-the-fastest-most-accurate-and-cheapest-speech-recognition-model-in-the-world/",
+          "verified": true
+        },
+        {
+          "id": "mai-transcribe-2-5",
+          "name": "MAI Transcribe 2.5",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Listed on Microsoft AI's model pages, apparently the streaming transcription model announced 1 October 2026; name-to-date match not confirmed.",
+          "source": "https://microsoft.ai/models/mai-transcribe-2-5/",
+          "verified": false
+        },
+        {
+          "id": "dragon-copilot-transcribe",
+          "name": "Dragon Copilot Transcribe",
+          "released": "2026-11-17",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Medical transcription model built on MAI Transcribe 2 for clinical conversations.",
+          "source": "https://microsoft.ai/news/microsoft-ignite-2026/",
+          "verified": true
+        },
+        {
+          "id": "mai-realtime-1",
+          "name": "MAI Realtime 1",
+          "released": "2026-11-17",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Microsoft's first live speech-to-speech model for low-latency conversation.",
+          "source": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "phi",
+      "name": "Phi",
+      "modality": "language",
+      "models": [
+        {
+          "id": "phi-1",
+          "name": "Phi-1",
+          "released": "2023-06-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.3B-parameter Python coding model trained on textbook-quality data.",
+          "source": "https://arxiv.org/abs/2306.11644",
+          "verified": false
+        },
+        {
+          "id": "phi-1-5",
+          "name": "Phi-1.5",
+          "released": "2023-09-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.3B model showing common-sense reasoning from synthetic data.",
+          "source": "https://arxiv.org/abs/2309.05463",
+          "verified": false
+        },
+        {
+          "id": "phi-2",
+          "name": "Phi-2",
+          "released": "2023-12-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2.7B small language model that popularised the SLM category.",
+          "source": "https://huggingface.co/microsoft/phi-2",
+          "verified": false
+        },
+        {
+          "id": "phi-3",
+          "name": "Phi-3",
+          "released": "2024-04-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "mini",
+            "small",
+            "medium",
+            "vision"
+          ],
+          "notes": "Small model family (mini, small, medium, vision) for on-device and cloud use.",
+          "source": "https://arxiv.org/abs/2404.14219",
+          "verified": false
+        },
+        {
+          "id": "phi-silica",
+          "name": "Phi Silica",
+          "released": "2024-05-20",
+          "status": "active",
+          "open_weights": false,
+          "notes": "NPU-optimised Phi derivative built into Copilot+ PCs.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "phi-3-5",
+          "name": "Phi-3.5",
+          "released": "2024-08-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "mini",
+            "MoE",
+            "vision"
+          ],
+          "notes": "Refresh adding a mixture-of-experts model and updated vision model.",
+          "source": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+          "verified": false
+        },
+        {
+          "id": "phi-4",
+          "name": "Phi-4",
+          "released": "2024-12-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "14B model strong at mathematical reasoning.",
+          "source": "https://arxiv.org/abs/2412.08905",
+          "verified": false
+        },
+        {
+          "id": "phi-4-mini",
+          "name": "Phi-4-mini",
+          "released": "2025-02-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3.8B text model with function calling.",
+          "source": "https://azure.microsoft.com/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
+          "verified": false
+        },
+        {
+          "id": "phi-4-multimodal",
+          "name": "Phi-4-multimodal",
+          "released": "2025-02-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "5.6B model unifying speech, vision and text input.",
+          "source": "https://azure.microsoft.com/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
+          "verified": false
+        },
+        {
+          "id": "phi-4-reasoning",
+          "name": "Phi-4-reasoning",
+          "released": "2025-04-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Phi-4-reasoning-plus",
+            "Phi-4-mini-reasoning"
+          ],
+          "notes": "Reasoning-tuned Phi-4 models rivalling much larger systems.",
+          "source": "https://techcrunch.com/2025/04/30/microsofts-most-capable-new-phi-4-ai-model-rivals-the-performance-of-far-larger-systems",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Microsoft",
+              "name": "Phi-4",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2504.21318"
+            }
+          ]
+        },
+        {
+          "id": "mu",
+          "name": "Mu",
+          "released": "2025-06-23",
+          "status": "active",
+          "open_weights": false,
+          "notes": "330M on-device encoder-decoder model powering the Windows Settings agent.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "phi-4-mini-flash-reasoning",
+          "name": "Phi-4-mini-flash-reasoning",
+          "released": "2025-07-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3.8B reasoning model on a hybrid architecture with up to 10x higher throughput.",
+          "source": "https://azure.microsoft.com/en-us/blog/reasoning-reimagined-introducing-phi-4-mini-flash-reasoning/",
+          "verified": false
+        },
+        {
+          "id": "phi-4-reasoning-vision-15b",
+          "name": "Phi-4-reasoning-vision-15B",
+          "released": "2026-03-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "15B open-weight multimodal model combining Phi-4-Reasoning with a SigLIP-2 encoder that decides when to reason.",
+          "source": "https://huggingface.co/microsoft/phi-4-reasoning-vision-15b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "bitnet",
+      "name": "BitNet",
+      "modality": "language",
+      "models": [
+        {
+          "id": "bitnet",
+          "name": "BitNet",
+          "released": "2023-10-17",
+          "status": "research",
+          "open_weights": false,
+          "notes": "1-bit transformer architecture for LLMs.",
+          "source": "https://arxiv.org/abs/2310.11453",
+          "verified": false
+        },
+        {
+          "id": "bitnet-b1-58",
+          "name": "BitNet b1.58",
+          "released": "2024-02-27",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Ternary-weight LLM design matching full-precision quality at far lower cost.",
+          "source": "https://arxiv.org/abs/2402.17764",
+          "verified": false
+        },
+        {
+          "id": "bitnet-b1-58-2b4t",
+          "name": "BitNet b1.58 2B4T",
+          "released": "2025-04-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First open-weight native 1.58-bit LLM at 2B parameters.",
+          "source": "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "orca-wizard",
+      "name": "Orca / WizardLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "orca",
+          "name": "Orca",
+          "released": "2023-06-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "13B model taught via explanation traces from a larger teacher model.",
+          "source": "https://arxiv.org/abs/2306.02707",
+          "verified": false
+        },
+        {
+          "id": "orca-2",
+          "name": "Orca 2",
+          "released": "2023-11-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "Small models taught varied reasoning strategies.",
+          "source": "https://arxiv.org/abs/2311.11045",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "encoders",
+      "name": "Turing / MSR language models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mt-dnn",
+          "name": "MT-DNN",
+          "released": "2019-01-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multi-task deep neural network for language understanding.",
+          "source": "https://arxiv.org/abs/1901.11504",
+          "verified": false
+        },
+        {
+          "id": "unilm",
+          "name": "UniLM",
+          "released": "2019-05-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified pretraining for understanding and generation.",
+          "source": "https://arxiv.org/abs/1905.03197",
+          "verified": false
+        },
+        {
+          "id": "dialogpt",
+          "name": "DialoGPT",
+          "released": "2019-11-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "GPT-2-based conversational response model trained on Reddit.",
+          "source": "https://arxiv.org/abs/1911.00536",
+          "verified": false
+        },
+        {
+          "id": "turing-nlg",
+          "name": "Turing-NLG",
+          "released": "2020-02-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "17B-parameter generative model from Project Turing, the largest published at the time.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "deberta",
+          "name": "DeBERTa",
+          "released": "2020-06-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Disentangled-attention encoder that first surpassed human baseline on SuperGLUE.",
+          "source": "https://arxiv.org/abs/2006.03654",
+          "verified": false
+        },
+        {
+          "id": "biogpt",
+          "name": "BioGPT",
+          "released": "2022-10-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Generative transformer pretrained on biomedical literature.",
+          "source": "https://arxiv.org/abs/2210.10341",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "CodeBERT",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codebert",
+          "name": "CodeBERT",
+          "released": "2020-02-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Bimodal pretrained model for programming and natural languages.",
+          "source": "https://arxiv.org/abs/2002.08155",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "kosmos",
+      "name": "Kosmos / multimodal",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kosmos-1",
+          "name": "Kosmos-1",
+          "released": "2023-02-27",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Multimodal LLM that perceives images and follows instructions.",
+          "source": "https://arxiv.org/abs/2302.14045",
+          "verified": false
+        },
+        {
+          "id": "kosmos-2",
+          "name": "Kosmos-2",
+          "released": "2023-06-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Added grounding of text to image regions.",
+          "source": "https://arxiv.org/abs/2306.14824",
+          "verified": false
+        },
+        {
+          "id": "kosmos-2-5",
+          "name": "Kosmos-2.5",
+          "released": "2023-09-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal literate model for text-intensive images.",
+          "source": "https://arxiv.org/abs/2309.11419",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "florence",
+      "name": "Florence / vision",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "resnet",
+          "name": "ResNet",
+          "released": "2015-12-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Deep residual networks from Microsoft Research Asia that became the default vision backbone.",
+          "source": "https://arxiv.org/abs/1512.03385",
+          "verified": false
+        },
+        {
+          "id": "layoutlm",
+          "name": "LayoutLM",
+          "released": "2019-12-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pretraining of text and layout for document understanding.",
+          "source": "https://arxiv.org/abs/1912.13318",
+          "verified": false
+        },
+        {
+          "id": "swin-transformer",
+          "name": "Swin Transformer",
+          "released": "2021-03-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hierarchical shifted-window vision transformer.",
+          "source": "https://arxiv.org/abs/2103.14030",
+          "verified": false
+        },
+        {
+          "id": "beit",
+          "name": "BEiT",
+          "released": "2021-06-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "BERT-style masked image modelling pretraining.",
+          "source": "https://arxiv.org/abs/2106.08254",
+          "verified": false
+        },
+        {
+          "id": "trocr",
+          "name": "TrOCR",
+          "released": "2021-09-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Transformer-based optical character recognition.",
+          "source": "https://arxiv.org/abs/2109.10282",
+          "verified": false
+        },
+        {
+          "id": "florence",
+          "name": "Florence",
+          "released": "2021-11-22",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Vision foundation model behind Azure AI Vision.",
+          "source": "https://arxiv.org/abs/2111.11432",
+          "verified": false
+        },
+        {
+          "id": "florence-2",
+          "name": "Florence-2",
+          "released": "2023-11-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "large"
+          ],
+          "notes": "Prompt-based unified vision model for captioning, detection and segmentation.",
+          "source": "https://arxiv.org/abs/2311.06242",
+          "verified": false
+        },
+        {
+          "id": "omniparser",
+          "name": "OmniParser",
+          "released": "2024-08-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "OmniParser V2"
+          ],
+          "notes": "Screen-parsing model that turns UI screenshots into structured elements for agents.",
+          "source": "https://arxiv.org/abs/2408.00203",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "VALL-E / speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "speecht5",
+          "name": "SpeechT5",
+          "released": "2021-10-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified encoder-decoder pretraining for speech and text tasks.",
+          "source": "https://arxiv.org/abs/2110.07205",
+          "verified": false
+        },
+        {
+          "id": "wavlm",
+          "name": "WavLM",
+          "released": "2021-10-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Self-supervised speech model for full-stack speech processing.",
+          "source": "https://arxiv.org/abs/2110.13900",
+          "verified": false
+        },
+        {
+          "id": "naturalspeech",
+          "name": "NaturalSpeech",
+          "released": "2022-05-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "TTS system claiming human-level quality on LJSpeech.",
+          "source": "https://arxiv.org/abs/2205.04421",
+          "verified": false
+        },
+        {
+          "id": "vall-e",
+          "name": "VALL-E",
+          "released": "2023-01-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Neural codec language model for zero-shot TTS from a 3-second prompt.",
+          "source": "https://arxiv.org/abs/2301.02111",
+          "verified": false
+        },
+        {
+          "id": "vall-e-x",
+          "name": "VALL-E X",
+          "released": "2023-03-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Cross-lingual extension of VALL-E.",
+          "source": "https://arxiv.org/abs/2303.03926",
+          "verified": false
+        },
+        {
+          "id": "naturalspeech-2",
+          "name": "NaturalSpeech 2",
+          "released": "2023-04-18",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Latent diffusion TTS with zero-shot speech and singing synthesis.",
+          "source": "https://arxiv.org/abs/2304.09116",
+          "verified": false
+        },
+        {
+          "id": "naturalspeech-3",
+          "name": "NaturalSpeech 3",
+          "released": "2024-03-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Zero-shot TTS with a factorised codec and diffusion.",
+          "source": "https://arxiv.org/abs/2403.03100",
+          "verified": false
+        },
+        {
+          "id": "vasa-1",
+          "name": "VASA-1",
+          "released": "2024-04-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Real-time lifelike talking-face generation from one image and audio, withheld from release.",
+          "source": "https://arxiv.org/abs/2404.10667",
+          "verified": false
+        },
+        {
+          "id": "vall-e-2",
+          "name": "VALL-E 2",
+          "released": "2024-06-08",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Zero-shot TTS reported to reach human parity, kept as a research project.",
+          "source": "https://arxiv.org/abs/2406.05370",
+          "verified": false
+        },
+        {
+          "id": "vibevoice",
+          "name": "VibeVoice",
+          "released": "2025-08-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Long-form multi-speaker conversational TTS generating up to 90 minutes of audio.",
+          "source": "https://arxiv.org/abs/2508.19205",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "embedding",
+      "name": "E5",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "e5",
+          "name": "E5",
+          "released": "2022-12-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Weakly supervised contrastive text embedding family.",
+          "source": "https://arxiv.org/abs/2212.03533",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "agents-world",
+      "name": "Magma / agents & world models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "magma",
+          "name": "Magma",
+          "released": "2025-02-18",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Foundation model for multimodal agents acting in digital and physical worlds.",
+          "source": "https://arxiv.org/abs/2502.13130",
+          "verified": false
+        },
+        {
+          "id": "muse-wham",
+          "name": "Muse (WHAM)",
+          "released": "2025-02-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "World and Human Action Model generating game visuals and controller actions, trained on Bleeding Edge gameplay.",
+          "source": "https://huggingface.co/microsoft/wham",
+          "verified": false
+        },
+        {
+          "id": "fara-7b",
+          "name": "Fara-7B",
+          "released": "2025-11-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small computer-use agent model that operates from screenshots.",
+          "source": "https://huggingface.co/microsoft/Fara-7B",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "trellis",
+      "name": "TRELLIS",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "trellis",
+          "name": "TRELLIS",
+          "released": "2024-12-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Structured-latent model for high-quality 3D asset generation.",
+          "source": "https://arxiv.org/abs/2412.01506",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Aurora / MatterGen / science",
+      "modality": "science",
+      "models": [
+        {
+          "id": "mattergen",
+          "name": "MatterGen",
+          "released": "2023-12-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Diffusion model generating novel inorganic materials with target properties, open-sourced in January 2025.",
+          "source": "https://arxiv.org/abs/2312.03687",
+          "verified": false
+        },
+        {
+          "id": "mattersim",
+          "name": "MatterSim",
+          "released": "2024-05-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Deep-learning atomistic simulator across elements, temperatures and pressures.",
+          "source": "https://arxiv.org/abs/2405.04967",
+          "verified": false
+        },
+        {
+          "id": "aurora",
+          "name": "Aurora",
+          "released": "2024-05-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Foundation model of the atmosphere for weather, air-quality and ocean-wave forecasting.",
+          "source": "https://arxiv.org/abs/2405.13063",
+          "verified": false
+        },
+        {
+          "id": "bioemu",
+          "name": "BioEmu",
+          "released": "2024-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generative model emulating protein equilibrium ensembles.",
+          "source": "https://github.com/microsoft/bioemu",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

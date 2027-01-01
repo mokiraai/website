@@ -1,0 +1,91 @@
+{
+  "id": "maritaca-ai",
+  "name": "Maritaca AI",
+  "country": "BR",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.maritaca.ai",
+  "families": [
+    {
+      "id": "sabia",
+      "name": "Sabiá",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sabia",
+          "name": "Sabiá",
+          "released": "2023-04",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "Sabiá-7B",
+            "Sabiá-65B"
+          ],
+          "notes": "Portuguese models made by further pre-training LLaMA and GPT-J on Portuguese text.",
+          "source": "https://arxiv.org/abs/2304.07880",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2304.07880"
+            }
+          ]
+        },
+        {
+          "id": "sabia-2",
+          "name": "Sabiá-2",
+          "released": "2024-03",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Sabiá-2 Small",
+            "Sabiá-2 Medium"
+          ],
+          "notes": "Small and Medium Portuguese API models evaluated on Brazilian exams.",
+          "source": "https://arxiv.org/abs/2403.09887",
+          "verified": true
+        },
+        {
+          "id": "sabia-3",
+          "name": "Sabiá-3",
+          "released": "2024-08",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Sabiazinho-3",
+            "Sabiá-3.1"
+          ],
+          "notes": "Flagship Portuguese model with strong Brazilian law and exam performance, with a cheaper Sabiazinho-3.",
+          "source": "https://arxiv.org/abs/2410.12049",
+          "verified": false
+        },
+        {
+          "id": "sabia-4-thinking",
+          "name": "Sabiá-4 Thinking",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Reasoning variant available in chat and API; exact date not confirmed.",
+          "source": "https://www.alura.com.br/artigos/maritaca-ai-lanca-sabia-4-thinking-modelo-raciocinio-brasileiro",
+          "verified": false
+        },
+        {
+          "id": "sabia-4",
+          "name": "Sabiá-4",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Sabiazinho-4"
+          ],
+          "notes": "Fourth generation for Brazilian Portuguese, launched with Sabiazinho-4.",
+          "source": "https://arxiv.org/abs/2603.10213",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "lelapa-ai",
+  "name": "Lelapa AI",
+  "country": "ZA",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://lelapa.ai",
+  "families": [
+    {
+      "id": "inkubalm",
+      "name": "InkubaLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "inkubalm-0-4b",
+          "name": "InkubaLM-0.4B",
+          "released": "2024-08-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small open model for five low-resource African languages, later compressed by 75% through a community challenge.",
+          "source": "https://arxiv.org/abs/2408.17024",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "vulavula",
+      "name": "Vulavula",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "vulavula",
+          "name": "Vulavula",
+          "released": "2023-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "API suite for transcription, translation and analysis in South African languages.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

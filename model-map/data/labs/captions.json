@@ -1,0 +1,55 @@
+{
+  "id": "captions",
+  "name": "Mirage (Captions)",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.captions.ai",
+  "families": [
+    {
+      "id": "mirage",
+      "name": "Mirage",
+      "modality": "video",
+      "models": [
+        {
+          "id": "mirage",
+          "name": "Mirage",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Foundation model generating UGC-style talking video with synchronised audio; the company renamed itself Mirage in September 2025.",
+          "source": "https://captions.ai/blog/mirage-worlds-first-foundation-model-for-ugc-video",
+          "verified": true
+        },
+        {
+          "id": "mirage-avatar-x",
+          "name": "Mirage Avatar X",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Avatar model generating voice, movement, expressions and lip sync as one performance; date from secondary coverage only.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mirage-audio",
+      "name": "Mirage Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "mirage-audio",
+          "name": "Mirage Audio",
+          "released": "2025",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Latent audio diffusion model focused on voice cloning, built on the same architecture as the Mirage video model; release date not confirmed.",
+          "source": "https://www.captions.ai/blog/shaping-voices",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

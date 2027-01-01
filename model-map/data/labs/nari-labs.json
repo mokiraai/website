@@ -1,0 +1,42 @@
+{
+  "id": "nari-labs",
+  "name": "Nari Labs",
+  "country": "KR",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://github.com/nari-labs",
+  "families": [
+    {
+      "id": "dia",
+      "name": "Dia",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "dia-1-6b",
+          "name": "Dia 1.6B",
+          "released": "2025-04-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Apache-2.0 dialogue TTS model that generates multi-speaker conversations with non-verbal sounds.",
+          "source": "https://techcrunch.com/2025/04/22/two-undergrads-built-an-ai-speech-model-to-rival-notebooklm",
+          "verified": true
+        },
+        {
+          "id": "dia2",
+          "name": "Dia2",
+          "released": "2025-11-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Dia2-1B",
+            "Dia2-2B"
+          ],
+          "notes": "Streaming dialogue TTS that starts speaking from partial text.",
+          "source": "https://raw.githubusercontent.com/nari-labs/dia2/HEAD/README.md",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

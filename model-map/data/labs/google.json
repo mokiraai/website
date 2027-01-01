@@ -1,0 +1,3006 @@
+{
+  "id": "google",
+  "name": "Google (DeepMind, Research)",
+  "country": "US",
+  "founded": 1998,
+  "kind": "company",
+  "parent": "Alphabet",
+  "url": "https://deepmind.google",
+  "families": [
+    {
+      "id": "early-language",
+      "name": "Early language models (word2vec, seq2seq, Transformer)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "word2vec",
+          "name": "word2vec",
+          "released": "2013-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Efficient word-embedding method that popularised dense vector representations of words.",
+          "source": "https://arxiv.org/abs/1301.3781",
+          "verified": false
+        },
+        {
+          "id": "seq2seq",
+          "name": "Seq2Seq",
+          "released": "2014-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Sequence-to-sequence learning with LSTMs, the template for neural translation.",
+          "source": "https://arxiv.org/abs/1409.3215",
+          "verified": false
+        },
+        {
+          "id": "gnmt",
+          "name": "GNMT",
+          "released": "2016-09",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Google Neural Machine Translation"
+          ],
+          "notes": "Google Neural Machine Translation, the LSTM system that replaced phrase-based Google Translate.",
+          "source": "https://arxiv.org/abs/1609.08144",
+          "verified": false
+        },
+        {
+          "id": "transformer",
+          "name": "Transformer",
+          "released": "2017-06-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "The 'Attention Is All You Need' architecture underlying virtually all modern language models.",
+          "source": "https://arxiv.org/abs/1706.03762",
+          "verified": false
+        },
+        {
+          "id": "universal-transformer",
+          "name": "Universal Transformer",
+          "released": "2018-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Recurrent-in-depth Transformer variant with adaptive computation.",
+          "source": "https://arxiv.org/abs/1807.03819",
+          "verified": false
+        },
+        {
+          "id": "transformer-xl",
+          "name": "Transformer-XL",
+          "released": "2019-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Transformer with segment-level recurrence for long contexts, from Google Brain and CMU.",
+          "source": "https://arxiv.org/abs/1901.02860",
+          "verified": false
+        },
+        {
+          "id": "xlnet",
+          "name": "XLNet",
+          "released": "2019-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Permutation-language-model pretraining from CMU and Google Brain that outperformed BERT at release.",
+          "source": "https://arxiv.org/abs/1906.08237",
+          "verified": false
+        },
+        {
+          "id": "pegasus",
+          "name": "PEGASUS",
+          "released": "2019-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pretraining with gap-sentence generation for abstractive summarisation.",
+          "source": "https://arxiv.org/abs/1912.08777",
+          "verified": false
+        },
+        {
+          "id": "reformer",
+          "name": "Reformer",
+          "released": "2020-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Memory-efficient Transformer using locality-sensitive hashing attention.",
+          "source": "https://arxiv.org/abs/2001.04451",
+          "verified": false
+        },
+        {
+          "id": "meena",
+          "name": "Meena",
+          "released": "2020-01-27",
+          "status": "research",
+          "open_weights": false,
+          "notes": "2.6B-parameter open-domain chatbot that preceded LaMDA.",
+          "source": "https://arxiv.org/abs/2001.09977",
+          "verified": false
+        },
+        {
+          "id": "bigbird",
+          "name": "BigBird",
+          "released": "2020-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sparse-attention Transformer for long sequences.",
+          "source": "https://arxiv.org/abs/2007.14062",
+          "verified": false
+        },
+        {
+          "id": "switch-transformer",
+          "name": "Switch Transformer",
+          "released": "2021-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sparse mixture-of-experts Transformer scaled to over a trillion parameters.",
+          "source": "https://arxiv.org/abs/2101.03961",
+          "verified": false
+        },
+        {
+          "id": "mum",
+          "name": "MUM",
+          "released": "2021-05-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multitask Unified Model, a multimodal T5-based model used inside Google Search.",
+          "source": "https://blog.google/products/search/introducing-mum/",
+          "verified": false
+        },
+        {
+          "id": "gopher",
+          "name": "Gopher",
+          "released": "2021-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "DeepMind's 280B-parameter autoregressive language model.",
+          "source": "https://arxiv.org/abs/2112.11446",
+          "verified": false
+        },
+        {
+          "id": "chinchilla",
+          "name": "Chinchilla",
+          "released": "2022-03",
+          "status": "research",
+          "open_weights": false,
+          "notes": "DeepMind 70B model that established compute-optimal data/parameter scaling.",
+          "source": "https://arxiv.org/abs/2203.15556",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bert",
+      "name": "BERT and descendants",
+      "modality": "language",
+      "models": [
+        {
+          "id": "bert",
+          "name": "BERT",
+          "released": "2018-10-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "BERT-Base",
+            "BERT-Large",
+            "Multilingual BERT"
+          ],
+          "notes": "Bidirectional masked-language-model encoder that reset NLP benchmarks and later powered Google Search.",
+          "source": "https://arxiv.org/abs/1810.04805",
+          "verified": false
+        },
+        {
+          "id": "albert",
+          "name": "ALBERT",
+          "released": "2019-09-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Parameter-shared 'lite' BERT with factorised embeddings.",
+          "source": "https://arxiv.org/abs/1909.11942",
+          "verified": false
+        },
+        {
+          "id": "electra",
+          "name": "ELECTRA",
+          "released": "2020-03-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Encoder pretrained with replaced-token detection for much better sample efficiency than BERT.",
+          "source": "https://arxiv.org/abs/2003.10555",
+          "verified": false
+        },
+        {
+          "id": "mobilebert",
+          "name": "MobileBERT",
+          "released": "2020-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compact task-agnostic BERT for resource-limited devices.",
+          "source": "https://arxiv.org/abs/2004.02984",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "name": "T5 / FLAN",
+      "modality": "language",
+      "models": [
+        {
+          "id": "t5",
+          "name": "T5",
+          "released": "2019-10-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "T5-Small",
+            "T5-Base",
+            "T5-Large",
+            "T5-3B",
+            "T5-11B"
+          ],
+          "notes": "Text-to-Text Transfer Transformer framing every NLP task as text generation.",
+          "source": "https://arxiv.org/abs/1910.10683",
+          "verified": false
+        },
+        {
+          "id": "mt5",
+          "name": "mT5",
+          "released": "2020-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual T5 covering 101 languages.",
+          "source": "https://arxiv.org/abs/2010.11934",
+          "verified": false
+        },
+        {
+          "id": "byt5",
+          "name": "ByT5",
+          "released": "2021-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Byte-level tokenizer-free T5.",
+          "source": "https://arxiv.org/abs/2105.13626",
+          "verified": false
+        },
+        {
+          "id": "ul2",
+          "name": "UL2",
+          "released": "2022-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified pretraining with a mixture of denoisers.",
+          "source": "https://arxiv.org/abs/2205.05131",
+          "verified": false
+        },
+        {
+          "id": "flan-t5",
+          "name": "FLAN-T5",
+          "released": "2022-10-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Small",
+            "Base",
+            "Large",
+            "XL",
+            "XXL"
+          ],
+          "notes": "T5 instruction-finetuned on 1,800+ tasks; a widely used open instruction model.",
+          "source": "https://arxiv.org/abs/2210.11416",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "T5",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2210.11416"
+            }
+          ]
+        },
+        {
+          "id": "flan-ul2",
+          "name": "Flan-UL2",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "UL2 20B checkpoint instruction-finetuned with the Flan collection.",
+          "source": "https://huggingface.co/google/flan-ul2",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "UL2",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/google/flan-ul2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lamda-palm",
+      "name": "LaMDA / PaLM (Bard era)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "lamda",
+          "name": "LaMDA",
+          "released": "2021-05-18",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "LaMDA 2"
+          ],
+          "notes": "Dialogue-trained language model that powered the first version of Bard in 2023.",
+          "source": "https://blog.google/technology/ai/lamda/",
+          "verified": false
+        },
+        {
+          "id": "palm",
+          "name": "PaLM",
+          "released": "2022-04-04",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Flan-PaLM",
+            "text-bison-001",
+            "chat-bison-001"
+          ],
+          "notes": "540B-parameter Pathways Language Model; exposed via the PaLM API (text-bison) in 2023.",
+          "source": "https://arxiv.org/abs/2204.02311",
+          "verified": false
+        },
+        {
+          "id": "palm-e",
+          "name": "PaLM-E",
+          "released": "2023-03",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Embodied multimodal language model combining PaLM with ViT for robotics.",
+          "source": "https://arxiv.org/abs/2303.03378",
+          "verified": false
+        },
+        {
+          "id": "palm-2",
+          "name": "PaLM 2",
+          "released": "2023-05-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Gecko",
+            "Otter",
+            "Bison",
+            "Unicorn"
+          ],
+          "notes": "Second-generation PaLM announced at I/O 2023 that powered Bard and Vertex AI before Gemini.",
+          "source": "https://arxiv.org/abs/2305.10403",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gemini-1-0-pro",
+          "name": "Gemini 1.0 Pro",
+          "released": "2023-12-06",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Gemini 1.0 Pro Vision"
+          ],
+          "notes": "First Gemini model, launched in Bard and the API in December 2023.",
+          "source": "https://blog.google/technology/ai/google-gemini-ai/",
+          "verified": false
+        },
+        {
+          "id": "gemini-1-0-ultra",
+          "name": "Gemini 1.0 Ultra",
+          "released": "2023-12-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Largest Gemini 1.0 tier, released February 2024 with Gemini Advanced as Bard was renamed Gemini.",
+          "source": "https://blog.google/technology/ai/google-gemini-ai/",
+          "verified": false
+        },
+        {
+          "id": "gemini-nano",
+          "name": "Gemini Nano",
+          "released": "2023-12-06",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Gemini 1.0 Nano",
+            "Gemini Nano (multimodal)",
+            "Gemini Nano for Pixel 11"
+          ],
+          "notes": "On-device Gemini tier shipped in Pixel and Chrome, updated with each Pixel generation through the Pixel 11 (Tensor G6).",
+          "source": "https://blog.google/technology/ai/google-gemini-ai/",
+          "verified": false
+        },
+        {
+          "id": "gemini-1-5-pro",
+          "name": "Gemini 1.5 Pro",
+          "released": "2024-02-15",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gemini-1.5-pro-001",
+            "gemini-1.5-pro-002"
+          ],
+          "notes": "Introduced the 1M-token context window.",
+          "source": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+          "verified": false
+        },
+        {
+          "id": "gemini-1-5-flash",
+          "name": "Gemini 1.5 Flash",
+          "released": "2024-05-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Flash tier: a lighter, faster 1.5 model announced at I/O 2024.",
+          "source": "https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/",
+          "verified": false
+        },
+        {
+          "id": "gemini-1-5-flash-8b",
+          "name": "Gemini 1.5 Flash-8B",
+          "released": "2024-10-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Smaller, cheaper 8B-parameter variant of 1.5 Flash.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini 2.0 Flash",
+          "released": "2024-12-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Gemini 2.0 model, built for the 'agentic era' with native tool use; shut down on the Gemini API 1 June 2026.",
+          "source": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-0-flash-thinking",
+          "name": "Gemini 2.0 Flash Thinking",
+          "released": "2024-12-19",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gemini-2.0-flash-thinking-exp-1219",
+            "gemini-2.0-flash-thinking-exp-01-21"
+          ],
+          "notes": "Experimental reasoning model that exposed its thinking process.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gemini-2-0-pro",
+          "name": "Gemini 2.0 Pro",
+          "released": "2025-02-05",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "gemini-2.0-pro-exp-02-05"
+          ],
+          "notes": "Experimental 2.0 Pro tier with 2M context; never reached general availability.",
+          "source": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-0-flash-lite",
+          "name": "Gemini 2.0 Flash-Lite",
+          "released": "2025-02-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Flash-Lite tier, the cheapest 2.0 model; shut down 1 June 2026.",
+          "source": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-5-pro",
+          "name": "Gemini 2.5 Pro",
+          "released": "2025-03-25",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First 'thinking' Pro model; GA June 2025 and deprecated on the Gemini API in November 2026, with requests routed to 3.8 Flash.",
+          "source": "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini 2.5 Flash",
+          "released": "2025-04-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Hybrid-reasoning Flash model with a controllable thinking budget; requests routed to 3.5 Flash-Lite from 1 December 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-5-flash-lite",
+          "name": "Gemini 2.5 Flash-Lite",
+          "released": "2025-06-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lowest-cost 2.5 model, still served (to prior 2.5 users) with no shutdown date.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-2-5-deep-think",
+          "name": "Gemini 2.5 Deep Think",
+          "released": "2025-08-01",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Parallel-reasoning mode for AI Ultra subscribers; a variant reached IMO gold-medal standard.",
+          "source": "https://techcrunch.com/2025/08/01/google-rolls-out-gemini-deep-think-ai-a-reasoning-model-that-tests-multiple-ideas-in-parallel/",
+          "verified": true
+        },
+        {
+          "id": "gemini-2-5-computer-use",
+          "name": "Gemini 2.5 Computer Use",
+          "released": "2025-10-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Preview model specialised for controlling browser UIs; shut down July 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-pro",
+          "name": "Gemini 3 Pro",
+          "released": "2025-11-18",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Flagship Gemini 3 launch model; preview endpoint shut down 9 March 2026 in favour of 3.1 Pro.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-deep-think",
+          "name": "Gemini 3 Deep Think",
+          "released": "2025-12",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Gemini 3.1 Deep Think"
+          ],
+          "notes": "Deep reasoning mode for Gemini 3, given a major science-and-engineering upgrade on 12 February 2026 (labelled 3.1 Deep Think on DeepMind's site).",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/",
+          "verified": false
+        },
+        {
+          "id": "gemini-3-flash",
+          "name": "Gemini 3 Flash",
+          "released": "2025-12-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flash tier of Gemini 3; still served under a preview ID.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-1-pro",
+          "name": "Gemini 3.1 Pro",
+          "released": "2026-02-19",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Upgraded Pro model with more than double 3 Pro's reasoning performance; remains the last Gemini 3-series Pro, still under a preview ID.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-1-flash-lite",
+          "name": "Gemini 3.1 Flash-Lite",
+          "released": "2026-03-03",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast, low-cost tier; GA 7 May 2026 with shutdown scheduled for May 2027.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-flash",
+          "name": "Gemini 3.5 Flash",
+          "released": "2026-05-19",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Gemini 3.5 model, launched GA at I/O 2026; deprecated in October 2026 and routed to 3.6 Flash.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-pro",
+          "name": "Gemini 3.5 Pro",
+          "released": "2026-05-19",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Announced at I/O 2026 for a June release but repeatedly delayed and then cancelled; never shipped.",
+          "source": "https://9to5google.com/2026/09/30/gemini-4-argon-announcement/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-flash-cyber",
+          "name": "Gemini 3.5 Flash Cyber",
+          "released": "2026-07",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Security-tuned variant initially limited to government and trusted partners.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-6-flash",
+          "name": "Gemini 3.6 Flash",
+          "released": "2026-07-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Mid-2026 Flash refresh aimed at production agents.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-flash-lite",
+          "name": "Gemini 3.5 Flash-Lite",
+          "released": "2026-07-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current lightweight, lowest-cost general model.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-7-flash",
+          "name": "Gemini 3.7 Flash",
+          "released": "2026-08-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Workhorse coding/agent model that lasted eight weeks before being routed to 3.8 Flash.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-flash-cyber",
+          "name": "Gemini 3.8 Flash Cyber",
+          "released": "2026-09",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Vulnerability-discovery and patching variant available to trusted organisations through the Fairwind Program.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-flash",
+          "name": "Gemini 3.8 Flash",
+          "released": "2026-09-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Flash model with stronger long-horizon software engineering.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "released": "2026-09-30",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Gemini 4 Argon for Robotics"
+          ],
+          "notes": "First Gemini 4 frontier reasoning model, replacing the cancelled 3.5 Pro; API GA 13 October and routed to Carbon from 15 December 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "released": "2026-10-28",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Most powerful Gemini 4 model, for long-horizon engineering and cyber defence; broadly available from 10 November 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "released": "2026-11-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Speed- and efficiency-focused Gemini 4 model with four thinking levels; succeeded by Helium.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "released": "2026-11-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Gemini 4 model pairing high-end reasoning with fast task completion.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "verified": true
+        },
+        {
+          "id": "gemini-titanium",
+          "name": "Gemini Titanium",
+          "released": "2026-12-16",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Frontier cybersecurity model restricted to approved partners via the Fairwind Beacon tier.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "verified": true
+        },
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "released": "2026-12-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fast, efficient successor to Hydrogen and the default in the Gemini app's Auto mode.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gemini-specialised",
+      "name": "Gemini Decision and research agents",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gemini-deep-research",
+          "name": "Gemini Deep Research",
+          "released": "2025-12-11",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "deep-research-pro-preview-12-2025",
+            "deep-research-preview-04-2026"
+          ],
+          "notes": "Research agent exposed in the Gemini API, refreshed in April 2026.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gemini-deep-research-max",
+          "name": "Gemini Deep Research Max",
+          "released": "2026-04-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Higher-effort autonomous research agent.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/",
+          "verified": true
+        },
+        {
+          "id": "gemini-decision-1",
+          "name": "Gemini Decision 1",
+          "released": "2026-11-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First model for the Decisions API, returning calibrated probabilities instead of text.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gemini-decision-2",
+          "name": "Gemini Decision 2",
+          "released": "2026-12-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multimodal decision model outputting calibrated scores for yes/no, multiple-choice and rubric questions.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gemini-audio",
+      "name": "Gemini audio (Live, TTS, Transcribe)",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "gemini-2-0-flash-live",
+          "name": "Gemini 2.0 Flash Live",
+          "released": "2025-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Live API model for real-time voice and video; shut down 9 December 2025.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": false
+        },
+        {
+          "id": "gemini-2-5-flash-tts",
+          "name": "Gemini 2.5 Flash TTS",
+          "released": "2025-05-20",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Controllable text-to-speech preview, scheduled to shut down 30 January 2027.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-2-5-pro-tts",
+          "name": "Gemini 2.5 Pro TTS",
+          "released": "2025-05-20",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Higher-quality 2.5 text-to-speech preview, scheduled to shut down 30 January 2027.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-2-5-flash-native-audio",
+          "name": "Gemini 2.5 Flash Native Audio",
+          "released": "2025-06-17",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "gemini-live-2.5-flash-preview",
+            "gemini-2.5-flash-native-audio-preview-12-2025"
+          ],
+          "notes": "Native-audio Live API model; latest snapshot December 2025, shutdown scheduled March 2027.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "gemini-3-1-flash-live",
+          "name": "Gemini 3.1 Flash Live",
+          "released": "2026-03-26",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Low-latency conversational audio model behind Search Live and Gemini Live.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-live/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-1-flash-tts",
+          "name": "Gemini 3.1 Flash TTS",
+          "released": "2026-04-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Text-to-speech preview superseded by the 3.8 TTS models.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-live-translate",
+          "name": "Gemini 3.5 Live Translate",
+          "released": "2026-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Live speech-to-speech translation across 70+ languages that preserves intonation.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-5-transcribe",
+          "name": "Gemini 3.5 Transcribe",
+          "released": "2026-08-26",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Gemini 3.5 Transcribe Live"
+          ],
+          "notes": "Speech-to-text model with batch and live variants.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-live",
+          "name": "Gemini 3.8 Live",
+          "released": "2026-09-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Fast audio model for everyday voice conversation.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-live-extended-thinking",
+          "name": "Gemini 3.8 Live Extended Thinking",
+          "released": "2026-09-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Speech-to-speech model for multi-step reasoning.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-flash-tts",
+          "name": "Gemini 3.8 Flash TTS",
+          "released": "2026-09-22",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Expressive text-to-speech with prompt-directed custom voices.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/",
+          "verified": true
+        },
+        {
+          "id": "gemini-3-8-flash-lite-tts",
+          "name": "Gemini 3.8 Flash-Lite TTS",
+          "released": "2026-09-22",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Lower-cost expressive text-to-speech.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-live",
+          "name": "Gemini 4 Live",
+          "released": "2026-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Gemini 4-generation real-time voice model.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "verified": true
+        },
+        {
+          "id": "gemini-4-live-translate",
+          "name": "Gemini 4 Live Translate",
+          "released": "2026-12-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Gemini 4-generation live speech translation model.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "verified": true
+        },
+        {
+          "id": "gemini-transcribe-1",
+          "name": "Gemini Transcribe 1",
+          "released": "2026-12-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Transcribes recordings up to eight hours in 93 languages with timestamps and diarisation.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "verified": true
+        },
+        {
+          "id": "gemini-transcribe-live-1",
+          "name": "Gemini Transcribe Live 1",
+          "released": "2026-12-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Real-time speech-to-text for voice agents in 88 languages.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "verified": true
+        },
+        {
+          "id": "gemini-live-1",
+          "name": "Gemini Live 1",
+          "released": "2026-12-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Production voice model powering the Gemini app's global voice engine.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "verified": true
+        },
+        {
+          "id": "gemini-live-duplex-1",
+          "name": "Gemini Live Duplex 1",
+          "released": "2026-12-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Full-duplex audio-visual model that can see, hear and speak simultaneously.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nano-banana",
+      "name": "Nano Banana / Gemini image models",
+      "modality": "image",
+      "models": [
+        {
+          "id": "gemini-2-0-flash-image-generation",
+          "name": "Gemini 2.0 Flash image generation",
+          "released": "2025-03-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Experimental native image output in Gemini 2.0 Flash; shut down November 2025.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": false
+        },
+        {
+          "id": "nano-banana",
+          "name": "Nano Banana",
+          "released": "2025-08-26",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Gemini 2.5 Flash Image"
+          ],
+          "notes": "Gemini 2.5 Flash Image, the viral conversational image editor; shutdown scheduled for March 2027.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "nano-banana-pro",
+          "name": "Nano Banana Pro",
+          "released": "2025-11-20",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Gemini 3 Pro Image"
+          ],
+          "notes": "Gemini 3 Pro Image, with studio-quality output and accurate text rendering; GA 28 May 2026.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "nano-banana-2",
+          "name": "Nano Banana 2",
+          "released": "2026-02-26",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Gemini 3.1 Flash Image"
+          ],
+          "notes": "Gemini 3.1 Flash Image, combining Pro image capabilities with Flash speed; deprecation announced October 2026.",
+          "source": "https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/",
+          "verified": true
+        },
+        {
+          "id": "nano-banana-2-lite",
+          "name": "Nano Banana 2 Lite",
+          "released": "2026-06-30",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Gemini 3.1 Flash-Lite Image"
+          ],
+          "notes": "Gemini 3.1 Flash-Lite Image, the fastest and cheapest Gemini image model.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/",
+          "verified": true
+        },
+        {
+          "id": "nano-banana-2-1",
+          "name": "Nano Banana 2.1",
+          "released": "2026-10-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Incremental image model update and the first with a 'gemini-nano-banana' API ID.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": true
+        },
+        {
+          "id": "nano-banana-3",
+          "name": "Nano Banana 3",
+          "released": "2026-12-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Adds object-level edits, layered and transparent outputs, and upscaling to 8K.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "imagen",
+      "name": "Imagen and image research",
+      "modality": "image",
+      "models": [
+        {
+          "id": "imagen",
+          "name": "Imagen",
+          "released": "2022-05-23",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Text-to-image diffusion model built on a frozen T5 text encoder.",
+          "source": "https://arxiv.org/abs/2205.11487",
+          "verified": false
+        },
+        {
+          "id": "parti",
+          "name": "Parti",
+          "released": "2022-06-22",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Autoregressive text-to-image model scaled to 20B parameters.",
+          "source": "https://arxiv.org/abs/2206.10789",
+          "verified": false
+        },
+        {
+          "id": "dreambooth",
+          "name": "DreamBooth",
+          "released": "2022-08",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Subject-driven fine-tuning method for text-to-image diffusion models.",
+          "source": "https://arxiv.org/abs/2208.12242",
+          "verified": false
+        },
+        {
+          "id": "muse",
+          "name": "Muse",
+          "released": "2023-01",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Masked generative Transformer for fast text-to-image generation.",
+          "source": "https://arxiv.org/abs/2301.00704",
+          "verified": false
+        },
+        {
+          "id": "imagen-2",
+          "name": "Imagen 2",
+          "released": "2023-12-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First widely available Imagen, released on Vertex AI and in ImageFX.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "imagen-3",
+          "name": "Imagen 3",
+          "released": "2024-05-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Announced at I/O 2024 and released in August 2024; shut down on the Gemini API in November 2025.",
+          "source": "https://aistudio.google.com/docs/changelog",
+          "verified": false
+        },
+        {
+          "id": "imagen-4",
+          "name": "Imagen 4",
+          "released": "2025-05-20",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Imagen 4 Fast",
+            "Imagen 4 Ultra"
+          ],
+          "notes": "Last Imagen generation; deprecated June 2026 and shut down in August 2026 in favour of Nano Banana.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "veo",
+      "name": "Veo and video research",
+      "modality": "video",
+      "models": [
+        {
+          "id": "imagen-video",
+          "name": "Imagen Video",
+          "released": "2022-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Cascaded diffusion text-to-video system.",
+          "source": "https://arxiv.org/abs/2210.02303",
+          "verified": false
+        },
+        {
+          "id": "phenaki",
+          "name": "Phenaki",
+          "released": "2022-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Variable-length video generation from sequences of text prompts.",
+          "source": "https://arxiv.org/abs/2210.02399",
+          "verified": false
+        },
+        {
+          "id": "videopoet",
+          "name": "VideoPoet",
+          "released": "2023-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "LLM-style autoregressive model for zero-shot video generation.",
+          "source": "https://arxiv.org/abs/2312.14125",
+          "verified": false
+        },
+        {
+          "id": "lumiere",
+          "name": "Lumiere",
+          "released": "2024-01",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Space-time U-Net diffusion model for coherent video.",
+          "source": "https://arxiv.org/abs/2401.12945",
+          "verified": false
+        },
+        {
+          "id": "veo",
+          "name": "Veo",
+          "released": "2024-05-14",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Veo model, generating 1080p video, announced at I/O 2024.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "veo-2",
+          "name": "Veo 2",
+          "released": "2024-12-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Improved physics and 4K output; API endpoint shut down June 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "veo-3",
+          "name": "Veo 3",
+          "released": "2025-05-20",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Veo 3 Fast"
+          ],
+          "notes": "First Veo with natively generated synchronised audio; shut down June 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "veo-3-1",
+          "name": "Veo 3.1",
+          "released": "2025-10-15",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Veo 3.1 Fast"
+          ],
+          "notes": "Richer audio, reference images and scene extension; Gemini API endpoints deprecated October 2026 in favour of Gemini Omni.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "veo-3-1-lite",
+          "name": "Veo 3.1 Lite",
+          "released": "2026-03-31",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Most cost-efficient Veo model and the last Veo-branded release.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-omni-flash",
+          "name": "Gemini Omni Flash",
+          "released": "2026-05-19",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Gemini Omni any-to-any model, starting with video; announced at I/O and in API preview from 30 June 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/",
+          "verified": true
+        },
+        {
+          "id": "gemini-omni-1-1-flash",
+          "name": "Gemini Omni 1.1 Flash",
+          "released": "2026-08-27",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Added scene extension, frame interpolation and 4K upscaling; routed to 1.2 from December 2026.",
+          "source": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/",
+          "verified": true
+        },
+        {
+          "id": "gemini-omni-1-2-flash",
+          "name": "Gemini Omni 1.2 Flash",
+          "released": "2026-11-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Native 15-second clips with multi-turn conversational editing at 30% lower cost.",
+          "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lyria",
+      "name": "Lyria and music models",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "audiolm",
+          "name": "AudioLM",
+          "released": "2022-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Language-modelling approach to audio generation.",
+          "source": "https://arxiv.org/abs/2209.03143",
+          "verified": false
+        },
+        {
+          "id": "musiclm",
+          "name": "MusicLM",
+          "released": "2023-01-26",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Text-to-music model later offered in AI Test Kitchen.",
+          "source": "https://arxiv.org/abs/2301.11325",
+          "verified": false
+        },
+        {
+          "id": "lyria",
+          "name": "Lyria",
+          "released": "2023-11-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "DeepMind's first Lyria music model, launched with YouTube's Dream Track.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "lyria-2",
+          "name": "Lyria 2",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "High-fidelity music model for Music AI Sandbox and Vertex AI.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "lyria-realtime",
+          "name": "Lyria RealTime",
+          "released": "2025-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Interactive streaming music model; experimental API shut down 15 December 2026.",
+          "source": "https://aistudio.google.com/docs/models",
+          "verified": false
+        },
+        {
+          "id": "lyria-3",
+          "name": "Lyria 3",
+          "released": "2026-02",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Lyria 3 Clip"
+          ],
+          "notes": "Generates 30-second tracks from text or images in the Gemini app.",
+          "source": "https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/",
+          "verified": true
+        },
+        {
+          "id": "lyria-3-pro",
+          "name": "Lyria 3 Pro",
+          "released": "2026-03-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Tracks up to three minutes with structural control over sections.",
+          "source": "https://blog.google/innovation-and-ai/technology/ai/lyria-3-pro/",
+          "verified": true
+        },
+        {
+          "id": "lyria-3-5",
+          "name": "Lyria 3.5",
+          "released": "2026-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Improved musicality, lyrics and vocals for Google Flow Music; API GA 3 September 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/",
+          "verified": true
+        },
+        {
+          "id": "lyria-4",
+          "name": "Lyria 4",
+          "released": "2026-12-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Plans tracks in timestamped sections and lets users revise a single section or stem.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech (WaveNet, USM, Chirp)",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "wavenet",
+          "name": "WaveNet",
+          "released": "2016-09-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Autoregressive raw-audio generative model that transformed text-to-speech.",
+          "source": "https://arxiv.org/abs/1609.03499",
+          "verified": false
+        },
+        {
+          "id": "tacotron",
+          "name": "Tacotron",
+          "released": "2017-03",
+          "status": "research",
+          "open_weights": false,
+          "notes": "End-to-end text-to-spectrogram speech synthesis.",
+          "source": "https://arxiv.org/abs/1703.10135",
+          "verified": false
+        },
+        {
+          "id": "parallel-wavenet",
+          "name": "Parallel WaveNet",
+          "released": "2017-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Distilled WaveNet fast enough to serve Google Assistant voices.",
+          "source": "https://arxiv.org/abs/1711.10433",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "WaveNet",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/1711.10433"
+            }
+          ]
+        },
+        {
+          "id": "tacotron-2",
+          "name": "Tacotron 2",
+          "released": "2017-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Tacotron with a WaveNet vocoder reaching near-human naturalness.",
+          "source": "https://arxiv.org/abs/1712.05884",
+          "verified": false
+        },
+        {
+          "id": "soundstream",
+          "name": "SoundStream",
+          "released": "2021-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Neural audio codec underpinning AudioLM and Lyra.",
+          "source": "https://arxiv.org/abs/2107.03312",
+          "verified": false
+        },
+        {
+          "id": "usm",
+          "name": "USM",
+          "released": "2023-03",
+          "status": "research",
+          "open_weights": false,
+          "variants": [
+            "Universal Speech Model"
+          ],
+          "notes": "Universal Speech Model, a 2B-parameter ASR model covering 300+ languages.",
+          "source": "https://arxiv.org/abs/2303.01037",
+          "verified": false
+        },
+        {
+          "id": "soundstorm",
+          "name": "SoundStorm",
+          "released": "2023-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Efficient parallel audio generation.",
+          "source": "https://arxiv.org/abs/2305.09636",
+          "verified": false
+        },
+        {
+          "id": "chirp",
+          "name": "Chirp",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Productised USM speech-to-text model on Google Cloud.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "chirp-2",
+          "name": "Chirp 2",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation Cloud speech-to-text model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "chirp-3",
+          "name": "Chirp 3",
+          "released": "2025",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Chirp 3: HD voices",
+            "Chirp 3 Instant Custom Voice"
+          ],
+          "notes": "Cloud speech model family spanning transcription, HD voices and instant custom voice.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "name": "Gecko / Gemini embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "universal-sentence-encoder",
+          "name": "Universal Sentence Encoder",
+          "released": "2018-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Widely used sentence-embedding models released on TF Hub.",
+          "source": "https://arxiv.org/abs/1803.11175",
+          "verified": false
+        },
+        {
+          "id": "gecko",
+          "name": "Gecko",
+          "released": "2023-06",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "textembedding-gecko",
+            "embedding-gecko-001"
+          ],
+          "notes": "textembedding-gecko, the PaLM-era embedding model on Vertex AI, later described in the Gecko paper.",
+          "source": "https://arxiv.org/abs/2403.20327",
+          "verified": false
+        },
+        {
+          "id": "text-embedding-004",
+          "name": "text-embedding-004",
+          "released": "2024-04-09",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Gemini API text embedding model, shut down 14 January 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        },
+        {
+          "id": "gemini-embedding",
+          "name": "Gemini Embedding",
+          "released": "2025-03-07",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "gemini-embedding-exp-03-07",
+            "gemini-embedding-001"
+          ],
+          "notes": "First Gemini-based embedding model (gemini-embedding-001, GA July 2025), served until 2028.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": false
+        },
+        {
+          "id": "gemini-embedding-2",
+          "name": "Gemini Embedding 2",
+          "released": "2026-03-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Natively multimodal embedding model, GA 22 April 2026.",
+          "source": "https://aistudio.google.com/docs/deprecations.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gemma",
+      "name": "Gemma (open models)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gemma",
+          "name": "Gemma",
+          "released": "2024-02-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "7B",
+            "Gemma 1.1"
+          ],
+          "notes": "First open-weights family built from Gemini research.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "codegemma",
+          "name": "CodeGemma",
+          "released": "2024-04-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "7B",
+            "7B-IT",
+            "v1.1"
+          ],
+          "notes": "Gemma variants for code completion and generation.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "recurrentgemma",
+          "name": "RecurrentGemma",
+          "released": "2024-04-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "9B"
+          ],
+          "notes": "Gemma built on the Griffin recurrent architecture.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "paligemma",
+          "name": "PaliGemma",
+          "released": "2024-05-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open vision-language model pairing a SigLIP encoder with Gemma.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "SigLIP",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2407.07726"
+            },
+            {
+              "lab": "Google",
+              "name": "Gemma 2B",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2407.07726"
+            }
+          ]
+        },
+        {
+          "id": "gemma-2",
+          "name": "Gemma 2",
+          "released": "2024-06-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "9B",
+            "27B",
+            "Gemma 2 JPN"
+          ],
+          "notes": "Second generation with a strong 27B flagship.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "shieldgemma",
+          "name": "ShieldGemma",
+          "released": "2024-07-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Safety-classifier models built on Gemma 2.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "datagemma",
+          "name": "DataGemma",
+          "released": "2024-09-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Gemma grounded in Data Commons statistics via RIG and RAG.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "gemma-aps",
+          "name": "Gemma-APS",
+          "released": "2024-10-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "7B"
+          ],
+          "notes": "Gemma tuned for abstractive proposition segmentation.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "paligemma-2",
+          "name": "PaliGemma 2",
+          "released": "2024-12-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "10B",
+            "28B",
+            "PaliGemma 2 mix"
+          ],
+          "notes": "PaliGemma rebuilt on Gemma 2 at three sizes and resolutions.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "txgemma",
+          "name": "TxGemma",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Gemma-based models for therapeutic-development prediction tasks.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gemma-3",
+          "name": "Gemma 3",
+          "released": "2025-03-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "270M",
+            "1B",
+            "4B",
+            "12B",
+            "27B"
+          ],
+          "notes": "Multimodal generation with a 128K context and 140+ languages.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "shieldgemma-2",
+          "name": "ShieldGemma 2",
+          "released": "2025-03-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Image-safety classifier built on Gemma 3.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "dolphingemma",
+          "name": "DolphinGemma",
+          "released": "2025-04-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Audio model trained on dolphin vocalisations with the Wild Dolphin Project.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "medgemma",
+          "name": "MedGemma",
+          "released": "2025-05-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "4B multimodal",
+            "27B text",
+            "27B multimodal",
+            "MedSigLIP"
+          ],
+          "notes": "Open Gemma 3 variants for medical text and image comprehension.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "gemma-3n",
+          "name": "Gemma 3n",
+          "released": "2025-06-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "E2B",
+            "E4B"
+          ],
+          "notes": "Mobile-first multimodal model with audio input and a MatFormer architecture.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "t5gemma",
+          "name": "T5Gemma",
+          "released": "2025-07-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Encoder-decoder models adapted from Gemma decoders.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "embeddinggemma",
+          "name": "EmbeddingGemma",
+          "released": "2025-09-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "308M-parameter on-device text embedding model.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "vaultgemma",
+          "name": "VaultGemma",
+          "released": "2025-09-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1B Gemma trained from scratch with differential privacy.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "c2s-scale",
+          "name": "C2S-Scale",
+          "released": "2025-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "27B Gemma-based single-cell model that produced a validated cancer-therapy hypothesis.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "functiongemma",
+          "name": "FunctionGemma",
+          "released": "2025-12-18",
+          "status": "active",
+          "open_weights": true,
+          "notes": "270M model specialised for function calling on device.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "t5gemma-2",
+          "name": "T5Gemma 2",
+          "released": "2025-12-18",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "270M-270M",
+            "1B-1B",
+            "4B-4B"
+          ],
+          "notes": "Multimodal encoder-decoder models based on Gemma 3.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "medgemma-1-5",
+          "name": "MedGemma 1.5",
+          "released": "2026-01-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Updated 4B medical model with broader imaging support.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "translategemma",
+          "name": "TranslateGemma",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "12B",
+            "27B"
+          ],
+          "notes": "Open translation models in three sizes.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "gemma-4",
+          "name": "Gemma 4",
+          "released": "2026-03-31",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "E2B",
+            "E4B",
+            "26B A4B",
+            "31B",
+            "Gemma 4 MTP",
+            "Gemma 4 12B Unified"
+          ],
+          "notes": "Apache 2.0-licensed generation built from Gemini 3 research, from phone-sized to a 31B flagship.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "embeddinggemma-2",
+          "name": "EmbeddingGemma 2",
+          "released": "2026-10-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "740M multimodal on-device embedding model built on the Gemma 4 architecture.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemma 4",
+              "relation": "architecture",
+              "source": "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
+            }
+          ]
+        },
+        {
+          "id": "cellgemma",
+          "name": "CellGemma",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "E4B"
+          ],
+          "notes": "Open foundation model predicting how human cells respond to candidate medicines.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        },
+        {
+          "id": "medgemma-2",
+          "name": "MedGemma 2",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "E4B",
+            "26B A4B"
+          ],
+          "notes": "Open health model built on Gemma 4 that runs fully offline.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemma 4",
+              "relation": "fine-tune",
+              "source": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+            }
+          ]
+        },
+        {
+          "id": "embeddinggemma-for-biomedicine",
+          "name": "EmbeddingGemma for Biomedicine",
+          "released": "2026-12-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Biomedical text-and-image embedding model shipped as a 740M unified checkpoint.",
+          "source": "https://gemma.ai/models/releases/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Vision (Inception, ViT, SigLIP, PaLI)",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "inception-googlenet",
+          "name": "Inception (GoogLeNet)",
+          "released": "2014-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Inception v3",
+            "Inception v4"
+          ],
+          "notes": "ILSVRC-2014-winning convolutional network.",
+          "source": "https://arxiv.org/abs/1409.4842",
+          "verified": false
+        },
+        {
+          "id": "mobilenet",
+          "name": "MobileNet",
+          "released": "2017-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MobileNetV2",
+            "MobileNetV3"
+          ],
+          "notes": "Efficient convolutional networks for mobile vision.",
+          "source": "https://arxiv.org/abs/1704.04861",
+          "verified": false
+        },
+        {
+          "id": "efficientnet",
+          "name": "EfficientNet",
+          "released": "2019-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compound-scaled convolutional networks.",
+          "source": "https://arxiv.org/abs/1905.11946",
+          "verified": false
+        },
+        {
+          "id": "bit",
+          "name": "BiT",
+          "released": "2019-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Big Transfer, large-scale supervised pretraining for vision.",
+          "source": "https://arxiv.org/abs/1912.11370",
+          "verified": false
+        },
+        {
+          "id": "simclr",
+          "name": "SimCLR",
+          "released": "2020-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Simple contrastive framework for self-supervised visual representations.",
+          "source": "https://arxiv.org/abs/2002.05709",
+          "verified": false
+        },
+        {
+          "id": "vit",
+          "name": "ViT",
+          "released": "2020-10-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ViT-B",
+            "ViT-L",
+            "ViT-H"
+          ],
+          "notes": "Vision Transformer, applying a pure Transformer to image patches.",
+          "source": "https://arxiv.org/abs/2010.11929",
+          "verified": false
+        },
+        {
+          "id": "align",
+          "name": "ALIGN",
+          "released": "2021-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Noisy-text contrastive image-text model trained on 1.8B pairs.",
+          "source": "https://arxiv.org/abs/2102.05918",
+          "verified": false
+        },
+        {
+          "id": "perceiver",
+          "name": "Perceiver",
+          "released": "2021-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Perceiver IO"
+          ],
+          "notes": "DeepMind's modality-agnostic attention architecture, extended by Perceiver IO.",
+          "source": "https://arxiv.org/abs/2103.03206",
+          "verified": false
+        },
+        {
+          "id": "flamingo",
+          "name": "Flamingo",
+          "released": "2022-04",
+          "status": "research",
+          "open_weights": false,
+          "notes": "DeepMind few-shot visual language model.",
+          "source": "https://arxiv.org/abs/2204.14198",
+          "verified": false
+        },
+        {
+          "id": "coca",
+          "name": "CoCa",
+          "released": "2022-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Contrastive captioner image-text foundation model.",
+          "source": "https://arxiv.org/abs/2205.01917",
+          "verified": false
+        },
+        {
+          "id": "owl-vit",
+          "name": "OWL-ViT",
+          "released": "2022-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OWLv2"
+          ],
+          "notes": "Open-vocabulary object detector built on ViT.",
+          "source": "https://arxiv.org/abs/2205.06230",
+          "verified": false
+        },
+        {
+          "id": "pali",
+          "name": "PaLI",
+          "released": "2022-09",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Jointly scaled multilingual language-image model.",
+          "source": "https://arxiv.org/abs/2209.06794",
+          "verified": false
+        },
+        {
+          "id": "siglip",
+          "name": "SigLIP",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sigmoid-loss image-text pretraining, a widely used open vision encoder.",
+          "source": "https://arxiv.org/abs/2303.15343",
+          "verified": false
+        },
+        {
+          "id": "pali-x",
+          "name": "PaLI-X",
+          "released": "2023-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "55B-parameter scaled-up PaLI.",
+          "source": "https://arxiv.org/abs/2305.18565",
+          "verified": false
+        },
+        {
+          "id": "pali-3",
+          "name": "PaLI-3",
+          "released": "2023-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Smaller 5B PaLI using a SigLIP vision encoder.",
+          "source": "https://arxiv.org/abs/2310.09199",
+          "verified": false
+        },
+        {
+          "id": "siglip-2",
+          "name": "SigLIP 2",
+          "released": "2025-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual vision-language encoders with improved localisation and dense features.",
+          "source": "https://arxiv.org/abs/2502.14786",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Code models (AlphaCode, Codey)",
+      "modality": "code",
+      "models": [
+        {
+          "id": "alphacode",
+          "name": "AlphaCode",
+          "released": "2022-02-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Competitive-programming system reaching median human contestant level.",
+          "source": "https://arxiv.org/abs/2203.07814",
+          "verified": false
+        },
+        {
+          "id": "codey",
+          "name": "Codey",
+          "released": "2023-05-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "code-bison",
+            "codechat-bison",
+            "code-gecko"
+          ],
+          "notes": "PaLM 2-based code generation and chat models on Vertex AI.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphacode-2",
+          "name": "AlphaCode 2",
+          "released": "2023-12-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Gemini-powered successor estimated to outperform 85% of competition participants.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "game-agents",
+      "name": "Game-playing and generalist agents",
+      "modality": "world",
+      "models": [
+        {
+          "id": "dqn",
+          "name": "DQN",
+          "released": "2013-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Deep Q-Network that learned Atari games from pixels.",
+          "source": "https://arxiv.org/abs/1312.5602",
+          "verified": false
+        },
+        {
+          "id": "alphago",
+          "name": "AlphaGo",
+          "released": "2016-01-27",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "AlphaGo Fan",
+            "AlphaGo Lee",
+            "AlphaGo Master"
+          ],
+          "notes": "First program to defeat a professional Go player, then world champion Lee Sedol.",
+          "source": "https://www.nature.com/articles/nature16961",
+          "verified": false
+        },
+        {
+          "id": "alphago-zero",
+          "name": "AlphaGo Zero",
+          "released": "2017-10-18",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Learned Go purely from self-play without human data.",
+          "source": "https://www.nature.com/articles/nature24270",
+          "verified": false
+        },
+        {
+          "id": "alphazero",
+          "name": "AlphaZero",
+          "released": "2017-12-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Single self-play algorithm mastering chess, shogi and Go.",
+          "source": "https://arxiv.org/abs/1712.01815",
+          "verified": false
+        },
+        {
+          "id": "alphastar",
+          "name": "AlphaStar",
+          "released": "2019-01-24",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Reached Grandmaster level in StarCraft II.",
+          "source": "https://www.nature.com/articles/s41586-019-1724-z",
+          "verified": false
+        },
+        {
+          "id": "muzero",
+          "name": "MuZero",
+          "released": "2019-11-19",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Planning with a learned model, without being told the rules.",
+          "source": "https://arxiv.org/abs/1911.08265",
+          "verified": false
+        },
+        {
+          "id": "agent57",
+          "name": "Agent57",
+          "released": "2020-03",
+          "status": "research",
+          "open_weights": false,
+          "notes": "First agent to beat the human baseline on all 57 Atari games.",
+          "source": "https://arxiv.org/abs/2003.13350",
+          "verified": false
+        },
+        {
+          "id": "gato",
+          "name": "Gato",
+          "released": "2022-05-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Single generalist Transformer policy across 600+ tasks.",
+          "source": "https://arxiv.org/abs/2205.06175",
+          "verified": false
+        },
+        {
+          "id": "dreamerv3",
+          "name": "DreamerV3",
+          "released": "2023-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "General world-model RL algorithm that collected diamonds in Minecraft from scratch.",
+          "source": "https://arxiv.org/abs/2301.04104",
+          "verified": false
+        },
+        {
+          "id": "sima",
+          "name": "SIMA",
+          "released": "2024-03-13",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Scalable Instructable Multiworld Agent following language instructions in 3D games.",
+          "source": "https://arxiv.org/abs/2404.10179",
+          "verified": false
+        },
+        {
+          "id": "sima-2",
+          "name": "SIMA 2",
+          "released": "2025-11-13",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Gemini-powered embodied agent that reasons and acts in virtual worlds.",
+          "source": "https://techcrunch.com/2025/11/13/googles-sima-2-agent-uses-gemini-to-reason-and-act-in-virtual-world",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "genie",
+      "name": "Genie world models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "genie",
+          "name": "Genie",
+          "released": "2024-02-23",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Generative interactive environments learned from unlabelled video.",
+          "source": "https://arxiv.org/abs/2402.15391",
+          "verified": false
+        },
+        {
+          "id": "genie-2",
+          "name": "Genie 2",
+          "released": "2024-12-04",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Foundation world model generating playable 3D environments.",
+          "source": "https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/",
+          "verified": false
+        },
+        {
+          "id": "genie-3",
+          "name": "Genie 3",
+          "released": "2025-08-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time 720p interactive world model, opened to AI Ultra subscribers via Project Genie in January 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/",
+          "verified": false
+        },
+        {
+          "id": "genie-4",
+          "name": "Genie 4",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Real-time interactive world simulation with native audio; in Project Genie and GA in the Gemini API since 19 November 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics (RT, Gemini Robotics)",
+      "modality": "world",
+      "models": [
+        {
+          "id": "rt-1",
+          "name": "RT-1",
+          "released": "2022-12-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Robotics Transformer for real-world control at scale.",
+          "source": "https://arxiv.org/abs/2212.06817",
+          "verified": false
+        },
+        {
+          "id": "robocat",
+          "name": "RoboCat",
+          "released": "2023-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Self-improving generalist robotic agent based on Gato.",
+          "source": "https://arxiv.org/abs/2306.11706",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gato",
+              "relation": "architecture",
+              "source": "https://arxiv.org/abs/2306.11706"
+            }
+          ]
+        },
+        {
+          "id": "rt-2",
+          "name": "RT-2",
+          "released": "2023-07-28",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Vision-language-action model transferring web knowledge to robot control.",
+          "source": "https://arxiv.org/abs/2307.15818",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "PaLI-X",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2307.15818"
+            },
+            {
+              "lab": "Google",
+              "name": "PaLM-E",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2307.15818"
+            }
+          ]
+        },
+        {
+          "id": "rt-x",
+          "name": "RT-X",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "RT-1-X",
+            "RT-2-X"
+          ],
+          "notes": "Models trained on the cross-embodiment Open X-Embodiment dataset.",
+          "source": "https://arxiv.org/abs/2310.08864",
+          "verified": false
+        },
+        {
+          "id": "gemini-robotics",
+          "name": "Gemini Robotics",
+          "released": "2025-03-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Vision-language-action model built on Gemini 2.0 for direct robot control.",
+          "source": "https://arxiv.org/abs/2503.20020",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Gemini 2.0",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2503.20020"
+            }
+          ]
+        },
+        {
+          "id": "gemini-robotics-er",
+          "name": "Gemini Robotics-ER",
+          "released": "2025-03-12",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Gemini Robotics-ER 1.5",
+            "Gemini Robotics-ER 1.6"
+          ],
+          "notes": "Embodied-reasoning model for spatial understanding and planning.",
+          "source": "https://arxiv.org/abs/2503.20020",
+          "verified": false
+        },
+        {
+          "id": "gemini-robotics-on-device",
+          "name": "Gemini Robotics On-Device",
+          "released": "2025-06-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "VLA model optimised to run locally on robots.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gemini-robotics-1-5",
+          "name": "Gemini Robotics 1.5",
+          "released": "2025-09-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Agentic VLA that thinks before acting and transfers across embodiments.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gemini-robotics-2",
+          "name": "Gemini Robotics 2",
+          "released": "2026-07-30",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Gemini Robotics On-Device 2"
+          ],
+          "notes": "Adds whole-body humanoid control, dexterity and multi-robot collaboration.",
+          "source": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+          "verified": true
+        },
+        {
+          "id": "gemini-robotics-er-2",
+          "name": "Gemini Robotics ER 2",
+          "released": "2026-07-30",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "ER 2 Streaming"
+          ],
+          "notes": "Most capable embodied-reasoning model, in public preview in the Gemini API.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/",
+          "verified": true
+        },
+        {
+          "id": "gemini-robotics-2-5",
+          "name": "Gemini Robotics 2.5",
+          "released": "2026-11-10",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Most capable VLA to date, improving dexterity, reliability and safety; rolling out to robotics partners.",
+          "source": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "alphafold",
+      "name": "AlphaFold and biology",
+      "modality": "science",
+      "models": [
+        {
+          "id": "deepvariant",
+          "name": "DeepVariant",
+          "released": "2017-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Deep-learning variant caller for sequencing data.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphafold",
+          "name": "AlphaFold",
+          "released": "2018-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "First AlphaFold, which won CASP13.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphafold-2",
+          "name": "AlphaFold 2",
+          "released": "2020-11-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "AlphaFold-Multimer"
+          ],
+          "notes": "Solved single-chain protein structure prediction at CASP14; code and weights opened July 2021.",
+          "source": "https://www.nature.com/articles/s41586-021-03819-2",
+          "verified": false
+        },
+        {
+          "id": "enformer",
+          "name": "Enformer",
+          "released": "2021-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Transformer predicting gene expression from DNA sequence.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphamissense",
+          "name": "AlphaMissense",
+          "released": "2023-09-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Classifies the pathogenicity of 71 million missense variants.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphafold-3",
+          "name": "AlphaFold 3",
+          "released": "2024-05-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Predicts structures and interactions of proteins, DNA, RNA and ligands; weights available to academics on request.",
+          "source": "https://www.nature.com/articles/s41586-024-07487-w",
+          "verified": false
+        },
+        {
+          "id": "alphaproteo",
+          "name": "AlphaProteo",
+          "released": "2024-09-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Designs novel high-affinity protein binders.",
+          "source": "https://arxiv.org/abs/2409.08022",
+          "verified": false
+        },
+        {
+          "id": "alphagenome",
+          "name": "AlphaGenome",
+          "released": "2025-06-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Unified DNA sequence model predicting regulatory effects of variants.",
+          "source": "https://deepmind.google/discover/blog/alphagenome-ai-for-better-understanding-the-genome/",
+          "verified": false
+        },
+        {
+          "id": "alphaprotein-novo",
+          "name": "AlphaProtein Novo",
+          "released": "2026-10",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Creates enzymes from scratch, including for a new-to-nature reaction.",
+          "source": "https://www.biorxiv.org/content/10.64898/2026.10.01.756017v1.full.pdf",
+          "verified": true
+        },
+        {
+          "id": "alphagenome-2",
+          "name": "AlphaGenome 2",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Predicts how DNA variation affects specific human cell types.",
+          "source": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+          "verified": true
+        },
+        {
+          "id": "alphafold-kinome",
+          "name": "AlphaFold Kinome",
+          "released": "2026-12-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Ranks which kinases modify a given protein site, released with 150M+ predictions across six species.",
+          "source": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "AlphaFold 3",
+              "relation": "architecture",
+              "source": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maths-discovery",
+      "name": "Maths, algorithms and discovery",
+      "modality": "science",
+      "models": [
+        {
+          "id": "alphatensor",
+          "name": "AlphaTensor",
+          "released": "2022-10-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Discovered faster matrix-multiplication algorithms.",
+          "source": "https://www.nature.com/articles/s41586-022-05172-4",
+          "verified": false
+        },
+        {
+          "id": "alphadev",
+          "name": "AlphaDev",
+          "released": "2023-06-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Discovered faster sorting routines now in LLVM libc++.",
+          "source": "https://www.nature.com/articles/s41586-023-06004-9",
+          "verified": false
+        },
+        {
+          "id": "gnome",
+          "name": "GNoME",
+          "released": "2023-11-29",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Graph networks that predicted 2.2 million new crystal structures.",
+          "source": "https://www.nature.com/articles/s41586-023-06735-9",
+          "verified": false
+        },
+        {
+          "id": "funsearch",
+          "name": "FunSearch",
+          "released": "2023-12-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "LLM-driven program search that found new mathematical constructions.",
+          "source": "https://www.nature.com/articles/s41586-023-06924-6",
+          "verified": false
+        },
+        {
+          "id": "alphageometry",
+          "name": "AlphaGeometry",
+          "released": "2024-01-17",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "AlphaGeometry 2"
+          ],
+          "notes": "Neuro-symbolic solver for olympiad geometry.",
+          "source": "https://www.nature.com/articles/s41586-023-06747-5",
+          "verified": false
+        },
+        {
+          "id": "alphaproof",
+          "name": "AlphaProof",
+          "released": "2024-07-25",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Lean-based RL prover that, with AlphaGeometry 2, reached IMO silver-medal level.",
+          "source": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/",
+          "verified": false
+        },
+        {
+          "id": "alphachip",
+          "name": "AlphaChip",
+          "released": "2024-09-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "RL chip-floorplanning method used for TPU layouts, first published in Nature in 2021.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphaqubit",
+          "name": "AlphaQubit",
+          "released": "2024-11-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Neural decoder for quantum error correction.",
+          "source": "https://www.nature.com/articles/s41586-024-08148-8",
+          "verified": false
+        },
+        {
+          "id": "ai-co-scientist",
+          "name": "AI co-scientist",
+          "released": "2025-02-19",
+          "status": "preview",
+          "open_weights": false,
+          "variants": [
+            "Co-Scientist"
+          ],
+          "notes": "Gemini-based multi-agent system that generates and refines scientific hypotheses.",
+          "source": "https://arxiv.org/abs/2502.18864",
+          "verified": false
+        },
+        {
+          "id": "alphaevolve",
+          "name": "AlphaEvolve",
+          "released": "2025-05-14",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Gemini-powered evolutionary coding agent for algorithm discovery, GA on Google Cloud since July 2026.",
+          "source": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/alphaevolve-on-cloud/",
+          "verified": false
+        },
+        {
+          "id": "cogentic",
+          "name": "Cogentic",
+          "released": "2026",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Multi-agent system that discovers and formalises research-level mathematical proofs.",
+          "source": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "verified": false
+        },
+        {
+          "id": "alphaproof-code",
+          "name": "AlphaProof Code",
+          "released": "2026-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Formally verified security properties of the protocol behind Signal and Google Messages.",
+          "source": "https://deepmind.google/blog/introducing-alphaproof-code/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "weather-earth",
+      "name": "Weather and Earth (GraphCast, WeatherNext)",
+      "modality": "science",
+      "models": [
+        {
+          "id": "metnet",
+          "name": "MetNet",
+          "released": "2020-03",
+          "status": "research",
+          "open_weights": false,
+          "variants": [
+            "MetNet-2",
+            "MetNet-3"
+          ],
+          "notes": "Neural precipitation nowcasting model, later scaled as MetNet-2 and MetNet-3.",
+          "source": "https://arxiv.org/abs/2003.12140",
+          "verified": false
+        },
+        {
+          "id": "graphcast",
+          "name": "GraphCast",
+          "released": "2022-12-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Graph neural network producing 10-day global forecasts in under a minute.",
+          "source": "https://arxiv.org/abs/2212.12794",
+          "verified": false
+        },
+        {
+          "id": "neuralgcm",
+          "name": "NeuralGCM",
+          "released": "2023-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Hybrid physics and machine-learning atmospheric model.",
+          "source": "https://arxiv.org/abs/2311.07222",
+          "verified": false
+        },
+        {
+          "id": "gencast",
+          "name": "GenCast",
+          "released": "2023-12-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Diffusion-based probabilistic ensemble weather model.",
+          "source": "https://arxiv.org/abs/2312.15796",
+          "verified": false
+        },
+        {
+          "id": "weathernext",
+          "name": "WeatherNext",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "WeatherNext Graph",
+            "WeatherNext Gen"
+          ],
+          "notes": "Product family packaging GraphCast and GenCast as WeatherNext Graph and WeatherNext Gen.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alphaearth-foundations",
+          "name": "AlphaEarth Foundations",
+          "released": "2025-07-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Embedding model unifying petabytes of Earth-observation data.",
+          "source": "https://arxiv.org/abs/2507.22291",
+          "verified": false
+        },
+        {
+          "id": "weathernext-2",
+          "name": "WeatherNext 2",
+          "released": "2025-11-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Eight-times-faster forecasting with hourly resolution; open-sourced for research in August 2026.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/",
+          "verified": false
+        },
+        {
+          "id": "weathernext-3",
+          "name": "WeatherNext 3",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Learns from real-time satellite observations with hourly refreshes and higher resolution.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/",
+          "verified": true
+        },
+        {
+          "id": "mapl-emit",
+          "name": "MAPL-EMIT",
+          "released": "2026-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Model built with NASA JPL that maps methane leaks from space.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-research/mapping-global-methane-emissions-from-space/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health (Med-PaLM, AMIE)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "med-palm",
+          "name": "Med-PaLM",
+          "released": "2022-12-26",
+          "status": "research",
+          "open_weights": false,
+          "notes": "First AI system to pass USMLE-style questions, built by instruction-tuning Flan-PaLM.",
+          "source": "https://arxiv.org/abs/2212.13138",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "Flan-PaLM",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2212.13138"
+            }
+          ]
+        },
+        {
+          "id": "med-palm-2",
+          "name": "Med-PaLM 2",
+          "released": "2023-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Expert-level medical question answering built on PaLM 2.",
+          "source": "https://arxiv.org/abs/2305.09617",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "PaLM 2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2305.09617"
+            }
+          ]
+        },
+        {
+          "id": "med-palm-m",
+          "name": "Med-PaLM M",
+          "released": "2023-07",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Multimodal generalist biomedical model.",
+          "source": "https://arxiv.org/abs/2307.14334",
+          "verified": false
+        },
+        {
+          "id": "amie",
+          "name": "AMIE",
+          "released": "2024-01-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Conversational diagnostic AI, evaluated in a prospective real-world primary-care study published in 2026.",
+          "source": "https://arxiv.org/abs/2401.05654",
+          "verified": false
+        },
+        {
+          "id": "med-gemini",
+          "name": "Med-Gemini",
+          "released": "2024-04",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Gemini models fine-tuned for medicine.",
+          "source": "https://arxiv.org/abs/2404.18416",
+          "verified": false
+        },
+        {
+          "id": "ai-co-clinician",
+          "name": "AI Co-Clinician",
+          "released": "2026",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research medical AI with audio-video telemedicine capability.",
+          "source": "https://deepmind.google/blog/ai-co-clinician/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "timesfm",
+      "name": "TimesFM",
+      "modality": "science",
+      "models": [
+        {
+          "id": "timesfm",
+          "name": "TimesFM",
+          "released": "2023-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "TimesFM 2.0",
+            "TimesFM 2.5"
+          ],
+          "notes": "Decoder-only foundation model for time-series forecasting, with open weights since 2024.",
+          "source": "https://arxiv.org/abs/2310.10688",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

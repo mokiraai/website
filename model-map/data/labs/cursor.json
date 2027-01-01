@@ -1,0 +1,166 @@
+{
+  "id": "cursor",
+  "name": "Cursor (Anysphere)",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": "SpaceX",
+  "url": "https://cursor.com",
+  "families": [
+    {
+      "id": "cursor-small",
+      "name": "cursor-small",
+      "modality": "code",
+      "models": [
+        {
+          "id": "cursor-small",
+          "name": "cursor-small",
+          "released": "2023",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Early fast in-house chat and edit model offered in the Cursor model picker.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "name": "Cursor Tab",
+      "modality": "code",
+      "models": [
+        {
+          "id": "cursor-tab",
+          "name": "Cursor Tab (original)",
+          "released": "2024-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First in-house next-edit prediction model behind Cursor Tab.",
+          "source": "https://cursor.com/blog/tab-update",
+          "verified": true
+        },
+        {
+          "id": "fusion",
+          "name": "Fusion",
+          "released": "2025-01-13",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Next-generation Tab model with longer edit predictions, lower latency and a 13K-token context.",
+          "source": "https://cursor.com/blog/tab-update",
+          "verified": true
+        },
+        {
+          "id": "tab-online-rl",
+          "name": "Cursor Tab (online RL)",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Tab model retrained with online reinforcement learning on accept/reject signals.",
+          "source": "https://cursor.com/blog/tab-rl",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "fast-apply",
+      "name": "Fast Apply",
+      "modality": "code",
+      "models": [
+        {
+          "id": "fast-apply",
+          "name": "Fast Apply",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Specialised full-file edit model served at about 1,000 tokens/s with speculative edits.",
+          "source": "https://cursor.com/blog/instant-apply",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 70B",
+              "relation": "fine-tune",
+              "source": "https://cursor.com/blog/instant-apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composer",
+      "name": "Composer",
+      "modality": "code",
+      "models": [
+        {
+          "id": "composer-1",
+          "name": "Composer",
+          "released": "2025-10-29",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Composer 1"
+          ],
+          "notes": "First in-house agentic coding model, an RL-trained MoE launched with Cursor 2.0.",
+          "source": "https://cursor.com/blog/composer",
+          "verified": true
+        },
+        {
+          "id": "composer-1-5",
+          "name": "Composer 1.5",
+          "released": "2026-02-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Thinking model made by scaling reinforcement learning 20x further on the same pretrained model as Composer 1.",
+          "source": "https://cursor.com/blog/composer-1-5",
+          "verified": true
+        },
+        {
+          "id": "composer-2",
+          "name": "Composer 2",
+          "released": "2026-03-19",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Frontier-level coding model with continued pretraining and RL on an open-source base.",
+          "source": "https://cursor.com/blog/composer-2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Moonshot AI",
+              "name": "Kimi K2.5",
+              "relation": "fine-tune",
+              "source": "https://cursor.com/blog/composer-2-5"
+            }
+          ]
+        },
+        {
+          "id": "composer-2-5",
+          "name": "Composer 2.5",
+          "released": "2026-05-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Default Cursor model built on the same checkpoint as Composer 2 with far more synthetic RL tasks.",
+          "source": "https://cursor.com/blog/composer-2-5",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Moonshot AI",
+              "name": "Kimi K2.5",
+              "relation": "fine-tune",
+              "source": "https://cursor.com/blog/composer-2-5"
+            }
+          ]
+        },
+        {
+          "id": "composer-3",
+          "name": "Composer 3",
+          "released": "2026-06",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Reportedly announced at Cursor's Compile event as a much larger model trained from scratch with SpaceXAI compute; no official release confirmed.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

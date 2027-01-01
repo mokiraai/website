@@ -1,0 +1,41 @@
+{
+  "id": "sand-ai",
+  "name": "Sand AI",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://sand.ai",
+  "families": [
+    {
+      "id": "magi",
+      "name": "MAGI",
+      "modality": "video",
+      "models": [
+        {
+          "id": "magi-1",
+          "name": "MAGI-1",
+          "released": "2025-04-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Autoregressive chunk-by-chunk video generation model.",
+          "source": "https://huggingface.co/sand-ai/MAGI-1",
+          "verified": true
+        },
+        {
+          "id": "magi-2",
+          "name": "MAGI-2",
+          "released": "2026-12-20",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MAGI-2-preview"
+          ],
+          "notes": "482B audio-video generation model with about 27B active parameters, previewed in August 2026.",
+          "source": "https://huggingface.co/sand-ai/MAGI-2",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

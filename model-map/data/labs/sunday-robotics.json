@@ -1,0 +1,28 @@
+{
+  "id": "sunday-robotics",
+  "name": "Sunday Robotics",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.sunday.ai",
+  "families": [
+    {
+      "id": "act",
+      "name": "ACT",
+      "modality": "world",
+      "models": [
+        {
+          "id": "act-1",
+          "name": "ACT-1",
+          "released": "2025-11-19",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Home-robot foundation model for Memo trained on glove-collected human data with no robot teleoperation data.",
+          "source": "https://www.sunday.ai/journal/no-robot-data",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

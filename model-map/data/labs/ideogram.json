@@ -1,0 +1,129 @@
+{
+  "id": "ideogram",
+  "name": "Ideogram",
+  "country": "CA",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://ideogram.ai",
+  "families": [
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "modality": "image",
+      "models": [
+        {
+          "id": "ideogram-0-1",
+          "name": "Ideogram 0.1",
+          "released": "2023-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Launch model from the ex-Google Imagen team, notable for reliable text rendering in images.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ideogram-0-2",
+          "name": "Ideogram 0.2",
+          "released": "2023-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second model with improved photorealism and text rendering.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ideogram-1-0",
+          "name": "Ideogram 1.0",
+          "released": "2024-02-28",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First 1.0 release with state-of-the-art typography and the Magic Prompt feature.",
+          "source": "https://about.ideogram.ai/1.0",
+          "verified": true
+        },
+        {
+          "id": "ideogram-2-0",
+          "name": "Ideogram 2.0",
+          "released": "2024-08-21",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Ideogram 2.0 Turbo"
+          ],
+          "notes": "Added style modes and colour palettes and launched alongside the Ideogram API and iOS app.",
+          "source": "https://docs.ideogram.ai/about-ideogram/blog-posts",
+          "verified": true
+        },
+        {
+          "id": "ideogram-2a",
+          "name": "Ideogram 2a",
+          "released": "2025-02-27",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Ideogram 2a Turbo"
+          ],
+          "notes": "Faster, half-price model optimised for graphic design and photography.",
+          "source": "https://www.testingcatalog.com/ideogram-2a-arrives-speed-affordability-and-photorealistic-ai-graphics",
+          "verified": true
+        },
+        {
+          "id": "ideogram-3-0",
+          "name": "Ideogram 3.0",
+          "released": "2025-03-26",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Turbo",
+            "Default",
+            "Quality",
+            "Ideogram 3.0 Transparent"
+          ],
+          "notes": "Major realism and style-reference upgrade; still the only Ideogram model with style presets and negative prompts.",
+          "source": "https://about.ideogram.ai/3.0",
+          "verified": true
+        },
+        {
+          "id": "ideogram-4-0",
+          "name": "Ideogram 4.0",
+          "released": "2026-06-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Turbo",
+            "Default",
+            "Quality",
+            "Ideogram 4.0 Transparent"
+          ],
+          "notes": "9.3B-parameter design-focused model and Ideogram's first open-weight release (gated, non-commercial licence).",
+          "source": "https://ideogram.ai/news/ideogram-4.0/",
+          "verified": true
+        },
+        {
+          "id": "ideogram-4-5",
+          "name": "Ideogram 4.5",
+          "released": "2026-09-30",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Precision editing model aimed at multi-turn edits without drift, with generate-and-edit and Precise Edit endpoints.",
+          "source": "https://runware.ai/docs/models/ideogram-4-5-precise-edit.md",
+          "verified": true
+        },
+        {
+          "id": "ideogram-4-6",
+          "name": "Ideogram 4.6",
+          "released": "2026-11-19",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Ideogram 4.6 Dev"
+          ],
+          "notes": "Current flagship with native 4K generation and tighter edit fidelity; an open-weight 4.6 Dev was reported on 2026-12-09 but not confirmed here.",
+          "source": "https://www.llmreference.com/model/ideogram-4.6",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

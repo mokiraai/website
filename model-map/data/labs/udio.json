@@ -1,0 +1,52 @@
+{
+  "id": "udio",
+  "name": "Udio",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.udio.com",
+  "families": [
+    {
+      "id": "udio",
+      "name": "Udio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "udio-v1",
+          "name": "Udio v1",
+          "released": "2024-04-10",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "udio-32",
+            "udio-130"
+          ],
+          "notes": "Launch music model from former Google DeepMind researchers, generating 32-second clips that could be extended.",
+          "source": "https://www.musicbusinessworldwide.com/new-ai-powered-instant-music-making-app-udio-raises-10m-launches-with-backing-from-will-i-am-common-unitedmasters-a16z",
+          "verified": true
+        },
+        {
+          "id": "udio-v1-5",
+          "name": "Udio v1.5",
+          "released": "2024-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Added higher-fidelity stereo audio, stem downloads and audio-to-audio remixing.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "udio-v1-5-allegro",
+          "name": "Udio v1.5 Allegro",
+          "released": "2025-02",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Faster variant of v1.5 tuned for quick generation.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

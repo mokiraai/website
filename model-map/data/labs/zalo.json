@@ -1,0 +1,28 @@
+{
+  "id": "zalo",
+  "name": "Zalo AI (VNG)",
+  "country": "VN",
+  "founded": 2012,
+  "kind": "company",
+  "parent": "VNG",
+  "url": "https://zalo.ai",
+  "families": [
+    {
+      "id": "kilm",
+      "name": "KiLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kilm",
+          "name": "KiLM",
+          "released": "2023-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Vietnamese LLM behind the Kiki assistant, launched publicly at the end of 2023.",
+          "source": "https://zalo.me/en/post/kilm",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

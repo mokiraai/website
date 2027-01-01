@@ -1,0 +1,170 @@
+{
+  "id": "meituan",
+  "name": "Meituan (LongCat)",
+  "country": "CN",
+  "founded": 2010,
+  "kind": "company",
+  "parent": null,
+  "url": "https://longcat.chat",
+  "families": [
+    {
+      "id": "longcat",
+      "name": "LongCat",
+      "modality": "language",
+      "models": [
+        {
+          "id": "longcat-flash-chat",
+          "name": "LongCat-Flash-Chat",
+          "released": "2025-09-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "560B MoE built for fast agentic use.",
+          "source": "https://arxiv.org/abs/2509.01322",
+          "verified": true
+        },
+        {
+          "id": "longcat-flash-thinking",
+          "name": "LongCat-Flash-Thinking",
+          "released": "2025-09-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "LongCat-Flash-Thinking-2601"
+          ],
+          "notes": "Reasoning version with formal and agentic thinking.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking",
+          "verified": true
+        },
+        {
+          "id": "longcat-flash-omni",
+          "name": "LongCat-Flash-Omni",
+          "released": "2025-11-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Real-time audio-visual interaction model.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Omni",
+          "verified": true
+        },
+        {
+          "id": "longcat-flash-lite",
+          "name": "LongCat-Flash-Lite",
+          "released": "2026-01-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Lighter Flash model.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite",
+          "verified": true
+        },
+        {
+          "id": "longcat-next",
+          "name": "LongCat-Next",
+          "released": "2026-03-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Native multimodal model handling text, vision and audio under one autoregressive objective.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Next",
+          "verified": true
+        },
+        {
+          "id": "longcat-2-0",
+          "name": "LongCat-2.0",
+          "released": "2026-07-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.6-trillion-parameter MoE language model with about 48B active.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-2.0",
+          "verified": true
+        },
+        {
+          "id": "longcat-2-5",
+          "name": "LongCat-2.5",
+          "released": "2026-11-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Native multimodal MoE for long-horizon agentic tasks.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "longcat-video",
+      "name": "LongCat-Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "longcat-video",
+          "name": "LongCat-Video",
+          "released": "2025-10-25",
+          "status": "active",
+          "open_weights": true,
+          "notes": "13.6B model unifying text-to-video, image-to-video and continuation.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Video",
+          "verified": true
+        },
+        {
+          "id": "longcat-video-avatar",
+          "name": "LongCat-Video-Avatar",
+          "released": "2025-12-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1.5",
+            "1.6"
+          ],
+          "notes": "Audio-driven avatar video generation.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "longcat-image",
+      "name": "LongCat-Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "longcat-image",
+          "name": "LongCat-Image",
+          "released": "2025-12-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "LongCat-Image-Edit",
+            "LongCat-Image-Edit-Turbo"
+          ],
+          "notes": "6B bilingual image generation and editing model.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-Image",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "longcat-audio",
+      "name": "LongCat audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "longcat-audiodit",
+          "name": "LongCat-AudioDiT",
+          "released": "2026-03-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Diffusion-transformer speech generation in 1B and 3.5B sizes.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT-3.5B",
+          "verified": true
+        },
+        {
+          "id": "longcat-audiodit2",
+          "name": "LongCat-AudioDiT2",
+          "released": "2026-12-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Second generation with autoregressive and non-autoregressive versions.",
+          "source": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "humain",
+  "name": "Humain",
+  "country": "SA",
+  "founded": 2025,
+  "kind": "company",
+  "parent": "Public Investment Fund (PIF)",
+  "url": "https://www.humain.com",
+  "families": [
+    {
+      "id": "allam",
+      "name": "ALLaM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "allam-34b",
+          "name": "ALLaM 34B",
+          "released": "2025-08-25",
+          "status": "active",
+          "open_weights": false,
+          "notes": "34B Arabic-first model, inherited from SDAIA's ALLaM line, that powers the Humain Chat app.",
+          "source": "https://saudigazette.com.sa/article/654444/SAUDI-ARABIA/HUMAIN-launches-Arabic-first-AI-app-HUMAIN-Chat-powered-by-ALLAM-34B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "humain-m",
+      "name": "humain-m",
+      "modality": "language",
+      "models": [
+        {
+          "id": "humain-m3",
+          "name": "humain-m3",
+          "released": "2026",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Roughly 428B mixture-of-experts Arabic frontier model commissioned by Humain and developed by MiniMax, in research preview on Humain Node; sources disagree on the date.",
+          "source": "https://www.zawya.com/en/special-coverage/technology-telecom/humain-unveils-frontier-arabic-language-model-developed-by-minimax-478057",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "playht",
+  "name": "PlayHT (PlayAI)",
+  "country": "US",
+  "founded": 2016,
+  "kind": "company",
+  "parent": "Meta",
+  "url": "https://play.ht",
+  "families": [
+    {
+      "id": "playht",
+      "name": "PlayHT",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "playht-1-0",
+          "name": "PlayHT 1.0",
+          "released": "2023",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First in-house generative speech model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "playht-2-0",
+          "name": "PlayHT 2.0",
+          "released": "2023-08",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "PlayHT 2.0 Turbo"
+          ],
+          "notes": "Conversational speech model with instant voice cloning.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "play-3-0-mini",
+          "name": "Play 3.0 mini",
+          "released": "2024-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Lightweight low-latency multilingual model; the service shut down on 31 December 2025 after Meta acquired the company.",
+          "source": "https://www.aiwiki.ai/wiki/playht",
+          "verified": false
+        },
+        {
+          "id": "playdialog",
+          "name": "PlayDialog",
+          "released": "2024-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Multi-turn dialogue model that used conversation context to shape prosody.",
+          "source": "https://www.aiwiki.ai/wiki/playht",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

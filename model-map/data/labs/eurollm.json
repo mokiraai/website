@@ -1,0 +1,62 @@
+{
+  "id": "eurollm",
+  "name": "EuroLLM (UTTER project)",
+  "country": "PT",
+  "founded": 2024,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://eurollm.io",
+  "families": [
+    {
+      "id": "eurollm",
+      "name": "EuroLLM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "eurollm-1-7b",
+          "name": "EuroLLM-1.7B",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First model of the EU-funded project covering all official EU languages, trained on MareNostrum 5.",
+          "source": "https://arxiv.org/abs/2409.16235",
+          "verified": true
+        },
+        {
+          "id": "eurollm-9b",
+          "name": "EuroLLM-9B",
+          "released": "2024-12-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "9B multilingual model supporting 35 languages; an improved version shipped alongside EuroLLM-22B.",
+          "source": "https://huggingface.co/utter-project/EuroLLM-9B",
+          "verified": true
+        },
+        {
+          "id": "eurovlm",
+          "name": "EuroVLM",
+          "released": "2025",
+          "status": "preview",
+          "open_weights": true,
+          "variants": [
+            "EuroVLM-1.7B-Preview",
+            "EuroVLM-9B-Preview"
+          ],
+          "notes": "Preview vision-language versions of EuroLLM.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "eurollm-22b",
+          "name": "EuroLLM-22B",
+          "released": "2026-02-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Largest EuroLLM, a fully open 22B model with 32k context trained on about 4 trillion tokens.",
+          "source": "https://arxiv.org/abs/2602.05879",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

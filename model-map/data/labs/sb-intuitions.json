@@ -1,0 +1,114 @@
+{
+  "id": "sb-intuitions",
+  "name": "SB Intuitions",
+  "country": "JP",
+  "founded": 2023,
+  "kind": "company",
+  "parent": "SoftBank",
+  "url": "https://www.sbintuitions.co.jp",
+  "families": [
+    {
+      "id": "sarashina",
+      "name": "Sarashina",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sarashina1",
+          "name": "Sarashina1",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "65B"
+          ],
+          "notes": "First from-scratch Japanese base models in 7B, 13B and 65B sizes.",
+          "source": "https://huggingface.co/sbintuitions/sarashina1-7b",
+          "verified": false
+        },
+        {
+          "id": "sarashina2",
+          "name": "Sarashina2",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "Improved Japanese base models in 7B, 13B and later 70B sizes.",
+          "source": "https://huggingface.co/sbintuitions/sarashina2-7b",
+          "verified": false
+        },
+        {
+          "id": "sarashina2-vision",
+          "name": "Sarashina2-Vision",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "14B"
+          ],
+          "notes": "Japanese vision-language models in 8B and 14B sizes.",
+          "source": "https://huggingface.co/sbintuitions/sarashina2-vision-8b",
+          "verified": false
+        },
+        {
+          "id": "sarashina2-2",
+          "name": "Sarashina2.2",
+          "released": "2025-03-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "0.5B",
+            "1B",
+            "3B"
+          ],
+          "notes": "Compact instruct models from 0.5B to 3B.",
+          "source": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+          "verified": false
+        },
+        {
+          "id": "sarashina-mini",
+          "name": "Sarashina mini",
+          "released": "2025-11-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "First commercial Sarashina API model for enterprises.",
+          "source": "https://www.softbank.jp/en/corp/news/press/sbkk/2025/20251105_01/",
+          "verified": true
+        },
+        {
+          "id": "sarashina3",
+          "name": "Sarashina3",
+          "released": "2026-06-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Series of five models offered on SoftBank's sovereign cloud.",
+          "source": "https://www.sbbit.jp/article/cont1/185977",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "sarashina-embedding",
+      "name": "Sarashina Embedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "sarashina-embedding-v1-1b",
+          "name": "Sarashina-Embedding-v1-1B",
+          "released": "2024-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Japanese text embedding model built on Sarashina2.1 1B.",
+          "source": "https://huggingface.co/sbintuitions/sarashina-embedding-v1-1b",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

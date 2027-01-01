@@ -1,0 +1,578 @@
+{
+  "id": "baidu",
+  "name": "Baidu",
+  "country": "CN",
+  "founded": 2000,
+  "kind": "company",
+  "parent": null,
+  "url": "https://ernie.baidu.com",
+  "families": [
+    {
+      "id": "ernie-pretrain",
+      "name": "ERNIE (pre-LLM research)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ernie-1-0",
+          "name": "ERNIE 1.0",
+          "released": "2019-04",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Knowledge-masking pretrained language model that began the ERNIE line.",
+          "source": "https://arxiv.org/abs/1904.09223",
+          "verified": false
+        },
+        {
+          "id": "ernie-2-0",
+          "name": "ERNIE 2.0",
+          "released": "2019-07",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Continual multi-task pretraining framework that topped GLUE at the time.",
+          "source": "https://arxiv.org/abs/1907.12412",
+          "verified": false
+        },
+        {
+          "id": "ernie-gen",
+          "name": "ERNIE-GEN",
+          "released": "2020-01",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Multi-flow pretraining framework for language generation.",
+          "source": "https://arxiv.org/abs/2001.11314",
+          "verified": false
+        },
+        {
+          "id": "ernie-vil",
+          "name": "ERNIE-ViL",
+          "released": "2020-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Vision-language pretraining with scene-graph knowledge.",
+          "source": "https://arxiv.org/abs/2006.16934",
+          "verified": false
+        },
+        {
+          "id": "ernie-m",
+          "name": "ERNIE-M",
+          "released": "2020-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Multilingual pretraining that aligns languages using monolingual corpora.",
+          "source": "https://arxiv.org/abs/2012.15674",
+          "verified": false
+        },
+        {
+          "id": "ernie-3-0",
+          "name": "ERNIE 3.0",
+          "released": "2021-07",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Large-scale knowledge-enhanced pretraining unifying understanding and generation.",
+          "source": "https://arxiv.org/abs/2107.02137",
+          "verified": false
+        },
+        {
+          "id": "ernie-3-0-titan",
+          "name": "ERNIE 3.0 Titan",
+          "released": "2021-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "260B-parameter model, the largest Chinese dense pretrained model at the time.",
+          "source": "https://arxiv.org/abs/2112.12731",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "plato",
+      "name": "PLATO",
+      "modality": "language",
+      "models": [
+        {
+          "id": "plato",
+          "name": "PLATO",
+          "released": "2019-10",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Dialogue generation pretraining with discrete latent variables.",
+          "source": "https://arxiv.org/abs/1910.07931",
+          "verified": false
+        },
+        {
+          "id": "plato-2",
+          "name": "PLATO-2",
+          "released": "2020-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Curriculum-trained open-domain chatbot model.",
+          "source": "https://arxiv.org/abs/2006.16779",
+          "verified": false
+        },
+        {
+          "id": "plato-xl",
+          "name": "PLATO-XL",
+          "released": "2021-09",
+          "status": "research",
+          "open_weights": true,
+          "notes": "11B-parameter dialogue model.",
+          "source": "https://arxiv.org/abs/2109.09519",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "ernie",
+      "name": "ERNIE (foundation models / ERNIE Bot)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ernie-bot",
+          "name": "ERNIE Bot",
+          "released": "2023-03-16",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Baidu's ChatGPT rival (Wenxin Yiyan) and the first such launch from a major Chinese firm.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-3-5",
+          "name": "ERNIE 3.5",
+          "released": "2023-06-27",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Upgrade to the foundation model behind ERNIE Bot, with plugins.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-0",
+          "name": "ERNIE 4.0",
+          "released": "2023-10-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Flagship unveiled at Baidu World 2023.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-speed-lite-tiny",
+          "name": "ERNIE Speed / Lite / Tiny",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lightweight hosted models, with Speed and Lite later made free.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-0-turbo",
+          "name": "ERNIE 4.0 Turbo",
+          "released": "2024-06-28",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Faster, cheaper version of ERNIE 4.0.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-5",
+          "name": "ERNIE 4.5",
+          "released": "2025-03-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ERNIE-4.5-VL-424B-A47B",
+            "ERNIE-4.5-300B-A47B",
+            "ERNIE-4.5-VL-28B-A3B",
+            "ERNIE-4.5-21B-A3B",
+            "ERNIE-4.5-0.3B"
+          ],
+          "notes": "Native multimodal foundation model, open-sourced on 30 June 2025 as a ten-model family under Apache 2.0.",
+          "source": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT",
+          "verified": true
+        },
+        {
+          "id": "ernie-x1",
+          "name": "ERNIE X1",
+          "released": "2025-03-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Baidu's first deep-thinking reasoning model with tool use.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-5-turbo",
+          "name": "ERNIE 4.5 Turbo",
+          "released": "2025-04-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Cheaper, faster multimodal tier announced at Create 2025.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-x1-turbo",
+          "name": "ERNIE X1 Turbo",
+          "released": "2025-04-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Lower-cost reasoning model built on ERNIE 4.5 Turbo.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-5-21b-a3b-thinking",
+          "name": "ERNIE-4.5-21B-A3B-Thinking",
+          "released": "2025-09-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open reasoning variant of the small ERNIE 4.5 MoE.",
+          "source": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking",
+          "verified": true
+        },
+        {
+          "id": "ernie-x1-1",
+          "name": "ERNIE X1.1",
+          "released": "2025-09-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Reasoning update with lower hallucination rates.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "ernie-4-5-vl-28b-a3b-thinking",
+          "name": "ERNIE-4.5-VL-28B-A3B-Thinking",
+          "released": "2025-11-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open multimodal reasoning model.",
+          "source": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-Thinking",
+          "verified": true
+        },
+        {
+          "id": "ernie-5-0",
+          "name": "ERNIE 5.0",
+          "released": "2025-11-13",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Natively omni-modal 2.4T-parameter flagship previewed at Baidu World 2025 and officially released on 22 January 2026.",
+          "source": "https://www.hpcwire.com/aiwire/2025/11/13/baidu-unveils-ernie-5-0-and-a-series-of-ai-applications-at-baidu-world-2025/",
+          "verified": true
+        },
+        {
+          "id": "ernie-5-5-flash-base",
+          "name": "ERNIE 5.5 Flash Base",
+          "released": "2026-10-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open base (pre-trained) checkpoint of the ERNIE 5.5 Flash MoE.",
+          "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+          "verified": true
+        },
+        {
+          "id": "ernie-5-5-flash-preview",
+          "name": "ERNIE 5.5 Flash Preview",
+          "released": "2026-11-12",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "280B MoE (14B active) with 1M context, an intermediate post-training checkpoint released as open weights.",
+          "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Baidu",
+              "name": "ERNIE 5.5 Flash Base",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+            }
+          ]
+        },
+        {
+          "id": "ernie-light-deep-thinking",
+          "name": "ERNIE Light Deep Thinking",
+          "released": "2026-11-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Application-oriented deep-thinking model launched on Qianfan at Baidu World 2026 (also reported as ERNIE Lightning / ERNIE-Light-DT-1.0).",
+          "source": "https://www.hpcwire.com/aiwire/2026/11/12/baidu-expands-ai-portfolio-across-chips-cloud-models-and-agents/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "qianfan",
+      "name": "Qianfan",
+      "modality": "language",
+      "models": [
+        {
+          "id": "qianfan-vl",
+          "name": "Qianfan-VL",
+          "released": "2025-09-16",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B",
+            "70B"
+          ],
+          "notes": "Domain-enhanced vision-language models for enterprise document and OCR work.",
+          "source": "https://huggingface.co/baidu/Qianfan-VL-8B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ernie-image",
+      "name": "ERNIE-ViLG / ERNIE-Image",
+      "modality": "image",
+      "models": [
+        {
+          "id": "ernie-vilg",
+          "name": "ERNIE-ViLG",
+          "released": "2021-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Unified bidirectional image-text generation model.",
+          "source": "https://arxiv.org/abs/2112.15283",
+          "verified": false
+        },
+        {
+          "id": "ernie-vilg-2-0",
+          "name": "ERNIE-ViLG 2.0",
+          "released": "2022-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Knowledge-enhanced diffusion model behind the Wenxin Yige art service.",
+          "source": "https://arxiv.org/abs/2210.15257",
+          "verified": false
+        },
+        {
+          "id": "ernie-image",
+          "name": "ERNIE-Image",
+          "released": "2026-04-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "ERNIE-Image-Turbo",
+            "ERNIE-Image-Aes"
+          ],
+          "notes": "8B single-stream DiT text-to-image model with strong text rendering, open under Apache 2.0.",
+          "source": "https://huggingface.co/baidu/ERNIE-Image",
+          "verified": true
+        },
+        {
+          "id": "unlimited-svg",
+          "name": "Unlimited-SVG",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal model that redraws images as structured, editable SVG.",
+          "source": "https://huggingface.co/baidu/Unlimited-SVG",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "baidu-video",
+      "name": "Baidu video generation",
+      "modality": "video",
+      "models": [
+        {
+          "id": "musesteamer",
+          "name": "MuseSteamer",
+          "released": "2025-07-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Image-to-video model with synchronised audio aimed at advertisers.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nava",
+          "name": "NAVA",
+          "released": "2026-05-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "6.3B joint audio-video generator built on the Wan2.2 backbone.",
+          "source": "https://huggingface.co/baidu/NAVA",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Wan2.2-TI2V-5B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/baidu/NAVA"
+            }
+          ]
+        },
+        {
+          "id": "ernie-wizshot-micro-expression",
+          "name": "ERNIE Wizshot Micro-Expression",
+          "released": "2026-11-12",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Micro-expression video model launched on Qianfan at Baidu World 2026.",
+          "source": "https://www.hpcwire.com/aiwire/2026/11/12/baidu-expands-ai-portfolio-across-chips-cloud-models-and-agents/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "paddleocr",
+      "name": "PaddleOCR / document parsing",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "pp-ocr",
+          "name": "PP-OCR",
+          "released": "2020-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "PP-OCRv2",
+            "PP-OCRv3",
+            "PP-OCRv4",
+            "PP-OCRv5"
+          ],
+          "notes": "Ultra-lightweight OCR system whose successive versions (v2-v5) made PaddleOCR a standard toolkit.",
+          "source": "https://arxiv.org/abs/2009.09941",
+          "verified": false
+        },
+        {
+          "id": "paddleocr-vl",
+          "name": "PaddleOCR-VL",
+          "released": "2025-10-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "0.9B vision-language document parser supporting 109 languages.",
+          "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Baidu",
+              "name": "ERNIE-4.5-0.3B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL"
+            }
+          ]
+        },
+        {
+          "id": "paddleocr-vl-1-5",
+          "name": "PaddleOCR-VL-1.5",
+          "released": "2026-01-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Update to the compact document-parsing VLM.",
+          "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5",
+          "verified": true
+        },
+        {
+          "id": "qianfan-ocr",
+          "name": "Qianfan-OCR",
+          "released": "2026-03-18",
+          "status": "active",
+          "open_weights": true,
+          "notes": "End-to-end document intelligence model from the Qianfan team.",
+          "source": "https://huggingface.co/baidu/Qianfan-OCR",
+          "verified": true
+        },
+        {
+          "id": "paddleocr-vl-1-6",
+          "name": "PaddleOCR-VL-1.6",
+          "released": "2026-05-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Incremental PaddleOCR-VL release.",
+          "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
+          "verified": true
+        },
+        {
+          "id": "pp-ocrv6",
+          "name": "PP-OCRv6",
+          "released": "2026-06-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "tiny",
+            "small",
+            "medium"
+          ],
+          "notes": "Sixth-generation PP-OCR detection and recognition models in tiny, small and medium sizes.",
+          "source": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec",
+          "verified": true
+        },
+        {
+          "id": "unlimited-ocr",
+          "name": "Unlimited-OCR",
+          "released": "2026-06-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "One-shot long-document parsing model that explicitly builds on DeepSeek-OCR's approach.",
+          "source": "https://huggingface.co/baidu/Unlimited-OCR",
+          "verified": true
+        },
+        {
+          "id": "paddleocr-vl-1-8",
+          "name": "PaddleOCR-VL-1.8",
+          "released": "2026-08-31",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Latest PaddleOCR-VL release, paired with PP-DocLayoutV4.",
+          "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+          "verified": true
+        },
+        {
+          "id": "unlimited-ocr-2",
+          "name": "Unlimited-OCR-2",
+          "released": "2026-10-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Second version of the long-horizon document parsing model.",
+          "source": "https://huggingface.co/baidu/Unlimited-OCR-2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "baidu-speech",
+      "name": "Baidu speech research",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "deep-speech",
+          "name": "Deep Speech",
+          "released": "2014-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "End-to-end speech recognition from Baidu's Silicon Valley AI Lab.",
+          "source": "https://arxiv.org/abs/1412.5567",
+          "verified": false
+        },
+        {
+          "id": "deep-speech-2",
+          "name": "Deep Speech 2",
+          "released": "2015-12",
+          "status": "research",
+          "open_weights": false,
+          "notes": "End-to-end recognition for English and Mandarin.",
+          "source": "https://arxiv.org/abs/1512.02595",
+          "verified": false
+        },
+        {
+          "id": "deep-voice",
+          "name": "Deep Voice",
+          "released": "2017-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Real-time neural text-to-speech system.",
+          "source": "https://arxiv.org/abs/1702.07825",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "open-orca",
+  "name": "Open-Orca",
+  "country": "US",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://huggingface.co/Open-Orca",
+  "families": [
+    {
+      "id": "openorca",
+      "name": "OpenOrca",
+      "modality": "language",
+      "models": [
+        {
+          "id": "openorca-preview1-13b",
+          "name": "OpenOrca-Preview1-13B",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Preview model trained on a slice of the OpenOrca dataset reproducing Microsoft's Orca data recipe.",
+          "source": "https://huggingface.co/Open-Orca/OpenOrca",
+          "verified": true
+        },
+        {
+          "id": "openorcaxopenchat-preview2-13b",
+          "name": "OpenOrcaxOpenChat-Preview2-13B",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Llama 2 13B trained on OpenOrca data using the OpenChat packing method.",
+          "source": "https://huggingface.co/Open-Orca/OpenOrcaxOpenChat-Preview2-13B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Open-Orca/OpenOrcaxOpenChat-Preview2-13B"
+            }
+          ]
+        },
+        {
+          "id": "openorca-platypus2-13b",
+          "name": "OpenOrca-Platypus2-13B",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Merge of Platypus2-13B and OpenOrcaxOpenChat-Preview2-13B.",
+          "source": "https://huggingface.co/Open-Orca/OpenOrca-Platypus2-13B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "garage-bAInd",
+              "name": "Platypus2-13B",
+              "relation": "merge",
+              "source": "https://huggingface.co/Open-Orca/OpenOrca-Platypus2-13B"
+            },
+            {
+              "lab": "Open-Orca",
+              "name": "OpenOrcaxOpenChat-Preview2-13B",
+              "relation": "merge",
+              "source": "https://huggingface.co/Open-Orca/OpenOrca-Platypus2-13B"
+            }
+          ]
+        },
+        {
+          "id": "mistral-7b-openorca",
+          "name": "Mistral-7B-OpenOrca",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Early top-ranked Mistral 7B fine-tune on the OpenOrca dataset.",
+          "source": "https://huggingface.co/Open-Orca/Mistral-7B-OpenOrca",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Open-Orca/Mistral-7B-OpenOrca"
+            }
+          ]
+        },
+        {
+          "id": "mistral-7b-slimorca",
+          "name": "Mistral-7B-SlimOrca",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Mistral 7B trained on the curated SlimOrca subset.",
+          "source": "https://huggingface.co/Open-Orca/Mistral-7B-SlimOrca",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Open-Orca/Mistral-7B-SlimOrca"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

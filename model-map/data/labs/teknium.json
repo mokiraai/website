@@ -1,0 +1,72 @@
+{
+  "id": "teknium",
+  "name": "Teknium",
+  "country": "US",
+  "founded": 2023,
+  "kind": "community",
+  "parent": null,
+  "url": "https://huggingface.co/teknium",
+  "families": [
+    {
+      "id": "openhermes",
+      "name": "OpenHermes",
+      "modality": "language",
+      "models": [
+        {
+          "id": "openhermes-13b",
+          "name": "OpenHermes 13B",
+          "released": "2023-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hermes-style fine-tune trained only on open datasets.",
+          "source": "https://huggingface.co/teknium/OpenHermes-13B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/teknium/OpenHermes-13B"
+            }
+          ]
+        },
+        {
+          "id": "openhermes-2-mistral-7b",
+          "name": "OpenHermes 2 Mistral 7B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First Mistral-based OpenHermes, trained on 900k mostly GPT-4 generated entries.",
+          "source": "https://huggingface.co/teknium/OpenHermes-2-Mistral-7B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/teknium/OpenHermes-2-Mistral-7B"
+            }
+          ]
+        },
+        {
+          "id": "openhermes-2-5-mistral-7b",
+          "name": "OpenHermes 2.5 Mistral 7B",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Widely used 7B chat fine-tune that added code instruction data.",
+          "source": "https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

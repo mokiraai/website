@@ -1,0 +1,273 @@
+{
+  "id": "huawei",
+  "name": "Huawei",
+  "country": "CN",
+  "founded": 1987,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.huaweicloud.com/product/pangu.html",
+  "families": [
+    {
+      "id": "pangu",
+      "name": "Pangu",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pangu-1-0",
+          "name": "Pangu 1.0",
+          "released": "2021-04-25",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Huawei Cloud's first Pangu pre-trained models for NLP and vision.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "pangu-alpha",
+          "name": "PanGu-α",
+          "released": "2021-04-26",
+          "status": "research",
+          "open_weights": false,
+          "notes": "200B-parameter autoregressive Chinese language model trained with MindSpore.",
+          "source": "https://arxiv.org/abs/2104.12369",
+          "verified": true
+        },
+        {
+          "id": "pangu-sigma",
+          "name": "PanGu-Σ",
+          "released": "2023-03-20",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Trillion-parameter sparse language model.",
+          "source": "https://arxiv.org/abs/2303.10845",
+          "verified": true
+        },
+        {
+          "id": "pangu-3-0",
+          "name": "Pangu 3.0",
+          "released": "2023-07-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Industry-focused three-layer model stack announced at HDC 2023.",
+          "source": "https://en.people.cn/n3/2023/0708/c90000-20041424.html",
+          "verified": true
+        },
+        {
+          "id": "pangu-pi",
+          "name": "PanGu-π",
+          "released": "2023-12-27",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Architecture study adding nonlinearity compensation to language models.",
+          "source": "https://arxiv.org/abs/2312.17276",
+          "verified": true
+        },
+        {
+          "id": "pangu-5-0",
+          "name": "Pangu 5.0",
+          "released": "2024-06-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Multi-size, multimodal generation launched at HDC 2024.",
+          "source": "https://news.metal.com/newscontent/102816820",
+          "verified": true
+        },
+        {
+          "id": "pangu-5-5",
+          "name": "Pangu 5.5",
+          "released": "2025-06-20",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Upgrade across NLP, vision, multimodal, prediction and scientific models with a 718B deep-thinking MoE.",
+          "source": "https://www.huaweicloud.com/eu/news/20250620192415143.html",
+          "verified": true
+        },
+        {
+          "id": "openpangu",
+          "name": "openPangu",
+          "released": "2025-06-30",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "openPangu-Ultra-MoE-718B",
+            "openPangu-Embedded-7B",
+            "openPangu-Embedded-1B"
+          ],
+          "notes": "First open-sourced Pangu models: the 718B Ultra MoE and Embedded 1B and 7B.",
+          "source": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model",
+          "verified": false
+        },
+        {
+          "id": "openpangu-r-72b-2512",
+          "name": "openPangu-R-72B-2512",
+          "released": "2025-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "openPangu-R-7B-2512",
+            "openPangu-Ultra-MoE-718B-V1.1"
+          ],
+          "notes": "72B reasoning model in the open Pangu line.",
+          "source": "https://huggingface.co/openpangu/openPangu-R-72B-2512",
+          "verified": false
+        },
+        {
+          "id": "openpangu-vl-7b",
+          "name": "openPangu-VL-7B",
+          "released": "2026-04-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open vision-language model.",
+          "source": "https://huggingface.co/openpangu/openPangu-VL-7B",
+          "verified": true
+        },
+        {
+          "id": "openpangu-r-7b-diffusion",
+          "name": "openPangu-R-7B-Diffusion",
+          "released": "2026-04-04",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Diffusion language model in the openPangu family.",
+          "source": "https://huggingface.co/openpangu/openPangu-R-7B-Diffusion",
+          "verified": true
+        },
+        {
+          "id": "openpangu-2-0-flash",
+          "name": "openPangu 2.0 Flash",
+          "released": "2026-06-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "92B member of the openPangu 2.0 generation announced at HDC 2026, with 512K context.",
+          "source": "https://pandaily.com/huawei-openpangu-2.0-flash-open-source-jun2026",
+          "verified": true
+        },
+        {
+          "id": "openpangu-2-0-pro",
+          "name": "openPangu 2.0 Pro",
+          "released": "2026-07-31",
+          "status": "active",
+          "open_weights": true,
+          "notes": "505B MoE (18B active) trained entirely on Ascend NPUs.",
+          "source": "https://huggingface.co/openpangu/openPangu-2.0-Pro",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pangu-coder",
+      "name": "PanGu-Coder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "pangu-coder",
+          "name": "PanGu-Coder",
+          "released": "2022-07-22",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Pre-trained model for text-to-code generation.",
+          "source": "https://arxiv.org/abs/2207.11280",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pangu-image",
+      "name": "PanGu-Draw and PixArt",
+      "modality": "image",
+      "models": [
+        {
+          "id": "wukong",
+          "name": "Wukong",
+          "released": "2022-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "100M-pair Chinese image-text dataset with released baseline models.",
+          "source": "https://arxiv.org/abs/2202.06767",
+          "verified": true
+        },
+        {
+          "id": "pixart-alpha",
+          "name": "PixArt-α",
+          "released": "2023-09-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Efficiently trained diffusion transformer from Huawei Noah's Ark Lab.",
+          "source": "https://arxiv.org/abs/2310.00426",
+          "verified": true
+        },
+        {
+          "id": "pangu-draw",
+          "name": "PanGu-Draw",
+          "released": "2023-12-27",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Resource-efficient text-to-image latent diffusion model.",
+          "source": "https://arxiv.org/abs/2312.16486",
+          "verified": true
+        },
+        {
+          "id": "pixart-sigma",
+          "name": "PixArt-Σ",
+          "released": "2024-03-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "4K text-to-image diffusion transformer.",
+          "source": "https://arxiv.org/abs/2403.04692",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pangu-science",
+      "name": "Pangu-Weather",
+      "modality": "science",
+      "models": [
+        {
+          "id": "pangu-weather",
+          "name": "Pangu-Weather",
+          "released": "2022-11-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3D transformer for global medium-range weather forecasting, later published in Nature.",
+          "source": "https://arxiv.org/abs/2211.02556",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "huawei-nlp",
+      "name": "Noah's Ark pre-trained models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nezha",
+          "name": "NEZHA",
+          "released": "2019-08-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Chinese BERT variant with relative positional encoding.",
+          "source": "https://arxiv.org/abs/1909.00204",
+          "verified": true
+        },
+        {
+          "id": "tinybert",
+          "name": "TinyBERT",
+          "released": "2019-09-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Distilled BERT for efficient inference.",
+          "source": "https://arxiv.org/abs/1909.10351",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Google",
+              "name": "BERT",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/1909.10351"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

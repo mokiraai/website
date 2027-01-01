@@ -1,0 +1,68 @@
+{
+  "id": "inflection",
+  "name": "Inflection AI",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://inflection.ai",
+  "families": [
+    {
+      "id": "inflection",
+      "name": "Inflection",
+      "modality": "language",
+      "models": [
+        {
+          "id": "inflection-1",
+          "name": "Inflection-1",
+          "released": "2023-06-22",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First in-house LLM powering the Pi personal assistant.",
+          "source": "https://techcrunch.com/2023/06/22/inflection-debuts-its-own-foundation-ai-model-to-rival-google-and-openai-llms",
+          "verified": true
+        },
+        {
+          "id": "inflection-2",
+          "name": "Inflection-2",
+          "released": "2023-11-22",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second-generation model trained on 5,000 H100 GPUs.",
+          "source": "https://www.inflection.ai/inflection-2",
+          "verified": false
+        },
+        {
+          "id": "inflection-2-5",
+          "name": "Inflection-2.5",
+          "released": "2024-03-07",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Upgrade to Pi's model released shortly before most of the team moved to Microsoft.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "inflection-3-pi",
+          "name": "Inflection 3.0 Pi",
+          "released": "2024-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Emotionally attuned conversational model offered through the Inflection for Enterprise API.",
+          "source": "https://www.maginative.com/article/inflection-ai-unveils-enterprise-offering-with-new-inflection-3-0-models-2/",
+          "verified": false
+        },
+        {
+          "id": "inflection-3-productivity",
+          "name": "Inflection 3.0 Productivity",
+          "released": "2024-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Instruction-following model tuned for structured outputs, launched with Inflection 3.0 Pi.",
+          "source": "https://www.maginative.com/article/inflection-ai-unveils-enterprise-offering-with-new-inflection-3-0-models-2/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

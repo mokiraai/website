@@ -1,0 +1,28 @@
+{
+  "id": "openeurollm",
+  "name": "OpenEuroLLM",
+  "country": "CZ",
+  "founded": 2025,
+  "kind": "government",
+  "parent": null,
+  "url": "https://openeurollm.eu",
+  "families": [
+    {
+      "id": "prelude",
+      "name": "Prelude",
+      "modality": "language",
+      "models": [
+        {
+          "id": "prelude-9b",
+          "name": "Prelude 9B",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First official consortium model, a 9B text-only base model for 35 languages with data, code and logs released.",
+          "source": "https://www.techzine.eu/news/analytics/146305/openeurollm-launches-fully-open-prelude-9b-model/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

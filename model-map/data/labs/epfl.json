@@ -1,0 +1,40 @@
+{
+  "id": "epfl",
+  "name": "EPFL",
+  "country": "CH",
+  "founded": 1853,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.epfl.ch",
+  "families": [
+    {
+      "id": "meditron",
+      "name": "Meditron",
+      "modality": "science",
+      "models": [
+        {
+          "id": "meditron",
+          "name": "Meditron",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "70B"
+          ],
+          "notes": "Medical LLMs adapted from Llama 2 with continued pretraining on curated medical text.",
+          "source": "https://arxiv.org/abs/2311.16079",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2311.16079"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

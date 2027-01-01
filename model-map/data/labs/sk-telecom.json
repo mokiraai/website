@@ -1,0 +1,104 @@
+{
+  "id": "sk-telecom",
+  "name": "SK Telecom",
+  "country": "KR",
+  "founded": 1984,
+  "kind": "company",
+  "parent": "SK Group",
+  "url": "https://www.sktelecom.com",
+  "families": [
+    {
+      "id": "ko-models",
+      "name": "Ko-models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "kobert",
+          "name": "KoBERT",
+          "released": "2019",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Korean BERT that became a standard baseline.",
+          "source": "https://github.com/SKTBrain/KoBERT",
+          "verified": false
+        },
+        {
+          "id": "kogpt2",
+          "name": "KoGPT2",
+          "released": "2020-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open Korean GPT-2.",
+          "source": "https://github.com/SKT-AI/KoGPT2",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "a-x",
+      "name": "A.X",
+      "modality": "language",
+      "models": [
+        {
+          "id": "a-x-3-1",
+          "name": "A.X 3.1",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "A.X 3.1 Lite"
+          ],
+          "notes": "34B from-scratch Korean model released openly after a 7B Lite version.",
+          "source": "https://huggingface.co/skt/A.X-3.1",
+          "verified": false
+        },
+        {
+          "id": "a-x-4-0",
+          "name": "A.X 4.0",
+          "released": "2025-07-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "A.X 4.0 Light",
+            "A.X 4.0 VLM Light"
+          ],
+          "notes": "72B standard and 7B light models further trained on Korean data from Qwen2.5.",
+          "source": "https://huggingface.co/skt/A.X-4.0",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/skt/A.X-4.0"
+            }
+          ]
+        },
+        {
+          "id": "a-x-k1",
+          "name": "A.X K1",
+          "released": "2025-12-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "519B-parameter mixture-of-experts model, Korea's first at 500B scale, built for the sovereign AI project.",
+          "source": "https://www.prnewswire.com/apac/news-releases/sk-telecom-unveils-ax-k1-koreas-first-500b-scale-hyperscale-ai-model-302649836.html",
+          "verified": true
+        },
+        {
+          "id": "a-x-k2",
+          "name": "A.X K2",
+          "released": "2026-07-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "A.X K2 VL Light-Preview",
+            "A.X K2 ALM"
+          ],
+          "notes": "688B Apache 2.0 successor released with lightweight vision and audio models.",
+          "source": "https://en.sedaily.com/technology/2026/07/29/sk-telecom-unveils-second-dopamo-ai-model-with-enhanced",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

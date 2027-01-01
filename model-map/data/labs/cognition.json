@@ -1,0 +1,208 @@
+{
+  "id": "cognition",
+  "name": "Cognition (Devin / Windsurf)",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://cognition.ai",
+  "families": [
+    {
+      "id": "kevin",
+      "name": "Kevin",
+      "modality": "code",
+      "models": [
+        {
+          "id": "kevin-32b",
+          "name": "Kevin-32B",
+          "released": "2025-05-06",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Multi-turn RL model for writing CUDA kernels.",
+          "source": "https://cognition.com/blog/kevin-32b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "QwQ-32B",
+              "relation": "fine-tune",
+              "source": "https://cognition.com/blog/kevin-32b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe",
+      "name": "SWE",
+      "modality": "code",
+      "models": [
+        {
+          "id": "swe-1",
+          "name": "SWE-1",
+          "released": "2025-05-15",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "SWE-1-lite",
+            "SWE-1-mini"
+          ],
+          "notes": "Windsurf's first in-house software-engineering model family, released before Cognition acquired Windsurf.",
+          "source": "https://devin.ai/blog/windsurf-wave-9-swe-1",
+          "verified": true
+        },
+        {
+          "id": "swe-1-5",
+          "name": "SWE-1.5",
+          "released": "2025-10-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Fast agent model served on Cerebras at up to about 950 tokens/s.",
+          "source": "https://cognition.ai/blog/swe-1-5",
+          "verified": true
+        },
+        {
+          "id": "swe-1-6",
+          "name": "SWE-1.6",
+          "released": "2026-04-07",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "SWE-1.6 Fast"
+          ],
+          "notes": "Agent model tuned for 'model UX' with more parallel tool calls and less looping, previewed 2026-03-01.",
+          "source": "https://cognition.ai/blog/swe-1-6",
+          "verified": true
+        },
+        {
+          "id": "swe-1-7",
+          "name": "SWE-1.7",
+          "released": "2026-07-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Near-frontier coding model at lower cost, served by Cerebras at about 1,000 tokens/s.",
+          "source": "https://cognition.com/blog/swe-1-7",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Moonshot AI",
+              "name": "Kimi K2.7",
+              "relation": "fine-tune",
+              "source": "https://cognition.com/blog/swe-1-7"
+            }
+          ]
+        },
+        {
+          "id": "swe-2",
+          "name": "SWE-2",
+          "released": "2026-09-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "RL post-trained coding agent model available in Devin Desktop and CLI.",
+          "source": "https://cognition.com/blog/swe-2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Moonshot AI",
+              "name": "Kimi K3",
+              "relation": "fine-tune",
+              "source": "https://cognition.com/blog/swe-2"
+            }
+          ]
+        },
+        {
+          "id": "swe-2-flash",
+          "name": "SWE-2 Flash",
+          "released": "2026-11-04",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Faster, cheaper sibling of SWE-2 built with mid-training plus RL; weights withheld over cyber-capability concerns.",
+          "source": "https://cognition.com/blog/swe-2-flash",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Thinking Machines Lab",
+              "name": "Inkling-Small",
+              "relation": "fine-tune",
+              "source": "https://cognition.com/blog/swe-2-flash"
+            }
+          ]
+        },
+        {
+          "id": "swe-2-1",
+          "name": "SWE-2.1",
+          "released": "2026-11-24",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "SWE-2.1 Ultrafast",
+            "SWE-2.1 Cyber"
+          ],
+          "notes": "Upgrade over SWE-2 trained with pure reinforcement learning, with a Cerebras-served Ultrafast tier and a Cyber variant for Devin Security.",
+          "source": "https://cognition.com/blog/swe-2-1",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Moonshot AI",
+              "name": "Kimi K3",
+              "relation": "fine-tune",
+              "source": "https://cognition.com/blog/swe-2-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe-grep",
+      "name": "SWE-grep",
+      "modality": "code",
+      "models": [
+        {
+          "id": "swe-grep",
+          "name": "SWE-grep",
+          "released": "2025-10-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Multi-turn RL-trained fast context retrieval model powering Windsurf's Fast Context subagent.",
+          "source": "https://cognition.ai/blog/swe-grep",
+          "verified": true
+        },
+        {
+          "id": "swe-grep-mini",
+          "name": "SWE-grep-mini",
+          "released": "2025-10-16",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Smaller retrieval model served at over 2,800 tokens/s.",
+          "source": "https://cognition.ai/blog/swe-grep",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Cognition",
+              "name": "SWE-grep",
+              "relation": "distillation",
+              "source": "https://cognition.ai/blog/swe-grep"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe-check",
+      "name": "SWE-Check",
+      "modality": "code",
+      "models": [
+        {
+          "id": "swe-check",
+          "name": "SWE-Check",
+          "released": "2026-04-14",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Small RL-trained model that reviews a diff and flags likely-introduced bugs, previewed in Windsurf Next.",
+          "source": "https://cognition.com/blog/swe-check-10x-faster",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

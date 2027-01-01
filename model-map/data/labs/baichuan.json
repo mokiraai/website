@@ -1,0 +1,189 @@
+{
+  "id": "baichuan",
+  "name": "Baichuan AI",
+  "country": "CN",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.baichuan-ai.com",
+  "families": [
+    {
+      "id": "baichuan",
+      "name": "Baichuan",
+      "modality": "language",
+      "models": [
+        {
+          "id": "baichuan-7b",
+          "name": "Baichuan-7B",
+          "released": "2023-06-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open model from Baichuan, a 7B Chinese-English LLM with a commercial-friendly licence.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-7B",
+          "verified": true
+        },
+        {
+          "id": "baichuan-13b",
+          "name": "Baichuan-13B",
+          "released": "2023-07-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "13B open base and chat models.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-13B-Chat",
+          "verified": true
+        },
+        {
+          "id": "baichuan-53b",
+          "name": "Baichuan-53B",
+          "released": "2023-08-08",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First closed model, integrating search augmentation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "baichuan-2",
+          "name": "Baichuan 2",
+          "released": "2023-09-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B"
+          ],
+          "notes": "Open 7B and 13B models trained from scratch on 2.6T tokens.",
+          "source": "https://arxiv.org/abs/2309.10305",
+          "verified": true
+        },
+        {
+          "id": "baichuan2-192k",
+          "name": "Baichuan2-192K",
+          "released": "2023-10-30",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Long-context closed model with a 192K window.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "baichuan-3",
+          "name": "Baichuan 3",
+          "released": "2024-01-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Closed model emphasising Chinese and medical tasks.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "baichuan-4",
+          "name": "Baichuan 4",
+          "released": "2024-05-22",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Baichuan4-Turbo",
+            "Baichuan4-Air"
+          ],
+          "notes": "Closed flagship released with the Baixiaoying assistant.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "baichuan-omni",
+          "name": "Baichuan-Omni",
+          "released": "2024-10-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "7B omni-modal model handling text, image, video and audio.",
+          "source": "https://arxiv.org/abs/2410.08565",
+          "verified": true
+        },
+        {
+          "id": "baichuan-omni-1-5",
+          "name": "Baichuan-Omni-1.5",
+          "released": "2025-01-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open omni-modal model with end-to-end audio generation.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "baichuan-m",
+      "name": "Baichuan-M (medical)",
+      "modality": "language",
+      "models": [
+        {
+          "id": "baichuan-m1",
+          "name": "Baichuan-M1",
+          "released": "2025-01-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "14B medical LLM trained from scratch on curated medical data.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct",
+          "verified": true
+        },
+        {
+          "id": "baichuan-m2",
+          "name": "Baichuan-M2",
+          "released": "2025-08-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "32B medical reasoning model trained with a large verifier system.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-32B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B"
+            }
+          ]
+        },
+        {
+          "id": "baichuan-m3",
+          "name": "Baichuan-M3",
+          "released": "2026-01-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "M3 Plus"
+          ],
+          "notes": "235B medical model focused on clinical consultation and low hallucination.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-235B-A22B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baichuan-audio",
+      "name": "Baichuan-Audio",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "baichuan-audio",
+          "name": "Baichuan-Audio",
+          "released": "2025-02-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "End-to-end speech interaction model.",
+          "source": "https://huggingface.co/baichuan-inc/Baichuan-Audio-Instruct",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "id": "salesforce",
+  "name": "Salesforce (AI Research)",
+  "country": "US",
+  "founded": 1999,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.salesforce.com/blog/category/ai-research/",
+  "families": [
+    {
+      "id": "ctrl",
+      "name": "CTRL",
+      "modality": "language",
+      "models": [
+        {
+          "id": "ctrl",
+          "name": "CTRL",
+          "released": "2019-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.6B conditional transformer language model steered by control codes.",
+          "source": "https://arxiv.org/abs/1909.05858",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "xgen",
+      "name": "xGen",
+      "modality": "language",
+      "models": [
+        {
+          "id": "xgen-7b",
+          "name": "XGen-7B",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "4K base",
+            "8K base",
+            "8K inst"
+          ],
+          "notes": "7B language models trained with up to 8K sequence length.",
+          "source": "https://huggingface.co/Salesforce/xgen-7b-8k-base",
+          "verified": true
+        },
+        {
+          "id": "sfr-iterative-dpo-llama-3-8b-r",
+          "name": "SFR-Iterative-DPO-LLaMA-3-8B-R",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Research fine-tune of Llama 3 8B using iterative DPO.",
+          "source": "https://huggingface.co/Salesforce/LLaMA-3-8B-SFR-Iterative-DPO-R",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Salesforce/LLaMA-3-8B-SFR-Iterative-DPO-R"
+            }
+          ]
+        },
+        {
+          "id": "xgen-sales",
+          "name": "xGen-Sales",
+          "released": "2024-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary model trained to power autonomous sales tasks in Agentforce.",
+          "source": "https://www.salesforce.com/news/stories/agentforce-ai-models-announcement/",
+          "verified": true
+        },
+        {
+          "id": "xgen-small",
+          "name": "xGen-small",
+          "released": "2025-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "9B"
+          ],
+          "notes": "Compact enterprise language models in 4B and 9B sizes with long-context performance.",
+          "source": "https://www.salesforce.com/blog/xgen-small-enterprise-ready-small-language-models/",
+          "verified": true
+        },
+        {
+          "id": "e1-elastic-reasoning",
+          "name": "E1 (Elastic Reasoning)",
+          "released": "2025-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "E1-Math",
+            "E1-Code",
+            "E1-AceReason"
+          ],
+          "notes": "Reasoning models trained to work within separate thinking and solution budgets.",
+          "source": "https://huggingface.co/Salesforce/E1-Math-7B",
+          "verified": true
+        },
+        {
+          "id": "fare",
+          "name": "FARE",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "20B"
+          ],
+          "notes": "Evaluator models in 8B and 20B sizes for judging model outputs.",
+          "source": "https://huggingface.co/Salesforce/FARE-20B",
+          "verified": true
+        },
+        {
+          "id": "llama-fin",
+          "name": "Llama-Fin",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "8B finance-domain language model.",
+          "source": "https://huggingface.co/Salesforce/Llama-Fin-8b",
+          "verified": true
+        },
+        {
+          "id": "xrouter",
+          "name": "xRouter",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Router model that dispatches requests across language models.",
+          "source": "https://huggingface.co/Salesforce/xRouter",
+          "verified": true
+        },
+        {
+          "id": "st-evidence",
+          "name": "ST-Evidence",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B"
+          ],
+          "notes": "3B and 7B models published on Salesforce's Hugging Face organisation.",
+          "source": "https://huggingface.co/Salesforce/ST-Evidence-7B",
+          "verified": true
+        },
+        {
+          "id": "retailsim-grpo-4b",
+          "name": "RetailSim-GRPO-4B",
+          "released": "2026-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "4B model published on Salesforce's Hugging Face organisation.",
+          "source": "https://huggingface.co/Salesforce/RetailSim-GRPO-4B",
+          "verified": true
+        },
+        {
+          "id": "koa",
+          "name": "Koa",
+          "released": "2026-09-15",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Salesforce's first CRM reasoning model for Agentforce, in pilot with select customers.",
+          "source": "https://www.salesforce.com/news/stories/koa-reasoning-model/",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "NVIDIA",
+              "name": "Nemotron 3 Super",
+              "relation": "fine-tune",
+              "source": "https://www.salesforce.com/news/stories/koa-reasoning-model/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xlam",
+      "name": "xLAM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "xlam-v0-1",
+          "name": "xLAM-v0.1",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First released large action model for agent tasks.",
+          "source": "https://huggingface.co/Salesforce/xLAM-v0.1-r",
+          "verified": true
+        },
+        {
+          "id": "xlam",
+          "name": "xLAM",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1b-fc-r",
+            "7b-fc-r",
+            "7b-r",
+            "8x7b-r",
+            "8x22b-r"
+          ],
+          "notes": "Large action model family for function calling and agents, from 1B to an 8x22B mixture.",
+          "source": "https://huggingface.co/Salesforce/xLAM-1b-fc-r",
+          "verified": true
+        },
+        {
+          "id": "xlam-2",
+          "name": "xLAM-2",
+          "released": "2025-03",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1b-fc-r",
+            "3b-fc-r",
+            "32b-fc-r",
+            "Llama-xLAM-2-8b-fc-r",
+            "Llama-xLAM-2-70b-fc-r"
+          ],
+          "notes": "Second-generation action models adding multi-turn conversation and tool use.",
+          "source": "https://huggingface.co/Salesforce/xLAM-2-32b-fc-r",
+          "verified": true
+        },
+        {
+          "id": "gta1",
+          "name": "GTA1",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "32B"
+          ],
+          "notes": "GUI grounding models for computer-use agents in 7B and 32B sizes.",
+          "source": "https://huggingface.co/Salesforce/GTA1-7B",
+          "verified": true
+        },
+        {
+          "id": "gpa-gui-detector",
+          "name": "GPA-GUI-Detector",
+          "released": "2026-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "GUI element detection model published on Salesforce's Hugging Face organisation.",
+          "source": "https://huggingface.co/Salesforce/GPA-GUI-Detector",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "codegen",
+      "name": "CodeGen and CodeT5",
+      "modality": "code",
+      "models": [
+        {
+          "id": "codet5",
+          "name": "CodeT5",
+          "released": "2021-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "Identifier-aware encoder-decoder model for code understanding and generation.",
+          "source": "https://arxiv.org/abs/2109.00859",
+          "verified": false
+        },
+        {
+          "id": "codegen",
+          "name": "CodeGen",
+          "released": "2022-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "350M",
+            "2B",
+            "6B",
+            "16B"
+          ],
+          "notes": "Autoregressive program-synthesis models from 350M to 16B in NL, multi and mono versions.",
+          "source": "https://arxiv.org/abs/2203.13474",
+          "verified": false
+        },
+        {
+          "id": "codegen2",
+          "name": "CodeGen2",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "3.7B",
+            "7B",
+            "16B"
+          ],
+          "notes": "Code models supporting infilling, from 1B to 16B.",
+          "source": "https://huggingface.co/Salesforce/codegen2-1B_P",
+          "verified": true
+        },
+        {
+          "id": "codet5-plus",
+          "name": "CodeT5+",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "110M embedding",
+            "220M",
+            "770M",
+            "2B",
+            "6B",
+            "16B",
+            "InstructCodeT5+ 16B"
+          ],
+          "notes": "Flexible encoder-decoder code models from 110M to 16B, with an instruction-tuned InstructCodeT5+.",
+          "source": "https://huggingface.co/Salesforce/codet5p-220m",
+          "verified": true
+        },
+        {
+          "id": "codegen2-5",
+          "name": "CodeGen2.5",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "multi",
+            "mono",
+            "instruct"
+          ],
+          "notes": "7B code model matching larger predecessors in multi, mono and instruct versions.",
+          "source": "https://huggingface.co/Salesforce/codegen25-7b-multi_P",
+          "verified": true
+        },
+        {
+          "id": "coda",
+          "name": "CoDA",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "v0 Base",
+            "v0 Instruct"
+          ],
+          "notes": "Diffusion-based code generation model released as v0 base and instruct.",
+          "source": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "blip",
+      "name": "BLIP",
+      "modality": "language",
+      "models": [
+        {
+          "id": "albef",
+          "name": "ALBEF",
+          "released": "2021-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-language pretraining method that aligns image and text features before fusing them.",
+          "source": "https://arxiv.org/abs/2107.07651",
+          "verified": false
+        },
+        {
+          "id": "blip",
+          "name": "BLIP",
+          "released": "2022-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Bootstrapped vision-language pretraining for captioning, VQA and retrieval.",
+          "source": "https://arxiv.org/abs/2201.12086",
+          "verified": false
+        },
+        {
+          "id": "blip-2",
+          "name": "BLIP-2",
+          "released": "2023-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OPT-2.7B",
+            "OPT-6.7B",
+            "Flan-T5-XL",
+            "Flan-T5-XXL"
+          ],
+          "notes": "Connects frozen image encoders to frozen language models through a lightweight Q-Former.",
+          "source": "https://arxiv.org/abs/2301.12597",
+          "verified": false
+        },
+        {
+          "id": "instructblip",
+          "name": "InstructBLIP",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Vicuna-7B",
+            "Vicuna-13B",
+            "Flan-T5-XL",
+            "Flan-T5-XXL"
+          ],
+          "notes": "Instruction-tuned BLIP-2 for general-purpose vision-language tasks.",
+          "source": "https://huggingface.co/Salesforce/instructblip-vicuna-7b",
+          "verified": true
+        },
+        {
+          "id": "blip-diffusion",
+          "name": "BLIP-Diffusion",
+          "released": "2023-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Subject-driven text-to-image generation and editing with a pretrained subject representation.",
+          "source": "https://arxiv.org/abs/2305.14720",
+          "verified": false
+        },
+        {
+          "id": "xgen-mm-blip-3",
+          "name": "xGen-MM (BLIP-3)",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "v1",
+            "v1.5 base",
+            "v1.5 instruct interleave",
+            "v1.5 DPO"
+          ],
+          "notes": "Large multimodal model family built on Phi-3 mini, updated to v1.5 in August 2024.",
+          "source": "https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-r-v1",
+          "verified": true
+        },
+        {
+          "id": "xgen-mm-vid",
+          "name": "xGen-MM-Vid (BLIP-3-Video)",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Video-language model that represents a whole clip with as few as 32 tokens.",
+          "source": "https://huggingface.co/Salesforce/xgen-mm-vid-phi3-mini-r-v1.5-128tokens-8frames",
+          "verified": true
+        },
+        {
+          "id": "taco",
+          "name": "TACO",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal action models that answer by generating chains of thought and action.",
+          "source": "https://huggingface.co/Salesforce/qwen2-siglip-llava-ov-taco-7b",
+          "verified": true
+        },
+        {
+          "id": "blip3-o",
+          "name": "BLIP3-o",
+          "released": "2025-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified multimodal model for both image understanding and image generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "blip3o-next",
+          "name": "BLIP3o-NEXT",
+          "released": "2025-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "3B unified image generation and editing model succeeding BLIP3-o.",
+          "source": "https://huggingface.co/Salesforce/BLIP3o-NEXT-SFT-3B",
+          "verified": true
+        },
+        {
+          "id": "blip-live",
+          "name": "BLIP-Live",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "BLIP-Live-Gemma",
+            "BLIP-Live-Jev"
+          ],
+          "notes": "Proactive streaming-video model that learns when to speak while watching a task unfold.",
+          "source": "https://huggingface.co/Salesforce/BLIP-Live",
+          "verified": true
+        },
+        {
+          "id": "blip-live-mod",
+          "name": "BLIP-Live-MoD",
+          "released": "2026-12-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "BLIP-Live model that also decides which sensors (RGB, depth or gaze) to activate next.",
+          "source": "https://www.salesforce.com/blog/blip-live-mod/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sfr-embedding",
+      "name": "SFR-Embedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "sfr-embedding-mistral",
+          "name": "SFR-Embedding-Mistral",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Text embedding model that topped the MTEB leaderboard at release.",
+          "source": "https://huggingface.co/Salesforce/SFR-Embedding-Mistral",
+          "verified": true
+        },
+        {
+          "id": "sfr-embedding-2-r",
+          "name": "SFR-Embedding-2_R",
+          "released": "2024-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Second-generation research text embedding model.",
+          "source": "https://huggingface.co/Salesforce/SFR-Embedding-2_R",
+          "verified": true
+        },
+        {
+          "id": "sfr-embedding-code",
+          "name": "SFR-Embedding-Code",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "400M",
+            "2B"
+          ],
+          "notes": "Code retrieval embedding models in 400M and 2B sizes.",
+          "source": "https://huggingface.co/Salesforce/SFR-Embedding-Code-2B_R",
+          "verified": true
+        },
+        {
+          "id": "swerank",
+          "name": "SweRank",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SweRankEmbed Small/Large",
+            "SweRankLLM Small/Large"
+          ],
+          "notes": "Embedding and reranking models for localising software issues in code.",
+          "source": "https://huggingface.co/Salesforce/SweRankEmbed-Large",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "moirai",
+      "name": "Moirai",
+      "modality": "science",
+      "models": [
+        {
+          "id": "moirai-1-0",
+          "name": "Moirai 1.0",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "Universal time-series forecasting transformer trained on the LOTSA dataset.",
+          "source": "https://huggingface.co/Salesforce/moirai-1.0-R-large",
+          "verified": true
+        },
+        {
+          "id": "moirai-1-1",
+          "name": "Moirai 1.1",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "Updated Moirai checkpoints with improved low-frequency forecasting.",
+          "source": "https://huggingface.co/Salesforce/moirai-1.1-R-large",
+          "verified": true
+        },
+        {
+          "id": "moirai-moe",
+          "name": "Moirai-MoE",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base"
+          ],
+          "notes": "Moirai variant that uses a sparse mixture of experts for token-level specialisation.",
+          "source": "https://huggingface.co/Salesforce/moirai-moe-1.0-R-base",
+          "verified": true
+        },
+        {
+          "id": "moirai-2-0",
+          "name": "Moirai 2.0",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Decoder-only successor that is faster and more accurate than Moirai 1.x.",
+          "source": "https://www.salesforce.com/blog/moirai-2-0/",
+          "verified": true
+        },
+        {
+          "id": "moirai-agent",
+          "name": "Moirai Agent",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Agentic time-series forecasting release in the Moirai line.",
+          "source": "https://huggingface.co/Salesforce/moirai-agent",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sov",
+      "name": "SOV",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "sov-transcribe-1",
+          "name": "SOV-Transcribe-1",
+          "released": "2026-11-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Salesforce's first open-weight speech-recognition model.",
+          "source": "https://cryptobriefing.com/salesforce-sov-transcribe-1-open-weights-speech-model/",
+          "verified": true
+        },
+        {
+          "id": "sov-omni-1-mini",
+          "name": "SOV-Omni-1-Mini",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "31.4B Apache 2.0 speech-to-action model for voice agents.",
+          "source": "https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "progen",
+      "name": "ProGen",
+      "modality": "science",
+      "models": [
+        {
+          "id": "progen",
+          "name": "ProGen",
+          "released": "2020-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Conditional protein language model that generates functional protein sequences.",
+          "source": "https://arxiv.org/abs/2004.03497",
+          "verified": false
+        },
+        {
+          "id": "progen2",
+          "name": "ProGen2",
+          "released": "2022-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "medium",
+            "base",
+            "large",
+            "xlarge"
+          ],
+          "notes": "Scaled-up protein language models of up to 6.4B parameters.",
+          "source": "https://arxiv.org/abs/2206.13517",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "ai-economist",
+      "name": "AI Economist",
+      "modality": "world",
+      "models": [
+        {
+          "id": "ai-economist",
+          "name": "AI Economist",
+          "released": "2020-04",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Two-level reinforcement-learning framework that learns tax policies in simulated economies.",
+          "source": "https://arxiv.org/abs/2004.13332",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

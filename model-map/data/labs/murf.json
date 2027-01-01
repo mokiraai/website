@@ -1,0 +1,58 @@
+{
+  "id": "murf",
+  "name": "Murf AI",
+  "country": "US",
+  "founded": 2020,
+  "kind": "company",
+  "parent": null,
+  "url": "https://murf.ai",
+  "families": [
+    {
+      "id": "speech-gen",
+      "name": "Murf Speech Gen",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "speech-gen-2",
+          "name": "Murf Speech Gen 2",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Studio-quality voiceover model.",
+          "source": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "falcon",
+      "name": "Falcon",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "falcon",
+          "name": "Murf Falcon",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time streaming TTS model for voice agents.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "falcon-2",
+          "name": "Murf Falcon 2",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Falcon 2.1"
+          ],
+          "notes": "Successor with a claimed sub-100 ms time to first audio.",
+          "source": "https://www.gradually.ai/en/ai-audio-model-comparison/murf-falcon-2.1-vs-speechify-simba-3.0/",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "speechify",
+  "name": "Speechify",
+  "country": "US",
+  "founded": 2016,
+  "kind": "company",
+  "parent": null,
+  "url": "https://speechify.com",
+  "families": [
+    {
+      "id": "simba",
+      "name": "SIMBA",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "simba-3-0",
+          "name": "SIMBA 3.0",
+          "released": "2026-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Voice model from Speechify's research lab, opened in early access in February 2026.",
+          "source": "https://speechify.com/news/speechify-voice-ai-research-lab-simba-3-voice-model-launch/",
+          "verified": true
+        },
+        {
+          "id": "simba-3-2",
+          "name": "SIMBA 3.2",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update listed on the Artificial Analysis speech leaderboard.",
+          "source": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

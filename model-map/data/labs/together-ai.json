@@ -1,0 +1,210 @@
+{
+  "id": "together-ai",
+  "name": "Together AI",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.together.ai",
+  "families": [
+    {
+      "id": "gpt-jt",
+      "name": "GPT-JT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-jt",
+          "name": "GPT-JT",
+          "released": "2022-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "6B instruction-tuned model trained with decentralised compute.",
+          "source": "https://huggingface.co/togethercomputer/GPT-JT-6B-v1",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "GPT-J-6B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/togethercomputer/GPT-JT-6B-v1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openchatkit",
+      "name": "OpenChatKit",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-neoxt-chat-base-20b",
+          "name": "GPT-NeoXT-Chat-Base-20B",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "20B chat model at the core of the open-source OpenChatKit.",
+          "source": "https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "GPT-NeoX-20B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B"
+            }
+          ]
+        },
+        {
+          "id": "pythia-chat-base-7b",
+          "name": "Pythia-Chat-Base-7B",
+          "released": "2023-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B OpenChatKit chat model small enough for a single consumer GPU.",
+          "source": "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "EleutherAI",
+              "name": "Pythia-6.9B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redpajama-incite",
+      "name": "RedPajama-INCITE",
+      "modality": "language",
+      "models": [
+        {
+          "id": "redpajama-incite",
+          "name": "RedPajama-INCITE",
+          "released": "2023-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "RedPajama-INCITE-Base-3B-v1",
+            "RedPajama-INCITE-7B-Base",
+            "RedPajama-INCITE-7B-Chat",
+            "RedPajama-INCITE-7B-Instruct"
+          ],
+          "notes": "Open base, chat and instruct models trained on the RedPajama dataset.",
+          "source": "https://www.together.ai/blog/redpajama-models-v1",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "llama-2-7b-32k",
+      "name": "LLaMA-2-7B-32K",
+      "modality": "language",
+      "models": [
+        {
+          "id": "llama-2-7b-32k",
+          "name": "LLaMA-2-7B-32K",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Llama-2-7B-32K-Instruct"
+          ],
+          "notes": "Long-context Llama 2 extended to 32K tokens with position interpolation.",
+          "source": "https://huggingface.co/togethercomputer/LLaMA-2-7B-32K",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/togethercomputer/LLaMA-2-7B-32K"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-bert",
+      "name": "M2-BERT Retrieval",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "m2-bert-retrieval",
+          "name": "M2-BERT-80M Retrieval",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2k",
+            "8k",
+            "32k"
+          ],
+          "notes": "Long-context Monarch Mixer retrieval embedding models.",
+          "source": "https://huggingface.co/togethercomputer/m2-bert-80M-8k-retrieval",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "stripedhyena",
+      "name": "StripedHyena",
+      "modality": "language",
+      "models": [
+        {
+          "id": "stripedhyena-7b",
+          "name": "StripedHyena-7B",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "StripedHyena-Hessian-7B",
+            "StripedHyena-Nous-7B"
+          ],
+          "notes": "Hybrid signal-processing/attention architecture offered as a non-Transformer alternative.",
+          "source": "https://www.together.ai/blog/stripedhyena-7b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "dragonfly",
+      "name": "Dragonfly",
+      "modality": "language",
+      "models": [
+        {
+          "id": "dragonfly",
+          "name": "Dragonfly",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Dragonfly-Med"
+          ],
+          "notes": "Vision-language model using multi-resolution zoom-and-select image encoding.",
+          "source": "https://arxiv.org/abs/2406.00977",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "mamba-3",
+      "name": "Mamba-3",
+      "modality": "language",
+      "models": [
+        {
+          "id": "mamba-3",
+          "name": "Mamba-3",
+          "released": "2026",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Open-source state space model designed for inference efficiency, co-developed with academic collaborators.",
+          "source": "https://www.together.ai/research-blog",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

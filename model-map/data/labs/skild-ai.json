@@ -1,0 +1,38 @@
+{
+  "id": "skild-ai",
+  "name": "Skild AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.skild.ai",
+  "families": [
+    {
+      "id": "skild-brain",
+      "name": "Skild Brain",
+      "modality": "world",
+      "models": [
+        {
+          "id": "skild-brain",
+          "name": "Skild Brain",
+          "released": "2025-07-29",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Omni-bodied general-purpose robot foundation model licensed to enterprises and robot makers.",
+          "source": "https://www.aol.com/amazon-backed-skild-ai-unveils-153113780.html",
+          "verified": false
+        },
+        {
+          "id": "s1",
+          "name": "S1",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship foundation model that the company says learns new tasks in context from a single video example.",
+          "source": "https://www.therobotreport.com/skild-ai-unveils-s1-flagship-robot-foundation-model/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

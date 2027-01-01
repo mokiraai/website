@@ -1,0 +1,158 @@
+{
+  "id": "numind",
+  "name": "NuMind",
+  "country": "FR",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://numind.ai",
+  "families": [
+    {
+      "id": "nuner",
+      "name": "NuNER",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nuner",
+          "name": "NuNER",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compact entity-recognition encoder pretrained on LLM-annotated data.",
+          "source": "https://arxiv.org/abs/2402.15343",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "RoBERTa-base",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2402.15343"
+            }
+          ]
+        },
+        {
+          "id": "nuner-zero",
+          "name": "NuNER Zero",
+          "released": "2024-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Zero-shot token-classification NER model using the GLiNER architecture.",
+          "source": "https://huggingface.co/numind/NuNER_Zero",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nuextract",
+      "name": "NuExtract",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nuextract",
+          "name": "NuExtract",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tiny",
+            "base",
+            "large"
+          ],
+          "notes": "Structured-extraction model that fills a JSON template from text.",
+          "source": "https://huggingface.co/numind/NuExtract",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Microsoft",
+              "name": "Phi-3-mini",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/numind/NuExtract"
+            }
+          ]
+        },
+        {
+          "id": "nuextract-1-5",
+          "name": "NuExtract 1.5",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "tiny",
+            "smol",
+            "base"
+          ],
+          "notes": "Multilingual, long-document version of NuExtract.",
+          "source": "https://huggingface.co/numind/NuExtract-1.5",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Microsoft",
+              "name": "Phi-3.5-mini-instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/numind/NuExtract-1.5"
+            }
+          ]
+        },
+        {
+          "id": "nuextract-2-0",
+          "name": "NuExtract 2.0",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "4B",
+            "8B"
+          ],
+          "notes": "Multimodal extraction from text and images.",
+          "source": "https://huggingface.co/numind/NuExtract-2.0-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-VL",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/numind/NuExtract-2.0-8B"
+            }
+          ]
+        },
+        {
+          "id": "numarkdown-8b-thinking",
+          "name": "NuMarkdown-8B-Thinking",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reasoning OCR model that converts documents to Markdown.",
+          "source": "https://huggingface.co/numind/NuMarkdown-8B-Thinking",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-VL-7B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/numind/NuMarkdown-8B-Thinking"
+            }
+          ]
+        },
+        {
+          "id": "nuextract3",
+          "name": "NuExtract3",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "4B vision-language model unifying structured extraction and document-to-Markdown OCR.",
+          "source": "https://huggingface.co/numind/NuExtract3",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.5-4B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/numind/NuExtract3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

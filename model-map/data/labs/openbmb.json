@@ -1,0 +1,406 @@
+{
+  "id": "openbmb",
+  "name": "OpenBMB / ModelBest",
+  "country": "CN",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.openbmb.cn",
+  "families": [
+    {
+      "id": "cpm",
+      "name": "CPM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "cpm-ant",
+          "name": "CPM-Ant",
+          "released": "2022-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "10B Chinese pre-trained model from the CPM-Live open training project.",
+          "source": "https://huggingface.co/openbmb/cpm-ant-10b",
+          "verified": false
+        },
+        {
+          "id": "cpm-bee",
+          "name": "CPM-Bee",
+          "released": "2023-05-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "2B",
+            "5B",
+            "10B"
+          ],
+          "notes": "10B bilingual base model open for commercial use.",
+          "source": "https://huggingface.co/openbmb/cpm-bee-10b",
+          "verified": true
+        },
+        {
+          "id": "viscpm",
+          "name": "VisCPM",
+          "released": "2023-06-28",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "VisCPM-Chat",
+            "VisCPM-Paint"
+          ],
+          "notes": "Multilingual multimodal chat and image-generation models built on CPM-Bee.",
+          "source": "https://huggingface.co/openbmb/VisCPM-Chat",
+          "verified": true
+        },
+        {
+          "id": "eurus",
+          "name": "Eurus",
+          "released": "2024-04-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning-specialised fine-tunes trained on the UltraInteract dataset.",
+          "source": "https://huggingface.co/openbmb/Eurus-70b-nca",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "minicpm",
+      "name": "MiniCPM",
+      "modality": "language",
+      "models": [
+        {
+          "id": "minicpm-2b",
+          "name": "MiniCPM-2B",
+          "released": "2024-02-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM-1B",
+            "MiniCPM-2B-128k",
+            "MiniCPM-MoE-8x2B"
+          ],
+          "notes": "2.4B on-device language model.",
+          "source": "https://arxiv.org/abs/2404.06395",
+          "verified": false
+        },
+        {
+          "id": "minicpm3-4b",
+          "name": "MiniCPM3-4B",
+          "released": "2024-09-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "4B model with function calling and a code interpreter.",
+          "source": "https://huggingface.co/openbmb/MiniCPM3-4B",
+          "verified": true
+        },
+        {
+          "id": "agentcpm-gui",
+          "name": "AgentCPM-GUI",
+          "released": "2025-05-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "On-device GUI agent for Android apps.",
+          "source": "https://huggingface.co/openbmb/AgentCPM-GUI",
+          "verified": true
+        },
+        {
+          "id": "minicpm4",
+          "name": "MiniCPM4",
+          "released": "2025-06-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM4-0.5B",
+            "MiniCPM4-8B",
+            "BitCPM4"
+          ],
+          "notes": "Efficient on-device models with sparse attention and ternary BitCPM4 variants.",
+          "source": "https://huggingface.co/openbmb/MiniCPM4-8B",
+          "verified": true
+        },
+        {
+          "id": "minicpm4-1",
+          "name": "MiniCPM4.1",
+          "released": "2025-09-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds hybrid reasoning to the 8B on-device model.",
+          "source": "https://huggingface.co/openbmb/MiniCPM4.1-8B",
+          "verified": true
+        },
+        {
+          "id": "agentcpm-explore",
+          "name": "AgentCPM-Explore",
+          "released": "2026-01-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "AgentCPM-Report"
+          ],
+          "notes": "Small agent model for long-horizon exploration tasks.",
+          "source": "https://huggingface.co/openbmb/AgentCPM-Explore",
+          "verified": true
+        },
+        {
+          "id": "minicpm-sala",
+          "name": "MiniCPM-SALA",
+          "released": "2026-02-11",
+          "status": "research",
+          "open_weights": true,
+          "notes": "On-device model mixing sparse and linear attention for long context.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-SALA",
+          "verified": true
+        },
+        {
+          "id": "minicpm5",
+          "name": "MiniCPM5",
+          "released": "2026-05-21",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM5-1B",
+            "MiniCPM5-2B",
+            "MiniCPM5-15B-A2.5B"
+          ],
+          "notes": "Fifth-generation small language models, growing from 1B and 2B to a 15B-A2.5B MoE.",
+          "source": "https://huggingface.co/openbmb/MiniCPM5-1B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "minicpm-v",
+      "name": "MiniCPM-V and MiniCPM-o",
+      "modality": "language",
+      "models": [
+        {
+          "id": "minicpm-v",
+          "name": "MiniCPM-V",
+          "released": "2024-02-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OmniLMM-12B"
+          ],
+          "notes": "First efficient on-device vision-language model in the series.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-V",
+          "verified": true
+        },
+        {
+          "id": "minicpm-v-2-0",
+          "name": "MiniCPM-V 2.0",
+          "released": "2024-04-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2.8B model with strong OCR and high-resolution input.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-V-2",
+          "verified": true
+        },
+        {
+          "id": "minicpm-llama3-v-2-5",
+          "name": "MiniCPM-Llama3-V 2.5",
+          "released": "2024-05-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "8B model reaching GPT-4V-level results on phones.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5"
+            }
+          ]
+        },
+        {
+          "id": "minicpm-v-2-6",
+          "name": "MiniCPM-V 2.6",
+          "released": "2024-08-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds multi-image and video understanding.",
+          "source": "https://arxiv.org/abs/2408.01800",
+          "verified": true
+        },
+        {
+          "id": "minicpm-o-2-6",
+          "name": "MiniCPM-o 2.6",
+          "released": "2025-01-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "End-to-end omni model with real-time speech and vision streaming.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-o-2_6",
+          "verified": true
+        },
+        {
+          "id": "minicpm-v-4-0",
+          "name": "MiniCPM-V 4.0",
+          "released": "2025-08-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "4.1B vision-language model for phones.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-V-4",
+          "verified": true
+        },
+        {
+          "id": "minicpm-v-4-5",
+          "name": "MiniCPM-V 4.5",
+          "released": "2025-08-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "8B model with high-frame-rate video understanding.",
+          "source": "https://arxiv.org/abs/2509.18154",
+          "verified": true
+        },
+        {
+          "id": "minicpm-o-4-5",
+          "name": "MiniCPM-o 4.5",
+          "released": "2026-02-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Real-time full-duplex omni-modal interaction.",
+          "source": "https://pandaily.com/model-best-open-sources-next-generation-multimodal-ai-model-mini-cpm-o-4-5",
+          "verified": true
+        },
+        {
+          "id": "minicpm-v-4-6",
+          "name": "MiniCPM-V 4.6",
+          "released": "2026-05-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM-V-4.6-Thinking"
+          ],
+          "notes": "1.3B multimodal model built for phones.",
+          "source": "https://rits.shanghai.nyu.edu/ai/minicpm-v-4-6-a-1-3b-multimodal-model-built-for-phones/",
+          "verified": true
+        },
+        {
+          "id": "minicpm-v-4-7",
+          "name": "MiniCPM-V 4.7",
+          "released": "2026-10-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "35B-A3B"
+          ],
+          "notes": "Released as a 1B model and a 35B-A3B MoE.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+          "verified": true
+        },
+        {
+          "id": "minicpm-ocr-1-0",
+          "name": "MiniCPM-OCR 1.0",
+          "released": "2026-10-21",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Dedicated OCR model.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+          "verified": true
+        },
+        {
+          "id": "minicpm-o-5-5",
+          "name": "MiniCPM-o 5.5",
+          "released": "2026-12-28",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Omni model that sees, listens and speaks while thinking and acting.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "voxcpm",
+      "name": "VoxCPM",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "voxcpm",
+          "name": "VoxCPM",
+          "released": "2025-09-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Tokenizer-free TTS with context-aware generation and voice cloning.",
+          "source": "https://huggingface.co/openbmb/VoxCPM-0.5B",
+          "verified": true
+        },
+        {
+          "id": "voxcpm1-5",
+          "name": "VoxCPM1.5",
+          "released": "2025-12-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Higher-fidelity update.",
+          "source": "https://huggingface.co/openbmb/VoxCPM1.5",
+          "verified": true
+        },
+        {
+          "id": "voxcpm2",
+          "name": "VoxCPM2",
+          "released": "2026-04-03",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Second-generation speech generation model.",
+          "source": "https://huggingface.co/openbmb/VoxCPM2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "minicpm-embedding",
+      "name": "MiniCPM-Embedding and VisRAG",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "minicpm-embedding",
+          "name": "MiniCPM-Embedding",
+          "released": "2024-09-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM-Reranker",
+            "MiniCPM-Embedding-Light"
+          ],
+          "notes": "Bilingual text embedding model with a companion reranker.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-Embedding",
+          "verified": true
+        },
+        {
+          "id": "visrag-ret",
+          "name": "VisRAG-Ret",
+          "released": "2024-10-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language retriever for document RAG.",
+          "source": "https://arxiv.org/abs/2410.10594",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "minicpm-robot",
+      "name": "MiniCPM robotics",
+      "modality": "world",
+      "models": [
+        {
+          "id": "minicpm-robotmanip",
+          "name": "MiniCPM-RobotManip",
+          "released": "2026-07-18",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "MiniCPM-RobotTrack"
+          ],
+          "notes": "Manipulation and tracking models built on MiniCPM.",
+          "source": "https://huggingface.co/openbmb/MiniCPM-RobotManip",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

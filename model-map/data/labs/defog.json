@@ -1,0 +1,121 @@
+{
+  "id": "defog",
+  "name": "Defog.ai",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://defog.ai",
+  "families": [
+    {
+      "id": "sqlcoder",
+      "name": "SQLCoder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "sqlcoder",
+          "name": "SQLCoder",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "15B text-to-SQL model fine-tuned from StarCoder.",
+          "source": "https://huggingface.co/defog/sqlcoder",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "BigCode",
+              "name": "StarCoder",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/defog/sqlcoder"
+            }
+          ]
+        },
+        {
+          "id": "sqlcoder2",
+          "name": "SQLCoder2",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "sqlcoder-7b"
+          ],
+          "notes": "Retrained 15B SQLCoder, released alongside a 7B version.",
+          "source": "https://huggingface.co/defog/sqlcoder2",
+          "verified": true
+        },
+        {
+          "id": "sqlcoder-34b",
+          "name": "SQLCoder-34B",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "34B text-to-SQL model fine-tuned from CodeLlama.",
+          "source": "https://huggingface.co/defog/sqlcoder-34b-alpha",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "CodeLlama-34B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/defog/sqlcoder-34b-alpha"
+            }
+          ]
+        },
+        {
+          "id": "sqlcoder-70b",
+          "name": "SQLCoder-70B",
+          "released": "2024-01-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Text-to-SQL fine-tune released one day after CodeLlama-70B.",
+          "source": "https://huggingface.co/defog/sqlcoder-70b-alpha",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "CodeLlama-70B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/defog/sqlcoder-70b-alpha"
+            }
+          ]
+        },
+        {
+          "id": "sqlcoder-7b-2",
+          "name": "SQLCoder-7B-2",
+          "released": "2024-02",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small SQLCoder fine-tuned from CodeLlama-7B.",
+          "source": "https://huggingface.co/defog/sqlcoder-7b-2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "CodeLlama-7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/defog/sqlcoder-7b-2"
+            }
+          ]
+        },
+        {
+          "id": "llama-3-sqlcoder-8b",
+          "name": "Llama-3-SQLCoder-8B",
+          "released": "2024-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "SQLCoder rebuilt on Llama 3 8B.",
+          "source": "https://huggingface.co/defog/llama-3-sqlcoder-8b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3 8B Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/defog/llama-3-sqlcoder-8b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

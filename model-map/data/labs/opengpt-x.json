@@ -1,0 +1,28 @@
+{
+  "id": "opengpt-x",
+  "name": "OpenGPT-X (Fraunhofer IAIS and partners)",
+  "country": "DE",
+  "founded": 2022,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://opengpt-x.de",
+  "families": [
+    {
+      "id": "teuken",
+      "name": "Teuken",
+      "modality": "language",
+      "models": [
+        {
+          "id": "teuken-7b",
+          "name": "Teuken-7B",
+          "released": "2024-11-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open 7B model trained from scratch on all 24 official EU languages with a multilingual tokenizer.",
+          "source": "https://arxiv.org/abs/2410.03730",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

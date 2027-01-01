@@ -1,0 +1,1148 @@
+{
+  "id": "meta",
+  "name": "Meta",
+  "country": "US",
+  "founded": 2004,
+  "kind": "company",
+  "parent": null,
+  "url": "https://ai.meta.com",
+  "families": [
+    {
+      "id": "muse",
+      "name": "Muse",
+      "modality": "language",
+      "models": [
+        {
+          "id": "muse-spark",
+          "name": "Muse Spark",
+          "released": "2026-04-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First model from Meta Superintelligence Labs, a proprietary multimodal reasoning model that replaced Llama in Meta AI.",
+          "source": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+          "verified": true
+        },
+        {
+          "id": "muse-spark-1-1",
+          "name": "Muse Spark 1.1",
+          "released": "2026-07-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Agentic-task upgrade to Muse Spark launched alongside the public preview of the Meta Model API.",
+          "source": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
+          "verified": true
+        },
+        {
+          "id": "muse-spark-1-2",
+          "name": "Muse Spark 1.2",
+          "released": "2026-08",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Muse Spark update for which Meta promised open weights when it released Muse Glimmer; exact release date not confirmed.",
+          "source": "https://analyticsindiamag.com/ai-news/meta-returns-to-open-weights-with-muse-spark-12-muse-glimmer",
+          "verified": false
+        },
+        {
+          "id": "muse-glimmer",
+          "name": "Muse Glimmer",
+          "released": "2026-08-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "30B-parameter Apache 2.0 agent model, Meta's first open-weight release since Llama 4.",
+          "source": "https://venturebeat.com/technology/meta-returns-to-open-source-with-muse-glimmer-an-apache-2-0-licensed-30b-parameter-ai-model-optimized-for-agents-available-now",
+          "verified": true
+        },
+        {
+          "id": "muse-spark-1-3",
+          "name": "Muse Spark 1.3",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Low-cost proprietary Muse Spark version that was Meta's flagship before Muse Wonder; exact release date not confirmed.",
+          "source": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/",
+          "verified": false
+        },
+        {
+          "id": "muse-wonder",
+          "name": "Muse Wonder",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary multimodal model offered through the Meta Model API, successor to the Muse Spark line.",
+          "source": "https://research.meta.ai/blog/muse-wonder",
+          "verified": true
+        },
+        {
+          "id": "muse-wonder-full",
+          "name": "Muse Wonder Full",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Meta's top proprietary model, available only to Muse Code subscribers.",
+          "source": "https://research.meta.ai/blog/muse-wonder",
+          "verified": true
+        },
+        {
+          "id": "muse-spark-open",
+          "name": "Muse Spark Open",
+          "released": "2026-10-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Muse-Spark-Open-816B-A42B"
+          ],
+          "notes": "Open-weight 816B-parameter (42B active) mixture-of-experts model under the Muse Model License, sharing a base model with Muse Spark 1.3.",
+          "source": "https://research.meta.ai/blog/muse-spark-open",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "muse-media",
+      "name": "Muse Image / Video",
+      "modality": "image",
+      "models": [
+        {
+          "id": "muse-image",
+          "name": "Muse Image",
+          "released": "2026-07-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Agentic image generator from Meta Superintelligence Labs that uses search and code tools and refines its own outputs.",
+          "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+          "verified": true
+        },
+        {
+          "id": "muse-video",
+          "name": "Muse Video",
+          "released": "2026-07-07",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Video generation model with native audio previewed alongside Muse Image; general release not confirmed.",
+          "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "modality": "language",
+      "models": [
+        {
+          "id": "llama",
+          "name": "LLaMA",
+          "released": "2023-02-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "33B",
+            "65B"
+          ],
+          "notes": "First Llama family (7B-65B) released to researchers, which seeded the open-weight LLM ecosystem.",
+          "source": "https://arxiv.org/abs/2302.13971",
+          "verified": false
+        },
+        {
+          "id": "llama-2",
+          "name": "Llama 2",
+          "released": "2023-07-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "First Llama with a commercial-use licence, including chat-tuned variants.",
+          "source": "https://arxiv.org/abs/2307.09288",
+          "verified": false
+        },
+        {
+          "id": "llama-3",
+          "name": "Llama 3",
+          "released": "2024-04-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "70B"
+          ],
+          "notes": "Third-generation Llama in 8B and 70B sizes.",
+          "source": "https://ai.meta.com/blog/meta-llama-3/",
+          "verified": false
+        },
+        {
+          "id": "llama-3-1",
+          "name": "Llama 3.1",
+          "released": "2024-07-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "70B",
+            "405B"
+          ],
+          "notes": "Added a 405B flagship, 128K context and multilingual support.",
+          "source": "https://ai.meta.com/blog/meta-llama-3-1/",
+          "verified": false
+        },
+        {
+          "id": "llama-3-2",
+          "name": "Llama 3.2",
+          "released": "2024-09-25",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1B",
+            "3B",
+            "11B Vision",
+            "90B Vision"
+          ],
+          "notes": "Added small 1B/3B text models and the first Llama vision models (11B, 90B).",
+          "source": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+          "verified": false
+        },
+        {
+          "id": "llama-3-3",
+          "name": "Llama 3.3",
+          "released": "2024-12-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "70B"
+          ],
+          "notes": "70B text model matching Llama 3.1 405B quality at lower cost.",
+          "source": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+          "verified": false
+        },
+        {
+          "id": "llama-4-scout",
+          "name": "Llama 4 Scout",
+          "released": "2025-04-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Natively multimodal mixture-of-experts model with 17B active parameters and a 10M-token context window.",
+          "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "verified": false
+        },
+        {
+          "id": "llama-4-maverick",
+          "name": "Llama 4 Maverick",
+          "released": "2025-04-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Larger Llama 4 multimodal mixture-of-experts model (17B active, 400B total parameters).",
+          "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "verified": false
+        },
+        {
+          "id": "llama-4-behemoth",
+          "name": "Llama 4 Behemoth",
+          "released": "2025-04-05",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Teacher model previewed with Llama 4 that was never publicly released.",
+          "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "llama-guard",
+      "name": "Llama Guard",
+      "modality": "language",
+      "models": [
+        {
+          "id": "llama-guard",
+          "name": "Llama Guard",
+          "released": "2023-12-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Llama 2-based input/output safety classifier for LLM conversations.",
+          "source": "https://arxiv.org/abs/2312.06674",
+          "verified": false
+        },
+        {
+          "id": "llama-guard-2",
+          "name": "Llama Guard 2",
+          "released": "2024-04-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Safety classifier rebuilt on Llama 3 8B with the MLCommons hazard taxonomy.",
+          "source": "https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B",
+          "verified": false
+        },
+        {
+          "id": "llama-guard-3",
+          "name": "Llama Guard 3",
+          "released": "2024-07-23",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "1B",
+            "11B Vision"
+          ],
+          "notes": "Llama 3.1-based multilingual safety classifier, later joined by 1B and vision variants.",
+          "source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
+          "verified": false
+        },
+        {
+          "id": "llama-guard-4",
+          "name": "Llama Guard 4",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "12B multimodal safety classifier released alongside Llama 4.",
+          "source": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "code-llama",
+      "name": "Code Llama",
+      "modality": "code",
+      "models": [
+        {
+          "id": "incoder",
+          "name": "InCoder",
+          "released": "2022-04-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Generative code model able to infill as well as complete left-to-right.",
+          "source": "https://arxiv.org/abs/2204.05999",
+          "verified": false
+        },
+        {
+          "id": "code-llama",
+          "name": "Code Llama",
+          "released": "2023-08-24",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "34B",
+            "70B",
+            "Python",
+            "Instruct"
+          ],
+          "notes": "Code-specialised Llama 2 family with Python and Instruct variants.",
+          "source": "https://arxiv.org/abs/2308.12950",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2308.12950"
+            }
+          ]
+        },
+        {
+          "id": "llm-compiler",
+          "name": "LLM Compiler",
+          "released": "2024-06-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Code Llama-based models trained on LLVM IR and assembly for compiler optimisation.",
+          "source": "https://arxiv.org/abs/2407.02524",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Code Llama",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2407.02524"
+            }
+          ]
+        },
+        {
+          "id": "cwm",
+          "name": "Code World Model (CWM)",
+          "released": "2025-09-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "32B research model trained on code execution traces to reason about what code does.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "early-lms",
+      "name": "Pre-Llama language models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "xlm",
+          "name": "XLM",
+          "released": "2019-01-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Cross-lingual language model pretraining across many languages.",
+          "source": "https://arxiv.org/abs/1901.07291",
+          "verified": false
+        },
+        {
+          "id": "roberta",
+          "name": "RoBERTa",
+          "released": "2019-07-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Robustly optimised BERT pretraining that became a standard encoder baseline.",
+          "source": "https://arxiv.org/abs/1907.11692",
+          "verified": false
+        },
+        {
+          "id": "bart",
+          "name": "BART",
+          "released": "2019-10-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Denoising sequence-to-sequence pretraining model widely used for summarisation.",
+          "source": "https://arxiv.org/abs/1910.13461",
+          "verified": false
+        },
+        {
+          "id": "xlm-r",
+          "name": "XLM-R",
+          "released": "2019-11-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual RoBERTa trained on 100 languages.",
+          "source": "https://arxiv.org/abs/1911.02116",
+          "verified": false
+        },
+        {
+          "id": "blenderbot",
+          "name": "BlenderBot",
+          "released": "2020-04-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-domain chatbot blending personality, knowledge and empathy skills.",
+          "source": "https://arxiv.org/abs/2004.13637",
+          "verified": false
+        },
+        {
+          "id": "blenderbot-2-0",
+          "name": "BlenderBot 2.0",
+          "released": "2021-07-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Added long-term memory and internet search to BlenderBot.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "opt",
+          "name": "OPT",
+          "released": "2022-05-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "125M",
+            "350M",
+            "1.3B",
+            "2.7B",
+            "6.7B",
+            "13B",
+            "30B",
+            "66B",
+            "175B"
+          ],
+          "notes": "Open reproduction of GPT-3-class decoder models from 125M to 175B parameters.",
+          "source": "https://arxiv.org/abs/2205.01068",
+          "verified": false
+        },
+        {
+          "id": "blenderbot-3",
+          "name": "BlenderBot 3",
+          "released": "2022-08-05",
+          "status": "retired",
+          "open_weights": true,
+          "notes": "175B-parameter chatbot deployed as a public demo to learn from conversations.",
+          "source": "https://arxiv.org/abs/2208.03188",
+          "verified": false
+        },
+        {
+          "id": "galactica",
+          "name": "Galactica",
+          "released": "2022-11-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Scientific-knowledge LLM whose public demo was withdrawn within days, though weights remain available.",
+          "source": "https://arxiv.org/abs/2211.09085",
+          "verified": false
+        },
+        {
+          "id": "mobilellm",
+          "name": "MobileLLM",
+          "released": "2024-02-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sub-billion-parameter LLM architecture optimised for on-device use.",
+          "source": "https://arxiv.org/abs/2402.14905",
+          "verified": false
+        },
+        {
+          "id": "chameleon",
+          "name": "Chameleon",
+          "released": "2024-05-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "34B"
+          ],
+          "notes": "Early-fusion token-based model that reads and generates interleaved text and images.",
+          "source": "https://arxiv.org/abs/2405.09818",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "name": "NLLB / translation",
+      "modality": "language",
+      "models": [
+        {
+          "id": "m2m-100",
+          "name": "M2M-100",
+          "released": "2020-10-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First single model translating directly between any pair of 100 languages.",
+          "source": "https://arxiv.org/abs/2010.11125",
+          "verified": false
+        },
+        {
+          "id": "nllb-200",
+          "name": "NLLB-200",
+          "released": "2022-07-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "No Language Left Behind translation model covering 200 languages.",
+          "source": "https://arxiv.org/abs/2207.04672",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "wav2vec / Seamless / MMS",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "wav2vec",
+          "name": "wav2vec",
+          "released": "2019-04-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unsupervised pretraining for speech recognition from raw audio.",
+          "source": "https://arxiv.org/abs/1904.05862",
+          "verified": false
+        },
+        {
+          "id": "wav2vec-2-0",
+          "name": "wav2vec 2.0",
+          "released": "2020-06-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Self-supervised speech representation model that enabled ASR with minutes of labelled data.",
+          "source": "https://arxiv.org/abs/2006.11477",
+          "verified": false
+        },
+        {
+          "id": "hubert",
+          "name": "HuBERT",
+          "released": "2021-06-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Self-supervised speech model trained by predicting masked hidden units.",
+          "source": "https://arxiv.org/abs/2106.07447",
+          "verified": false
+        },
+        {
+          "id": "data2vec",
+          "name": "data2vec",
+          "released": "2022-01-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Single self-supervised objective applied to speech, vision and text.",
+          "source": "https://arxiv.org/abs/2202.03555",
+          "verified": false
+        },
+        {
+          "id": "mms",
+          "name": "MMS",
+          "released": "2023-05-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Massively Multilingual Speech models for ASR and TTS in over 1,100 languages.",
+          "source": "https://arxiv.org/abs/2305.13516",
+          "verified": false
+        },
+        {
+          "id": "seamlessm4t",
+          "name": "SeamlessM4T",
+          "released": "2023-08-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified speech and text translation and transcription model for about 100 languages.",
+          "source": "https://arxiv.org/abs/2308.11596",
+          "verified": false
+        },
+        {
+          "id": "seamlessm4t-v2",
+          "name": "SeamlessM4T v2",
+          "released": "2023-11-30",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SeamlessExpressive",
+            "SeamlessStreaming"
+          ],
+          "notes": "Updated Seamless model released with SeamlessExpressive and SeamlessStreaming.",
+          "source": "https://arxiv.org/abs/2312.05187",
+          "verified": false
+        },
+        {
+          "id": "spirit-lm",
+          "name": "Spirit LM",
+          "released": "2024-02-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Language model that freely interleaves spoken and written tokens.",
+          "source": "https://arxiv.org/abs/2402.05755",
+          "verified": false
+        },
+        {
+          "id": "omnilingual-asr",
+          "name": "Omnilingual ASR",
+          "released": "2025-11-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open speech recognition system covering more than 1,600 languages.",
+          "source": "https://github.com/facebookresearch/omnilingual-asr",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "audiocraft",
+      "name": "AudioCraft / Voicebox",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "audiogen",
+          "name": "AudioGen",
+          "released": "2022-09-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Text-to-sound-effects generation model later bundled in AudioCraft.",
+          "source": "https://arxiv.org/abs/2209.15352",
+          "verified": false
+        },
+        {
+          "id": "encodec",
+          "name": "EnCodec",
+          "released": "2022-10-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Neural audio codec used as the tokenizer for MusicGen and many later audio models.",
+          "source": "https://arxiv.org/abs/2210.13438",
+          "verified": false
+        },
+        {
+          "id": "musicgen",
+          "name": "MusicGen",
+          "released": "2023-06-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Text- and melody-conditioned music generation model, core of the AudioCraft library.",
+          "source": "https://arxiv.org/abs/2306.05284",
+          "verified": false
+        },
+        {
+          "id": "voicebox",
+          "name": "Voicebox",
+          "released": "2023-06-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Flow-matching speech generation model for in-context TTS and editing, not released over misuse concerns.",
+          "source": "https://arxiv.org/abs/2306.15687",
+          "verified": false
+        },
+        {
+          "id": "audiobox",
+          "name": "Audiobox",
+          "released": "2023-11-30",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Successor to Voicebox unifying speech, sound and music generation with natural-language prompts.",
+          "source": "https://arxiv.org/abs/2312.15821",
+          "verified": false
+        },
+        {
+          "id": "sam-audio",
+          "name": "SAM Audio",
+          "released": "2025-12-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Promptable model that separates any sound from an audio mixture using text, visual or time-span prompts.",
+          "source": "https://github.com/facebookresearch/sam-audio",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "image-gen",
+      "name": "Emu / image generation",
+      "modality": "image",
+      "models": [
+        {
+          "id": "make-a-scene",
+          "name": "Make-A-Scene",
+          "released": "2022-03-24",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Scene-layout-conditioned text-to-image model.",
+          "source": "https://arxiv.org/abs/2203.13131",
+          "verified": false
+        },
+        {
+          "id": "cm3leon",
+          "name": "CM3leon",
+          "released": "2023-07-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Token-based autoregressive model for both text-to-image and image-to-text.",
+          "source": "https://arxiv.org/abs/2309.02591",
+          "verified": false
+        },
+        {
+          "id": "emu",
+          "name": "Emu",
+          "released": "2023-09-27",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Meta's foundational image generation model behind Imagine in Meta AI.",
+          "source": "https://arxiv.org/abs/2309.15807",
+          "verified": false
+        },
+        {
+          "id": "emu-edit",
+          "name": "Emu Edit",
+          "released": "2023-11-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Instruction-based image editing model built on Emu.",
+          "source": "https://arxiv.org/abs/2311.10089",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "video-gen",
+      "name": "Make-A-Video / Movie Gen",
+      "modality": "video",
+      "models": [
+        {
+          "id": "make-a-video",
+          "name": "Make-A-Video",
+          "released": "2022-09-29",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Text-to-video model that learned motion from unlabelled video.",
+          "source": "https://arxiv.org/abs/2209.14792",
+          "verified": false
+        },
+        {
+          "id": "emu-video",
+          "name": "Emu Video",
+          "released": "2023-11-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Factorised text-to-image-to-video generation built on Emu.",
+          "source": "https://arxiv.org/abs/2311.10709",
+          "verified": false
+        },
+        {
+          "id": "movie-gen",
+          "name": "Movie Gen",
+          "released": "2024-10-04",
+          "status": "research",
+          "open_weights": false,
+          "variants": [
+            "Movie Gen Video",
+            "Movie Gen Audio"
+          ],
+          "notes": "Suite of media foundation models for video generation, editing and synchronised audio.",
+          "source": "https://arxiv.org/abs/2410.13720",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "Segment Anything",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "sam",
+          "name": "SAM",
+          "released": "2023-04-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Promptable image segmentation foundation model trained on the SA-1B dataset.",
+          "source": "https://arxiv.org/abs/2304.02643",
+          "verified": false
+        },
+        {
+          "id": "sam-2",
+          "name": "SAM 2",
+          "released": "2024-07-29",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SAM 2.1"
+          ],
+          "notes": "Extended promptable segmentation to video with streaming memory.",
+          "source": "https://arxiv.org/abs/2408.00714",
+          "verified": false
+        },
+        {
+          "id": "sam-3",
+          "name": "SAM 3",
+          "released": "2025-11-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified detection, segmentation and tracking of concepts from text or exemplar prompts.",
+          "source": "https://ai.meta.com/blog/segment-anything-model-3/",
+          "verified": false
+        },
+        {
+          "id": "sam-3-1",
+          "name": "SAM 3.1",
+          "released": "2026-03-27",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Efficiency update to SAM 3 that tracks all objects in one pass for real-time video.",
+          "source": "https://github.com/facebookresearch/sam3",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "sam-3d",
+      "name": "SAM 3D",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "sam-3d",
+          "name": "SAM 3D",
+          "released": "2025-11-19",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "SAM 3D Objects",
+            "SAM 3D Body"
+          ],
+          "notes": "Single-image 3D reconstruction of objects and human bodies.",
+          "source": "https://github.com/facebookresearch/sam-3d-objects",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "vision-ssl",
+      "name": "DINO / self-supervised vision",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "moco",
+          "name": "MoCo",
+          "released": "2019-11-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Momentum-contrast method that made contrastive visual pretraining practical.",
+          "source": "https://arxiv.org/abs/1911.05722",
+          "verified": false
+        },
+        {
+          "id": "detr",
+          "name": "DETR",
+          "released": "2020-05-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First end-to-end transformer object detector.",
+          "source": "https://arxiv.org/abs/2005.12872",
+          "verified": false
+        },
+        {
+          "id": "deit",
+          "name": "DeiT",
+          "released": "2020-12-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Data-efficient vision transformer trained on ImageNet alone via distillation.",
+          "source": "https://arxiv.org/abs/2012.12877",
+          "verified": false
+        },
+        {
+          "id": "dino",
+          "name": "DINO",
+          "released": "2021-04-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Self-distillation method showing emergent segmentation in vision transformers.",
+          "source": "https://arxiv.org/abs/2104.14294",
+          "verified": false
+        },
+        {
+          "id": "mae",
+          "name": "MAE",
+          "released": "2021-11-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Masked autoencoder pretraining for vision transformers.",
+          "source": "https://arxiv.org/abs/2111.06377",
+          "verified": false
+        },
+        {
+          "id": "convnext",
+          "name": "ConvNeXt",
+          "released": "2022-01-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Modernised convolutional network competitive with vision transformers.",
+          "source": "https://arxiv.org/abs/2201.03545",
+          "verified": false
+        },
+        {
+          "id": "dinov2",
+          "name": "DINOv2",
+          "released": "2023-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "General-purpose self-supervised visual features that work without fine-tuning.",
+          "source": "https://arxiv.org/abs/2304.07193",
+          "verified": false
+        },
+        {
+          "id": "imagebind",
+          "name": "ImageBind",
+          "released": "2023-05-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Joint embedding space binding six modalities through images.",
+          "source": "https://arxiv.org/abs/2305.05665",
+          "verified": false
+        },
+        {
+          "id": "cotracker",
+          "name": "CoTracker",
+          "released": "2023-07-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Transformer that jointly tracks dense points through video.",
+          "source": "https://arxiv.org/abs/2307.07635",
+          "verified": false
+        },
+        {
+          "id": "sapiens",
+          "name": "Sapiens",
+          "released": "2024-08-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Human-centric vision foundation models for pose, segmentation, depth and normals.",
+          "source": "https://arxiv.org/abs/2408.12569",
+          "verified": false
+        },
+        {
+          "id": "perception-encoder",
+          "name": "Perception Encoder",
+          "released": "2025-04-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language encoder family for image and video understanding.",
+          "source": "https://arxiv.org/abs/2504.13181",
+          "verified": false
+        },
+        {
+          "id": "dinov3",
+          "name": "DINOv3",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Self-supervised vision foundation model scaled to 1.7B images with strong dense features.",
+          "source": "https://arxiv.org/abs/2508.10104",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "jepa",
+      "name": "JEPA",
+      "modality": "world",
+      "models": [
+        {
+          "id": "i-jepa",
+          "name": "I-JEPA",
+          "released": "2023-01-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Image joint-embedding predictive architecture that learns by predicting representations rather than pixels.",
+          "source": "https://arxiv.org/abs/2301.08243",
+          "verified": false
+        },
+        {
+          "id": "v-jepa",
+          "name": "V-JEPA",
+          "released": "2024-02-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Video JEPA learning from masked feature prediction.",
+          "source": "https://arxiv.org/abs/2404.08471",
+          "verified": false
+        },
+        {
+          "id": "v-jepa-2",
+          "name": "V-JEPA 2",
+          "released": "2025-06-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Video world model enabling understanding, prediction and zero-shot robot planning.",
+          "source": "https://arxiv.org/abs/2506.09985",
+          "verified": false
+        },
+        {
+          "id": "v-jepa-2-1",
+          "name": "V-JEPA 2.1",
+          "released": "2026-03-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Update giving dense visual features for both images and video, with distilled smaller variants.",
+          "source": "https://arxiv.org/abs/2603.14482",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Cicero / agents",
+      "modality": "world",
+      "models": [
+        {
+          "id": "cicero",
+          "name": "Cicero",
+          "released": "2022-11-22",
+          "status": "research",
+          "open_weights": true,
+          "notes": "First AI to reach human-level play in the negotiation game Diplomacy by combining an LLM with strategic planning.",
+          "source": "https://ai.meta.com/research/cicero/",
+          "verified": false
+        },
+        {
+          "id": "meta-motivo",
+          "name": "Meta Motivo",
+          "released": "2024-12-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Behavioural foundation model for controlling a virtual humanoid across whole-body tasks.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "embedding",
+      "name": "Embeddings & retrieval",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "fasttext",
+          "name": "fastText",
+          "released": "2016-07-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Subword-enriched word vectors and a fast text classification library.",
+          "source": "https://arxiv.org/abs/1607.04606",
+          "verified": false
+        },
+        {
+          "id": "laser",
+          "name": "LASER",
+          "released": "2018-12-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Language-agnostic sentence embeddings covering 90+ languages.",
+          "source": "https://arxiv.org/abs/1812.10464",
+          "verified": false
+        },
+        {
+          "id": "dpr",
+          "name": "DPR",
+          "released": "2020-04-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Dense Passage Retrieval, a dual-encoder retriever that popularised dense retrieval for QA.",
+          "source": "https://arxiv.org/abs/2004.04906",
+          "verified": false
+        },
+        {
+          "id": "contriever",
+          "name": "Contriever",
+          "released": "2021-12-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unsupervised dense retriever trained with contrastive learning.",
+          "source": "https://arxiv.org/abs/2112.09118",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "ESM / science",
+      "modality": "science",
+      "models": [
+        {
+          "id": "esm-1b",
+          "name": "ESM-1b",
+          "released": "2019-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Protein language model trained on 250M sequences.",
+          "source": "https://github.com/facebookresearch/esm",
+          "verified": false
+        },
+        {
+          "id": "esm-2-esmfold",
+          "name": "ESM-2 / ESMFold",
+          "released": "2022-07-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Protein language model and fast single-sequence structure predictor used to build the ESM Metagenomic Atlas; the team later spun out as EvolutionaryScale.",
+          "source": "https://github.com/facebookresearch/esm",
+          "verified": false
+        },
+        {
+          "id": "uma",
+          "name": "UMA",
+          "released": "2025-05-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Universal Models for Atoms, machine-learned interatomic potentials trained on the OMol25 and related datasets.",
+          "source": "https://arxiv.org/abs/2506.23971",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

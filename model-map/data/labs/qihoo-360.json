@@ -1,0 +1,245 @@
+{
+  "id": "qihoo-360",
+  "name": "360 (Qihoo 360)",
+  "country": "CN",
+  "founded": 2005,
+  "kind": "company",
+  "parent": null,
+  "url": "https://ai.360.com",
+  "families": [
+    {
+      "id": "zhinao",
+      "name": "360 Zhinao",
+      "modality": "language",
+      "models": [
+        {
+          "id": "360-zhinao",
+          "name": "360 Zhinao",
+          "released": "2023-03-29",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "360 Zhinao 4.0"
+          ],
+          "notes": "360's LLM, first demonstrated in March 2023 and opened to the public with version 4.0 in June.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "360zhinao-7b",
+          "name": "360Zhinao-7B",
+          "released": "2024-04-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Chat-4K",
+            "Chat-32K",
+            "Chat-360K"
+          ],
+          "notes": "First open-weight Zhinao models, with context up to 360K.",
+          "source": "https://huggingface.co/qihoo360/360Zhinao-7B-Chat-4K",
+          "verified": true
+        },
+        {
+          "id": "360vl",
+          "name": "360VL",
+          "released": "2024-05-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "70B"
+          ],
+          "notes": "Open vision-language models built on Llama 3.",
+          "source": "https://huggingface.co/qihoo360/360VL-70B",
+          "verified": true
+        },
+        {
+          "id": "360zhinao2-7b",
+          "name": "360Zhinao2-7B",
+          "released": "2024-11-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Second open generation.",
+          "source": "https://huggingface.co/qihoo360/360Zhinao2-7B-Chat-4K",
+          "verified": true
+        },
+        {
+          "id": "tinyr1-32b-preview",
+          "name": "TinyR1-32B-Preview",
+          "released": "2025-02-24",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning model distilled with domain specialists, developed with Peking University.",
+          "source": "https://huggingface.co/qihoo360/TinyR1-32B-Preview",
+          "verified": true
+        },
+        {
+          "id": "light-r1",
+          "name": "Light-R1",
+          "released": "2025-03-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "32B",
+            "14B-DS",
+            "7B-DS"
+          ],
+          "notes": "Low-cost long-reasoning models trained by curriculum SFT and DPO.",
+          "source": "https://arxiv.org/abs/2503.10460",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-32B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/qihoo360/Light-R1-32B"
+            }
+          ]
+        },
+        {
+          "id": "360zhinao3-7b",
+          "name": "360Zhinao3-7B",
+          "released": "2025-04-11",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Instruct",
+            "O1.5"
+          ],
+          "notes": "Third open generation with a reasoning variant.",
+          "source": "https://huggingface.co/qihoo360/360Zhinao3-7B",
+          "verified": true
+        },
+        {
+          "id": "light-if",
+          "name": "Light-IF",
+          "released": "2025-07-28",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "8B",
+            "14B",
+            "32B"
+          ],
+          "notes": "Models specialised in following complex instructions.",
+          "source": "https://huggingface.co/qihoo360/Light-IF-32B",
+          "verified": true
+        },
+        {
+          "id": "tinyr1-32b",
+          "name": "TinyR1-32B",
+          "released": "2025-09-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reasoning model balancing helpfulness and safety.",
+          "source": "https://huggingface.co/qihoo360/TinyR1-32B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-R1-Distill-Qwen-32B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/qihoo360/TinyR1-32B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "360-image-video",
+      "name": "360 image and video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "bdm-1-0",
+          "name": "BDM 1.0",
+          "released": "2024-04-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Bilingual text-to-image diffusion model.",
+          "source": "https://huggingface.co/qihoo360/BDM1.0",
+          "verified": true
+        },
+        {
+          "id": "fancyvideo",
+          "name": "FancyVideo",
+          "released": "2024-08-15",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Text-to-video model with cross-frame textual guidance.",
+          "source": "https://arxiv.org/abs/2408.08189",
+          "verified": true
+        },
+        {
+          "id": "qihoo-t2x",
+          "name": "Qihoo-T2X",
+          "released": "2024-12-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Efficient proxy-token diffusion transformer for text to image and video.",
+          "source": "https://huggingface.co/qihoo360/Qihoo-T2X",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fg-clip",
+      "name": "FG-CLIP",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "fg-clip",
+          "name": "FG-CLIP",
+          "released": "2025-04-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fine-grained contrastive vision-language model.",
+          "source": "https://arxiv.org/abs/2505.05071",
+          "verified": true
+        },
+        {
+          "id": "fg-clip-2",
+          "name": "FG-CLIP 2",
+          "released": "2025-10-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Bilingual fine-grained alignment model.",
+          "source": "https://arxiv.org/abs/2510.10921",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "360-embedding",
+      "name": "360 embedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "360zhinao-search",
+          "name": "360Zhinao-search",
+          "released": "2024-05-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "360Zhinao-1.8B-Reranking"
+          ],
+          "notes": "Retrieval embedding model that topped C-MTEB retrieval at release.",
+          "source": "https://huggingface.co/qihoo360/360Zhinao-search",
+          "verified": true
+        },
+        {
+          "id": "rzenembed",
+          "name": "RzenEmbed",
+          "released": "2025-10-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multimodal embedding model.",
+          "source": "https://huggingface.co/qihoo360/RzenEmbed",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

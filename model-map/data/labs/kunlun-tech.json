@@ -1,0 +1,240 @@
+{
+  "id": "kunlun-tech",
+  "name": "Kunlun Tech (Skywork AI)",
+  "country": "CN",
+  "founded": 2008,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.skywork.ai",
+  "families": [
+    {
+      "id": "skywork",
+      "name": "Skywork",
+      "modality": "language",
+      "models": [
+        {
+          "id": "skywork-13b",
+          "name": "Skywork-13B",
+          "released": "2023-10-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Bilingual 13B open models trained on 3.2T tokens.",
+          "source": "https://arxiv.org/abs/2310.19341",
+          "verified": true
+        },
+        {
+          "id": "skywork-moe",
+          "name": "Skywork-MoE",
+          "released": "2024-06-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open 146B MoE extended from Skywork-13B.",
+          "source": "https://huggingface.co/Skywork/Skywork-MoE-Base",
+          "verified": true
+        },
+        {
+          "id": "skywork-o1-open",
+          "name": "Skywork-o1-Open",
+          "released": "2024-11-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open reasoning models with step-wise process rewards.",
+          "source": "https://huggingface.co/Skywork/Skywork-o1-Open-Llama-3.1-8B",
+          "verified": true
+        },
+        {
+          "id": "skywork-r1v",
+          "name": "Skywork-R1V",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "R1V2",
+            "R1V3",
+            "R1V4"
+          ],
+          "notes": "Multimodal reasoning model with chain-of-thought.",
+          "source": "https://huggingface.co/Skywork/Skywork-R1V-38B",
+          "verified": true
+        },
+        {
+          "id": "skywork-or1",
+          "name": "Skywork-OR1",
+          "released": "2025-04-13",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Math-7B",
+            "7B",
+            "32B"
+          ],
+          "notes": "Open reasoner series for maths and code.",
+          "source": "https://huggingface.co/Skywork/Skywork-OR1-32B",
+          "verified": true
+        },
+        {
+          "id": "skywork-swe-32b",
+          "name": "Skywork-SWE-32B",
+          "released": "2025-06-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Software-engineering agent model.",
+          "source": "https://huggingface.co/Skywork/Skywork-SWE-32B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "skyreels",
+      "name": "SkyReels",
+      "modality": "video",
+      "models": [
+        {
+          "id": "skyreels-v1",
+          "name": "SkyReels-V1",
+          "released": "2025-02-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Human-centric video model fine-tuned from HunyuanVideo.",
+          "source": "https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-T2V",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Tencent",
+              "name": "HunyuanVideo",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-T2V"
+            }
+          ]
+        },
+        {
+          "id": "skyreels-a1",
+          "name": "SkyReels-A1",
+          "released": "2025-02-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SkyReels-A2"
+          ],
+          "notes": "Expressive portrait animation.",
+          "source": "https://huggingface.co/Skywork/SkyReels-A1",
+          "verified": true
+        },
+        {
+          "id": "skyreels-v2",
+          "name": "SkyReels-V2",
+          "released": "2025-04-21",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Infinite-length film generation using diffusion forcing.",
+          "source": "https://arxiv.org/abs/2504.13074",
+          "verified": true
+        },
+        {
+          "id": "skyreels-v3",
+          "name": "SkyReels-V3",
+          "released": "2026-01-19",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reference-, video- and audio-conditioned video generation models.",
+          "source": "https://huggingface.co/Skywork/SkyReels-V3-R2V-14B",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "unipic",
+      "name": "UniPic",
+      "modality": "image",
+      "models": [
+        {
+          "id": "skywork-unipic",
+          "name": "Skywork UniPic",
+          "released": "2025-07-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.5B unified autoregressive model for understanding, generation and editing.",
+          "source": "https://huggingface.co/Skywork/Skywork-UniPic-1.5B",
+          "verified": true
+        },
+        {
+          "id": "unipic-2-0",
+          "name": "UniPic 2.0",
+          "released": "2025-08-13",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Kontext-style and MetaQuery variants.",
+          "source": "https://huggingface.co/Skywork/UniPic2-Metaquery-9B",
+          "verified": true
+        },
+        {
+          "id": "unipic-3-0",
+          "name": "UniPic 3.0",
+          "released": "2026-01-13",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multi-image composition model.",
+          "source": "https://huggingface.co/Skywork/Unipic3",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "matrix-game",
+      "name": "Matrix-Game",
+      "modality": "world",
+      "models": [
+        {
+          "id": "matrix-game",
+          "name": "Matrix-Game",
+          "released": "2025-05-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Interactive world foundation model for game worlds.",
+          "source": "https://huggingface.co/Skywork/Matrix-Game",
+          "verified": true
+        },
+        {
+          "id": "matrix-3d",
+          "name": "Matrix-3D",
+          "released": "2025-06-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Omnidirectional explorable 3D world generation.",
+          "source": "https://huggingface.co/Skywork/Matrix-3D",
+          "verified": true
+        },
+        {
+          "id": "matrix-game-2-0",
+          "name": "Matrix-Game 2.0",
+          "released": "2025-08-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Real-time streaming interactive world model.",
+          "source": "https://huggingface.co/Skywork/Matrix-Game-2.0",
+          "verified": true
+        },
+        {
+          "id": "matrix-game-3-0",
+          "name": "Matrix-Game 3.0",
+          "released": "2026-03-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Third-generation interactive world model.",
+          "source": "https://huggingface.co/Skywork/Matrix-Game-3.0",
+          "verified": true
+        },
+        {
+          "id": "matrix-game-4-0",
+          "name": "Matrix-Game 4.0",
+          "released": "2026-10-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Scene-specialised causal video renderers driven by an executable game.",
+          "source": "https://huggingface.co/Skywork/Matrix-Game-4.0",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

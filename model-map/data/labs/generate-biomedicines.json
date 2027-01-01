@@ -1,0 +1,28 @@
+{
+  "id": "generate-biomedicines",
+  "name": "Generate Biomedicines",
+  "country": "US",
+  "founded": 2018,
+  "kind": "company",
+  "parent": null,
+  "url": "https://generatebiomedicines.com",
+  "families": [
+    {
+      "id": "chroma",
+      "name": "Chroma",
+      "modality": "science",
+      "models": [
+        {
+          "id": "chroma",
+          "name": "Chroma",
+          "released": "2022-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Programmable diffusion model for protein design, published in Nature in November 2023 with code and gated weights.",
+          "source": "https://github.com/generatebio/chroma",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

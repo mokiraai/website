@@ -1,0 +1,121 @@
+{
+  "id": "upstage",
+  "name": "Upstage",
+  "country": "KR",
+  "founded": 2020,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.upstage.ai",
+  "families": [
+    {
+      "id": "solar",
+      "name": "Solar",
+      "modality": "language",
+      "models": [
+        {
+          "id": "solar-0-70b",
+          "name": "SOLAR-0-70b",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Llama 2 70B fine-tune that topped the Hugging Face Open LLM Leaderboard.",
+          "source": "https://huggingface.co/upstage/SOLAR-0-70b-16bit",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 70B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/upstage/SOLAR-0-70b-16bit"
+            }
+          ]
+        },
+        {
+          "id": "solar-10-7b",
+          "name": "SOLAR 10.7B",
+          "released": "2023-12-13",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SOLAR-10.7B-Instruct",
+            "Solar Mini"
+          ],
+          "notes": "Depth-upscaled model built by stacking Mistral 7B layers, also served as Solar Mini.",
+          "source": "https://arxiv.org/abs/2312.15166",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "initialised-from",
+              "source": "https://arxiv.org/abs/2312.15166"
+            }
+          ]
+        },
+        {
+          "id": "solar-pro",
+          "name": "Solar Pro",
+          "released": "2024-09-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Solar Pro Preview"
+          ],
+          "notes": "22B enterprise model, previewed with open weights and made generally available in December 2024.",
+          "source": "https://huggingface.co/upstage/solar-pro-preview-instruct",
+          "verified": true
+        },
+        {
+          "id": "solar-pro-2",
+          "name": "Solar Pro 2",
+          "released": "2025-07-10",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "31B reasoning-capable flagship; retirement reported for 30 October 2026.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "solar-open-100b",
+          "name": "Solar Open 100B",
+          "released": "2025-12-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "102B mixture-of-experts open-weight model trained from scratch under Korea's sovereign AI programme.",
+          "source": "https://huggingface.co/upstage/Solar-Open-100B",
+          "verified": false
+        },
+        {
+          "id": "solar-pro-3",
+          "name": "Solar Pro 3",
+          "released": "2026-01-27",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Agent-focused flagship, updated in March 2026; retirement reported for 30 October 2026.",
+          "source": "https://openrouter.ai/upstage/solar-pro-3",
+          "verified": true
+        },
+        {
+          "id": "solar-open-2",
+          "name": "Solar Open 2",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reported 250B mixture-of-experts open-weight successor.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "solar-pro-4",
+          "name": "Solar Pro 4",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Proprietary flagship with a large jump on independent intelligence benchmarks; launch dates reported between 6 and 14 August.",
+          "source": "https://artificialanalysis.ai/articles/upstage-solar-pro-4",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

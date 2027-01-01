@@ -1,0 +1,78 @@
+{
+  "id": "bigcode",
+  "name": "BigCode",
+  "country": "US",
+  "founded": 2022,
+  "kind": "community",
+  "parent": "Hugging Face / ServiceNow",
+  "url": "https://www.bigcode-project.org",
+  "families": [
+    {
+      "id": "starcoder",
+      "name": "StarCoder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "santacoder",
+          "name": "SantaCoder",
+          "released": "2023-01-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "1.1B code model for Python, Java and JavaScript trained on The Stack.",
+          "source": "https://arxiv.org/abs/2301.03988",
+          "verified": true
+        },
+        {
+          "id": "starcoder",
+          "name": "StarCoder",
+          "released": "2023-05-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "StarCoderBase",
+            "StarCoderPlus"
+          ],
+          "notes": "15.5B code model trained on permissively licensed GitHub code.",
+          "source": "https://arxiv.org/abs/2305.06161",
+          "verified": true
+        },
+        {
+          "id": "octocoder",
+          "name": "OctoCoder",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "OctoGeeX"
+          ],
+          "notes": "Instruction-tuned StarCoder trained on Git commits from the OctoPack project.",
+          "source": "https://arxiv.org/abs/2308.07124",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "BigCode",
+              "name": "StarCoder",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2308.07124"
+            }
+          ]
+        },
+        {
+          "id": "starcoder2",
+          "name": "StarCoder2",
+          "released": "2024-02-29",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "15B"
+          ],
+          "notes": "Second-generation code models trained on The Stack v2 with Software Heritage.",
+          "source": "https://arxiv.org/abs/2402.19173",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

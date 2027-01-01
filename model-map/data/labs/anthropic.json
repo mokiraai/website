@@ -1,0 +1,400 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.anthropic.com",
+  "families": [
+    {
+      "id": "claude-early",
+      "name": "Claude 1–2 and Instant",
+      "modality": "language",
+      "models": [
+        {
+          "id": "claude-1",
+          "name": "Claude 1",
+          "released": "2023-03-14",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Claude 1.0",
+            "Claude 1.1",
+            "Claude 1.2",
+            "Claude 1.3"
+          ],
+          "notes": "Anthropic's first public model; all Claude 1 versions were retired on 2024-11-06.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-instant",
+          "name": "Claude Instant",
+          "released": "2023-03-14",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Claude Instant 1.0",
+            "Claude Instant 1.1",
+            "Claude Instant 1.2"
+          ],
+          "notes": "Faster, cheaper tier launched beside Claude 1; Instant 1.2 followed on 2023-08-09 and the line was retired on 2024-11-06.",
+          "source": "https://www.anthropic.com/news/introducing-claude",
+          "verified": false
+        },
+        {
+          "id": "claude-2",
+          "name": "Claude 2",
+          "released": "2023-07-11",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "100K-context model that launched the public claude.ai site; retired on 2025-07-21.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-2-1",
+          "name": "Claude 2.1",
+          "released": "2023-11-21",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "200K-context update with lower hallucination rates; retired on 2025-07-21.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "claude-opus",
+      "name": "Claude Opus",
+      "modality": "language",
+      "models": [
+        {
+          "id": "claude-3-opus",
+          "name": "Claude Opus 3",
+          "released": "2024-03-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Top tier of the Claude 3 family; retired from the API on 2026-01-05 but kept available on request.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4",
+          "name": "Claude Opus 4",
+          "released": "2025-05-22",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Claude 4 flagship, built for long-running coding; retired on 2026-06-15.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4-1",
+          "name": "Claude Opus 4.1",
+          "released": "2025-08-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Incremental Opus 4 upgrade for agentic tasks; retired on 2026-08-05.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4-5",
+          "name": "Claude Opus 4.5",
+          "released": "2025-11-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Opus at one-third the earlier price; deprecated with retirement set for 2027-01-22.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4-6",
+          "name": "Claude Opus 4.6",
+          "released": "2026-02-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Opus with a 1M-token context and adaptive thinking.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4-7",
+          "name": "Claude Opus 4.7",
+          "released": "2026-04-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Opus update that introduced a new tokenizer.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-4-8",
+          "name": "Claude Opus 4.8",
+          "released": "2026-05-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Last Claude 4 generation Opus, aimed at long-horizon coding agents.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-5",
+          "name": "Claude Opus 5",
+          "released": "2026-07-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Claude 5 Opus.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "released": "2026-09-22",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Opus update at a lower $4/$20 per million token price.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        },
+        {
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "released": "2026-12-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Opus and Anthropic's recommended default for most workloads.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet",
+      "name": "Claude Sonnet",
+      "modality": "language",
+      "models": [
+        {
+          "id": "claude-3-sonnet",
+          "name": "Claude Sonnet 3",
+          "released": "2024-03-04",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Mid tier of the Claude 3 family; retired on 2025-07-21.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-3-5-sonnet",
+          "name": "Claude Sonnet 3.5",
+          "released": "2024-06-20",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Claude 3.5 Sonnet (new, 2024-10-22)"
+          ],
+          "notes": "Mid-tier model that outperformed Opus 3; an upgraded version with computer use shipped 2024-10-22 and both were retired on 2025-10-28.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-3-7-sonnet",
+          "name": "Claude Sonnet 3.7",
+          "released": "2025-02-24",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Claude with extended thinking; retired on 2026-02-19.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "released": "2025-05-22",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Claude 4 generation Sonnet; retired on 2026-06-15.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5",
+          "released": "2025-09-29",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Coding-focused Sonnet; retired on Anthropic platforms on 2026-11-30.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "name": "Claude Sonnet 4.6",
+          "released": "2026-02-17",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Sonnet with a 1M-token context and adaptive thinking.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-5",
+          "name": "Claude Sonnet 5",
+          "released": "2026-06-30",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Claude 5 Sonnet.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "released": "2026-09-28",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, lower-cost complement to Opus 5.5.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        },
+        {
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "released": "2026-12-21",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Sonnet and the default model for free users.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku",
+      "name": "Claude Haiku",
+      "modality": "language",
+      "models": [
+        {
+          "id": "claude-3-haiku",
+          "name": "Claude Haiku 3",
+          "released": "2024-03-13",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Fastest Claude 3 tier; retired on 2026-04-20.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-3-5-haiku",
+          "name": "Claude Haiku 3.5",
+          "released": "2024-10-22",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Small model matching Opus 3 on many tasks; retired on 2026-02-19.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "name": "Claude Haiku 4.5",
+          "released": "2025-10-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Small model with extended thinking and computer use.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "released": "2026-10-07",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current small model for high-volume, latency-sensitive work.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "claude-mythos-fable",
+      "name": "Claude Mythos / Fable",
+      "modality": "language",
+      "models": [
+        {
+          "id": "claude-mythos-preview",
+          "name": "Claude Mythos Preview",
+          "released": "2026-04-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Mythos-class model, limited to Project Glasswing partners for defensive security; deprecated on 2026-06-09.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-mythos-5",
+          "name": "Claude Mythos 5",
+          "released": "2026-06-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Mythos-class model above Opus, available only to verified organisations.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-fable-5",
+          "name": "Claude Fable 5",
+          "released": "2026-06-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First generally available Mythos-class model, with added safeguards for dual-use capabilities.",
+          "source": "https://en.wikipedia.org/wiki/Claude_(language_model)",
+          "verified": true
+        },
+        {
+          "id": "claude-mythos-5-1",
+          "name": "Claude Mythos 5.1",
+          "released": "2026-09-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Limited-availability Mythos update for Project Glasswing participants.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        },
+        {
+          "id": "claude-fable-5-1",
+          "name": "Claude Fable 5.1",
+          "released": "2026-09-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generally available counterpart of Mythos 5.1.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        },
+        {
+          "id": "claude-mythos-5-2",
+          "name": "Claude Mythos 5.2",
+          "released": "2026-11-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current Mythos model, limited to organisations verified through Anthropic's verification programmes.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        },
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "released": "2026-11-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Anthropic's most capable generally available model.",
+          "source": "https://platform.claude.com/docs/en/release-notes/overview",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

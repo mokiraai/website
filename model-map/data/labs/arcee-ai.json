@@ -1,0 +1,365 @@
+{
+  "id": "arcee-ai",
+  "name": "Arcee AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.arcee.ai",
+  "families": [
+    {
+      "id": "arcee-early",
+      "name": "Arcee small models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "arcee-spark",
+          "name": "Arcee-Spark",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B model fine-tuned and merged from Qwen2.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Spark",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-7B-Instruct",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Spark"
+            }
+          ]
+        },
+        {
+          "id": "arcee-nova",
+          "name": "Arcee-Nova",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Merged and fine-tuned Qwen2-72B model.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Nova",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-72B-Instruct",
+              "relation": "merge",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Nova"
+            }
+          ]
+        },
+        {
+          "id": "arcee-agent",
+          "name": "Arcee-Agent",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "7B function-calling model.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Agent",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2-7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Agent"
+            }
+          ]
+        },
+        {
+          "id": "arcee-scribe",
+          "name": "Arcee-Scribe",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Creative-writing model built on InternLM2.5.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Scribe",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Shanghai AI Laboratory",
+              "name": "InternLM-2.5-chat",
+              "relation": "merge",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Scribe"
+            }
+          ]
+        },
+        {
+          "id": "arcee-blitz",
+          "name": "Arcee-Blitz",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "24B general-purpose model built on Mistral Small.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Blitz",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral-Small-24B-Instruct-2501",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Blitz"
+            }
+          ]
+        },
+        {
+          "id": "arcee-maestro-7b-preview",
+          "name": "Arcee-Maestro-7B-Preview",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First Arcee reasoning model.",
+          "source": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-R1-Distill-Qwen-7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview"
+            }
+          ]
+        },
+        {
+          "id": "homunculus",
+          "name": "Homunculus",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "12B model distilled from Qwen3-235B onto Mistral Nemo.",
+          "source": "https://huggingface.co/arcee-ai/Homunculus",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-235B-A22B",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/Homunculus"
+            },
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral Nemo",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/arcee-ai/Homunculus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supernova",
+      "name": "SuperNova / Virtuoso",
+      "modality": "language",
+      "models": [
+        {
+          "id": "supernova",
+          "name": "SuperNova",
+          "released": "2024-09-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Closed 70B flagship distilled from Llama 3.1 405B.",
+          "source": "https://www.arcee.ai/blog/meet-arcee-supernova-our-flagship-70b-model-alternative-to-openai",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama-3.1-405B-Instruct",
+              "relation": "distillation",
+              "source": "https://www.arcee.ai/blog/meet-arcee-supernova-our-flagship-70b-model-alternative-to-openai"
+            }
+          ]
+        },
+        {
+          "id": "llama-3-1-supernova-lite",
+          "name": "Llama-3.1-SuperNova-Lite",
+          "released": "2024-09-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open 8B distillation of Llama 3.1 405B.",
+          "source": "https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama-3.1-405B-Instruct",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama-3.1-8B-Instruct",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite"
+            }
+          ]
+        },
+        {
+          "id": "supernova-medius",
+          "name": "SuperNova-Medius",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "14B model distilling Llama 3.1 405B and Qwen2.5-72B into Qwen2.5-14B.",
+          "source": "https://huggingface.co/arcee-ai/SuperNova-Medius",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-14B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/arcee-ai/SuperNova-Medius"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama-3.1-405B-Instruct",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/SuperNova-Medius"
+            },
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-72B-Instruct",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/SuperNova-Medius"
+            }
+          ]
+        },
+        {
+          "id": "virtuoso-small",
+          "name": "Virtuoso-Small",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Virtuoso-Small-v2"
+          ],
+          "notes": "14B successor to SuperNova-Medius.",
+          "source": "https://huggingface.co/arcee-ai/Virtuoso-Small",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-14B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/arcee-ai/Virtuoso-Small"
+            }
+          ]
+        },
+        {
+          "id": "virtuoso-medium-v2",
+          "name": "Virtuoso-Medium-v2",
+          "released": "2025-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "32B model distilled from DeepSeek-V3 logits.",
+          "source": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-32B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2"
+            },
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-V3",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2"
+            }
+          ]
+        },
+        {
+          "id": "virtuoso-lite",
+          "name": "Virtuoso-Lite",
+          "released": "2025-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "10B model distilled from DeepSeek-V3 onto Falcon3.",
+          "source": "https://huggingface.co/arcee-ai/Virtuoso-Lite",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "TII",
+              "name": "Falcon3-10B",
+              "relation": "initialised-from",
+              "source": "https://huggingface.co/arcee-ai/Virtuoso-Lite"
+            },
+            {
+              "lab": "DeepSeek",
+              "name": "DeepSeek-V3",
+              "relation": "distillation",
+              "source": "https://huggingface.co/arcee-ai/Virtuoso-Lite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afm",
+      "name": "Arcee Foundation Models",
+      "modality": "language",
+      "models": [
+        {
+          "id": "afm-4-5b",
+          "name": "AFM-4.5B",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "AFM-4.5B-Base"
+          ],
+          "notes": "First Arcee model trained from scratch, a 4.5B enterprise-focused model.",
+          "source": "https://huggingface.co/arcee-ai/AFM-4.5B",
+          "verified": false
+        },
+        {
+          "id": "trinity-mini",
+          "name": "Trinity Mini",
+          "released": "2025-12-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Trinity-Mini-Base"
+          ],
+          "notes": "26B sparse mixture-of-experts model with 3B active parameters, trained in the US.",
+          "source": "https://huggingface.co/arcee-ai/Trinity-Mini",
+          "verified": true
+        },
+        {
+          "id": "trinity-nano-preview",
+          "name": "Trinity Nano Preview",
+          "released": "2025-12-01",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "6B mixture-of-experts model with 1B active parameters.",
+          "source": "https://huggingface.co/arcee-ai/Trinity-Nano-Preview",
+          "verified": true
+        },
+        {
+          "id": "trinity-large-preview",
+          "name": "Trinity Large Preview",
+          "released": "2026-01-27",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Trinity-Large-Base",
+            "Trinity-Large-TrueBase"
+          ],
+          "notes": "400B sparse mixture-of-experts model with about 13B active parameters under Apache 2.0.",
+          "source": "https://huggingface.co/arcee-ai/Trinity-Large-Preview",
+          "verified": true
+        },
+        {
+          "id": "trinity-large-thinking",
+          "name": "Trinity Large Thinking",
+          "released": "2026-04-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Reasoning-tuned, agent-focused version of Trinity Large.",
+          "source": "https://huggingface.co/arcee-ai/trinity-large-thinking",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

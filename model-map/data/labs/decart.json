@@ -1,0 +1,108 @@
+{
+  "id": "decart",
+  "name": "Decart",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://decart.ai",
+  "families": [
+    {
+      "id": "oasis",
+      "name": "Oasis",
+      "modality": "world",
+      "models": [
+        {
+          "id": "oasis",
+          "name": "Oasis",
+          "released": "2024-10-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First real-time, fully playable AI-generated world model, demoed as a Minecraft-like game; a 500M version was released with weights.",
+          "source": "https://decart.ai/publications/oasis-interactive-ai-video-game-model",
+          "verified": true
+        },
+        {
+          "id": "oasis-2",
+          "name": "Oasis 2",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation interactive world model, launched around the same time as Lucy 1; exact date not confirmed.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "oasis-3",
+          "name": "Oasis 3",
+          "released": "2026-06-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Interactive world model for physical AI that simulates long photorealistic driving scenarios, available via API.",
+          "source": "https://decart.ai/publications/introducing-oasis-3-first-interactive-world-model-for-physical-ai",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "lucy",
+      "name": "Mirage / Lucy",
+      "modality": "video",
+      "models": [
+        {
+          "id": "miragelsd",
+          "name": "MirageLSD",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First live-stream diffusion model, transforming live video in real time with sub-100 ms latency.",
+          "source": "https://decart.ai/publications/mirage",
+          "verified": true
+        },
+        {
+          "id": "lucy",
+          "name": "Lucy",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Lucy Edit 1.0"
+          ],
+          "notes": "Real-time video editing model with frame-by-frame control.",
+          "source": "https://decart.ai/about",
+          "verified": true
+        },
+        {
+          "id": "lucy-2-0",
+          "name": "Lucy 2.0",
+          "released": "2026-01-26",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Real-time world transformation model that moves high-fidelity video editing from offline rendering to live.",
+          "source": "https://decart.ai/publications/lucy-2-introducing-sota-video-generation-in-realtime",
+          "verified": true
+        },
+        {
+          "id": "lucy-2-5",
+          "name": "Lucy 2.5",
+          "released": "2026-07-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Adds physically aware VFX, lower latency and live 30 FPS generation.",
+          "source": "https://decart.ai/publications/lucy-2-5-raising-the-bar-for-live-ai",
+          "verified": true
+        },
+        {
+          "id": "lucy-2-6",
+          "name": "Lucy 2.6",
+          "released": "2026-11-05",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Sharper fidelity for live characters, clothing and products, aimed at live commerce.",
+          "source": "https://decart.ai/publications/introducing-lucy-2-6",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

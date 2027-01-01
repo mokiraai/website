@@ -1,0 +1,344 @@
+{
+  "id": "black-forest-labs",
+  "name": "Black Forest Labs",
+  "country": "DE",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://bfl.ai",
+  "families": [
+    {
+      "id": "flux-1",
+      "name": "FLUX.1",
+      "modality": "image",
+      "models": [
+        {
+          "id": "flux-1-pro",
+          "name": "FLUX.1 [pro]",
+          "released": "2024-08-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "API-only flagship of the launch trio from the original Stable Diffusion authors.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "flux-1-dev",
+          "name": "FLUX.1 [dev]",
+          "released": "2024-08-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Guidance-distilled 12B open-weights model under a non-commercial licence.",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+          "verified": true
+        },
+        {
+          "id": "flux-1-schnell",
+          "name": "FLUX.1 [schnell]",
+          "released": "2024-08-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Few-step Apache 2.0 model.",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "verified": true
+        },
+        {
+          "id": "flux-1-1-pro",
+          "name": "FLUX1.1 [pro]",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster, higher-quality successor to FLUX.1 [pro], launched with the BFL API.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "flux-1-1-pro-ultra",
+          "name": "FLUX1.1 [pro] Ultra",
+          "released": "2024-11-06",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Raw"
+          ],
+          "notes": "4-megapixel generation mode with an optional Raw photographic look.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "flux-1-tools",
+          "name": "FLUX.1 Tools",
+          "released": "2024-11-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Fill",
+            "Depth",
+            "Canny",
+            "Redux"
+          ],
+          "notes": "Control and editing models: Fill (inpainting), Depth, Canny and Redux (variation).",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+          "verified": true
+        },
+        {
+          "id": "flux-1-kontext-pro",
+          "name": "FLUX.1 Kontext [pro]",
+          "released": "2025-05-29",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Kontext [max]"
+          ],
+          "notes": "In-context image generation and editing model taking text and image prompts.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "flux-1-kontext-dev",
+          "name": "FLUX.1 Kontext [dev]",
+          "released": "2025-06-26",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-weights 12B version of the Kontext editing model.",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
+          "verified": true
+        },
+        {
+          "id": "flux-1-krea-dev",
+          "name": "FLUX.1 Krea [dev]",
+          "released": "2025-07-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-weights text-to-image model trained with Krea for a more photographic aesthetic.",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flux-2",
+      "name": "FLUX.2",
+      "modality": "image",
+      "models": [
+        {
+          "id": "flux-2-pro",
+          "name": "FLUX.2 [pro]",
+          "released": "2025-11-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation model with multi-reference editing and 4MP output.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-2-flex",
+          "name": "FLUX.2 [flex]",
+          "released": "2025-11-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Variant exposing steps and guidance for quality and speed trade-offs.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-2-dev",
+          "name": "FLUX.2 [dev]",
+          "released": "2025-11-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "32B open-weights generation and editing model.",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
+          "verified": true
+        },
+        {
+          "id": "flux-2-max",
+          "name": "FLUX.2 [max]",
+          "released": "2025-12-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Highest-quality FLUX.2 tier.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-2-klein",
+          "name": "FLUX.2 [klein]",
+          "released": "2026-01-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "9B",
+            "Base 4B",
+            "Base 9B"
+          ],
+          "notes": "Small, fast unified generation and editing models; 4B is Apache 2.0 and 9B is non-commercial.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flux-3",
+      "name": "FLUX 3",
+      "modality": "image",
+      "models": [
+        {
+          "id": "flux-3-image",
+          "name": "FLUX 3 Image",
+          "released": "2026-10-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Image model of the FLUX 3 multimodal generation announced on 23 July 2026.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-3-image-klein",
+          "name": "FLUX 3 Image Klein",
+          "released": "2026-10-15",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Base"
+          ],
+          "notes": "5.6B open-weights image model in distilled and base versions.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-3-1-image",
+          "name": "FLUX 3.1 Image",
+          "released": "2026-12-03",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update to FLUX 3 Image.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flux-3-video",
+      "name": "FLUX 3 Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "flux-3-video",
+          "name": "FLUX 3 Video",
+          "released": "2026-08-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First BFL video model, generating clips with synchronised audio; launched in preview.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-3-1-video",
+          "name": "FLUX 3.1 Video",
+          "released": "2026-12-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update to FLUX 3 Video.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-video-upscale",
+          "name": "FLUX Video Upscale",
+          "released": "2026-08-20",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "v1",
+            "V2"
+          ],
+          "notes": "Video upscaling model offered through the API.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flux-tools",
+      "name": "FLUX editing tools",
+      "modality": "image",
+      "models": [
+        {
+          "id": "flux-virtual-try-on",
+          "name": "FLUX Virtual Try-On",
+          "released": "2026-05-28",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "vto-v1",
+            "vto-v2"
+          ],
+          "notes": "Garment try-on model offered through the API.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        },
+        {
+          "id": "flux-deblur",
+          "name": "FLUX Deblur",
+          "released": "2026-06-25",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Image deblurring model offered through the API.",
+          "source": "https://docs.bfl.ai/release-notes.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "flux-3-action",
+      "name": "FLUX 3 Action",
+      "modality": "world",
+      "models": [
+        {
+          "id": "flux-mimic",
+          "name": "FLUX-mimic",
+          "released": "2026-07-23",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Robot action model built with mimic robotics on the FLUX 3 backbone.",
+          "source": "https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/",
+          "verified": true
+        },
+        {
+          "id": "flux-3-action",
+          "name": "FLUX 3 Action",
+          "released": "2026-09-22",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "so101",
+            "droid"
+          ],
+          "notes": "Gated open-weights robot action models based on FLUX 3.",
+          "source": "https://huggingface.co/black-forest-labs/flux-3-action-base",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "flung",
+      "name": "FLUNG",
+      "modality": "language",
+      "models": [
+        {
+          "id": "flung-8b",
+          "name": "FLUNG 8B",
+          "released": "2026-12-04",
+          "status": "research",
+          "open_weights": true,
+          "notes": "7.9B-parameter language flow model that denoises 128 tokens in parallel, released as a non-commercial research artifact.",
+          "source": "https://huggingface.co/black-forest-labs/flung-8b",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

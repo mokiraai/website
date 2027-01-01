@@ -1,0 +1,28 @@
+{
+  "id": "tilde",
+  "name": "Tilde",
+  "country": "LV",
+  "founded": 1991,
+  "kind": "company",
+  "parent": null,
+  "url": "https://tilde.ai",
+  "families": [
+    {
+      "id": "tildeopen",
+      "name": "TildeOpen",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tildeopen-30b",
+          "name": "TildeOpen 30B",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open 30B model for Baltic and Eastern European languages trained on the LUMI supercomputer.",
+          "source": "https://www.amd.com/en/blogs/2025/tilde-trains-30b--balto-slavic-llm-on-amd-instinct---gpus.html",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

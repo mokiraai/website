@@ -1,0 +1,431 @@
+{
+  "id": "nous-research",
+  "name": "Nous Research",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://nousresearch.com",
+  "families": [
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nous-hermes-13b",
+          "name": "Nous-Hermes-13b",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First Hermes instruction model, a LLaMA 13B fine-tune on 300k GPT-4-generated instructions.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "LLaMA 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-13b"
+            }
+          ]
+        },
+        {
+          "id": "nous-hermes-llama2",
+          "name": "Nous-Hermes-Llama2",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "13B",
+            "70B"
+          ],
+          "notes": "Hermes retrained on Llama 2.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b"
+            }
+          ]
+        },
+        {
+          "id": "nous-hermes-2-yi-34b",
+          "name": "Nous Hermes 2 Yi-34B",
+          "released": "2023-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hermes 2 dataset applied to Yi-34B.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "01.AI",
+              "name": "Yi-34B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B"
+            }
+          ]
+        },
+        {
+          "id": "nous-hermes-2-solar-10-7b",
+          "name": "Nous Hermes 2 SOLAR 10.7B",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hermes 2 fine-tune of Upstage's SOLAR.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Upstage",
+              "name": "SOLAR-10.7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B"
+            }
+          ]
+        },
+        {
+          "id": "nous-hermes-2-mixtral-8x7b",
+          "name": "Nous Hermes 2 Mixtral 8x7B",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "SFT",
+            "DPO"
+          ],
+          "notes": "Hermes 2 fine-tune of Mixtral in SFT and DPO versions.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mixtral 8x7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+            }
+          ]
+        },
+        {
+          "id": "nous-hermes-2-mistral-7b-dpo",
+          "name": "Nous Hermes 2 Mistral 7B DPO",
+          "released": "2024-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "DPO-trained 7B Hermes 2 model.",
+          "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO"
+            }
+          ]
+        },
+        {
+          "id": "hermes-2-pro",
+          "name": "Hermes 2 Pro",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Mistral 7B",
+            "Llama-3 8B"
+          ],
+          "notes": "Hermes 2 retrained with function calling and JSON mode.",
+          "source": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B"
+            }
+          ]
+        },
+        {
+          "id": "hermes-2-theta",
+          "name": "Hermes 2 Theta",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "8B",
+            "70B"
+          ],
+          "notes": "Merge of Hermes 2 Pro with Llama 3 Instruct made with Arcee's MergeKit team.",
+          "source": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Nous Research",
+              "name": "Hermes-2-Pro-Llama-3-8B",
+              "relation": "merge",
+              "source": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B"
+            },
+            {
+              "lab": "Meta",
+              "name": "Llama 3 Instruct",
+              "relation": "merge",
+              "source": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B"
+            }
+          ]
+        },
+        {
+          "id": "hermes-3",
+          "name": "Hermes 3",
+          "released": "2024-08-15",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B",
+            "70B",
+            "405B"
+          ],
+          "notes": "Generalist tool-using and role-play line fine-tuned from Llama 3.1, including the first 405B fine-tune.",
+          "source": "https://arxiv.org/abs/2408.11857",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2408.11857"
+            }
+          ]
+        },
+        {
+          "id": "deephermes-3",
+          "name": "DeepHermes 3",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Llama-3 8B",
+            "Llama-3 3B",
+            "Mistral 24B"
+          ],
+          "notes": "Preview models unifying toggled reasoning and normal responses in one Hermes model.",
+          "source": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 8B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview"
+            }
+          ]
+        },
+        {
+          "id": "hermes-4",
+          "name": "Hermes 4",
+          "released": "2025-08-26",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "14B",
+            "70B",
+            "405B"
+          ],
+          "notes": "Hybrid reasoning models with neutral alignment.",
+          "source": "https://arxiv.org/abs/2508.18255",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 70B / 405B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Hermes-4-405B"
+            }
+          ]
+        },
+        {
+          "id": "hermes-4-3-36b",
+          "name": "Hermes 4.3 36B",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Hermes 4 generation model trained on Nous's Psyche decentralised network.",
+          "source": "https://huggingface.co/NousResearch/Hermes-4.3-36B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "ByteDance",
+              "name": "Seed-OSS-36B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Hermes-4.3-36B"
+            }
+          ]
+        },
+        {
+          "id": "hermes-27b",
+          "name": "Hermes 27B",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open-weights Hermes model shipped together with the Hermes Agent harness.",
+          "source": "https://thursdai.news/companies/nousresearch",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "arete",
+      "name": "Arete",
+      "modality": "language",
+      "models": [
+        {
+          "id": "arete-27b",
+          "name": "Arete-27B",
+          "released": "2026-11-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Supervised post-training of Qwen3.8-27B aimed at removing propaganda-aligned answers.",
+          "source": "https://nousresearch.com/releases",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.8-27B",
+              "relation": "fine-tune",
+              "source": "https://nousresearch.com/releases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nous-other",
+      "name": "Other Nous fine-tunes",
+      "modality": "language",
+      "models": [
+        {
+          "id": "nous-puffin",
+          "name": "Nous-Puffin",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multi-turn conversational Llama 2 fine-tune on the Puffin dataset.",
+          "source": "https://huggingface.co/NousResearch/Redmond-Puffin-13B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 2 13B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Redmond-Puffin-13B"
+            }
+          ]
+        },
+        {
+          "id": "nous-capybara",
+          "name": "Nous-Capybara",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "34B"
+          ],
+          "notes": "Multi-turn conversation models trained on the Amplify-Instruct Capybara dataset.",
+          "source": "https://huggingface.co/NousResearch/Nous-Capybara-34B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "01.AI",
+              "name": "Yi-34B-200K",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Nous-Capybara-34B"
+            }
+          ]
+        },
+        {
+          "id": "obsidian",
+          "name": "Obsidian",
+          "released": "2023-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Small multimodal vision-language model built on a StableLM-based Capybara 3B.",
+          "source": "https://huggingface.co/NousResearch/Obsidian-3B-V0.5",
+          "verified": true
+        },
+        {
+          "id": "yarn-mistral",
+          "name": "Yarn-Mistral",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "64k",
+            "128k"
+          ],
+          "notes": "Mistral 7B extended to 64k and 128k context with the YaRN method.",
+          "source": "https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k"
+            }
+          ]
+        },
+        {
+          "id": "genstruct-7b",
+          "name": "Genstruct 7B",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Instruction-generation model for building synthetic datasets from raw text.",
+          "source": "https://huggingface.co/NousResearch/Genstruct-7B",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral 7B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/Genstruct-7B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nouscoder",
+      "name": "NousCoder",
+      "modality": "code",
+      "models": [
+        {
+          "id": "nouscoder-14b",
+          "name": "NousCoder-14B",
+          "released": "2026-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Competitive-programming model post-trained with reinforcement learning.",
+          "source": "https://huggingface.co/NousResearch/NousCoder-14B",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3-14B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/NousResearch/NousCoder-14B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "university-of-washington",
+  "name": "University of Washington",
+  "country": "US",
+  "founded": 1861,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://pjreddie.com/darknet/yolo/",
+  "families": [
+    {
+      "id": "yolo",
+      "name": "YOLO (Darknet)",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "yolo",
+          "name": "YOLO",
+          "released": "2015-06-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Framed object detection as single-pass regression for real-time speed.",
+          "source": "https://arxiv.org/abs/1506.02640",
+          "verified": true
+        },
+        {
+          "id": "yolov2",
+          "name": "YOLOv2 (YOLO9000)",
+          "released": "2016-12-25",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds anchor boxes and joint training to detect over 9000 categories.",
+          "source": "https://arxiv.org/abs/1612.08242",
+          "verified": true
+        },
+        {
+          "id": "yolov3",
+          "name": "YOLOv3",
+          "released": "2018-04-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multi-scale predictions with the Darknet-53 backbone, Joseph Redmon's last YOLO.",
+          "source": "https://arxiv.org/abs/1804.02767",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

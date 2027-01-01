@@ -1,0 +1,48 @@
+{
+  "id": "generalist",
+  "name": "Generalist AI",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://generalistai.com",
+  "families": [
+    {
+      "id": "gen",
+      "name": "GEN",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gen-0",
+          "name": "GEN-0",
+          "released": "2025-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Embodied foundation model presented as a proof of concept for scaling laws in robotics.",
+          "source": "https://siliconangle.com/2026/04/06/generalist-releases-gen-1-highly-capable-robotic-intelligence-ai-foundation-model/",
+          "verified": true
+        },
+        {
+          "id": "gen-1",
+          "name": "GEN-1",
+          "released": "2026-04-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "General-purpose model trained on about half a million hours of real-world data, with a claimed 99% success rate on benchmark tasks.",
+          "source": "https://siliconangle.com/2026/04/06/generalist-releases-gen-1-highly-capable-robotic-intelligence-ai-foundation-model/",
+          "verified": true
+        },
+        {
+          "id": "gen-1-5",
+          "name": "GEN-1.5",
+          "released": "2026-08-19",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Learns a new physical task from one short demonstration without fine-tuning, which the company calls physical prompting.",
+          "source": "https://the-decoder.com/gen-1-5-generalist-ai-teaches-robots-new-tasks-from-a-single-demo/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

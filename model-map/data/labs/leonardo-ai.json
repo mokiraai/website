@@ -1,0 +1,162 @@
+{
+  "id": "leonardo-ai",
+  "name": "Leonardo.Ai",
+  "country": "AU",
+  "founded": 2022,
+  "kind": "company",
+  "parent": "Canva",
+  "url": "https://leonardo.ai",
+  "families": [
+    {
+      "id": "leonardo-xl",
+      "name": "Leonardo XL models",
+      "modality": "image",
+      "models": [
+        {
+          "id": "leonardo-diffusion-xl",
+          "name": "Leonardo Diffusion XL",
+          "released": "2023",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Early in-platform SDXL-era flagship model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "leonardo-vision-xl",
+          "name": "Leonardo Vision XL",
+          "released": "2023",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Photorealism-oriented platform model from the SDXL era.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "leonardo-kino-xl",
+          "name": "Leonardo Kino XL",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Cinematic-style platform model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "leonardo-lightning-xl",
+          "name": "Leonardo Lightning XL",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Fast generalist platform model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "leonardo-anime-xl",
+          "name": "Leonardo Anime XL",
+          "released": "2024",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Anime-focused platform model.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "modality": "image",
+      "models": [
+        {
+          "id": "phoenix-0-9",
+          "name": "Phoenix 0.9",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Preview of Leonardo's first foundation model, replacing its Stable Diffusion-based stack with strong prompt adherence and text rendering.",
+          "source": "https://www.testingcatalog.com/leonardoai-released-phoenix-its-new-image-gen-moden",
+          "verified": true
+        },
+        {
+          "id": "phoenix-1-0",
+          "name": "Phoenix 1.0",
+          "released": "2024",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Full release of the Phoenix foundation model, also integrated into Canva's Dream Lab.",
+          "source": "https://docs.leonardo.ai/docs/phoenix",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "lucid",
+      "name": "Lucid",
+      "modality": "image",
+      "models": [
+        {
+          "id": "lucid-realism",
+          "name": "Lucid Realism",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Model built for cinematic, photo-like visuals and video start frames.",
+          "source": "https://x.com/LeonardoAi/status/1930046253636657397",
+          "verified": false
+        },
+        {
+          "id": "lucid-origin",
+          "name": "Lucid Origin",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Leonardo's most adaptable and prompt-responsive image model, with Full HD output and text rendering.",
+          "source": "https://www.leonardo.ai/news/lucid-origin-ai-image-model",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "modality": "video",
+      "models": [
+        {
+          "id": "motion",
+          "name": "Motion",
+          "released": "2023-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Leonardo's first image-to-video feature model.",
+          "source": "https://www.tomsguide.com/news/leonardo-ai-image-generator-adds-new-video-mode-heres-how-it-works",
+          "verified": false
+        },
+        {
+          "id": "motion-2-0",
+          "name": "Motion 2.0",
+          "released": "2025",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Motion 2.0 Fast"
+          ],
+          "notes": "Leonardo's own text- and image-to-video model at 480p and 720p.",
+          "source": "https://docs.leonardo.ai/docs/motion-20",
+          "verified": false
+        },
+        {
+          "id": "lucid-motion",
+          "name": "Lucid Motion",
+          "released": "2026-12",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Beta model that turns a written brief into 5 to 30 second motion-graphics videos with animated text, shapes and 3D.",
+          "source": "https://docs.leonardo.ai/docs/lucid-motion",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

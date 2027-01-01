@@ -1,0 +1,32 @@
+{
+  "id": "almawave",
+  "name": "Almawave",
+  "country": "IT",
+  "founded": 2008,
+  "kind": "company",
+  "parent": "Almaviva",
+  "url": "https://www.almawave.com",
+  "families": [
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "modality": "language",
+      "models": [
+        {
+          "id": "velvet",
+          "name": "Velvet",
+          "released": "2025-01",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Velvet-2B",
+            "Velvet-14B"
+          ],
+          "notes": "Italian-built multilingual models in 2B and 14B sizes trained on the Leonardo supercomputer.",
+          "source": "https://huggingface.co/Almawave/Velvet-14B",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "covariant",
+  "name": "Covariant",
+  "country": "US",
+  "founded": 2017,
+  "kind": "company",
+  "parent": null,
+  "url": "https://covariant.ai",
+  "families": [
+    {
+      "id": "rfm",
+      "name": "RFM",
+      "modality": "world",
+      "models": [
+        {
+          "id": "rfm-1",
+          "name": "RFM-1",
+          "released": "2024-03-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "8-billion-parameter robotics foundation model trained on warehouse picking data that also predicts outcomes as video.",
+          "source": "https://businesswire.com/news/home/20240311948570/en",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

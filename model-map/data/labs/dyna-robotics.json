@@ -1,0 +1,38 @@
+{
+  "id": "dyna-robotics",
+  "name": "Dyna Robotics",
+  "country": "US",
+  "founded": 2024,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.dyna.co",
+  "families": [
+    {
+      "id": "dyna",
+      "name": "DYNA",
+      "modality": "world",
+      "models": [
+        {
+          "id": "dyna-1",
+          "name": "DYNA-1",
+          "released": "2025-04-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Robot foundation model built for long-running commercial dexterous tasks such as napkin folding.",
+          "source": "https://siliconangle.com/2025/04/29/dyna-robotics-debuts-dyna-1-foundation-model-powering-robots",
+          "verified": true
+        },
+        {
+          "id": "dyna-2",
+          "name": "DYNA-2",
+          "released": "2026-08-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "World-action model pre-trained on over a million hours of egocentric human video that predicts both future frames and actions.",
+          "source": "https://www.robotics247.com/article/dyna-robotics-unveils-dyna-2-world-action-model",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

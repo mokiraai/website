@@ -1,0 +1,167 @@
+{
+  "id": "eleutherai",
+  "name": "EleutherAI",
+  "country": "US",
+  "founded": 2020,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.eleuther.ai",
+  "families": [
+    {
+      "id": "gpt-neo",
+      "name": "GPT-Neo",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-neo",
+          "name": "GPT-Neo",
+          "released": "2021-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "125M",
+            "1.3B",
+            "2.7B"
+          ],
+          "notes": "First open replication of the GPT-3 architecture, trained on the Pile.",
+          "source": "https://huggingface.co/EleutherAI/gpt-neo-2.7B",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-j",
+      "name": "GPT-J",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-j-6b",
+          "name": "GPT-J-6B",
+          "released": "2021-06-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "6B-parameter open model trained on the Pile that became the base for many early community fine-tunes.",
+          "source": "https://huggingface.co/EleutherAI/gpt-j-6b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-neox",
+      "name": "GPT-NeoX",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gpt-neox-20b",
+          "name": "GPT-NeoX-20B",
+          "released": "2022-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "20B-parameter autoregressive model, the largest open-weight LLM at its release.",
+          "source": "https://arxiv.org/abs/2204.06745",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pythia",
+      "name": "Pythia",
+      "modality": "language",
+      "models": [
+        {
+          "id": "pythia",
+          "name": "Pythia",
+          "released": "2023-04-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "70M",
+            "160M",
+            "410M",
+            "1B",
+            "1.4B",
+            "2.8B",
+            "6.9B",
+            "12B"
+          ],
+          "notes": "Suite of 16 models with 154 checkpoints each, built for interpretability and training-dynamics research.",
+          "source": "https://arxiv.org/abs/2304.01373",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "polyglot",
+      "name": "Polyglot",
+      "modality": "language",
+      "models": [
+        {
+          "id": "polyglot-ko",
+          "name": "Polyglot-Ko",
+          "released": "2023-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "1.3B",
+            "3.8B",
+            "5.8B",
+            "12.8B"
+          ],
+          "notes": "Korean-language autoregressive models trained with TUNiB.",
+          "source": "https://arxiv.org/abs/2306.02254",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "llemma",
+      "name": "Llemma",
+      "modality": "science",
+      "models": [
+        {
+          "id": "llemma",
+          "name": "Llemma",
+          "released": "2023-10-16",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "34B"
+          ],
+          "notes": "Language model for mathematics made by continued pretraining of Code Llama on Proof-Pile-2.",
+          "source": "https://arxiv.org/abs/2310.10631",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Code Llama",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2310.10631"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comma",
+      "name": "Comma",
+      "modality": "language",
+      "models": [
+        {
+          "id": "comma-v0-1",
+          "name": "Comma v0.1",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Comma v0.1-1T",
+            "Comma v0.1-2T"
+          ],
+          "notes": "7B models trained only on the openly licensed Common Pile dataset, released by the Common Pile collaboration that includes EleutherAI.",
+          "source": "https://arxiv.org/abs/2506.05209",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

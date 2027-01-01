@@ -1,0 +1,314 @@
+{
+  "id": "voyage-ai",
+  "name": "Voyage AI",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": "MongoDB",
+  "url": "https://www.voyageai.com",
+  "families": [
+    {
+      "id": "voyage",
+      "name": "Voyage text embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "voyage-01",
+          "name": "voyage-01",
+          "released": "2023-10",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "voyage-lite-01",
+            "voyage-lite-01-instruct"
+          ],
+          "notes": "First Voyage embedding model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voyage-02",
+          "name": "voyage-02",
+          "released": "2024-01",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "voyage-lite-02-instruct"
+          ],
+          "notes": "Second-generation general embedding model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voyage-large-2",
+          "name": "voyage-large-2",
+          "released": "2024-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "voyage-large-2-instruct"
+          ],
+          "notes": "Larger general-purpose embedder with 16k context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voyage-multilingual-2",
+          "name": "voyage-multilingual-2",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Multilingual retrieval embedding model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voyage-3",
+          "name": "voyage-3",
+          "released": "2024-09-18",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "voyage-3-lite"
+          ],
+          "notes": "Third generation with lower cost and 32k context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "voyage-3-large",
+          "name": "voyage-3-large",
+          "released": "2025-01-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Large third-generation model with Matryoshka and quantisation-aware training.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-3-5",
+          "name": "voyage-3.5",
+          "released": "2025-05-20",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "voyage-3.5-lite"
+          ],
+          "notes": "Improved quality over voyage-3 at the same price.",
+          "source": "https://mongodb.com/company/blog/product-release-announcements/introducing-voyage-3-5-voyage-3-5-lite-improved-quality-new-retrieval-frontier",
+          "verified": true
+        },
+        {
+          "id": "voyage-4",
+          "name": "voyage-4",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "voyage-4-lite"
+          ],
+          "notes": "Fourth-generation family whose tiers share one embedding space.",
+          "source": "https://www.mongodb.com/press/mongodb-sets-a-new-standard-for-retrieval-accuracy-with-voyage-4-models",
+          "verified": true
+        },
+        {
+          "id": "voyage-4-large",
+          "name": "voyage-4-large",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Flagship fourth-generation model for top retrieval accuracy.",
+          "source": "https://www.mongodb.com/press/mongodb-sets-a-new-standard-for-retrieval-accuracy-with-voyage-4-models",
+          "verified": true
+        },
+        {
+          "id": "voyage-4-nano",
+          "name": "voyage-4-nano",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small open-weight Voyage 4 model for local development.",
+          "source": "https://www.techtarget.com/searchdatamanagement/news/366637414/MongoDB-launches-latest-Voyage-models-to-aid-AI-development",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "voyage-domain",
+      "name": "Voyage domain and code embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "voyage-code-2",
+          "name": "voyage-code-2",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Code-retrieval embedding model.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-law-2",
+          "name": "voyage-law-2",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Legal-domain embedding model.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-finance-2",
+          "name": "voyage-finance-2",
+          "released": "2024-06",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Finance-domain embedding model.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-code-3",
+          "name": "voyage-code-3",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Code-retrieval model with flexible dimensions and quantisation.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-code-4",
+          "name": "voyage-code-4",
+          "released": "2026-08-13",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Code embedding model aimed at coding agents.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "voyage-context",
+      "name": "Voyage contextualized chunk embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "voyage-context-3",
+          "name": "voyage-context-3",
+          "released": "2025-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Chunk embeddings that capture full-document context.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-context-4",
+          "name": "voyage-context-4",
+          "released": "2026-06-30",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Second contextualized chunk embedding model.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "voyage-multimodal",
+      "name": "Voyage multimodal embeddings",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "voyage-multimodal-3",
+          "name": "voyage-multimodal-3",
+          "released": "2024-11",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Embeds interleaved text and images such as document screenshots.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "voyage-multimodal-3-5",
+          "name": "voyage-multimodal-3.5",
+          "released": "2026-01-15",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Updated multimodal embedding model.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rerank",
+      "name": "Voyage rerankers",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "rerank-lite-1",
+          "name": "rerank-lite-1",
+          "released": "2024-03",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Voyage reranker.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "rerank-1",
+          "name": "rerank-1",
+          "released": "2024-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Higher-accuracy first-generation reranker.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "rerank-2",
+          "name": "rerank-2",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "rerank-2-lite"
+          ],
+          "notes": "Second-generation multilingual rerankers.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": false
+        },
+        {
+          "id": "rerank-2-5",
+          "name": "rerank-2.5",
+          "released": "2025-08-11",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "rerank-2.5-lite"
+          ],
+          "notes": "Instruction-following rerankers with 32k context.",
+          "source": "https://mongodb.com/company/blog/product-release-announcements/rerank-2-5-and-rerank-2-5-lite-instruction-following-rerankers",
+          "verified": true
+        },
+        {
+          "id": "rerank-3",
+          "name": "rerank-3",
+          "released": "2026-09-29",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "rerank-3-lite"
+          ],
+          "notes": "Quality-focused reranker and drop-in upgrade to rerank-2.5.",
+          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

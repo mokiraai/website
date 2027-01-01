@@ -1,0 +1,232 @@
+{
+  "id": "midjourney",
+  "name": "Midjourney",
+  "country": "US",
+  "founded": 2021,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.midjourney.com",
+  "families": [
+    {
+      "id": "midjourney",
+      "name": "Midjourney (V series)",
+      "modality": "image",
+      "models": [
+        {
+          "id": "midjourney-v1",
+          "name": "Midjourney V1",
+          "released": "2022-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First Midjourney model, available to early Discord beta users.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v2",
+          "name": "Midjourney V2",
+          "released": "2022-04-12",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second model version released during the closed beta.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v3",
+          "name": "Midjourney V3",
+          "released": "2022-07-25",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Model current at the July 2022 open beta, introducing stylize and quality controls.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v4",
+          "name": "Midjourney V4",
+          "released": "2022-11-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Alpha of a new in-house architecture with much better coherence and detail.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v5",
+          "name": "Midjourney V5",
+          "released": "2023-03-15",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Alpha release that brought photorealistic output and natural-language prompting.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v5-1",
+          "name": "Midjourney V5.1",
+          "released": "2023-05-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "More opinionated default aesthetic plus a RAW mode.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v5-2",
+          "name": "Midjourney V5.2",
+          "released": "2023-06-22",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Sharper aesthetics and the Zoom Out outpainting feature.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v6",
+          "name": "Midjourney V6",
+          "released": "2023-12-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Alpha of a model retrained from scratch with legible in-image text and longer prompts.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v6-1",
+          "name": "Midjourney V6.1",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Refinement of V6 with better coherence, textures and faster generation.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v7",
+          "name": "Midjourney V7",
+          "released": "2025-04-03",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "New architecture with personalization on by default and Draft Mode; default model from June 2025 to June 2026.",
+          "source": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v8",
+          "name": "Midjourney V8",
+          "released": "2026-03-17",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "V8.0 Alpha launched on alpha.midjourney.com and was deprecated once V8.1 became the default.",
+          "source": "https://updates.midjourney.com/v8-alpha/",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v8-1",
+          "name": "Midjourney V8.1",
+          "released": "2026-04-14",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Faster V8 revision released in alpha in April 2026 and made the default model in June 2026.",
+          "source": "https://updates.midjourney.com/v8-1-alpha/",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v8-2",
+          "name": "Midjourney V8.2",
+          "released": "2026-07-24",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Update focused on aesthetics, image quality and personalization that also introduced a dedicated Edit Model.",
+          "source": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+          "verified": true
+        },
+        {
+          "id": "midjourney-v9",
+          "name": "Midjourney V9",
+          "released": "2026-12-09",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Current default model, adding live previews, a Thinking mode, longer prompts and a 4K upscaler.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "niji",
+      "name": "Niji",
+      "modality": "image",
+      "models": [
+        {
+          "id": "niji-4",
+          "name": "Niji 4",
+          "released": "2022-12-20",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First anime-tuned Niji model, built with Spellbrush (launched simply as Niji).",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "niji-5",
+          "name": "Niji 5",
+          "released": "2023-04-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation anime model with selectable style modes.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "niji-6",
+          "name": "Niji 6",
+          "released": "2024-01-29",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Anime model built on the V6 generation with improved text and multi-character scenes.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "niji-7",
+          "name": "Niji 7",
+          "released": "2026-01-09",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Anime model with a major boost in coherence, prompt understanding and text rendering.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        },
+        {
+          "id": "niji-8",
+          "name": "Niji 8",
+          "released": "2026-11-24",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fastest and most coherent Niji model, with consistent characters and a dedicated editing model.",
+          "source": "https://en.wikipedia.org/wiki/Midjourney",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "midjourney-video",
+      "name": "Midjourney Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "video-v1",
+          "name": "V1 Video Model",
+          "released": "2025-06-18",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Midjourney's first video model, animating images into short clips extendable to about 21 seconds.",
+          "source": "https://techcrunch.com/2025/06/18/midjourney-launches-its-first-ai-video-generation-model-v1/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

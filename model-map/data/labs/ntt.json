@@ -1,0 +1,45 @@
+{
+  "id": "ntt",
+  "name": "NTT",
+  "country": "JP",
+  "founded": 1952,
+  "kind": "company",
+  "parent": null,
+  "url": "https://group.ntt",
+  "families": [
+    {
+      "id": "tsuzumi",
+      "name": "tsuzumi",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tsuzumi",
+          "name": "tsuzumi",
+          "released": "2023-11-01",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "tsuzumi ultra-light",
+            "tsuzumi light"
+          ],
+          "notes": "Lightweight Japanese-strong LLM (ultra-light 0.6B and light 7B) announced in November 2023 and sold commercially from March 2024.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "tsuzumi-2",
+          "name": "tsuzumi 2",
+          "released": "2025-10-20",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "tsuzumi 2 (May 2026 update)"
+          ],
+          "notes": "Second generation sized to run on a single GPU with stronger Japanese business-document skills; updated 19 May 2026 for chart and graph reading.",
+          "source": "https://group.ntt/en/newsrelease/2025/10/20/251020a.html",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "adept",
+  "name": "Adept AI",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.adept.ai",
+  "families": [
+    {
+      "id": "act",
+      "name": "ACT",
+      "modality": "world",
+      "models": [
+        {
+          "id": "act-1",
+          "name": "ACT-1",
+          "released": "2022-09-14",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Action Transformer demo of a model operating software through the browser.",
+          "source": "https://www.adept.ai/blog/act-1",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "persimmon",
+      "name": "Persimmon",
+      "modality": "language",
+      "models": [
+        {
+          "id": "persimmon-8b",
+          "name": "Persimmon-8B",
+          "released": "2023-09-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open-weights 8B LLM released under Apache 2.0.",
+          "source": "https://www.adept.ai/blog/persimmon-8b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "fuyu",
+      "name": "Fuyu",
+      "modality": "language",
+      "models": [
+        {
+          "id": "fuyu-8b",
+          "name": "Fuyu-8B",
+          "released": "2023-10-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal decoder-only model that feeds image patches directly to the transformer.",
+          "source": "https://www.adept.ai/blog/fuyu-8b",
+          "verified": false
+        },
+        {
+          "id": "fuyu-heavy",
+          "name": "Fuyu-Heavy",
+          "released": "2024-01-24",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Larger multimodal model built for digital agents, never released publicly.",
+          "source": "https://www.adept.ai/blog/adept-fuyu-heavy",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

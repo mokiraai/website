@@ -1,0 +1,63 @@
+{
+  "id": "rakuten",
+  "name": "Rakuten",
+  "country": "JP",
+  "founded": 1997,
+  "kind": "company",
+  "parent": null,
+  "url": "https://global.rakuten.com",
+  "families": [
+    {
+      "id": "rakuten-ai",
+      "name": "Rakuten AI",
+      "modality": "language",
+      "models": [
+        {
+          "id": "rakutenai-7b",
+          "name": "RakutenAI-7B",
+          "released": "2024-03-21",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "RakutenAI-7B-instruct",
+            "RakutenAI-7B-chat"
+          ],
+          "notes": "Japanese 7B models built on Mistral 7B.",
+          "source": "https://arxiv.org/abs/2403.15484",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Mistral AI",
+              "name": "Mistral-7B-v0.1",
+              "relation": "fine-tune",
+              "source": "https://arxiv.org/abs/2403.15484"
+            }
+          ]
+        },
+        {
+          "id": "rakuten-ai-2-0",
+          "name": "Rakuten AI 2.0",
+          "released": "2025-02-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Rakuten AI 2.0 mini"
+          ],
+          "notes": "8x7B mixture-of-experts Japanese model and a 1.5B mini, announced December 2024 and released February 2025.",
+          "source": "https://global.rakuten.com/corp/news/press/2025/0212_02.html",
+          "verified": true
+        },
+        {
+          "id": "rakuten-ai-3-0",
+          "name": "Rakuten AI 3.0",
+          "released": "2026-03-17",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Roughly 700B mixture-of-experts Japanese model from the GENIAC project, announced December 2025 and released openly in March 2026.",
+          "source": "https://global.rakuten.com/corp/news/press/2026/0317_01.html",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

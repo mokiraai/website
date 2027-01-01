@@ -1,0 +1,168 @@
+{
+  "id": "meshy",
+  "name": "Meshy",
+  "country": "US",
+  "founded": null,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.meshy.ai",
+  "families": [
+    {
+      "id": "meshy",
+      "name": "Meshy",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "meshy-1",
+          "name": "Meshy-1",
+          "released": "2023",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Meshy text/image-to-3D and texturing model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "meshy-2",
+          "name": "Meshy-2",
+          "released": "2023-12",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Second-generation text-to-3D model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "meshy-3",
+          "name": "Meshy-3",
+          "released": "2024",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Meshy-3 Turbo"
+          ],
+          "notes": "Third-generation model; its API was deprecated in January 2025 and retired in July 2025.",
+          "source": "https://docs.meshy.ai/en/api/deprecations",
+          "verified": false
+        },
+        {
+          "id": "meshy-4",
+          "name": "Meshy-4",
+          "released": "2024-08-22",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Major geometry-quality upgrade for both text-to-3D and image-to-3D.",
+          "source": "https://www.meshy.ai/blog/meshy-4-break-grounds",
+          "verified": true
+        },
+        {
+          "id": "meshy-5",
+          "name": "Meshy 5",
+          "released": "2025-07-28",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "Meshy 5 Preview"
+          ],
+          "notes": "Released as a preview in July 2025 and in full in August 2025; API requests for it return errors since October 2026.",
+          "source": "https://www.prnewswire.com/news-releases/meshy-launches-meshy-5-preview-with-enhanced-ai-3d-generation-tools-and-animation-library-302514902.html",
+          "verified": true
+        },
+        {
+          "id": "meshy-6",
+          "name": "Meshy 6",
+          "released": "2025-10-16",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Meshy 6 Preview",
+            "Meshy 6 Lite"
+          ],
+          "notes": "Sculpting-level geometry model launched as Meshy 6 Preview in October 2025 with the full release in January 2026.",
+          "source": "https://barchart.com/story/news/35500572/meshy-launches-meshy-6-preview-a-sculpting-level-ai-3d-modeling-platform",
+          "verified": true
+        },
+        {
+          "id": "meshy-7",
+          "name": "Meshy 7",
+          "released": "2026-08",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Meshy 7 Texture"
+          ],
+          "notes": "Foundation model focused on image-to-3D alignment of geometry and texture, announced 12 August 2026.",
+          "source": "https://tools.prnewswire.com/en-us/live/20813/release/20260812EN24698",
+          "verified": true
+        },
+        {
+          "id": "meshy-7-1",
+          "name": "Meshy 7.1",
+          "released": "2026-09-16",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Adds Ultra 2K and Ultra 4K high-detail generation modes to the flagship image-to-3D model.",
+          "source": "https://technode.global/prnasia/meshy-details-mora-a-research-architecture-for-ai-generated-interactive-worlds-and-launches-meshy-7-1/",
+          "verified": true
+        },
+        {
+          "id": "meshy-7-5",
+          "name": "Meshy 7.5",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Latest image-to-3D model listed in Meshy's web-app changelog.",
+          "source": "https://docs.meshy.ai/en/webapp/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "meshy-specialist",
+      "name": "Meshy specialist models",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "meshy-t2-5",
+          "name": "Meshy T2.5 (Smart Topology)",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Meshy T2"
+          ],
+          "notes": "Image-to-3D model that generates low-poly meshes directly, succeeding the Smart Topology model (T2) added in July 2026.",
+          "source": "https://docs.meshy.ai/en/webapp/changelog",
+          "verified": true
+        },
+        {
+          "id": "meshy-n1",
+          "name": "Meshy N1",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Dedicated texture-generation model.",
+          "source": "https://docs.meshy.ai/en/webapp/changelog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "mora",
+      "name": "Mora",
+      "modality": "world",
+      "models": [
+        {
+          "id": "mora-1",
+          "name": "Mora 1",
+          "released": "2026-09-16",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Research architecture for AI-generated interactive worlds combining coding agents, Meshy 3D generation and a real-time video model.",
+          "source": "https://technode.global/prnasia/meshy-details-mora-a-research-architecture-for-ai-generated-interactive-worlds-and-launches-meshy-7-1/",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

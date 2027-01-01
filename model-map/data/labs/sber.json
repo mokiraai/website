@@ -1,0 +1,280 @@
+{
+  "id": "sber",
+  "name": "Sber",
+  "country": "RU",
+  "founded": 1841,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.sberbank.com",
+  "families": [
+    {
+      "id": "rugpt",
+      "name": "ruGPT",
+      "modality": "language",
+      "models": [
+        {
+          "id": "rugpt-3",
+          "name": "ruGPT-3",
+          "released": "2020-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ruGPT-3 Small",
+            "ruGPT-3 Medium",
+            "ruGPT-3 Large",
+            "ruGPT-3 XL"
+          ],
+          "notes": "Russian GPT-2-architecture models up to 1.3B parameters trained on the Christofari supercomputer.",
+          "source": "https://github.com/ai-forever/ru-gpts",
+          "verified": true
+        },
+        {
+          "id": "rugpt-3-5-13b",
+          "name": "ruGPT-3.5 13B",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "13B model that underpinned the first GigaChat, released openly.",
+          "source": "https://huggingface.co/ai-forever/ruGPT-3.5-13B",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "gigachat",
+      "name": "GigaChat",
+      "modality": "language",
+      "models": [
+        {
+          "id": "gigachat",
+          "name": "GigaChat",
+          "released": "2023-04-24",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "GigaChat Lite",
+            "GigaChat Pro"
+          ],
+          "notes": "Sber's multimodal chat service and model, launched as a Russian answer to ChatGPT.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gigachat-max",
+          "name": "GigaChat MAX",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Top-tier model of the first GigaChat generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gigachat-20b-a3b",
+          "name": "GigaChat-20B-A3B",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Mixture-of-experts GigaChat Lite model released as open weights.",
+          "source": "https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct",
+          "verified": false
+        },
+        {
+          "id": "gigachat-2",
+          "name": "GigaChat 2",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "GigaChat 2 Lite",
+            "GigaChat 2 Pro",
+            "GigaChat 2 MAX"
+          ],
+          "notes": "Second-generation Lite, Pro and Max models with larger context.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gigachat-3-ultra",
+          "name": "GigaChat 3 Ultra",
+          "released": "2025-11-20",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GigaChat 3 Ultra Preview",
+            "GigaChat 3 Lightning"
+          ],
+          "notes": "702B mixture-of-experts flagship trained from scratch and open-sourced under MIT, with a small Lightning sibling.",
+          "source": "https://habr.com/ru/companies/sberdevices/articles/968904/",
+          "verified": true
+        },
+        {
+          "id": "gigachat-3-5-ultra",
+          "name": "GigaChat 3.5 Ultra",
+          "released": "2026-07-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Updated flagship available in the assistant and as open weights.",
+          "source": "https://www.sostav.ru/publication/sber-predstavil-gigachat-3-5-ultra-85054.html",
+          "verified": false
+        },
+        {
+          "id": "gigachat-4",
+          "name": "GigaChat 4",
+          "released": "2026-11-26",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Agent-oriented generation with 1M-token context in two MoE sizes, open-sourced under MIT at AI Journey.",
+          "source": "https://www.unite.ai/ru/gigachat-4-debuts-with-1m-token-context-and-two-model-sizes/",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "kandinsky",
+      "name": "Kandinsky",
+      "modality": "image",
+      "models": [
+        {
+          "id": "rudall-e",
+          "name": "ruDALL-E",
+          "released": "2021-11-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "ruDALL-E Malevich (XL)",
+            "ruDALL-E Kandinsky (XXL)"
+          ],
+          "notes": "Russian-language DALL-E-style image generator, the predecessor of Kandinsky.",
+          "source": "https://github.com/ai-forever/ru-dalle",
+          "verified": true
+        },
+        {
+          "id": "kandinsky-2-0",
+          "name": "Kandinsky 2.0",
+          "released": "2022-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First multilingual latent diffusion model of the line.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kandinsky-2-1",
+          "name": "Kandinsky 2.1",
+          "released": "2023-04-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds a CLIP image prior in the style of unCLIP.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kandinsky-2-2",
+          "name": "Kandinsky 2.2",
+          "released": "2023-07-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Higher-resolution update with ControlNet support.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kandinsky-3-0",
+          "name": "Kandinsky 3.0",
+          "released": "2023-11-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Kandinsky 3.1"
+          ],
+          "notes": "Rebuilt text-to-image model with a larger U-Net and Flan-UL2 text encoder.",
+          "source": "https://arxiv.org/abs/2312.03511",
+          "verified": true
+        },
+        {
+          "id": "kandinsky-5-0-image",
+          "name": "Kandinsky 5.0 Image",
+          "released": "2025",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Image branch of the open Kandinsky 5.0 family.",
+          "source": "https://github.com/kandinskylab/kandinsky-5",
+          "verified": false
+        },
+        {
+          "id": "kandinsky-6-5",
+          "name": "Kandinsky 6.5",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Latest generation announced at AI Journey alongside open Kandinsky SR 2.0 upscalers.",
+          "source": "https://www.itweb.co.za/article/gigachat-4-open-sourced-kandinsky-65-and-the-generative-design-manifesto-what-sber-presented-at-ai-journey-for-developers/RgeVDvPR2jzMKJN3",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-video",
+      "name": "Kandinsky Video",
+      "modality": "video",
+      "models": [
+        {
+          "id": "kandinsky-video",
+          "name": "Kandinsky Video",
+          "released": "2023-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Sber's first text-to-video model.",
+          "source": "https://arxiv.org/abs/2311.13073",
+          "verified": true
+        },
+        {
+          "id": "kandinsky-4-0",
+          "name": "Kandinsky 4.0",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Video generation model with a fast Flash variant and video-to-audio.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "kandinsky-5-0-video",
+          "name": "Kandinsky 5.0 Video",
+          "released": "2025",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Kandinsky 5.0 Video Lite",
+            "Kandinsky 5.0 Video Pro"
+          ],
+          "notes": "Open Lite and Pro video generation models.",
+          "source": "https://github.com/kandinskylab/kandinsky-5",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "gigaam",
+      "name": "GigaAM",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "gigaam",
+          "name": "GigaAM",
+          "released": "2024-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "GigaAM-v2",
+            "GigaAM-v3"
+          ],
+          "notes": "Open family of Russian speech recognition foundation models.",
+          "source": "https://github.com/salute-developers/GigaAM",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

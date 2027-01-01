@@ -1,0 +1,68 @@
+{
+  "id": "hedra",
+  "name": "Hedra",
+  "country": "US",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.hedra.com",
+  "families": [
+    {
+      "id": "character",
+      "name": "Character",
+      "modality": "video",
+      "models": [
+        {
+          "id": "character-1",
+          "name": "Character-1",
+          "released": "2024-06",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Hedra's first audio-driven talking-character video model.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "character-2",
+          "name": "Character-2",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Second-generation talking-character model with improved expressiveness.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "character-3",
+          "name": "Character-3",
+          "released": "2025-03-06",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Omnimodal model jointly processing image, text and audio to generate character video.",
+          "source": "https://www.hedra.com/models/video/hedra/character-3.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "omnia",
+      "name": "Omnia",
+      "modality": "video",
+      "models": [
+        {
+          "id": "hedra-omnia",
+          "name": "Hedra Omnia",
+          "released": "2026-02-05",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Omnia Alpha"
+          ],
+          "notes": "Unified audio-visual base model intended for post-training, first released as Omnia Alpha.",
+          "source": "https://www.hedra.com/blog/hedra-omnia-frontier-ai-video-model",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

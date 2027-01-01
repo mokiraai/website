@@ -1,0 +1,953 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "country": "US",
+  "founded": 1993,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.nvidia.com",
+  "families": [
+    {
+      "id": "nemotron",
+      "name": "Nemotron",
+      "modality": "language",
+      "models": [
+        {
+          "id": "chipnemo",
+          "name": "ChipNeMo",
+          "released": "2023-10-31",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Domain-adapted LLMs for chip design used internally at NVIDIA.",
+          "source": "https://arxiv.org/abs/2311.00176",
+          "verified": false
+        },
+        {
+          "id": "nemotron-3-8b",
+          "name": "Nemotron-3 8B",
+          "released": "2023-11-15",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "First Nemotron enterprise LLM family, offered through NVIDIA AI Foundation Models.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nemotron-4-340b",
+          "name": "Nemotron-4 340B",
+          "released": "2024-06-14",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Base",
+            "Instruct",
+            "Reward"
+          ],
+          "notes": "340B-parameter open model family built for synthetic data generation.",
+          "source": "https://arxiv.org/abs/2406.11704",
+          "verified": false
+        },
+        {
+          "id": "llama-3-1-nemotron-70b",
+          "name": "Llama-3.1-Nemotron-70B",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Llama 3.1 70B customised by NVIDIA for more helpful responses.",
+          "source": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct",
+          "verified": false,
+          "derived_from": [
+            {
+              "lab": "Meta",
+              "name": "Llama 3.1 70B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct"
+            }
+          ]
+        },
+        {
+          "id": "llama-nemotron",
+          "name": "Llama Nemotron",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Nano",
+            "Super",
+            "Ultra"
+          ],
+          "notes": "Reasoning-capable Llama derivatives in Nano, Super and Ultra sizes for agentic AI.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nemotron-h",
+          "name": "Nemotron-H",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Hybrid Mamba-Transformer models trading attention for faster inference.",
+          "source": "https://arxiv.org/abs/2504.03624",
+          "verified": false
+        },
+        {
+          "id": "nemotron-nano-2",
+          "name": "Nemotron Nano 2",
+          "released": "2025-08-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "9B hybrid Mamba-Transformer reasoning model with a configurable thinking budget.",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+          "verified": false
+        },
+        {
+          "id": "nemotron-3-nano",
+          "name": "Nemotron 3 Nano",
+          "released": "2025-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "First released Nemotron 3 model, a small hybrid mixture-of-experts for efficient agents.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models",
+          "verified": true
+        },
+        {
+          "id": "nemotron-3-super",
+          "name": "Nemotron 3 Super",
+          "released": "2026-03-11",
+          "status": "active",
+          "open_weights": true,
+          "notes": "120B-parameter open model with 12B active parameters for multi-agent systems.",
+          "source": "https://www.deeplearning.ai/the-batch/nvidias-open-nemotron-3-super-120b-a12b-model-sets-new-paces-in-its-class",
+          "verified": true
+        },
+        {
+          "id": "nemotron-3-ultra",
+          "name": "Nemotron 3 Ultra",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "550B-parameter (55B active) mixture-of-experts flagship for long-running agents; date is its GTC 2026 announcement.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        },
+        {
+          "id": "nemotron-3-omni",
+          "name": "Nemotron 3 Omni",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Nemotron 3 model integrating audio, vision and language understanding.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        },
+        {
+          "id": "nemotron-3-5-decision",
+          "name": "Nemotron 3.5 Decision",
+          "released": "2026-12",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Nemotron 3.5 model announced on 1 December 2026 with release planned for mid-December; shipment not confirmed.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "verified": true
+        },
+        {
+          "id": "nemotron-4-super",
+          "name": "Nemotron 4 Super",
+          "released": "2026-12-01",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "First model of the multimodal Nemotron 4 family, announced for early 2027 with Ultra and Lightning to follow.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "vlm",
+      "name": "VILA / Eagle",
+      "modality": "language",
+      "models": [
+        {
+          "id": "vila",
+          "name": "VILA",
+          "released": "2023-12-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Visual language model family studying pretraining for multi-image reasoning.",
+          "source": "https://arxiv.org/abs/2312.07533",
+          "verified": false
+        },
+        {
+          "id": "nvila",
+          "name": "NVILA",
+          "released": "2024-12-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Efficiency-focused frontier visual language models.",
+          "source": "https://arxiv.org/abs/2412.04468",
+          "verified": false
+        },
+        {
+          "id": "eagle-2",
+          "name": "Eagle 2",
+          "released": "2025-01-20",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Vision-language models built with a data-centric post-training strategy, used inside GR00T.",
+          "source": "https://arxiv.org/abs/2501.14818",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "embedding",
+      "name": "NV-Embed",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "nv-embed",
+          "name": "NV-Embed",
+          "released": "2024-05-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "LLM-based generalist text embedding model that topped MTEB.",
+          "source": "https://arxiv.org/abs/2405.17428",
+          "verified": false
+        },
+        {
+          "id": "nv-embed-v2",
+          "name": "NV-Embed-v2",
+          "released": "2024-08-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Improved embedding model with latent-attention pooling and hard-negative mining.",
+          "source": "https://huggingface.co/nvidia/NV-Embed-v2",
+          "verified": false
+        },
+        {
+          "id": "llama-embed-nemotron-8b",
+          "name": "llama-embed-nemotron-8b",
+          "released": "2025-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual universal text embedding model.",
+          "source": "https://huggingface.co/nvidia/llama-embed-nemotron-8b",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Parakeet / Canary / speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "waveglow",
+          "name": "WaveGlow",
+          "released": "2018-10-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Flow-based vocoder generating speech from mel-spectrograms.",
+          "source": "https://arxiv.org/abs/1811.00002",
+          "verified": false
+        },
+        {
+          "id": "bigvgan",
+          "name": "BigVGAN",
+          "released": "2022-06-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Universal neural vocoder with large-scale training.",
+          "source": "https://arxiv.org/abs/2206.04658",
+          "verified": false
+        },
+        {
+          "id": "parakeet",
+          "name": "Parakeet",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "RNNT 0.6B/1.1B",
+            "CTC 0.6B/1.1B",
+            "TDT 1.1B"
+          ],
+          "notes": "English ASR model family built with Suno.ai in NeMo.",
+          "source": "https://huggingface.co/nvidia/parakeet-rnnt-1.1b",
+          "verified": false
+        },
+        {
+          "id": "audio-flamingo",
+          "name": "Audio Flamingo",
+          "released": "2024-02-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Audio language model with few-shot learning and dialogue abilities.",
+          "source": "https://arxiv.org/abs/2402.01831",
+          "verified": false
+        },
+        {
+          "id": "canary-1b",
+          "name": "Canary-1B",
+          "released": "2024-02-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual speech recognition and translation model.",
+          "source": "https://huggingface.co/nvidia/canary-1b",
+          "verified": false
+        },
+        {
+          "id": "fugatto",
+          "name": "Fugatto",
+          "released": "2024-11-25",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Generative audio model that transforms any mix of music, voices and sounds from text and audio prompts.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "canary-1b-flash",
+          "name": "Canary-1B-Flash",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Faster multilingual ASR and translation variant of Canary.",
+          "source": "https://huggingface.co/nvidia/canary-1b-flash",
+          "verified": false
+        },
+        {
+          "id": "audio-flamingo-2",
+          "name": "Audio Flamingo 2",
+          "released": "2025-03-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds long-audio understanding and expert reasoning.",
+          "source": "https://arxiv.org/abs/2503.03983",
+          "verified": false
+        },
+        {
+          "id": "parakeet-tdt-0-6b-v2",
+          "name": "Parakeet-TDT-0.6B-v2",
+          "released": "2025-05-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "600M English ASR model that topped the Open ASR Leaderboard.",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+          "verified": false
+        },
+        {
+          "id": "canary-qwen-2-5b",
+          "name": "Canary-Qwen-2.5B",
+          "released": "2025-07",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Speech-augmented language model pairing a Canary encoder with a Qwen LLM.",
+          "source": "https://huggingface.co/nvidia/canary-qwen-2.5b",
+          "verified": false
+        },
+        {
+          "id": "audio-flamingo-3",
+          "name": "Audio Flamingo 3",
+          "released": "2025-07-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open large audio-language model unifying speech, sound and music understanding.",
+          "source": "https://arxiv.org/abs/2507.08128",
+          "verified": false
+        },
+        {
+          "id": "parakeet-tdt-0-6b-v3",
+          "name": "Parakeet-TDT-0.6B-v3",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Extends Parakeet to 25 European languages with automatic language detection.",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+          "verified": false
+        },
+        {
+          "id": "canary-1b-v2",
+          "name": "Canary-1B-v2",
+          "released": "2025-08-14",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual ASR and translation across 25 languages trained on the Granary dataset.",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2",
+          "verified": false
+        },
+        {
+          "id": "personaplex",
+          "name": "PersonaPlex",
+          "released": "2026-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Full-duplex conversational speech model with controllable persona and voice.",
+          "source": "https://huggingface.co/nvidia/personaplex-7b-v1",
+          "verified": false
+        },
+        {
+          "id": "nemotron-3-voicechat",
+          "name": "Nemotron 3 VoiceChat",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Single-system real-time voice model combining ASR, language processing and TTS.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stylegan",
+      "name": "StyleGAN / image generation",
+      "modality": "image",
+      "models": [
+        {
+          "id": "progressive-gan",
+          "name": "Progressive GAN",
+          "released": "2017-10-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Progressive growing of GANs enabling megapixel face synthesis.",
+          "source": "https://arxiv.org/abs/1710.10196",
+          "verified": false
+        },
+        {
+          "id": "stylegan",
+          "name": "StyleGAN",
+          "released": "2018-12-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Style-based generator architecture that set the standard for photorealistic faces.",
+          "source": "https://arxiv.org/abs/1812.04948",
+          "verified": false
+        },
+        {
+          "id": "gaugan",
+          "name": "GauGAN",
+          "released": "2019-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "GauGAN2"
+          ],
+          "notes": "SPADE-based model turning segmentation sketches into photorealistic landscapes.",
+          "source": "https://arxiv.org/abs/1903.07291",
+          "verified": false
+        },
+        {
+          "id": "stylegan2",
+          "name": "StyleGAN2",
+          "released": "2019-12-03",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "StyleGAN2-ADA"
+          ],
+          "notes": "Redesigned StyleGAN removing characteristic artifacts.",
+          "source": "https://arxiv.org/abs/1912.04958",
+          "verified": false
+        },
+        {
+          "id": "stylegan3",
+          "name": "StyleGAN3",
+          "released": "2021-06-23",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Alias-free generator with translation and rotation equivariance.",
+          "source": "https://arxiv.org/abs/2106.12423",
+          "verified": false
+        },
+        {
+          "id": "ediff-i",
+          "name": "eDiff-I",
+          "released": "2022-11-02",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Text-to-image diffusion with an ensemble of expert denoisers.",
+          "source": "https://arxiv.org/abs/2211.01324",
+          "verified": false
+        },
+        {
+          "id": "edify",
+          "name": "Edify",
+          "released": "2023-03-21",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Visual generative AI foundation models (originally Picasso) licensed to partners such as Getty Images and Shutterstock.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "sana",
+          "name": "Sana",
+          "released": "2024-10-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Efficient high-resolution text-to-image model using a deep-compression autoencoder and linear diffusion transformer, with MIT.",
+          "source": "https://arxiv.org/abs/2410.10629",
+          "verified": false
+        },
+        {
+          "id": "sana-1-5",
+          "name": "Sana 1.5",
+          "released": "2025-01-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Scaled-up Sana with efficient training-time and inference-time compute scaling.",
+          "source": "https://arxiv.org/abs/2501.18427",
+          "verified": false
+        },
+        {
+          "id": "sana-sprint",
+          "name": "Sana-Sprint",
+          "released": "2025-03-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "One-step distilled Sana for near-real-time generation.",
+          "source": "https://arxiv.org/abs/2503.09641",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "dlss",
+      "name": "DLSS",
+      "modality": "image",
+      "models": [
+        {
+          "id": "dlss",
+          "name": "DLSS",
+          "released": "2019-02",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "First deep-learning super sampling for RTX games.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "dlss-2",
+          "name": "DLSS 2",
+          "released": "2020-03-23",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Generalised temporal upscaling network that made DLSS mainstream.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "dlss-3",
+          "name": "DLSS 3",
+          "released": "2022-09-20",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "DLSS 3.5 Ray Reconstruction"
+          ],
+          "notes": "Added AI frame generation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "dlss-4",
+          "name": "DLSS 4",
+          "released": "2025-01-06",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "DLSS 4.5"
+          ],
+          "notes": "Moved DLSS to transformer models and added multi frame generation.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "3d",
+      "name": "GET3D / Magic3D",
+      "modality": "3d",
+      "models": [
+        {
+          "id": "get3d",
+          "name": "GET3D",
+          "released": "2022-09-22",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Generative model of textured 3D meshes learned from images.",
+          "source": "https://arxiv.org/abs/2209.11163",
+          "verified": false
+        },
+        {
+          "id": "magic3d",
+          "name": "Magic3D",
+          "released": "2022-11-18",
+          "status": "research",
+          "open_weights": false,
+          "notes": "High-resolution text-to-3D generation.",
+          "source": "https://arxiv.org/abs/2211.10440",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "SegFormer / RADIO",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "segformer",
+          "name": "SegFormer",
+          "released": "2021-05-31",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Simple, efficient transformer design for semantic segmentation.",
+          "source": "https://arxiv.org/abs/2105.15203",
+          "verified": false
+        },
+        {
+          "id": "radio",
+          "name": "RADIO",
+          "released": "2023-12-10",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "C-RADIO"
+          ],
+          "notes": "Agglomerative vision foundation model distilling CLIP, DINOv2 and SAM into one backbone.",
+          "source": "https://arxiv.org/abs/2312.06709",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "cosmos",
+      "name": "Cosmos",
+      "modality": "world",
+      "models": [
+        {
+          "id": "cosmos",
+          "name": "Cosmos",
+          "released": "2025-01-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Cosmos Predict 1",
+            "Cosmos Transfer 1"
+          ],
+          "notes": "World foundation model platform for physical AI, with Predict, Transfer and tokenizer models.",
+          "source": "https://arxiv.org/abs/2501.03575",
+          "verified": false
+        },
+        {
+          "id": "cosmos-reason",
+          "name": "Cosmos Reason",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning vision-language model for physical-world understanding and planning.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "cosmos-predict-2",
+          "name": "Cosmos Predict 2",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Cosmos Predict 2.5",
+            "Cosmos Transfer 2.5"
+          ],
+          "notes": "Second-generation world generation models, later updated as Predict 2.5 and Transfer 2.5.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "cosmos-3-super",
+          "name": "Cosmos 3 Super",
+          "released": "2026-05-31",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Highest-fidelity Cosmos 3 open omni world model for post-training robotics and AV models.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
+          "verified": true
+        },
+        {
+          "id": "cosmos-3-nano",
+          "name": "Cosmos 3 Nano",
+          "released": "2026-05-31",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Fast Cosmos 3 model for video and action reasoning.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
+          "verified": true
+        },
+        {
+          "id": "cosmos-3-edge",
+          "name": "Cosmos 3 Edge",
+          "released": "2026-05-31",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Cosmos 3 tier for real-time edge inference, announced as coming soon.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gr00t",
+      "name": "Isaac GR00T",
+      "modality": "world",
+      "models": [
+        {
+          "id": "gr00t-n1",
+          "name": "GR00T N1",
+          "released": "2025-03-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "First open foundation model for generalist humanoid robots, with a dual-system architecture.",
+          "source": "https://arxiv.org/abs/2503.14734",
+          "verified": false
+        },
+        {
+          "id": "gr00t-n1-5",
+          "name": "GR00T N1.5",
+          "released": "2025-05-19",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Update improving language following and generalisation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "gr00t-n1-6",
+          "name": "GR00T N1.6",
+          "released": "2025-09-29",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Update integrating Cosmos Reason for whole-body loco-manipulation.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "nitrogen",
+          "name": "NitroGen",
+          "released": "2025-12",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Foundation model for generalist gaming agents trained on gameplay video.",
+          "source": "https://huggingface.co/nvidia/NitroGen",
+          "verified": false
+        },
+        {
+          "id": "gr00t-n1-7",
+          "name": "GR00T N1.7",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open humanoid VLA that NVIDIA describes as commercially viable for real-world deployment.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        },
+        {
+          "id": "gr00t-n2",
+          "name": "GR00T N2",
+          "released": "2026-03-16",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Next-generation robot foundation model built on Cosmos, previewed at GTC 2026 and listed as 'GR00T 2' with early access coming soon in December 2026.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "alpamayo",
+      "name": "Alpamayo",
+      "modality": "world",
+      "models": [
+        {
+          "id": "alpamayo-r1",
+          "name": "Alpamayo-R1",
+          "released": "2025-10-30",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Reasoning vision-language-action model for autonomous driving.",
+          "source": "https://arxiv.org/abs/2511.00088",
+          "verified": false
+        },
+        {
+          "id": "alpamayo-1",
+          "name": "Alpamayo 1",
+          "released": "2026-01-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Open reasoning VLA family for autonomous vehicles announced at CES 2026.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "alpamayo-1-5",
+          "name": "Alpamayo 1.5",
+          "released": "2026-03-16",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Adds navigation guidance, prompt conditioning and flexible multi-camera support.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        },
+        {
+          "id": "alpamayo-2-edge",
+          "name": "Alpamayo 2 Edge",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Edge-deployable Alpamayo 2 model, with a robotics variant.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "earth-2",
+      "name": "Earth-2",
+      "modality": "science",
+      "models": [
+        {
+          "id": "fourcastnet",
+          "name": "FourCastNet",
+          "released": "2022-02-22",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Fourier-neural-operator global weather model, an early data-driven forecaster.",
+          "source": "https://arxiv.org/abs/2202.11214",
+          "verified": false
+        },
+        {
+          "id": "corrdiff",
+          "name": "CorrDiff",
+          "released": "2023-09-24",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generative diffusion model for kilometre-scale weather downscaling.",
+          "source": "https://arxiv.org/abs/2309.15214",
+          "verified": false
+        },
+        {
+          "id": "cbottle",
+          "name": "cBottle",
+          "released": "2025-05-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Climate in a Bottle, a generative foundation model for kilometre-scale global climate.",
+          "source": "https://arxiv.org/abs/2505.06474",
+          "verified": false
+        },
+        {
+          "id": "fourcastnet-3",
+          "name": "FourCastNet 3",
+          "released": "2025-07-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Geometric probabilistic ensemble weather forecasting model.",
+          "source": "https://arxiv.org/abs/2507.12144",
+          "verified": false
+        },
+        {
+          "id": "earth-2-open-models",
+          "name": "Earth-2 open models",
+          "released": "2026-01-26",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Medium Range",
+            "Nowcasting",
+            "Global Data Assimilation"
+          ],
+          "notes": "Open Earth-2 family for medium-range forecasting, nowcasting and global data assimilation; details not confirmed this session.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "bionemo",
+      "name": "BioNeMo / Clara",
+      "modality": "science",
+      "models": [
+        {
+          "id": "molmim",
+          "name": "MolMIM",
+          "released": "2022-08-18",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Latent-variable model for controlled small-molecule generation offered in BioNeMo.",
+          "source": "https://arxiv.org/abs/2208.09016",
+          "verified": false
+        },
+        {
+          "id": "genmol",
+          "name": "GenMol",
+          "released": "2025-01-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Generalist discrete-diffusion model for molecule generation.",
+          "source": "https://arxiv.org/abs/2501.06158",
+          "verified": false
+        },
+        {
+          "id": "proteina",
+          "name": "Proteina",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Flow-based protein backbone generation model.",
+          "source": "https://arxiv.org/abs/2503.00710",
+          "verified": false
+        },
+        {
+          "id": "codonfm",
+          "name": "CodonFM",
+          "released": "2025-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "RNA codon foundation models in the Clara family.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "proteina-complexa",
+          "name": "Proteina-Complexa",
+          "released": "2026-03-16",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Protein binder design model announced at GTC 2026.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
+          "verified": true
+        },
+        {
+          "id": "codonfm-5b",
+          "name": "CodonFM 5B",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "5B-parameter codon foundation model made available through BioNeMo.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "verified": true
+        },
+        {
+          "id": "kumo-transaction",
+          "name": "Kumo Transaction",
+          "released": "2026-12-01",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Transaction foundation model listed among NVIDIA's December 2026 open models; nature and provenance not independently confirmed.",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

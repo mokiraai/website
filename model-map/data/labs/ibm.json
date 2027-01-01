@@ -1,0 +1,884 @@
+{
+  "id": "ibm",
+  "name": "IBM",
+  "country": "US",
+  "founded": 1911,
+  "kind": "company",
+  "parent": null,
+  "url": "https://www.ibm.com/granite",
+  "families": [
+    {
+      "id": "historic-systems",
+      "name": "Historic IBM AI systems",
+      "modality": "world",
+      "models": [
+        {
+          "id": "td-gammon",
+          "name": "TD-Gammon",
+          "released": "1992",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Gerald Tesauro's self-play temporal-difference neural network that reached expert-level backgammon.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "deep-blue",
+          "name": "Deep Blue",
+          "released": "1997-05",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Chess system that defeated world champion Garry Kasparov in a six-game match.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "watson",
+      "name": "Watson",
+      "modality": "language",
+      "models": [
+        {
+          "id": "watson-deepqa",
+          "name": "Watson (DeepQA)",
+          "released": "2011-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Question-answering system that won Jeopardy! against human champions and gave its name to IBM's AI business.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "project-debater",
+          "name": "Project Debater",
+          "released": "2018-06",
+          "status": "research",
+          "open_weights": false,
+          "notes": "System that debated human champions live by composing arguments from a large text corpus.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "slate",
+          "name": "Slate",
+          "released": "2023-07",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "slate-125m",
+            "slate-30m",
+            "Sandstone"
+          ],
+          "notes": "Encoder-only watsonx.ai foundation models for classification, extraction and retrieval that preceded Granite.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "granite",
+      "name": "Granite",
+      "modality": "language",
+      "models": [
+        {
+          "id": "granite-13b",
+          "name": "Granite 13B",
+          "released": "2023-09",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "granite-13b-chat",
+            "granite-13b-instruct",
+            "granite-20b-multilingual",
+            "granite-8b-japanese"
+          ],
+          "notes": "First Granite decoder models on watsonx.ai in chat and instruct versions.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "granite-7b",
+          "name": "Granite 7B",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "instruct"
+          ],
+          "notes": "First open-weight Granite language models, used as the base for InstructLab.",
+          "source": "https://huggingface.co/ibm-granite/granite-7b-base",
+          "verified": true
+        },
+        {
+          "id": "granite-3-0",
+          "name": "Granite 3.0",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B",
+            "1B-A400M",
+            "3B-A800M"
+          ],
+          "notes": "Apache 2.0 enterprise model generation with 2B and 8B dense models and small mixture-of-experts variants.",
+          "source": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct",
+          "verified": true
+        },
+        {
+          "id": "granite-3-1",
+          "name": "Granite 3.1",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B",
+            "1B-A400M",
+            "3B-A800M"
+          ],
+          "notes": "Update adding 128K context across the 3.x language models.",
+          "source": "https://www.ibm.com/new/announcements/ibm-granite-3-1-powerful-performance-long-context-and-more",
+          "verified": true
+        },
+        {
+          "id": "granite-3-2",
+          "name": "Granite 3.2",
+          "released": "2025-02-26",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Adds toggleable chain-of-thought reasoning to the 2B and 8B instruct models.",
+          "source": "https://newsroom.ibm.com/2025-02-26-ibm-expands-granite-model-family-with-new-multi-modal-and-reasoning-ai-built-for-the-enterprise",
+          "verified": true
+        },
+        {
+          "id": "granite-3-3",
+          "name": "Granite 3.3",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Final 3.x language release with improved reasoning and fill-in-the-middle support.",
+          "source": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct",
+          "verified": true
+        },
+        {
+          "id": "granite-4-0",
+          "name": "Granite 4.0",
+          "released": "2025-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "H-Small",
+            "H-Tiny",
+            "H-Micro",
+            "Micro",
+            "Tiny Preview"
+          ],
+          "notes": "Hybrid Mamba-2/transformer generation built for low memory use, alongside conventional transformer variants.",
+          "source": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
+          "verified": true
+        },
+        {
+          "id": "granite-4-0-nano",
+          "name": "Granite 4.0 Nano",
+          "released": "2025-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "350M",
+            "1B",
+            "H-350M",
+            "H-1B"
+          ],
+          "notes": "350M and 1B models in hybrid and transformer versions for edge and on-device use.",
+          "source": "https://huggingface.co/ibm-granite/granite-4.0-350m",
+          "verified": true
+        },
+        {
+          "id": "granite-4-1",
+          "name": "Granite 4.1",
+          "released": "2026-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B",
+            "30B"
+          ],
+          "notes": "Dense 3B, 8B and 30B Apache 2.0 models with improved tool calling, coding and instruction following.",
+          "source": "https://research.ibm.com/blog/granite-4-1-ai-foundation-models",
+          "verified": true
+        },
+        {
+          "id": "granite-switch-4-1",
+          "name": "Granite Switch 4.1",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3B preview",
+            "8B",
+            "30B"
+          ],
+          "notes": "Granite 4.1 variants published as previews in May 2026 and as full 8B and 30B releases in October 2026.",
+          "source": "https://huggingface.co/ibm-granite/granite-switch-4.1-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-swash",
+          "name": "Granite Swash",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "3B-A600M"
+          ],
+          "notes": "Models published on IBM Granite's Hugging Face organisation in 2B and 3B-A600M sizes.",
+          "source": "https://huggingface.co/ibm-granite/granite-swash-2b",
+          "verified": true
+        },
+        {
+          "id": "granite-4-2",
+          "name": "Granite 4.2",
+          "released": "2026-08-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B",
+            "30B"
+          ],
+          "notes": "Dense 3B, 8B and 30B reasoning models with built-in thinking modes and up to 512K context.",
+          "source": "https://research.ibm.com/blog/introducing-granite-4-2",
+          "verified": true
+        },
+        {
+          "id": "granite-4-1-llmon",
+          "name": "Granite 4.1 LLMon",
+          "released": "2026-10",
+          "status": "preview",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B"
+          ],
+          "notes": "Preview Granite 4.1 variants in 3B and 8B sizes published on Hugging Face.",
+          "source": "https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview",
+          "verified": true
+        },
+        {
+          "id": "granite-switch-4-2",
+          "name": "Granite Switch 4.2",
+          "released": "2026-12",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Preview of the Granite Switch line on the 4.2 generation.",
+          "source": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-code",
+      "name": "Granite Code",
+      "modality": "code",
+      "models": [
+        {
+          "id": "granite-code",
+          "name": "Granite Code",
+          "released": "2024-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "8B",
+            "20B",
+            "34B",
+            "128K-context 3B/8B"
+          ],
+          "notes": "Open decoder-only code models from 3B to 34B trained on 116 programming languages.",
+          "source": "https://arxiv.org/abs/2405.04324",
+          "verified": false
+        },
+        {
+          "id": "granite-20b-function-calling",
+          "name": "Granite 20B Function Calling",
+          "released": "2024-07",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Granite code model fine-tuned for function calling.",
+          "source": "https://huggingface.co/ibm-granite/granite-20b-functioncalling",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-guardian",
+      "name": "Granite Guardian",
+      "modality": "language",
+      "models": [
+        {
+          "id": "granite-guardian-hap",
+          "name": "Granite Guardian HAP",
+          "released": "2024-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "38M",
+            "125M"
+          ],
+          "notes": "Small encoder classifiers for hate, abuse and profanity detection.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m",
+          "verified": true
+        },
+        {
+          "id": "granite-guardian-3-0",
+          "name": "Granite Guardian 3.0",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Risk-detection models for prompts and responses covering harm, jailbreaks and RAG groundedness.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-3.0-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-guardian-3-1",
+          "name": "Granite Guardian 3.1",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Guardian update adding hallucination detection for function calls.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-3.1-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-guardian-3-2",
+          "name": "Granite Guardian 3.2",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "5B",
+            "3B-A800M"
+          ],
+          "notes": "Slimmer guardrail models including a 5B pruned model and a 3B-A800M mixture-of-experts.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-3.2-5b",
+          "verified": true
+        },
+        {
+          "id": "granite-guardian-3-3",
+          "name": "Granite Guardian 3.3",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "8B guardrail model with optional reasoning traces for its judgements.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-3.3-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-guardian-4-1",
+          "name": "Granite Guardian 4.1",
+          "released": "2026-04",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Safety-assessment model of the Granite 4.1 generation, replacing Guardian 3.3 8B.",
+          "source": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-embedding",
+      "name": "Granite Embedding",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "granite-embedding",
+          "name": "Granite Embedding",
+          "released": "2024-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "30M English",
+            "125M English",
+            "107M Multilingual",
+            "278M Multilingual",
+            "30M Sparse"
+          ],
+          "notes": "First Granite retrieval embedding models in English and multilingual sizes, later joined by a sparse model.",
+          "source": "https://huggingface.co/ibm-granite/granite-embedding-125m-english",
+          "verified": true
+        },
+        {
+          "id": "granite-embedding-english-r2",
+          "name": "Granite Embedding English R2",
+          "released": "2025-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Small English R2",
+            "Reranker English R2"
+          ],
+          "notes": "ModernBERT-based English embedding models with a companion reranker.",
+          "source": "https://huggingface.co/ibm-granite/granite-embedding-english-r2",
+          "verified": true
+        },
+        {
+          "id": "granite-embedding-multilingual-r2",
+          "name": "Granite Embedding Multilingual R2",
+          "released": "2026-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "97M",
+            "311M"
+          ],
+          "notes": "Second-release multilingual embedding models in 97M and 311M sizes.",
+          "source": "https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2",
+          "verified": true
+        },
+        {
+          "id": "granite-embedding-748m-vision-r2",
+          "name": "Granite Embedding 748M Vision R2",
+          "released": "2026-10-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embedding model that retrieves document pages directly from their images without OCR or chunking.",
+          "source": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-vision",
+      "name": "Granite Vision",
+      "modality": "language",
+      "models": [
+        {
+          "id": "granite-vision-3-1",
+          "name": "Granite Vision 3.1",
+          "released": "2025-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Preview 2B vision-language model for document understanding.",
+          "source": "https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview",
+          "verified": true
+        },
+        {
+          "id": "granite-vision-3-2",
+          "name": "Granite Vision 3.2",
+          "released": "2025-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "2B vision-language model for charts, tables and documents.",
+          "source": "https://huggingface.co/ibm-granite/granite-vision-3.2-2b",
+          "verified": true
+        },
+        {
+          "id": "granite-vision-3-3",
+          "name": "Granite Vision 3.3",
+          "released": "2025-06",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Embedding"
+          ],
+          "notes": "Updated 2B document vision-language model with a page-embedding variant.",
+          "source": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b",
+          "verified": true
+        },
+        {
+          "id": "granite-4-0-3b-vision",
+          "name": "Granite 4.0 3B Vision",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Vision-language model of the Granite 4.0 generation.",
+          "source": "https://huggingface.co/ibm-granite/granite-4.0-3b-vision",
+          "verified": true
+        },
+        {
+          "id": "granite-vision-4-1",
+          "name": "Granite Vision 4.1",
+          "released": "2026-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "4B vision model for tables and charts released with Granite 4.1.",
+          "source": "https://huggingface.co/ibm-granite/granite-vision-4.1-4b",
+          "verified": true
+        },
+        {
+          "id": "granite-vision-5-0",
+          "name": "Granite Vision 5.0",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "4B vision-language model for working directly from document pages.",
+          "source": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-docling",
+      "name": "Granite Docling",
+      "modality": "language",
+      "models": [
+        {
+          "id": "smoldocling",
+          "name": "SmolDocling",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "256M document-conversion vision-language model developed by IBM Research with Hugging Face.",
+          "source": "https://arxiv.org/abs/2503.11576",
+          "verified": false
+        },
+        {
+          "id": "granite-docling-258m",
+          "name": "Granite-Docling-258M",
+          "released": "2025-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compact end-to-end document-conversion model that outputs DocTags.",
+          "source": "https://ibm.com/new/announcements/granite-docling-end-to-end-document-conversion",
+          "verified": true
+        },
+        {
+          "id": "granite-docling-v2",
+          "name": "Granite Docling V2",
+          "released": "2026-07",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "500M",
+            "2B"
+          ],
+          "notes": "Second-generation document-conversion models in 500M and 2B sizes.",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-speech",
+      "name": "Granite Speech",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "granite-speech-3-2",
+          "name": "Granite Speech 3.2",
+          "released": "2025-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "8B speech-language model for English speech recognition and translation.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-3.2-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-speech-3-3",
+          "name": "Granite Speech 3.3",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "8B"
+          ],
+          "notes": "Speech recognition and translation models in 2B and 8B sizes.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b",
+          "verified": true
+        },
+        {
+          "id": "granite-4-0-1b-speech",
+          "name": "Granite 4.0 1B Speech",
+          "released": "2026-02",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Compact speech model of the Granite 4.0 generation.",
+          "source": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech",
+          "verified": true
+        },
+        {
+          "id": "granite-speech-4-1",
+          "name": "Granite Speech 4.1",
+          "released": "2026-04",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "2B",
+            "2B Plus",
+            "2B NAR"
+          ],
+          "notes": "2B speech recognition models released in three versions with Granite 4.1.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b",
+          "verified": true
+        },
+        {
+          "id": "granite-speech-5-0-turbo-ctc",
+          "name": "Granite Speech 5.0 Turbo CTC",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Turbo CTC",
+            "Turbo CTC NC"
+          ],
+          "notes": "470M CTC speech models optimised for high-throughput transcription.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc",
+          "verified": true
+        },
+        {
+          "id": "granite-speech-5-0",
+          "name": "Granite Speech 5.0",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "2B speech model of the Granite 5.0 speech generation.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "granite-time-series",
+      "name": "Granite Time Series",
+      "modality": "science",
+      "models": [
+        {
+          "id": "patchtsmixer",
+          "name": "PatchTSMixer",
+          "released": "2023-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Lightweight MLP-Mixer architecture for multivariate time-series forecasting.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtsmixer",
+          "verified": true
+        },
+        {
+          "id": "patchtst",
+          "name": "PatchTST",
+          "released": "2024-01",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Patch-based transformer for long-horizon time-series forecasting, published under the Granite name.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst",
+          "verified": true
+        },
+        {
+          "id": "ttm-r1",
+          "name": "TinyTimeMixer (TTM) R1",
+          "released": "2024-04",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Pretrained forecasting models under 1M parameters for zero- and few-shot use.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r1",
+          "verified": true
+        },
+        {
+          "id": "ttm-r2",
+          "name": "TinyTimeMixer (TTM) R2",
+          "released": "2024-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Second TTM release trained on more data with more context and horizon options.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2",
+          "verified": true
+        },
+        {
+          "id": "tspulse",
+          "name": "TSPulse",
+          "released": "2025-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Tiny pretrained models for time-series classification, anomaly detection, imputation and search.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1",
+          "verified": true
+        },
+        {
+          "id": "flowstate",
+          "name": "FlowState",
+          "released": "2025-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Sampling-rate-invariant time-series foundation model for zero-shot forecasting.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1",
+          "verified": true
+        },
+        {
+          "id": "patchtst-fm-r1",
+          "name": "PatchTST-FM R1",
+          "released": "2026-03",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Foundation-model version of PatchTST for zero-shot forecasting.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r1",
+          "verified": true
+        },
+        {
+          "id": "ttm-r3",
+          "name": "TinyTimeMixer (TTM) R3",
+          "released": "2026-05",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Third release of the TinyTimeMixer forecasting models.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3",
+          "verified": true
+        },
+        {
+          "id": "patchtst-fm-r2",
+          "name": "PatchTST-FM R2",
+          "released": "2026-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Roughly 385M-parameter zero-shot forecasting model that succeeds PatchTST-FM R1.",
+          "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "prithvi",
+      "name": "Prithvi and Earth science",
+      "modality": "science",
+      "models": [
+        {
+          "id": "prithvi-eo-1-0",
+          "name": "Prithvi-EO-1.0",
+          "released": "2023-08",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "100M geospatial foundation model built with NASA on Harmonized Landsat Sentinel-2 data.",
+          "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M",
+          "verified": true
+        },
+        {
+          "id": "granite-geospatial",
+          "name": "Granite Geospatial",
+          "released": "2024-06",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Biomass",
+            "Canopy Height",
+            "Land Surface Temperature",
+            "UKI",
+            "WxC Downscaling",
+            "Ocean"
+          ],
+          "notes": "Fine-tuned geospatial models for biomass, canopy height, land-surface temperature, floods and ocean tasks.",
+          "source": "https://huggingface.co/ibm-granite/granite-geospatial-biomass",
+          "verified": true
+        },
+        {
+          "id": "prithvi-wxc",
+          "name": "Prithvi WxC",
+          "released": "2024-09",
+          "status": "active",
+          "open_weights": true,
+          "notes": "2.3B weather and climate foundation model built with NASA on MERRA-2 reanalysis data.",
+          "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+          "verified": true
+        },
+        {
+          "id": "prithvi-eo-2-0",
+          "name": "Prithvi-EO-2.0",
+          "released": "2024-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Tiny",
+            "100M",
+            "300M",
+            "600M"
+          ],
+          "notes": "Second-generation Earth-observation foundation model in sizes from tiny to 600M.",
+          "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
+          "verified": true
+        },
+        {
+          "id": "terramind-1-0",
+          "name": "TerraMind 1.0",
+          "released": "2025-04",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Tiny",
+            "Small",
+            "Base",
+            "Large"
+          ],
+          "notes": "Any-to-any generative multimodal Earth-observation model built with the European Space Agency.",
+          "source": "https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base",
+          "verified": true
+        },
+        {
+          "id": "surya",
+          "name": "Surya",
+          "released": "2025-08",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Heliophysics foundation model built with NASA on Solar Dynamics Observatory data.",
+          "source": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
+          "verified": true
+        },
+        {
+          "id": "nasa-ibm-lunar-foundation-model",
+          "name": "NASA-IBM Lunar Foundation Model",
+          "released": "2026-09-10",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Open foundation model for lunar science tasks such as crater detection and ice prospectivity.",
+          "source": "https://finviz.com/news/390693/ibm-and-nasa-release-open-source-ai-model-to-support-lunar-exploration",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry and materials",
+      "modality": "science",
+      "models": [
+        {
+          "id": "molformer",
+          "name": "MoLFormer",
+          "released": "2021-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Chemical language model trained on over a billion SMILES strings for molecular property prediction.",
+          "source": "https://arxiv.org/abs/2106.09553",
+          "verified": false
+        },
+        {
+          "id": "granite-chem",
+          "name": "Granite Chem",
+          "released": "2026-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Chemistry model published on IBM Research's Hugging Face organisation.",
+          "source": "https://huggingface.co/ibm-research/granite-chem",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

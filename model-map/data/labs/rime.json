@@ -1,0 +1,135 @@
+{
+  "id": "rime",
+  "name": "Rime",
+  "country": "US",
+  "founded": 2022,
+  "kind": "company",
+  "parent": null,
+  "url": "https://rime.ai",
+  "families": [
+    {
+      "id": "mist",
+      "name": "Mist",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "mist",
+          "name": "Mist",
+          "released": "2023",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Fast text-to-speech model for high-volume business calls; retired on 3 December 2026.",
+          "source": "https://docs.rime.ai/docs/models",
+          "verified": false
+        },
+        {
+          "id": "mist-v2",
+          "name": "Mist v2",
+          "released": "2025-02",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "Faster Mist with deterministic pronunciation control; retired on 3 December 2026.",
+          "source": "https://docs.rime.ai/docs/models",
+          "verified": false
+        },
+        {
+          "id": "mist-v3",
+          "name": "Mist v3",
+          "released": "2026-03",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Mist v3 Omni"
+          ],
+          "notes": "Low-latency model serving English, French, German and Spanish.",
+          "source": "https://www.together.ai/models/rime-mist-v3",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "arcana",
+      "name": "Arcana",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "arcana",
+          "name": "Arcana",
+          "released": "2025-04",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Expressive spoken-language model trained on conversational speech.",
+          "source": "https://venturebeat.com/ai/voice-ai-that-actually-converts-new-tts-model-boosts-sales-15-for-major-brands",
+          "verified": false
+        },
+        {
+          "id": "arcana-v2",
+          "name": "Arcana v2",
+          "released": "2025",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Multilingual update to Arcana.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "arcana-v3",
+          "name": "Arcana v3",
+          "released": "2026",
+          "status": "legacy",
+          "open_weights": false,
+          "variants": [
+            "Arcana v3 Turbo"
+          ],
+          "notes": "Added native code-switching across ten languages.",
+          "source": "https://telnyx.com/release-notes/rime-arcana-v3-voices",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "coda",
+      "name": "Coda",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "coda",
+          "name": "Coda",
+          "released": "2026-05",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Flagship model pairing an LLM backbone with a speech engine trained on full-duplex conversation.",
+          "source": "https://telnyx.com/release-notes/rime-coda-tts",
+          "verified": false
+        },
+        {
+          "id": "coda-v2",
+          "name": "Coda v2",
+          "released": "2026-10",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Added per-request pronunciation control to Coda.",
+          "source": "https://docs.rime.ai/docs/models",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "modality": "audio",
+      "models": [
+        {
+          "id": "prism",
+          "name": "Prism",
+          "released": "2026-11",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Fine-tunable speech-to-speech model for enterprise voice applications.",
+          "source": "https://audioxpress.com/news/rime-launches-fine-tunable-speech-to-speech-model-for-enterprise-voice-applications",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

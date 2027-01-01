@@ -1,0 +1,28 @@
+{
+  "id": "mit",
+  "name": "Massachusetts Institute of Technology",
+  "country": "US",
+  "founded": 1861,
+  "kind": "academic",
+  "parent": null,
+  "url": "https://www.mit.edu",
+  "families": [
+    {
+      "id": "diffdock",
+      "name": "DiffDock",
+      "modality": "science",
+      "models": [
+        {
+          "id": "diffdock",
+          "name": "DiffDock",
+          "released": "2022-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Diffusion generative model for molecular docking.",
+          "source": "https://arxiv.org/abs/2210.01776",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "sakana-ai",
+  "name": "Sakana AI",
+  "country": "JP",
+  "founded": 2023,
+  "kind": "company",
+  "parent": null,
+  "url": "https://sakana.ai",
+  "families": [
+    {
+      "id": "evo-merge",
+      "name": "Evolutionary model merge",
+      "modality": "language",
+      "models": [
+        {
+          "id": "evollm-jp",
+          "name": "EvoLLM-JP",
+          "released": "2024-03-21",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "EvoVLM-JP",
+            "EvoSDXL-JP"
+          ],
+          "notes": "Japanese maths LLM produced by evolutionary merging of existing models, with a vision sibling EvoVLM-JP.",
+          "source": "https://arxiv.org/abs/2403.13187",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "AUGMXNT",
+              "name": "Shisa Gamma 7B v1",
+              "relation": "merge",
+              "source": "https://arxiv.org/abs/2403.13187"
+            },
+            {
+              "lab": "WizardLM",
+              "name": "WizardMath 7B v1.1",
+              "relation": "merge",
+              "source": "https://arxiv.org/abs/2403.13187"
+            },
+            {
+              "lab": "GAIR",
+              "name": "Abel 7B 002",
+              "relation": "merge",
+              "source": "https://arxiv.org/abs/2403.13187"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tinyswallow",
+      "name": "TinySwallow",
+      "modality": "language",
+      "models": [
+        {
+          "id": "tinyswallow-1-5b",
+          "name": "TinySwallow-1.5B",
+          "released": "2025-01-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Small Japanese model distilled with the TAID method, able to run on phones.",
+          "source": "https://arxiv.org/abs/2501.16937",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen2.5-32B-Instruct",
+              "relation": "distillation",
+              "source": "https://arxiv.org/abs/2501.16937"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research systems",
+      "modality": "science",
+      "models": [
+        {
+          "id": "the-ai-scientist",
+          "name": "The AI Scientist",
+          "released": "2024-08-13",
+          "status": "research",
+          "open_weights": true,
+          "variants": [
+            "The AI Scientist-v2"
+          ],
+          "notes": "Agentic system for fully automated scientific discovery, from idea to paper.",
+          "source": "https://arxiv.org/abs/2408.06292",
+          "verified": true
+        },
+        {
+          "id": "transformer-squared",
+          "name": "Transformer²",
+          "released": "2025-01",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Self-adaptive LLM that adjusts singular components of its weights per task.",
+          "source": "https://arxiv.org/abs/2501.06252",
+          "verified": true
+        },
+        {
+          "id": "continuous-thought-machine",
+          "name": "Continuous Thought Machine",
+          "released": "2025-05",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Neural architecture that uses neuron timing and synchronisation as its core representation.",
+          "source": "https://arxiv.org/abs/2505.05522",
+          "verified": true
+        },
+        {
+          "id": "shinkaevolve",
+          "name": "ShinkaEvolve",
+          "released": "2025-09",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Open framework for sample-efficient LLM-driven program evolution.",
+          "source": "https://arxiv.org/abs/2509.19349",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fugu",
+      "name": "Fugu",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sakana-fugu",
+          "name": "Sakana Fugu",
+          "released": "2026-06-22",
+          "status": "active",
+          "open_weights": false,
+          "variants": [
+            "Fugu Ultra",
+            "Fugu Max"
+          ],
+          "notes": "Multi-agent orchestration system that conducts several frontier models and is served as a single foundation model.",
+          "source": "https://sakana.ai/fugu-release/",
+          "verified": true
+        },
+        {
+          "id": "fugu-ultra-v1-1",
+          "name": "Fugu Ultra v1.1",
+          "released": "2026-07-24",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Update to the top Fugu tier.",
+          "source": "https://runtimewire.com/article/sakana-ai-fugu-ultra-v1-1",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "namazu",
+      "name": "Namazu",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sakana-namazu",
+          "name": "Sakana Namazu",
+          "released": "2026",
+          "status": "active",
+          "open_weights": false,
+          "notes": "Japanese model line reported by aggregators as post-trained from an open base; details not confirmed against Sakana's own pages.",
+          "source": null,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "sawara",
+      "name": "Sawara",
+      "modality": "language",
+      "models": [
+        {
+          "id": "sawara",
+          "name": "Sawara",
+          "released": "2026",
+          "status": "preview",
+          "open_weights": false,
+          "notes": "Announced family of agent-native models to be trained from scratch in Japan, with an open-weight Small planned for spring 2027.",
+          "source": "https://alphasignal.ai/news/sakana-ai-builds-sawara-an-agent-native-model-trained-from-scratch",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "id": "baai",
+  "name": "Beijing Academy of Artificial Intelligence (BAAI)",
+  "country": "CN",
+  "founded": 2018,
+  "kind": "nonprofit",
+  "parent": null,
+  "url": "https://www.baai.ac.cn",
+  "families": [
+    {
+      "id": "wudao",
+      "name": "WuDao and Aquila",
+      "modality": "language",
+      "models": [
+        {
+          "id": "wenlan-brivl",
+          "name": "WenLan (BriVL)",
+          "released": "2021-03-11",
+          "status": "research",
+          "open_weights": false,
+          "notes": "Two-tower Chinese image-text pre-training model built with Renmin University.",
+          "source": "https://arxiv.org/abs/2103.06561",
+          "verified": true
+        },
+        {
+          "id": "wudao-1-0",
+          "name": "WuDao 1.0",
+          "released": "2021-03-20",
+          "status": "retired",
+          "open_weights": false,
+          "variants": [
+            "WenYuan",
+            "WenLan",
+            "WenHui",
+            "WenSu"
+          ],
+          "notes": "First WuDao suite with WenYuan, WenLan, WenHui and WenSu models.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "wudao-2-0",
+          "name": "WuDao 2.0",
+          "released": "2021-06-01",
+          "status": "retired",
+          "open_weights": false,
+          "notes": "1.75-trillion-parameter multimodal model announced at the BAAI Conference.",
+          "source": null,
+          "verified": false
+        },
+        {
+          "id": "aquila",
+          "name": "Aquila",
+          "released": "2023-06-09",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Aquila-7B",
+            "AquilaChat-7B",
+            "AquilaCode"
+          ],
+          "notes": "First open bilingual LLM with Chinese regulatory-compliant data, in the FlagAI project.",
+          "source": "https://huggingface.co/BAAI/AquilaChat-7B",
+          "verified": true
+        },
+        {
+          "id": "aquila2",
+          "name": "Aquila2",
+          "released": "2023-10-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "7B",
+            "34B",
+            "70B-Expr"
+          ],
+          "notes": "Second-generation 7B and 34B models.",
+          "source": "https://huggingface.co/BAAI/AquilaChat2-34B",
+          "verified": true
+        },
+        {
+          "id": "bunny",
+          "name": "Bunny",
+          "released": "2024-02-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Family of lightweight multimodal models.",
+          "source": "https://arxiv.org/abs/2402.11530",
+          "verified": true
+        },
+        {
+          "id": "video-xl",
+          "name": "Video-XL",
+          "released": "2024-09-22",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "Video-XL-2"
+          ],
+          "notes": "Extra-long video-language model for hour-scale understanding.",
+          "source": "https://arxiv.org/abs/2409.14485",
+          "verified": true
+        },
+        {
+          "id": "arex-2",
+          "name": "AREX-2",
+          "released": "2026-09-29",
+          "status": "active",
+          "open_weights": true,
+          "notes": "27B long-horizon agent model trained on reflective tasks.",
+          "source": "https://huggingface.co/BAAI/AREX-2",
+          "verified": true,
+          "derived_from": [
+            {
+              "lab": "Alibaba",
+              "name": "Qwen3.8-27B",
+              "relation": "fine-tune",
+              "source": "https://huggingface.co/BAAI/AREX-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emu",
+      "name": "Emu",
+      "modality": "image",
+      "models": [
+        {
+          "id": "altdiffusion",
+          "name": "AltDiffusion",
+          "released": "2022-11-18",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multilingual text-to-image diffusion model.",
+          "source": "https://huggingface.co/BAAI/AltDiffusion-m9",
+          "verified": true
+        },
+        {
+          "id": "emu",
+          "name": "Emu",
+          "released": "2023-07-11",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Multimodal foundation model generating images and text in context.",
+          "source": "https://arxiv.org/abs/2307.05222",
+          "verified": true
+        },
+        {
+          "id": "emu2",
+          "name": "Emu2",
+          "released": "2023-12-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "37B generative multimodal model with strong in-context learning.",
+          "source": "https://arxiv.org/abs/2312.13286",
+          "verified": true
+        },
+        {
+          "id": "omnigen",
+          "name": "OmniGen",
+          "released": "2024-09-17",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified image generation model without task-specific modules.",
+          "source": "https://arxiv.org/abs/2409.11340",
+          "verified": true
+        },
+        {
+          "id": "emu3",
+          "name": "Emu3",
+          "released": "2024-09-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Next-token prediction alone for image, text and video.",
+          "source": "https://arxiv.org/abs/2409.18869",
+          "verified": true
+        },
+        {
+          "id": "nova",
+          "name": "NOVA",
+          "released": "2024-12-18",
+          "status": "research",
+          "open_weights": true,
+          "notes": "Autoregressive video generation without vector quantisation.",
+          "source": "https://arxiv.org/abs/2412.14169",
+          "verified": true
+        },
+        {
+          "id": "omnigen2",
+          "name": "OmniGen2",
+          "released": "2025-06-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Adds decoupled text and image decoding paths.",
+          "source": "https://arxiv.org/abs/2506.18871",
+          "verified": true
+        },
+        {
+          "id": "ursa",
+          "name": "URSA",
+          "released": "2025-10-23",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Uniform discrete diffusion model for video generation.",
+          "source": "https://huggingface.co/BAAI/URSA-1.7B-FSQ320",
+          "verified": true
+        },
+        {
+          "id": "emu3-5",
+          "name": "Emu3.5",
+          "released": "2025-10-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Native multimodal world model predicting the next state across vision and language.",
+          "source": "https://arxiv.org/abs/2510.26583",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "bge",
+      "name": "BGE",
+      "modality": "embedding",
+      "models": [
+        {
+          "id": "bge-v1",
+          "name": "BGE v1",
+          "released": "2023-08-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "small",
+            "base",
+            "large"
+          ],
+          "notes": "General embedding models that topped MTEB and C-MTEB at release.",
+          "source": "https://huggingface.co/BAAI/bge-large-zh",
+          "verified": true
+        },
+        {
+          "id": "bge-v1-5",
+          "name": "BGE v1.5",
+          "released": "2023-09-12",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "bge-small-en-v1.5",
+            "bge-base-en-v1.5",
+            "bge-large-en-v1.5",
+            "zh variants"
+          ],
+          "notes": "Update with a more reasonable similarity distribution.",
+          "source": "https://arxiv.org/abs/2309.07597",
+          "verified": true
+        },
+        {
+          "id": "bge-reranker",
+          "name": "bge-reranker",
+          "released": "2023-09-12",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "large"
+          ],
+          "notes": "Cross-encoder rerankers.",
+          "source": "https://huggingface.co/BAAI/bge-reranker-large",
+          "verified": true
+        },
+        {
+          "id": "llm-embedder",
+          "name": "LLM-Embedder",
+          "released": "2023-10-09",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified embedding model for retrieval augmentation of LLMs.",
+          "source": "https://huggingface.co/BAAI/llm-embedder",
+          "verified": true
+        },
+        {
+          "id": "bge-m3",
+          "name": "BGE-M3",
+          "released": "2024-01-30",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Multilingual, multi-function, multi-granularity embedding model.",
+          "source": "https://arxiv.org/abs/2402.03216",
+          "verified": true
+        },
+        {
+          "id": "bge-reranker-v2",
+          "name": "bge-reranker-v2",
+          "released": "2024-03-18",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "v2-m3",
+            "v2-gemma",
+            "v2-minicpm-layerwise",
+            "v2.5-gemma2-lightweight"
+          ],
+          "notes": "Multilingual and LLM-based rerankers.",
+          "source": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+          "verified": true
+        },
+        {
+          "id": "bge-en-icl",
+          "name": "bge-en-icl",
+          "released": "2024-07-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "bge-multilingual-gemma2"
+          ],
+          "notes": "LLM-based embedding model with in-context learning.",
+          "source": "https://huggingface.co/BAAI/bge-en-icl",
+          "verified": true
+        },
+        {
+          "id": "bge-vl",
+          "name": "BGE-VL",
+          "released": "2025-02-25",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "base",
+            "large",
+            "MLLM-S1",
+            "MLLM-S2",
+            "v1.5"
+          ],
+          "notes": "Multimodal embedding models trained on synthetic MegaPairs data.",
+          "source": "https://huggingface.co/BAAI/BGE-VL-large",
+          "verified": true
+        },
+        {
+          "id": "bge-code-v1",
+          "name": "bge-code-v1",
+          "released": "2025-05-15",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Code retrieval embedding model.",
+          "source": "https://huggingface.co/BAAI/bge-code-v1",
+          "verified": true
+        },
+        {
+          "id": "bge-reasoner-embed",
+          "name": "bge-reasoner-embed",
+          "released": "2025-09-22",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Embedding model for reasoning-intensive retrieval.",
+          "source": "https://huggingface.co/BAAI/bge-reasoner-embed-qwen3-8b-0923",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "eva",
+      "name": "EVA and vision models",
+      "modality": "vision",
+      "models": [
+        {
+          "id": "altclip",
+          "name": "AltCLIP",
+          "released": "2022-11-12",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "CLIP with a multilingual text encoder.",
+          "source": "https://arxiv.org/abs/2211.06679",
+          "verified": true
+        },
+        {
+          "id": "eva",
+          "name": "EVA",
+          "released": "2022-11-14",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Masked visual representation learning at billion-parameter scale.",
+          "source": "https://arxiv.org/abs/2211.07636",
+          "verified": true
+        },
+        {
+          "id": "painter",
+          "name": "Painter",
+          "released": "2022-12-05",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Generalist in-context visual learner.",
+          "source": "https://arxiv.org/abs/2212.02499",
+          "verified": true
+        },
+        {
+          "id": "eva-02",
+          "name": "EVA-02",
+          "released": "2023-03-20",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Next-generation transformer visual representation.",
+          "source": "https://arxiv.org/abs/2303.11331",
+          "verified": true
+        },
+        {
+          "id": "eva-clip",
+          "name": "EVA-CLIP",
+          "released": "2023-03-27",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Improved CLIP training recipes built on EVA.",
+          "source": "https://arxiv.org/abs/2303.15389",
+          "verified": true
+        },
+        {
+          "id": "seggpt",
+          "name": "SegGPT",
+          "released": "2023-04-06",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Segmenting everything in context.",
+          "source": "https://arxiv.org/abs/2304.03284",
+          "verified": true
+        },
+        {
+          "id": "uni3d",
+          "name": "Uni3D",
+          "released": "2023-10-10",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified 3D representation at scale.",
+          "source": "https://arxiv.org/abs/2310.06773",
+          "verified": true
+        },
+        {
+          "id": "eva-clip-18b",
+          "name": "EVA-CLIP-18B",
+          "released": "2024-02-06",
+          "status": "active",
+          "open_weights": true,
+          "notes": "Largest open CLIP model at 18B parameters.",
+          "source": "https://arxiv.org/abs/2402.04252",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "robobrain",
+      "name": "RoboBrain and world models",
+      "modality": "world",
+      "models": [
+        {
+          "id": "robobrain",
+          "name": "RoboBrain",
+          "released": "2025-02-28",
+          "status": "legacy",
+          "open_weights": true,
+          "notes": "Unified brain model for robotic manipulation.",
+          "source": "https://arxiv.org/abs/2502.21257",
+          "verified": true
+        },
+        {
+          "id": "robobrain-2-0",
+          "name": "RoboBrain 2.0",
+          "released": "2025-06-05",
+          "status": "legacy",
+          "open_weights": true,
+          "variants": [
+            "3B",
+            "7B",
+            "32B"
+          ],
+          "notes": "Embodied brain model in 3B, 7B and 32B sizes.",
+          "source": "https://huggingface.co/BAAI/RoboBrain2.0-7B",
+          "verified": true
+        },
+        {
+          "id": "robobrain-x0",
+          "name": "RoboBrain-X0",
+          "released": "2025-09-28",
+          "status": "preview",
+          "open_weights": true,
+          "notes": "Cross-embodiment model that drives robots through a unified action space.",
+          "source": "https://huggingface.co/BAAI/RoboBrain-X0-Preview",
+          "verified": true
+        },
+        {
+          "id": "robobrain-2-5",
+          "name": "RoboBrain 2.5",
+          "released": "2026-01-09",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "4B",
+            "8B"
+          ],
+          "notes": "Upgrade with stronger spatial and temporal reasoning.",
+          "source": "https://huggingface.co/BAAI/RoboBrain2.5-8B-NV",
+          "verified": true
+        },
+        {
+          "id": "orca",
+          "name": "Orca",
+          "released": "2026-07-12",
+          "status": "active",
+          "open_weights": true,
+          "notes": "General world foundation model from the Orca team.",
+          "source": "https://huggingface.co/BAAI/Orca-4B",
+          "verified": true
+        },
+        {
+          "id": "innata-0",
+          "name": "Innata-0",
+          "released": "2026-11-26",
+          "status": "active",
+          "open_weights": true,
+          "variants": [
+            "Understanding",
+            "ACWM",
+            "WAM",
+            "Hand"
+          ],
+          "notes": "Embodied family with understanding, world-action and hand models.",
+          "source": "https://huggingface.co/BAAI/Innata-0-Understanding",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}
