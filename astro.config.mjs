@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import agentMarkdown from './integrations/agent-markdown.mjs';
-import noindex from './integrations/noindex.mjs';
+import search from './integrations/search.mjs';
 
 // Every page is still prerendered to static HTML. The adapter only exists so the
 // one route that opts out (src/pages/api/early-access.ts) runs as a Vercel Function.
@@ -18,6 +18,6 @@ export default defineConfig({
   // and so is /yc/ (src/pages/yc/_index.astro).
   redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/', '/next': '/', '/fml/teaser': '/fml/', '/composability': '/stack/', '/yc': { status: 302, destination: '/startups/' }, '/studio': { status: 302, destination: '/apps/' } },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
-  // Every page is kept out of search engines for now (integrations/noindex.mjs).
-  integrations: [agentMarkdown(), noindex()],
+  // Which pages search engines may list, and the sitemap (integrations/search.mjs).
+  integrations: [agentMarkdown(), search()],
 });

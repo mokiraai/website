@@ -1,0 +1,72 @@
+---
+// The page for an address that doesn't exist: the stack as a drawing, with
+// one layer missing. Vercel serves it with a 404 status.
+import Stealth from '../layouts/Stealth.astro';
+import '../styles/product.css';
+
+// An isometric slab: its top face, left side and right side.
+const X = 210, W = 150, H = 75, T = 16;
+const slab = (y: number) => ({
+  top: `${X},${y - H} ${X + W},${y} ${X},${y + H} ${X - W},${y}`,
+  left: `${X - W},${y} ${X},${y + H} ${X},${y + H + T} ${X - W},${y + T}`,
+  right: `${X + W},${y} ${X},${y + H} ${X},${y + H + T} ${X + W},${y + T}`,
+  // The sides' other edges, for the dashed one: an edge drawn twice fills in its own gaps.
+  sides: `M${X - W} ${y}v${T}L${X} ${y + H + T}L${X + W} ${y + T}v${-T}M${X} ${y + H}v${T}`,
+});
+const MISSING = 1;
+const SLABS = [100, 172, 244, 316].map(slab).map((s, k) => ({ ...s, missing: k === MISSING }));
+
+const LINKS: [string, string, string][] = [
+  ['/desktop/', 'Mokira Desktop', 'Ask about your files with an open model on your Mac'],
+  ['/learn/local-llm/', 'Local LLMs, explained', 'What they are, what they need, what fits'],
+  ['/blog/', 'Blog', 'Notes from the Mokira team'],
+];
+---
+<Stealth title="Page not found · Mokira" description="There’s no page at this address.">
+  <div class="as nf">
+    <section class="shero as-two nf-hero">
+      <div>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>404 · Page not found</p>
+        <h1 class="hh1">This part is <em>missing.</em></h1>
+        <p class="hlede">There’s no page at this address. It may have moved, or the link may have a typo.</p>
+        <div class="as-acts">
+          <a class="btn-dl" href="/">Go to the homepage <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <svg class="nf-draw" viewBox="0 0 420 420" aria-hidden="true">
+        {[...SLABS].reverse().map((s) => (
+          s.missing
+            ? <g class="gone"><polygon points={s.top} /><path d={s.sides} /></g>
+            : <g><polygon points={s.left} /><polygon points={s.right} /><polygon points={s.top} /></g>
+        ))}
+        <path class="lead" d="M360 172H404" />
+        <text x="404" y="160" text-anchor="end">404</text>
+      </svg>
+    </section>
+    <nav class="hsec in nf-links" aria-label="Places to go from here">
+      <p class="kicker">Try one of these</p>
+      <div>{LINKS.map(([href, name, line]) => <a href={href}><b>{name} <span aria-hidden="true">→</span></b><small>{line}</small></a>)}</div>
+    </nav>
+  </div>
+</Stealth>
+
+<style>
+  .nf-hero{align-items:center;max-width:none}
+  .nf-draw{display:block;width:100%;max-width:440px;margin-inline:auto}
+  .nf-draw polygon{fill:var(--surface);stroke:var(--ink);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .nf-draw .gone :is(polygon,path){fill:none;stroke:#2b55c4;stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+  .nf-draw .lead{stroke:#2b55c4;stroke-width:1;vector-effect:non-scaling-stroke}
+  .nf-draw text{fill:#2b55c4;font:500 13px var(--mono);letter-spacing:.1em}
+  .nf-links > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid var(--rule)}
+  .nf-links a{display:block;padding:22px 24px 24px;background:var(--surface);color:var(--ink);text-decoration:none;transition:background .15s}
+  .nf-links a + a{border-left:1px solid var(--line)}
+  .nf-links a:hover{background:var(--fill)}
+  .nf-links a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .nf-links b{display:block;font-weight:500;font-size:16px}
+  .nf-links small{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.5}
+  @media (max-width:980px){
+    .nf-draw{max-width:300px}
+    .nf-links > div{grid-template-columns:minmax(0,1fr)}
+    .nf-links a + a{border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
