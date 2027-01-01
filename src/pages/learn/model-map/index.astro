@@ -41,11 +41,13 @@ const v = Date.now().toString(36);
 <div class="mm-main">
   <section id="v-map" class="view" aria-label="Map">
     <div id="map" class="map" tabindex="0" aria-label="Map of labs. Drag to pan, scroll to zoom, click a lab to open its tree of models."></div>
+    <canvas id="map3d" class="map3d" tabindex="0" hidden aria-label="3D view of the map: labs around a cylinder, height by release date. Drag to turn, scroll to zoom."></canvas>
     <div class="map-tools">
       <a href="#map" class="btn" id="m-back" aria-label="Back to the map of labs" hidden><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button type="button" class="btn" id="z-in" aria-label="Zoom in">+</button>
       <button type="button" class="btn" id="z-out" aria-label="Zoom out">−</button>
       <button type="button" class="btn" id="z-fit">Fill</button>
+      <div class="seg" id="dim-switch" role="group" aria-label="Map dimensions" hidden><button type="button" id="d-2d" aria-pressed="true">2D</button><button type="button" id="d-3d" aria-pressed="false">3D</button></div>
       <label class="m-select" id="m-scope"><span>Labs shown</span><select id="m-top"><option value="world">World view</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="all">All labs, as dots</option></select></label>
       <label class="m-select" id="m-by-wrap"><span>In</span><select id="m-region"><option value="">All regions</option></select></label>
       <label class="f-check" id="m-current-wrap"><input id="m-current" type="checkbox" checked><span>Current models only</span></label>

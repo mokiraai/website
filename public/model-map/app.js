@@ -2,6 +2,10 @@
 // The same stamp is passed on to tree.js and data.json.
 const STAMP = new URL(import.meta.url).search;
 const { REGIONS, STATUS_LABEL, TREE_CSS, mark, renderRadial } = await import('./tree.js' + STAMP);
+// The 3D mode is not released. It is only switched on when the page runs on a developer's own machine,
+// and its code is only fetched there.
+const ENABLE_3D = ['localhost', '127.0.0.1'].includes(location.hostname);
+const { create3D } = ENABLE_3D ? await import('./map3d.js' + STAMP) : { create3D: null };
 
 const MODALITY = { language: 'Language', code: 'Code', image: 'Image', video: 'Video', audio: 'Audio', embedding: 'Embedding', vision: 'Vision', '3d': '3D', world: 'World & robotics', science: 'Science' };
 const KIND = { company: 'Company', academic: 'Academic', nonprofit: 'Non-profit', government: 'Government', community: 'Community' };
@@ -20,7 +24,7 @@ const statusHTML = (st, rid = 'na') => `<span class="st st-${st}"><svg viewBox="
 
 let labs = [], models = [];
 const byId = new Map();
-const state = { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true, from: '2022' };
+const state = { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true, from: '2022', dim: '2d' };
 let selected = null;
 
 /* ---------- data ---------- */
@@ -198,11 +202,81 @@ function drawMap(turned) {
     : 'Click a model for its details, or a lab name for its full tree. Swipe sideways to spin the wheel; scroll or pinch to zoom.';
   if (turned) apply(true); else fit();
   paintMap(matcher()); markSelected();
+  sync3D();
+}
+// ---- 3D mode ----
+// The same selection as the flat map, handed to map3d.js as labs -> families -> models with dates.
+let m3 = null;
+function sceneSpec() {
+  const match = matcher(), mode = mapMode();
+  const ok = (m) => m.released && (mode === 'lab' || (match(m) && (mode !== 'tree' || !state.current || isCurrent(m))));
+  let picked;
+  if (mode === 'lab') picked = labs.filter((l) => l.id === mapLab);
+  else {
+    const ranked = labs.filter((l) => l.families.some((fm) => fm.models.some(ok))).sort((x, y) => x.rank - y.rank);
+    picked = mode === 'all' ? ranked : state.top === 'world' ? REGIONS.flatMap((r) => ranked.filter((l) => l.region === r.id).slice(0, WORLD[r.id])) : ranked.slice(0, Number(state.top));
+    const regionAt = (l) => REGIONS.findIndex((r) => r.id === l.region);
+    picked.sort((x, y) => regionAt(x) - regionAt(y) || x.rank - y.rank);
+  }
+  return picked.map((lab) => ({
+    id: lab.id, name: lab.name, rid: lab.region,
+    fams: lab.families.map((fm) => ({ name: fm.name, models: fm.models.filter(ok).map((m) => ({
+      id: m.gid, name: m.name, status: m.status, t: monthOf(m.released),
+      prio: (isCurrent(m) ? 3 : m.status === 'legacy' ? 2 : 1) * 1e5 + Number(m.released.replace(/-/g, '').padEnd(8, '0')) / 1e3,
+    })) })).filter((fm) => fm.models.length),
+  })).filter((l) => l.fams.length);
+}
+function sync3D() {
+  if (!ENABLE_3D) { state.dim = '2d'; return; }
+  const on = state.dim === '3d';
+  $('v-map').classList.toggle('is-3d', on);
+  $('map3d').hidden = !on;
+  $('d-2d').setAttribute('aria-pressed', String(!on)); $('d-3d').setAttribute('aria-pressed', String(on));
+  if (!on || !labs.length || $('v-map').hidden) return;
+  if (!m3) {
+    const css = getComputedStyle($('mm-pin').closest('.mm')), get = (n) => css.getPropertyValue(n).trim();
+    m3 = create3D($('map3d'), {
+      colors: { ink: get('--ink'), paper: get('--paper'), line: get('--line'), muted: get('--muted'), region: Object.fromEntries(REGIONS.map((r) => [r.id, get('--r-' + r.id)])) },
+      onHover: (hit, x, y) => {
+        hideTip();
+        if (!hit) return;
+        tipXY = [x, y];
+        const el = hit.kind === 'lab' ? { dataset: { lab: hit.id }, closest: () => null } : { dataset: { id: hit.id }, closest: () => true };
+        tipFor = el; tipTimer = setTimeout(() => showTip(el), TIP_DELAY);
+      },
+      onPick: (hit) => { if (hit.kind === 'lab') location.hash = 'lab-' + hit.id; else openDetail(hit.id); },
+    });
+  }
+  m3.resize();
+  m3.setScene(sceneSpec());
+  $('map-hint').textContent = 'Height is release date, oldest at the bottom. Drag to turn, swipe sideways to spin, scroll or pinch to zoom. Click a model or a lab name.';
+}
+// What the centre label's hover card says: which view this is, and what the settings are leaving in or out.
+function viewHTML() {
+  const lab = mapLab && labs.find((l) => l.id === mapLab), mode = mapMode();
+  let title, lead;
+  if (lab) { title = lab.name; lead = `Every model ${lab.name} has released, current and past, grouped into its ${lab.families.length} ${lab.families.length === 1 ? 'family' : 'families'}.`; }
+  else if (mode === 'all') { title = 'All labs'; lead = 'Every lab on the map as a dot, grouped by region and sized by its number of models. Individual models are not drawn.'; }
+  else if (state.top === 'world') { title = 'World view'; lead = 'Leading labs from every region: ' + REGIONS.filter((r) => WORLD[r.id]).map((r) => `${WORLD[r.id]} from ${r.name}`).join(', ') + '.'; }
+  else { title = `Top ${state.top} labs`; lead = `The ${state.top} most prominent labs in the map's editorial ranking.`; }
+  const rows = [];
+  if (mode === 'tree') rows.push(['Models', state.current ? 'Current only (active and preview)' : 'Every status, current and past']);
+  if (state.region) rows.push(['Region', REGIONS.find((r) => r.id === state.region).name]);
+  if (state.modality) rows.push(['Type', MODALITY[state.modality]]);
+  if (state.status) rows.push(['Status', STATUS_LABEL[state.status]]);
+  if (state.open) rows.push(['Weights', 'Open weights only']);
+  if (state.q) rows.push(['Search', `“${esc(state.q)}”`]);
+  const shown = svg ? svg.querySelectorAll('.m').length : 0;
+  rows.unshift(['Showing', mode === 'all' ? `${num(shown)} labs, ${num(models.length)} models between them` : `${num(shown)} of ${num(models.length)} models`]);
+  const note = filtering() && mode !== 'tree' ? 'In this view the filters dim what does not match instead of removing it.' : 'Change the view with the controls above the map.';
+  tipEl.className = lab ? `tip r-${lab.region}` : 'tip';
+  return `<p class="tip-k">You are looking at</p><p class="tip-t">${esc(title)}</p><p class="tip-n">${lead}</p><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="tip-h">${note}</p>`;
 }
 // Hover card: rest the cursor on a model or lab for about a third of a second and a short summary appears beside it.
 const TIP_DELAY = 350;
 let tipEl = null, tipTimer = 0, tipFor = null, tipXY = [0, 0];
 function tipHTML(el) {
+  if (el.classList && el.classList.contains('root')) return viewHTML();
   const labId = el.dataset.lab || (!el.closest('#tl') && mapMode() === 'all' ? el.dataset.id : null);
   if (labId) {
     const lab = labs.find((l) => l.id === labId);
@@ -247,7 +321,7 @@ function wireMap() {
   map.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; pinch = 0; hideTip(); });
   map.addEventListener('pointermove', (e) => {
     tipXY = [e.clientX, e.clientY];
-    const over = e.buttons ? null : e.target.closest('.m, .pill[data-lab]');
+    const over = e.buttons ? null : e.target.closest('.m, .pill[data-lab], .root');
     if (over === tipFor) return;
     hideTip();
     tipFor = over;
@@ -317,10 +391,12 @@ function wireMap() {
     if (e.key === '+' || e.key === '=') zoomCentre(1.4);
     if (e.key === '-') zoomCentre(1 / 1.4);
   });
-  $('z-in').onclick = () => zoomCentre(1.5);
-  $('z-out').onclick = () => zoomCentre(1 / 1.5);
-  $('z-fit').onclick = fit;
-  new ResizeObserver(() => { if (svg && !$('v-map').hidden && !view.touched) fit(); }).observe(map);
+  $('z-in').onclick = () => (state.dim === '3d' && m3 ? m3.zoom(1 / 1.3) : zoomCentre(1.5));
+  $('z-out').onclick = () => (state.dim === '3d' && m3 ? m3.zoom(1.3) : zoomCentre(1 / 1.5));
+  $('z-fit').onclick = () => (state.dim === '3d' && m3 ? m3.home() : fit());
+  $('d-2d').onclick = () => { state.dim = '2d'; drawn = null; drawMap(); };
+  $('d-3d').onclick = () => { state.dim = '3d'; sync3D(); };
+  new ResizeObserver(() => { if (svg && !$('v-map').hidden && !view.touched) fit(); if (m3 && state.dim === '3d') m3.resize(); }).observe(map);
 }
 function box() { const r = $('map').getBoundingClientRect(); return { w: r.width || 800, h: r.height || 600, x: r.left, y: r.top }; }
 function fit() {
@@ -514,6 +590,7 @@ function paint() {
   $('f-count').textContent = filtering() ? `${num(n)} of ${num(models.length)} models` : `${num(models.length)} models`;
   $('f-reset').hidden = !filtering();
   paintMap(match); paintTimeline(match); paintCatalog(match); paintLineage(match);
+  sync3D();
 }
 function route() {
   const h = location.hash.slice(1);
@@ -576,6 +653,7 @@ function start(saved) {
     const st = document.createElement('style');
     st.textContent = TREE_CSS;
     document.head.appendChild(st);
+    $('dim-switch').hidden = !ENABLE_3D;
     wireMap();
     route();
     paint();
@@ -601,7 +679,8 @@ function start(saved) {
   $('f-reset').onclick = () => { Object.assign(state, { q: '', region: '', modality: '', status: '', open: false }); syncInputs(); paint(); };
   // Back to how the map opens: World view, current models, no filters, fitted to the stage.
   $('m-reset').onclick = () => {
-    Object.assign(state, { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true });
+    Object.assign(state, { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true, dim: '2d' });
+    if (m3) m3.home();
     syncInputs();
     closeDetail();
     drawn = null;
