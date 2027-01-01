@@ -28,6 +28,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/openaccess-ai-collective/wizard-mega-13b"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/wizard-mega-13b"
+            }
           ]
         },
         {
@@ -45,6 +58,19 @@
               "name": "LLaMA 13B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/openaccess-ai-collective/manticore-13b"
+            }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/manticore-13b"
             }
           ]
         },
@@ -64,6 +90,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/openaccess-ai-collective/hippogriff-30b-chat"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/hippogriff-30b-chat"
+            }
           ]
         },
         {
@@ -74,7 +113,21 @@
           "open_weights": true,
           "notes": "Instruction model trained only on fully open datasets.",
           "source": "https://huggingface.co/openaccess-ai-collective/minotaur-13b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/minotaur-13b"
+            }
+          ]
         },
         {
           "id": "minotaur-15b",
@@ -91,6 +144,19 @@
               "name": "StarCoderPlus",
               "relation": "fine-tune",
               "source": "https://huggingface.co/openaccess-ai-collective/minotaur-15b"
+            }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/minotaur-15b"
             }
           ]
         },
@@ -109,6 +175,20 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/openaccess-ai-collective/jackalope-7b"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openaccess-ai-collective/jackalope-7b"
             }
           ]
         }

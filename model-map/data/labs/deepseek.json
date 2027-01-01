@@ -26,7 +26,21 @@
           ],
           "notes": "DeepSeek's first release, a family of open code models trained from scratch on 2T tokens.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-coder-33b-instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "33.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-coder-33b-instruct"
+            }
+          ]
         },
         {
           "id": "deepseek-coder-v1-5",
@@ -40,7 +54,21 @@
           ],
           "notes": "7B code model continued from the DeepSeek LLM 7B base.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5",
-          "verified": true
+          "verified": true,
+          "parameters": "6.91B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5"
+            }
+          ]
         },
         {
           "id": "deepseek-coder-v2",
@@ -54,7 +82,21 @@
           ],
           "notes": "236B MoE code model built on DeepSeek-V2 that rivalled closed models on coding benchmarks.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "236B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct"
+            }
+          ]
         }
       ]
     },
@@ -75,7 +117,20 @@
           ],
           "notes": "First general-purpose DeepSeek chat models, in 7B and 67B sizes.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat"
+            }
+          ]
         },
         {
           "id": "deepseekmoe-16b",
@@ -85,7 +140,21 @@
           "open_weights": true,
           "notes": "Research release introducing the fine-grained mixture-of-experts design later used in V2 and V3.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat",
-          "verified": true
+          "verified": true,
+          "parameters": "16.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat"
+            }
+          ]
         },
         {
           "id": "deepseek-v2",
@@ -99,7 +168,21 @@
           ],
           "notes": "236B MoE model with Multi-head Latent Attention that set a new low in API pricing.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2",
-          "verified": true
+          "verified": true,
+          "parameters": "236B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2"
+            }
+          ]
         },
         {
           "id": "deepseek-v2-5",
@@ -112,7 +195,21 @@
           ],
           "notes": "Merged the V2 chat and Coder-V2 lines into a single model.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2.5",
-          "verified": true
+          "verified": true,
+          "parameters": "236B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2.5"
+            }
+          ]
         },
         {
           "id": "deepseek-v3",
@@ -126,7 +223,21 @@
           ],
           "notes": "671B MoE flagship (37B active) that matched leading closed models at a fraction of the training cost.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
-          "verified": true
+          "verified": true,
+          "parameters": "684B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+            }
+          ]
         },
         {
           "id": "deepseek-v3-1",
@@ -140,7 +251,22 @@
           ],
           "notes": "Hybrid thinking/non-thinking model that unified the V3 and R1 lines.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "684B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+            }
+          ]
         },
         {
           "id": "deepseek-v3-2-exp",
@@ -153,7 +279,22 @@
           ],
           "notes": "Experimental release introducing DeepSeek Sparse Attention for cheaper long-context inference.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "685B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp"
+            }
+          ]
         },
         {
           "id": "deepseek-v3-2",
@@ -163,7 +304,22 @@
           "open_weights": true,
           "notes": "Production version of the sparse-attention V3.2 line with stronger agentic and reasoning performance.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "685B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+            }
+          ]
         },
         {
           "id": "deepseek-v3-2-speciale",
@@ -173,7 +329,22 @@
           "open_weights": true,
           "notes": "Maximum-reasoning variant of V3.2 aimed at hard maths and reasoning tasks.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "685B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale"
+            }
+          ]
         },
         {
           "id": "deepseek-v4-pro",
@@ -189,7 +360,29 @@
           ],
           "notes": "1.6T-parameter MoE flagship (49B active) with a 1M-token context, released as a preview under MIT; API traffic was routed to V4.1-Flash from September 2026.",
           "source": "https://api-docs.deepseek.com/news/news260424",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.6T",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "DeepSeek API",
+              "url": "https://api-docs.deepseek.com/quick_start/pricing"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+            }
+          ],
+          "facts_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
         },
         {
           "id": "deepseek-v4-flash",
@@ -204,7 +397,24 @@
           ],
           "notes": "284B MoE (13B active) efficient tier of V4 with 1M context, which replaced the deepseek-chat and deepseek-reasoner endpoints.",
           "source": "https://api-docs.deepseek.com/news/news260424",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "284B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+            }
+          ],
+          "facts_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
         },
         {
           "id": "deepseek-v4-flash-vision-exp",
@@ -214,7 +424,23 @@
           "open_weights": true,
           "notes": "Experimental image-input version of V4-Flash released as open weights.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "305B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+            }
+          ]
         },
         {
           "id": "deepseek-v4-1-flash",
@@ -228,7 +454,29 @@
           ],
           "notes": "552B natively multimodal MoE on a new architecture with a far smaller KV cache, and DeepSeek's current default API model.",
           "source": "https://api-docs.deepseek.com/news/news260910",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "DeepSeek API",
+              "url": "https://api-docs.deepseek.com/quick_start/pricing"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+            }
+          ],
+          "facts_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
         }
       ]
     },
@@ -259,7 +507,22 @@
           ],
           "notes": "Open reasoning model trained with large-scale RL whose release triggered a global reassessment of Chinese AI.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "684B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+            }
+          ]
         },
         {
           "id": "deepseek-r1-distill-qwen-1-5b",
@@ -282,6 +545,21 @@
               "name": "DeepSeek-R1",
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+            }
+          ],
+          "license": "mit",
+          "parameters": "1.78B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
             }
           ]
         },
@@ -307,6 +585,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
             }
+          ],
+          "license": "mit",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+            }
           ]
         },
         {
@@ -330,6 +623,21 @@
               "name": "DeepSeek-R1",
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+            }
+          ],
+          "license": "mit",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
             }
           ]
         },
@@ -355,6 +663,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
             }
+          ],
+          "license": "mit",
+          "parameters": "14.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+            }
           ]
         },
         {
@@ -378,6 +701,21 @@
               "name": "DeepSeek-R1",
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+            }
+          ],
+          "license": "mit",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
             }
           ]
         },
@@ -403,6 +741,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
             }
+          ],
+          "license": "mit",
+          "parameters": "70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+            }
           ]
         },
         {
@@ -427,6 +780,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
             }
+          ],
+          "license": "mit",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+            }
           ]
         }
       ]
@@ -448,7 +816,22 @@
           ],
           "notes": "Open vision-language chat models in 1.3B and 7B sizes.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat",
-          "verified": true
+          "verified": true,
+          "parameters": "7.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat"
+            }
+          ]
         },
         {
           "id": "deepseek-vl2",
@@ -462,7 +845,22 @@
           ],
           "notes": "MoE vision-language models with dynamic tiling for high-resolution images.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-vl2",
-          "verified": true
+          "verified": true,
+          "parameters": "27.5B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-vl2"
+            }
+          ]
         }
       ]
     },
@@ -479,7 +877,16 @@
           "open_weights": true,
           "notes": "Unified autoregressive model for both image understanding and generation with decoupled visual encoders.",
           "source": "https://huggingface.co/deepseek-ai/Janus-1.3B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "2.09B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/Janus-1.3B"
+            }
+          ]
         },
         {
           "id": "janusflow",
@@ -489,7 +896,16 @@
           "open_weights": true,
           "notes": "Combines autoregressive language modelling with rectified flow for image generation.",
           "source": "https://huggingface.co/deepseek-ai/JanusFlow-1.3B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "2.05B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/JanusFlow-1.3B"
+            }
+          ]
         },
         {
           "id": "janus-pro",
@@ -503,7 +919,15 @@
           ],
           "notes": "Scaled-up Janus released days after R1 that outperformed DALL-E 3 on text-to-image benchmarks.",
           "source": "https://huggingface.co/deepseek-ai/Janus-Pro-7B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/Janus-Pro-7B"
+            }
+          ]
         }
       ]
     },
@@ -520,7 +944,23 @@
           "open_weights": true,
           "notes": "Document OCR model that compresses page images into few vision tokens (contexts optical compression).",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR"
+            }
+          ]
         },
         {
           "id": "deepseek-ocr-2",
@@ -530,7 +970,23 @@
           "open_weights": true,
           "notes": "Second-generation optical-compression OCR model.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.39B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2"
+            }
+          ]
         }
       ]
     },
@@ -552,7 +1008,20 @@
           ],
           "notes": "Maths-specialised 7B model whose paper introduced the GRPO reinforcement-learning algorithm.",
           "source": "https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct"
+            }
+          ]
         },
         {
           "id": "deepseek-prover-v1-5",
@@ -567,7 +1036,15 @@
           ],
           "notes": "Adds proof-assistant feedback with RL and Monte-Carlo tree search to the Lean 4 prover.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL",
-          "verified": true
+          "verified": true,
+          "parameters": "6.91B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL"
+            }
+          ]
         },
         {
           "id": "deepseek-prover-v1",
@@ -577,7 +1054,15 @@
           "open_weights": true,
           "notes": "Lean 4 theorem prover trained on large-scale synthetic proof data.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1",
-          "verified": true
+          "verified": true,
+          "parameters": "6.91B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1"
+            }
+          ]
         },
         {
           "id": "deepseek-prover-v2",
@@ -591,7 +1076,21 @@
           ],
           "notes": "Lean 4 prover using subgoal decomposition, released in 7B and 671B sizes.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-671B",
-          "verified": true
+          "verified": true,
+          "parameters": "684B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-671B"
+            }
+          ]
         },
         {
           "id": "deepseek-math-v2",
@@ -601,7 +1100,22 @@
           "open_weights": true,
           "notes": "Self-verifying mathematical reasoning model built for olympiad-level proofs.",
           "source": "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "685B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2"
+            }
+          ]
         }
       ]
     }

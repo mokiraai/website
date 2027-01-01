@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Fully open-source biomolecular structure prediction model from MIT approaching AlphaFold 3 accuracy.",
           "source": "https://jclinic.mit.edu/boltz-1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/jwohlwend/boltz"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/boltz-community/boltz-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/boltz-community/boltz-1"
         },
         {
           "id": "boltz-2",
@@ -30,7 +44,21 @@
           "open_weights": true,
           "notes": "Open-source model jointly predicting structure and binding affinity, developed with Recursion and released under the MIT licence.",
           "source": "https://jclinic.mit.edu/boltz-2-towards-accurate-and-efficient-binding-affinity-prediction/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/jwohlwend/boltz"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/boltz-community/boltz-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/boltz-community/boltz-2"
         },
         {
           "id": "boltzgen",
@@ -40,7 +68,21 @@
           "open_weights": true,
           "notes": "Open generative model for universal binder design.",
           "source": "https://jclinic.mit.edu/boltzgen/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/HannesStark/boltzgen"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/boltzgen/boltzgen-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/boltzgen/boltzgen-1"
         },
         {
           "id": "boltzprot-1",
@@ -50,7 +92,15 @@
           "open_weights": false,
           "notes": "Proprietary protein design pipeline built on a protein-protein affinity model, offered via Boltz Lab and the Boltz API.",
           "source": "https://latent.space/wiki/boltz/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Boltz Lab",
+              "url": "https://boltz.bio/"
+            }
+          ],
+          "facts_source": "https://boltz.bio/"
         },
         {
           "id": "boltzmol-1",
@@ -60,7 +110,15 @@
           "open_weights": false,
           "notes": "Proprietary generative small-molecule hit-finding pipeline.",
           "source": "https://latent.space/wiki/boltz/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Boltz Lab",
+              "url": "https://boltz.bio/"
+            }
+          ],
+          "facts_source": "https://boltz.bio/"
         }
       ]
     }

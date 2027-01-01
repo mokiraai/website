@@ -23,7 +23,22 @@
           ],
           "notes": "First open-source release of the Fish Speech TTS system.",
           "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.0.0",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/fish-speech-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/fish-speech-1"
         },
         {
           "id": "fish-speech-1-2",
@@ -33,7 +48,22 @@
           "open_weights": true,
           "notes": "Trained on about 300,000 hours of English, Chinese and Japanese audio.",
           "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.2",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/fish-speech-1.2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/fish-speech-1.2"
         },
         {
           "id": "fish-speech-1-4",
@@ -43,7 +73,22 @@
           "open_weights": true,
           "notes": "Extended training data to 700,000 hours and eight languages.",
           "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.4.0",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/fish-speech-1.4"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/fish-speech-1.4"
         },
         {
           "id": "fish-speech-1-5",
@@ -53,7 +98,22 @@
           "open_weights": true,
           "notes": "Trained on over a million hours across 13 languages.",
           "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.5.0",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/fish-speech-1.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/fish-speech-1.5"
         }
       ]
     },
@@ -73,7 +133,15 @@
           ],
           "notes": "4B-parameter expressive TTS with emotion markers; the hosted s1 model was scheduled to retire on 31 December 2026.",
           "source": "https://www.businesswire.com/news/home/20250603787428/en",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-12-31",
+          "facts_source": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
         },
         {
           "id": "s2",
@@ -86,7 +154,28 @@
           ],
           "notes": "Open-sourced multi-speaker, multi-turn TTS with natural-language instruction control.",
           "source": "https://arxiv.org/abs/2603.08823",
-          "verified": true
+          "verified": true,
+          "license": "Fish Audio Research License",
+          "parameters": "4.56B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/s2-pro"
+            },
+            {
+              "kind": "api",
+              "label": "Fish Audio API",
+              "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/s2-pro"
         },
         {
           "id": "s2-1-pro",
@@ -96,7 +185,21 @@
           "open_weights": false,
           "notes": "Hosted update to S2 Pro.",
           "source": "https://docs.fish.audio/developer-guide/getting-started/changelog.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Fish Audio API",
+              "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+            }
+          ],
+          "facts_source": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
         },
         {
           "id": "drama-3",
@@ -106,7 +209,28 @@
           "open_weights": true,
           "notes": "Expressive performance model with open weights under a revenue-capped community licence.",
           "source": "https://fish.audio/blog/fish-audio-drama-3/",
-          "verified": true
+          "verified": true,
+          "license": "Fish Audio Community License",
+          "parameters": "35B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/fishaudio/drama-3"
+            },
+            {
+              "kind": "api",
+              "label": "Fish Audio API",
+              "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/fishaudio/drama-3"
         },
         {
           "id": "s3-pro",
@@ -116,7 +240,21 @@
           "open_weights": false,
           "notes": "API-only flagship aimed at live voice agents, with tiered support for 68 languages.",
           "source": "https://fish.audio/blog/fish-audio-s3-pro/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Fish Audio API",
+              "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+            }
+          ],
+          "facts_source": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
         }
       ]
     },
@@ -133,7 +271,21 @@
           "open_weights": false,
           "notes": "Speech-to-text model for recordings, launched alongside S3 Pro.",
           "source": "https://www.voiceaispace.com/articles/fish-audio-s3-pro-transcribe-stream-2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Fish Audio API",
+              "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+            }
+          ],
+          "facts_source": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
         }
       ]
     }

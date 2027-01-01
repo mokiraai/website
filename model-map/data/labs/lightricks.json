@@ -27,7 +27,21 @@
           ],
           "notes": "Open-weight DiT video model (about 2B parameters) able to generate faster than real time.",
           "source": "https://huggingface.co/Lightricks/LTX-Video",
-          "verified": true
+          "verified": true,
+          "parameters": "1.92B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-Video"
+            }
+          ]
         },
         {
           "id": "ltxv-13b",
@@ -42,7 +56,28 @@
           ],
           "notes": "13B-parameter LTX-Video model (0.9.7) with multiscale rendering, followed by 0.9.8 for long-form generation.",
           "source": "https://www.prnewswire.com/news-releases/lightricks-launches-13b-parameters-ltx-video-model-breakthrough-rendering-approach-generates-high-quality-efficient-ai-video-30x-faster-than-comparable-models-302447660.html",
-          "verified": true
+          "verified": true,
+          "parameters": "13B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-Video"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Lightricks/LTX-Video"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Lightricks/LTX-Video"
         },
         {
           "id": "ltx-2",
@@ -56,7 +91,30 @@
           ],
           "notes": "Joint audio-video foundation model with native 4K, announced October 2025 and released with open weights on 2026-01-06.",
           "source": "https://ltx.io/blog/ltx-2-is-now-open-source",
-          "verified": true
+          "verified": true,
+          "license": "LTX-2 Community License Agreement",
+          "parameters": "19B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-2"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Lightricks/LTX-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Lightricks/LTX-2"
         },
         {
           "id": "ltx-2-3",
@@ -70,7 +128,20 @@
           ],
           "notes": "Refinement of LTX-2 with sharper video, native portrait and cleaner audio.",
           "source": "https://huggingface.co/Lightricks/LTX-2.3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-2.3"
+            }
+          ]
         },
         {
           "id": "ltx-2-5",
@@ -84,7 +155,20 @@
           ],
           "notes": "Adds native multi-shot generation, a diffusion video decoder and a Gemma-based text encoder.",
           "source": "https://huggingface.co/Lightricks/LTX-2.5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-2.5"
+            }
+          ]
         },
         {
           "id": "ltx-alphagen",
@@ -94,7 +178,13 @@
           "open_weights": false,
           "notes": "LTX model listed in Runway's changelog on 2026-11-13; no Lightricks announcement was found.",
           "source": "https://runway.com/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ]
         }
       ]
     }

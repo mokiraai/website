@@ -20,7 +20,15 @@
           "open_weights": false,
           "notes": "First empathic voice interface, which read vocal expression and answered in an emotionally matched voice.",
           "source": "https://www.hume.ai/blog/series-b-evi-announcement",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ]
         },
         {
           "id": "evi-2",
@@ -30,7 +38,15 @@
           "open_weights": false,
           "notes": "Speech-to-speech foundation model with lower latency and adjustable voices.",
           "source": "https://venturebeat.com/ai/who-needs-gpt-4o-voice-mode-humes-evi-2-is-here-with-emotionally-inflected-voice-ai-and-api",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ]
         },
         {
           "id": "evi-3",
@@ -40,7 +56,17 @@
           "open_weights": false,
           "notes": "Speech-language model that can speak in any voice or style created from a prompt.",
           "source": "https://hume.ai/blog/introducing-evi-3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "retired_on": "2026-11-13",
+          "facts_source": "https://dev.hume.ai/home/support/retired-voice-apis"
         },
         {
           "id": "evi-4-mini",
@@ -50,7 +76,17 @@
           "open_weights": false,
           "notes": "Multilingual speech-to-speech model built on Octave 2 that pairs with an external LLM; the hosted EVI API was retired on 13 November 2026.",
           "source": "https://www.testingcatalog.com/hume-ai-launches-octave-2-and-evi-4-mini-voice-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "retired_on": "2026-11-13",
+          "facts_source": "https://dev.hume.ai/home/support/retired-voice-apis"
         }
       ]
     },
@@ -67,7 +103,15 @@
           "open_weights": false,
           "notes": "LLM-based text-to-speech model that interprets the meaning of the script to decide delivery; first announced in December 2024.",
           "source": "https://venturebeat.com/ai/hume-launches-text-to-speech-model-octave",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-11-13",
+          "facts_source": "https://dev.hume.ai/home/support/retired-voice-apis"
         },
         {
           "id": "octave-2",
@@ -77,7 +121,15 @@
           "open_weights": false,
           "notes": "Faster multilingual successor with voice conversion and phoneme editing; the hosted Octave API was retired on 13 November 2026.",
           "source": "https://hume.ai/blog/octave-2-launch",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-11-13",
+          "facts_source": "https://dev.hume.ai/home/support/retired-voice-apis"
         }
       ]
     },
@@ -98,7 +150,28 @@
           ],
           "notes": "Open-source speech-language model (Text-Acoustic Dual Alignment) that aligns text and audio tokens one-to-one.",
           "source": "https://www.hume.ai/blog/opensource-tada",
-          "verified": true
+          "verified": true,
+          "license": "llama3.2",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HumeAI/tada-1b"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HumeAI/tada-3b-ml"
+            }
+          ],
+          "facts_source": "https://huggingface.co/HumeAI/tada-1b"
         }
       ]
     },
@@ -115,7 +188,22 @@
           "open_weights": false,
           "notes": "Audio-native model that takes raw audio plus a question and returns probabilities over candidate answers.",
           "source": "https://fourweekmba.com/ai-humes-audio-api-matched-a-human-panel-70-7-of-the-time/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Hume API",
+              "url": "https://dev.hume.ai/audio-decisions/docs/overview"
+            }
+          ],
+          "facts_source": "https://dev.hume.ai/audio-decisions/docs/overview"
         }
       ]
     }

@@ -25,7 +25,23 @@
           ],
           "notes": "Bilingual open base models in 6B and 34B sizes, with 200K-context versions.",
           "source": "https://techcrunch.com/2023/11/05/valued-at-1b-kai-fu-lees-llm-startup-unveils-open-source-model/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/01-ai/Yi-34B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/01-ai/Yi-34B"
         },
         {
           "id": "yi-vl",
@@ -39,7 +55,22 @@
           ],
           "notes": "Open vision-language models built on Yi chat models.",
           "source": "https://huggingface.co/01-ai/Yi-VL-34B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/01-ai/Yi-VL-34B"
+            }
+          ]
         },
         {
           "id": "yi-9b",
@@ -49,7 +80,22 @@
           "open_weights": true,
           "notes": "Mid-sized open model strengthened for code and maths.",
           "source": "https://huggingface.co/01-ai/Yi-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.83B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/01-ai/Yi-9B"
+            }
+          ]
         },
         {
           "id": "yi-1-5",
@@ -64,7 +110,22 @@
           ],
           "notes": "Upgraded open series in 6B, 9B and 34B sizes under Apache 2.0.",
           "source": "https://huggingface.co/01-ai/Yi-1.5-34B-Chat",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/01-ai/Yi-1.5-34B-Chat"
+            }
+          ]
         },
         {
           "id": "yi-large",
@@ -120,7 +181,22 @@
           ],
           "notes": "Small open code models with 128K context.",
           "source": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.83B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat"
+            }
+          ]
         }
       ]
     }

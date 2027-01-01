@@ -28,7 +28,19 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2402.15343"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuNER-v1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/numind/NuNER-v1.0"
         },
         {
           "id": "nuner-zero",
@@ -38,7 +50,16 @@
           "open_weights": true,
           "notes": "Zero-shot token-classification NER model using the GLiNER architecture.",
           "source": "https://huggingface.co/numind/NuNER_Zero",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "449M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuNER_Zero"
+            }
+          ]
         }
       ]
     },
@@ -68,6 +89,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/numind/NuExtract"
             }
+          ],
+          "license": "mit",
+          "parameters": "3.82B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuExtract"
+            }
           ]
         },
         {
@@ -90,6 +126,21 @@
               "name": "Phi-3.5-mini-instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/numind/NuExtract-1.5"
+            }
+          ],
+          "license": "mit",
+          "parameters": "3.82B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuExtract-1.5"
             }
           ]
         },
@@ -114,6 +165,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/numind/NuExtract-2.0-8B"
             }
+          ],
+          "license": "mit",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuExtract-2.0-8B"
+            }
           ]
         },
         {
@@ -132,6 +199,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/numind/NuMarkdown-8B-Thinking"
             }
+          ],
+          "license": "mit",
+          "parameters": "8.29B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuMarkdown-8B-Thinking"
+            }
           ]
         },
         {
@@ -149,6 +231,21 @@
               "name": "Qwen3.5-4B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/numind/NuExtract3"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "4.54B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/numind/NuExtract3"
             }
           ]
         }

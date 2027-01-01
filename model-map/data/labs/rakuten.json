@@ -32,7 +32,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2403.15484"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.37B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Rakuten/RakutenAI-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Rakuten/RakutenAI-7B"
         },
         {
           "id": "rakuten-ai-2-0",
@@ -45,7 +61,22 @@
           ],
           "notes": "8x7B mixture-of-experts Japanese model and a 1.5B mini, announced December 2024 and released February 2025.",
           "source": "https://global.rakuten.com/corp/news/press/2025/0212_02.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Rakuten/RakutenAI-2.0-8x7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Rakuten/RakutenAI-2.0-8x7B"
         },
         {
           "id": "rakuten-ai-3-0",
@@ -55,7 +86,24 @@
           "open_weights": true,
           "notes": "Roughly 700B mixture-of-experts Japanese model from the GENIAC project, announced December 2025 and released openly in March 2026.",
           "source": "https://global.rakuten.com/corp/news/press/2026/0317_01.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "671B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Rakuten/RakutenAI-3.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Rakuten/RakutenAI-3.0"
         }
       ]
     }

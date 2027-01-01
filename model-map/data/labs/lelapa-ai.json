@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "Small open model for five low-resource African languages, later compressed by 75% through a community challenge.",
           "source": "https://arxiv.org/abs/2408.17024",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "0.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lelapa/InkubaLM-0.4B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lelapa/InkubaLM-0.4B"
         }
       ]
     },

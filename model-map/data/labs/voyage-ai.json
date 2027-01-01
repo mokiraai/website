@@ -83,7 +83,21 @@
           "open_weights": false,
           "notes": "Large third-generation model with Matryoshka and quantisation-aware training.",
           "source": "https://blog.voyageai.com/2025/01/07/voyage-3-large/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-3-5",
@@ -96,7 +110,21 @@
           ],
           "notes": "Improved quality over voyage-3 at the same price.",
           "source": "https://mongodb.com/company/blog/product-release-announcements/introducing-voyage-3-5-voyage-3-5-lite-improved-quality-new-retrieval-frontier",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-4",
@@ -109,7 +137,21 @@
           ],
           "notes": "Fourth-generation family whose tiers share one embedding space.",
           "source": "https://www.mongodb.com/press/mongodb-sets-a-new-standard-for-retrieval-accuracy-with-voyage-4-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-4-large",
@@ -119,7 +161,21 @@
           "open_weights": false,
           "notes": "Flagship fourth-generation model for top retrieval accuracy.",
           "source": "https://www.mongodb.com/press/mongodb-sets-a-new-standard-for-retrieval-accuracy-with-voyage-4-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-4-nano",
@@ -129,7 +185,23 @@
           "open_weights": true,
           "notes": "Small open-weight Voyage 4 model for local development.",
           "source": "https://www.techtarget.com/searchdatamanagement/news/366637414/MongoDB-launches-latest-Voyage-models-to-aid-AI-development",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "340M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/voyageai/voyage-4-nano"
+            }
+          ],
+          "facts_source": "https://huggingface.co/voyageai/voyage-4-nano"
         }
       ]
     },
@@ -146,7 +218,21 @@
           "open_weights": false,
           "notes": "Code-retrieval embedding model.",
           "source": "https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-law-2",
@@ -156,7 +242,21 @@
           "open_weights": false,
           "notes": "Legal-domain embedding model.",
           "source": "https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-finance-2",
@@ -166,7 +266,21 @@
           "open_weights": false,
           "notes": "Finance-domain embedding model.",
           "source": "https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-code-3",
@@ -176,7 +290,21 @@
           "open_weights": false,
           "notes": "Code-retrieval model with flexible dimensions and quantisation.",
           "source": "https://blog.voyageai.com/2024/12/04/voyage-code-3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         },
         {
           "id": "voyage-code-4",
@@ -186,7 +314,21 @@
           "open_weights": false,
           "notes": "Code embedding model aimed at coding agents.",
           "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/text-embeddings/"
         }
       ]
     },
@@ -203,7 +345,21 @@
           "open_weights": false,
           "notes": "Chunk embeddings that capture full-document context.",
           "source": "https://blog.voyageai.com/2025/07/23/voyage-context-3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
         },
         {
           "id": "voyage-context-4",
@@ -213,7 +369,20 @@
           "open_weights": false,
           "notes": "Second contextualized chunk embedding model.",
           "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
+            }
+          ]
         }
       ]
     },
@@ -230,7 +399,22 @@
           "open_weights": false,
           "notes": "Embeds interleaved text and images such as document screenshots.",
           "source": "https://blog.voyageai.com/2024/11/12/voyage-multimodal-3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/multimodal-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/multimodal-embeddings/"
         },
         {
           "id": "voyage-multimodal-3-5",
@@ -240,7 +424,23 @@
           "open_weights": false,
           "notes": "Updated multimodal embedding model.",
           "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/multimodal-embeddings/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/multimodal-embeddings/"
         }
       ]
     },
@@ -280,7 +480,18 @@
           ],
           "notes": "Second-generation multilingual rerankers.",
           "source": "https://blog.voyageai.com/2024/09/30/rerank-2/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
         },
         {
           "id": "rerank-2-5",
@@ -293,7 +504,18 @@
           ],
           "notes": "Instruction-following rerankers with 32k context.",
           "source": "https://mongodb.com/company/blog/product-release-announcements/rerank-2-5-and-rerank-2-5-lite-instruction-following-rerankers",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
+            }
+          ],
+          "facts_source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
         },
         {
           "id": "rerank-3",
@@ -306,7 +528,17 @@
           ],
           "notes": "Quality-focused reranker and drop-in upgrade to rerank-2.5.",
           "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Voyage AI API",
+              "url": "https://www.mongodb.com/docs/voyageai/models/lifecycle/"
+            }
+          ]
         }
       ]
     }

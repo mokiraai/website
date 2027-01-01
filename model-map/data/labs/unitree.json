@@ -20,7 +20,15 @@
           "open_weights": true,
           "notes": "Open world-model-action architecture for general robot learning.",
           "source": "https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/unitreerobotics/UnifoLM-WMA-0-Base"
+            }
+          ]
         },
         {
           "id": "unifolm-vla-0",
@@ -30,7 +38,14 @@
           "open_weights": true,
           "notes": "Vision-language-action model released with training code and weights.",
           "source": "https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base"
+            }
+          ]
         },
         {
           "id": "unifolm-ominia-0-3",
@@ -50,7 +65,16 @@
           "open_weights": true,
           "notes": "4B embodied-reasoning model.",
           "source": "https://huggingface.co/unitreerobotics/UnifoLM-ER-1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.44B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/unitreerobotics/UnifoLM-ER-1"
+            }
+          ]
         },
         {
           "id": "unifolm-wla-1-0",
@@ -60,7 +84,15 @@
           "open_weights": true,
           "notes": "Roughly 6B humanoid foundation model trained on about 2,500 hours of real-robot data, with partial weights released.",
           "source": "https://huggingface.co/unitreerobotics/UnifoLM-WLA-1.0-Base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/unitreerobotics/UnifoLM-WLA-1.0-Base"
+            }
+          ]
         }
       ]
     }

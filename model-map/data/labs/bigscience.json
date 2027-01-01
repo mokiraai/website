@@ -34,7 +34,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2110.08207"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigscience/T0pp"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/bigscience-workshop/t-zero"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigscience/T0pp"
         }
       ]
     },
@@ -69,7 +89,22 @@
           "open_weights": true,
           "notes": "BLOOM fine-tuned on crosslingual task mixture xP3 for zero-shot instruction following.",
           "source": "https://arxiv.org/abs/2211.01786",
-          "verified": true
+          "verified": true,
+          "license": "bigscience-bloom-rail-1.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigscience/bloomz"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigscience/bloomz"
         },
         {
           "id": "mt0",
@@ -87,7 +122,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2211.01786"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigscience/mt0-xxl"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigscience/mt0-xxl"
         }
       ]
     }

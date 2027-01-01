@@ -30,7 +30,21 @@
           "open_weights": true,
           "notes": "48B MoE instruct model with 3B active parameters.",
           "source": "https://huggingface.co/jdopensource/JoyAI-LLM-Flash",
-          "verified": true
+          "verified": true,
+          "parameters": "49.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jdopensource/JoyAI-LLM-Flash"
+            }
+          ]
         },
         {
           "id": "joyai-vl-interaction",
@@ -40,7 +54,23 @@
           "open_weights": true,
           "notes": "Vision-language model for real-time interaction.",
           "source": "https://huggingface.co/jdopensource/JoyAI-VL-Interaction",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jdopensource/JoyAI-VL-Interaction"
+            }
+          ]
         }
       ]
     },
@@ -60,7 +90,22 @@
           ],
           "notes": "Open image-editing model, with a Plus version in June 2026.",
           "source": "https://huggingface.co/jdopensource/JoyAI-Image-Edit",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jdopensource/JoyAI-Image-Edit"
+            }
+          ]
         }
       ]
     },
@@ -85,6 +130,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/jdopensource/JoyAI-Echo"
             }
+          ],
+          "parameters": "19B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jdopensource/JoyAI-Echo"
+            }
           ]
         },
         {
@@ -95,7 +154,15 @@
           "open_weights": true,
           "notes": "Open video-editing model.",
           "source": "https://huggingface.co/jdopensource/JoyAI-Video-Edit",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jdopensource/JoyAI-Video-Edit"
+            }
+          ]
         }
       ]
     }

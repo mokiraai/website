@@ -61,7 +61,14 @@
           ],
           "notes": "First open bilingual LLM with Chinese regulatory-compliant data, in the FlagAI project.",
           "source": "https://huggingface.co/BAAI/AquilaChat-7B",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/AquilaChat-7B"
+            }
+          ]
         },
         {
           "id": "aquila2",
@@ -76,7 +83,20 @@
           ],
           "notes": "Second-generation 7B and 34B models.",
           "source": "https://huggingface.co/BAAI/AquilaChat2-34B",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/AquilaChat2-34B"
+            }
+          ]
         },
         {
           "id": "bunny",
@@ -86,7 +106,23 @@
           "open_weights": true,
           "notes": "Family of lightweight multimodal models.",
           "source": "https://arxiv.org/abs/2402.11530",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Bunny-v1_1-Llama-3-8B-V"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Bunny-v1_1-Llama-3-8B-V"
         },
         {
           "id": "video-xl",
@@ -117,6 +153,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/BAAI/AREX-2"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "27.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/AREX-2"
+            }
           ]
         }
       ]
@@ -134,7 +186,21 @@
           "open_weights": true,
           "notes": "Multilingual text-to-image diffusion model.",
           "source": "https://huggingface.co/BAAI/AltDiffusion-m9",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/AltDiffusion-m9"
+            }
+          ]
         },
         {
           "id": "emu",
@@ -144,7 +210,15 @@
           "open_weights": true,
           "notes": "Multimodal foundation model generating images and text in context.",
           "source": "https://arxiv.org/abs/2307.05222",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Emu"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Emu"
         },
         {
           "id": "emu2",
@@ -154,7 +228,15 @@
           "open_weights": true,
           "notes": "37B generative multimodal model with strong in-context learning.",
           "source": "https://arxiv.org/abs/2312.13286",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Emu2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Emu2"
         },
         {
           "id": "omnigen",
@@ -164,7 +246,24 @@
           "open_weights": true,
           "notes": "Unified image generation model without task-specific modules.",
           "source": "https://arxiv.org/abs/2409.11340",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.88B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/OmniGen-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/OmniGen-v1"
         },
         {
           "id": "emu3",
@@ -174,7 +273,17 @@
           "open_weights": true,
           "notes": "Next-token prediction alone for image, text and video.",
           "source": "https://arxiv.org/abs/2409.18869",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.49B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Emu3-Gen"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Emu3-Gen"
         },
         {
           "id": "nova",
@@ -184,7 +293,9 @@
           "open_weights": true,
           "notes": "Autoregressive video generation without vector quantisation.",
           "source": "https://arxiv.org/abs/2412.14169",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://huggingface.co/BAAI/nova-d48w1024-sdxl1024"
         },
         {
           "id": "omnigen2",
@@ -194,7 +305,23 @@
           "open_weights": true,
           "notes": "Adds decoupled text and image decoding paths.",
           "source": "https://arxiv.org/abs/2506.18871",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OmniGen2/OmniGen2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OmniGen2/OmniGen2"
         },
         {
           "id": "ursa",
@@ -204,7 +331,22 @@
           "open_weights": true,
           "notes": "Uniform discrete diffusion model for video generation.",
           "source": "https://huggingface.co/BAAI/URSA-1.7B-FSQ320",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.98B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/URSA-1.7B-FSQ320"
+            }
+          ]
         },
         {
           "id": "emu3-5",
@@ -214,7 +356,17 @@
           "open_weights": true,
           "notes": "Native multimodal world model predicting the next state across vision and language.",
           "source": "https://arxiv.org/abs/2510.26583",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Emu3.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Emu3.5"
         }
       ]
     },
@@ -236,7 +388,22 @@
           ],
           "notes": "General embedding models that topped MTEB and C-MTEB at release.",
           "source": "https://huggingface.co/BAAI/bge-large-zh",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "326M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-large-zh"
+            }
+          ]
         },
         {
           "id": "bge-v1-5",
@@ -252,7 +419,22 @@
           ],
           "notes": "Update with a more reasonable similarity distribution.",
           "source": "https://arxiv.org/abs/2309.07597",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-large-en-v1.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/bge-large-en-v1.5"
         },
         {
           "id": "bge-reranker",
@@ -266,7 +448,22 @@
           ],
           "notes": "Cross-encoder rerankers.",
           "source": "https://huggingface.co/BAAI/bge-reranker-large",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "560M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-reranker-large"
+            }
+          ]
         },
         {
           "id": "llm-embedder",
@@ -276,7 +473,22 @@
           "open_weights": true,
           "notes": "Unified embedding model for retrieval augmentation of LLMs.",
           "source": "https://huggingface.co/BAAI/llm-embedder",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "109M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/llm-embedder"
+            }
+          ]
         },
         {
           "id": "bge-m3",
@@ -286,7 +498,22 @@
           "open_weights": true,
           "notes": "Multilingual, multi-function, multi-granularity embedding model.",
           "source": "https://arxiv.org/abs/2402.03216",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-m3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/bge-m3"
         },
         {
           "id": "bge-reranker-v2",
@@ -302,7 +529,16 @@
           ],
           "notes": "Multilingual and LLM-based rerankers.",
           "source": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "568M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+            }
+          ]
         },
         {
           "id": "bge-en-icl",
@@ -315,7 +551,22 @@
           ],
           "notes": "LLM-based embedding model with in-context learning.",
           "source": "https://huggingface.co/BAAI/bge-en-icl",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.11B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-en-icl"
+            }
+          ]
         },
         {
           "id": "bge-vl",
@@ -332,7 +583,22 @@
           ],
           "notes": "Multimodal embedding models trained on synthetic MegaPairs data.",
           "source": "https://huggingface.co/BAAI/BGE-VL-large",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "428M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/BGE-VL-large"
+            }
+          ]
         },
         {
           "id": "bge-code-v1",
@@ -342,7 +608,22 @@
           "open_weights": true,
           "notes": "Code retrieval embedding model.",
           "source": "https://huggingface.co/BAAI/bge-code-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-code-v1"
+            }
+          ]
         },
         {
           "id": "bge-reasoner-embed",
@@ -352,7 +633,22 @@
           "open_weights": true,
           "notes": "Embedding model for reasoning-intensive retrieval.",
           "source": "https://huggingface.co/BAAI/bge-reasoner-embed-qwen3-8b-0923",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/bge-reasoner-embed-qwen3-8b-0923"
+            }
+          ]
         }
       ]
     },
@@ -369,7 +665,16 @@
           "open_weights": true,
           "notes": "CLIP with a multilingual text encoder.",
           "source": "https://arxiv.org/abs/2211.06679",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/AltCLIP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/AltCLIP"
         },
         {
           "id": "eva",
@@ -379,7 +684,16 @@
           "open_weights": true,
           "notes": "Masked visual representation learning at billion-parameter scale.",
           "source": "https://arxiv.org/abs/2211.07636",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/EVA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/EVA"
         },
         {
           "id": "painter",
@@ -389,7 +703,16 @@
           "open_weights": true,
           "notes": "Generalist in-context visual learner.",
           "source": "https://arxiv.org/abs/2212.02499",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Painter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Painter"
         },
         {
           "id": "eva-02",
@@ -399,7 +722,15 @@
           "open_weights": true,
           "notes": "Next-generation transformer visual representation.",
           "source": "https://arxiv.org/abs/2303.11331",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Yuxin-CV/EVA-02"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Yuxin-CV/EVA-02"
         },
         {
           "id": "eva-clip",
@@ -409,7 +740,16 @@
           "open_weights": true,
           "notes": "Improved CLIP training recipes built on EVA.",
           "source": "https://arxiv.org/abs/2303.15389",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/QuanSun/EVA-CLIP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/QuanSun/EVA-CLIP"
         },
         {
           "id": "seggpt",
@@ -419,7 +759,16 @@
           "open_weights": true,
           "notes": "Segmenting everything in context.",
           "source": "https://arxiv.org/abs/2304.03284",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/SegGPT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/SegGPT"
         },
         {
           "id": "uni3d",
@@ -429,7 +778,16 @@
           "open_weights": true,
           "notes": "Unified 3D representation at scale.",
           "source": "https://arxiv.org/abs/2310.06773",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Uni3D"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/Uni3D"
         },
         {
           "id": "eva-clip-18b",
@@ -439,7 +797,16 @@
           "open_weights": true,
           "notes": "Largest open CLIP model at 18B parameters.",
           "source": "https://arxiv.org/abs/2402.04252",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/EVA-CLIP-18B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/EVA-CLIP-18B"
         }
       ]
     },
@@ -456,7 +823,17 @@
           "open_weights": true,
           "notes": "Unified brain model for robotic manipulation.",
           "source": "https://arxiv.org/abs/2502.21257",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.03B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/RoboBrain"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BAAI/RoboBrain"
         },
         {
           "id": "robobrain-2-0",
@@ -471,7 +848,16 @@
           ],
           "notes": "Embodied brain model in 3B, 7B and 32B sizes.",
           "source": "https://huggingface.co/BAAI/RoboBrain2.0-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/RoboBrain2.0-7B"
+            }
+          ]
         },
         {
           "id": "robobrain-x0",
@@ -481,7 +867,16 @@
           "open_weights": true,
           "notes": "Cross-embodiment model that drives robots through a unified action space.",
           "source": "https://huggingface.co/BAAI/RoboBrain-X0-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.75B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/RoboBrain-X0-Preview"
+            }
+          ]
         },
         {
           "id": "robobrain-2-5",
@@ -495,7 +890,16 @@
           ],
           "notes": "Upgrade with stronger spatial and temporal reasoning.",
           "source": "https://huggingface.co/BAAI/RoboBrain2.5-8B-NV",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/RoboBrain2.5-8B-NV"
+            }
+          ]
         },
         {
           "id": "orca",
@@ -505,7 +909,16 @@
           "open_weights": true,
           "notes": "General world foundation model from the Orca team.",
           "source": "https://huggingface.co/BAAI/Orca-4B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "5.5B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Orca-4B"
+            }
+          ]
         },
         {
           "id": "innata-0",
@@ -521,7 +934,23 @@
           ],
           "notes": "Embodied family with understanding, world-action and hand models.",
           "source": "https://huggingface.co/BAAI/Innata-0-Understanding",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BAAI/Innata-0-Understanding"
+            }
+          ]
         }
       ]
     }

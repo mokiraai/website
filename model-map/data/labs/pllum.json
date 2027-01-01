@@ -34,7 +34,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat-2412"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat-2412"
         },
         {
           "id": "pllum-refresh",
@@ -44,7 +58,21 @@
           "open_weights": true,
           "notes": "Eleven new open models including refreshed 8B, 12B and 70B versions and a new 4B class; exact date not confirmed.",
           "source": "https://ispan.edu.pl/default/en/launch-of-the-new-pllum-language-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat-2512"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-chat-2512"
         }
       ]
     }

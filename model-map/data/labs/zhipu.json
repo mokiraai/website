@@ -25,7 +25,20 @@
           ],
           "notes": "General Language Model pretraining via autoregressive blank infilling, the origin of the GLM name.",
           "source": "https://huggingface.co/zai-org/glm-10b",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/glm-10b"
+            }
+          ]
         },
         {
           "id": "glm-130b",
@@ -35,7 +48,14 @@
           "open_weights": true,
           "notes": "Open bilingual 130B-parameter model from the Tsinghua KEG group behind Zhipu.",
           "source": "https://github.com/THUDM/GLM-130B",
-          "verified": true
+          "verified": true,
+          "parameters": "130B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "chatglm",
@@ -55,7 +75,14 @@
           "open_weights": true,
           "notes": "Small open bilingual chat model that became one of China's most downloaded LLMs.",
           "source": "https://huggingface.co/zai-org/chatglm-6b",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/chatglm-6b"
+            }
+          ]
         },
         {
           "id": "chatglm2-6b",
@@ -68,7 +95,14 @@
           ],
           "notes": "Second-generation 6B chat model with longer context and faster inference.",
           "source": "https://huggingface.co/zai-org/chatglm2-6b",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/chatglm2-6b"
+            }
+          ]
         },
         {
           "id": "chatglm3-6b",
@@ -83,7 +117,15 @@
           ],
           "notes": "Third-generation 6B model adding native tool calling and code interpreter.",
           "source": "https://huggingface.co/zai-org/chatglm3-6b",
-          "verified": true
+          "verified": true,
+          "parameters": "6.24B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/chatglm3-6b"
+            }
+          ]
         },
         {
           "id": "glm-4",
@@ -112,7 +154,15 @@
           ],
           "notes": "Open 9B member of the GLM-4 generation with 1M-context variant.",
           "source": "https://huggingface.co/zai-org/glm-4-9b-chat",
-          "verified": true
+          "verified": true,
+          "parameters": "9.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/glm-4-9b-chat"
+            }
+          ]
         },
         {
           "id": "glm-4-plus",
@@ -138,7 +188,21 @@
           ],
           "notes": "Small on-device chat and vision models.",
           "source": "https://huggingface.co/zai-org/glm-edge-4b-chat",
-          "verified": true
+          "verified": true,
+          "parameters": "4.33B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/glm-edge-4b-chat"
+            }
+          ]
         },
         {
           "id": "glm-zero-preview",
@@ -162,7 +226,22 @@
           ],
           "notes": "Open 32B GLM-4 refresh released under MIT with the Z.ai rebrand.",
           "source": "https://huggingface.co/zai-org/GLM-4-32B-0414",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "32.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4-32B-0414"
+            }
+          ]
         },
         {
           "id": "glm-z1",
@@ -177,7 +256,22 @@
           ],
           "notes": "Open reasoning models including a deep-research 'Rumination' variant.",
           "source": "https://huggingface.co/zai-org/GLM-Z1-32B-0414",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "32.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-Z1-32B-0414"
+            }
+          ]
         },
         {
           "id": "glm-4-5",
@@ -193,7 +287,22 @@
           ],
           "notes": "355B MoE hybrid-reasoning model built for agents and coding.",
           "source": "https://huggingface.co/zai-org/GLM-4.5",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "358B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.5"
+            }
+          ]
         },
         {
           "id": "glm-4-6",
@@ -203,7 +312,28 @@
           "open_weights": true,
           "notes": "Coding flagship with a 200K context window.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-4.6"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.6"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-4.6"
         },
         {
           "id": "glm-4-7",
@@ -213,7 +343,28 @@
           "open_weights": true,
           "notes": "Improves coding, reasoning and agentic execution over GLM-4.6.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-4.7"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.7"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-4.7"
         },
         {
           "id": "glm-4-7-flash",
@@ -223,7 +374,22 @@
           "open_weights": true,
           "notes": "Lightweight open member of the GLM-4.7 generation.",
           "source": "https://huggingface.co/zai-org/GLM-4.7-Flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "31.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.7-Flash"
+            }
+          ]
         },
         {
           "id": "glm-5",
@@ -233,7 +399,29 @@
           "open_weights": true,
           "notes": "744B MoE (40B active) released under MIT for long-running agentic engineering.",
           "source": "https://arxiv.org/abs/2602.15763",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "744B",
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-5"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-5"
         },
         {
           "id": "glm-5-turbo",
@@ -243,7 +431,15 @@
           "open_weights": false,
           "notes": "Faster hosted variant of GLM-5.",
           "source": "https://venturebeat.com/technology/z-ai-debuts-faster-cheaper-glm-5-turbo-model-for-agents-and-claws-but-its",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-5-turbo"
         },
         {
           "id": "glm-5-1",
@@ -253,7 +449,28 @@
           "open_weights": true,
           "notes": "Point release able to work autonomously for up to eight hours on long-horizon tasks.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-5.1"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.1"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-5.1"
         },
         {
           "id": "glm-5-2",
@@ -263,7 +480,28 @@
           "open_weights": true,
           "notes": "Open model with a 1M-token context for coding and long-document work.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-5.2"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.2"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-5.2"
         },
         {
           "id": "glm-5-3",
@@ -273,7 +511,27 @@
           "open_weights": true,
           "notes": "Stronger coding and vulnerability-discovery capabilities.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/llm/glm-5.3"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.3"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/llm/glm-5.3"
         },
         {
           "id": "glm-5-3-flash",
@@ -283,7 +541,31 @@
           "open_weights": true,
           "notes": "Efficient hybrid-architecture MoE (320B total, 18B active) with vision input.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "320B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
         },
         {
           "id": "glm-5-4",
@@ -293,7 +575,22 @@
           "open_weights": true,
           "notes": "First flagship on the Loop Transformer architecture, which runs a block of layers twice; weights followed in December 2026.",
           "source": "https://huggingface.co/zai-org/GLM-5.4",
-          "verified": true
+          "verified": true,
+          "parameters": "754B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.4"
+            }
+          ]
         }
       ]
     },
@@ -310,7 +607,14 @@
           "open_weights": true,
           "notes": "Open multimodal chat model built on ChatGLM-6B.",
           "source": "https://huggingface.co/zai-org/visualglm-6b",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/visualglm-6b"
+            }
+          ]
         },
         {
           "id": "cogvlm",
@@ -320,7 +624,22 @@
           "open_weights": true,
           "notes": "Visual-expert vision-language model with strong grounding.",
           "source": "https://huggingface.co/zai-org/cogvlm-chat-hf",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/cogvlm-chat-hf"
+            }
+          ]
         },
         {
           "id": "cogagent",
@@ -333,7 +652,22 @@
           ],
           "notes": "High-resolution VLM specialised for GUI understanding and agents.",
           "source": "https://huggingface.co/zai-org/cogagent-chat-hf",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "18.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/cogagent-chat-hf"
+            }
+          ]
         },
         {
           "id": "glm-4v",
@@ -369,6 +703,20 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B"
             }
+          ],
+          "parameters": "19.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B"
+            }
           ]
         },
         {
@@ -379,7 +727,15 @@
           "open_weights": true,
           "notes": "Open vision member of the GLM-4-9B family.",
           "source": "https://huggingface.co/zai-org/glm-4v-9b",
-          "verified": true
+          "verified": true,
+          "parameters": "13.9B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/glm-4v-9b"
+            }
+          ]
         },
         {
           "id": "glm-4-1v-9b-thinking",
@@ -392,7 +748,23 @@
           ],
           "notes": "Small open VLM with chain-of-thought reasoning.",
           "source": "https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "10.3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking"
+            }
+          ]
         },
         {
           "id": "glm-4-5v",
@@ -402,7 +774,23 @@
           "open_weights": true,
           "notes": "Vision-reasoning model built on GLM-4.5-Air.",
           "source": "https://huggingface.co/zai-org/GLM-4.5V",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "108B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.5V"
+            }
+          ]
         },
         {
           "id": "glm-4-6v",
@@ -415,7 +803,23 @@
           ],
           "notes": "Multimodal model with native function calling.",
           "source": "https://huggingface.co/zai-org/GLM-4.6V",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "108B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-4.6V"
+            }
+          ]
         },
         {
           "id": "glm-5v-turbo",
@@ -425,7 +829,17 @@
           "open_weights": false,
           "notes": "Vision-capable hosted variant of the GLM-5 generation.",
           "source": "https://openrouter.ai/zh-TW/z-ai/glm-5v-turbo-20260401",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.z.ai/guides/vlm/glm-5v-turbo"
         }
       ]
     },
@@ -442,7 +856,22 @@
           "open_weights": true,
           "notes": "Compact open document-OCR model.",
           "source": "https://huggingface.co/zai-org/GLM-OCR",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.33B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-OCR"
+            }
+          ]
         }
       ]
     },
@@ -459,7 +888,15 @@
           "open_weights": true,
           "notes": "End-to-end Chinese/English spoken dialogue model.",
           "source": "https://huggingface.co/zai-org/glm-4-voice-9b",
-          "verified": true
+          "verified": true,
+          "parameters": "9.54B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/glm-4-voice-9b"
+            }
+          ]
         },
         {
           "id": "glm-asr-nano-2512",
@@ -469,7 +906,22 @@
           "open_weights": true,
           "notes": "Small open speech-recognition model.",
           "source": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "2.26B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
+            }
+          ]
         },
         {
           "id": "glm-tts",
@@ -479,7 +931,21 @@
           "open_weights": true,
           "notes": "Open zero-shot text-to-speech model.",
           "source": "https://huggingface.co/zai-org/GLM-TTS",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-TTS"
+            }
+          ]
         }
       ]
     },
@@ -496,7 +962,14 @@
           "open_weights": true,
           "notes": "Early transformer text-to-image model from the Tsinghua group behind Zhipu.",
           "source": "https://arxiv.org/abs/2105.13290",
-          "verified": true
+          "verified": true,
+          "parameters": "4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "cogview2",
@@ -506,7 +979,15 @@
           "open_weights": true,
           "notes": "Hierarchical transformer text-to-image model with faster generation.",
           "source": "https://huggingface.co/zai-org/CogView2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogView2"
+            }
+          ]
         },
         {
           "id": "cogview3",
@@ -516,7 +997,22 @@
           "open_weights": true,
           "notes": "Relay-diffusion text-to-image model, open-sourced as CogView3-Plus-3B in October 2024.",
           "source": "https://huggingface.co/zai-org/CogView3-Plus-3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.85B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogView3-Plus-3B"
+            }
+          ]
         },
         {
           "id": "cogview4",
@@ -526,7 +1022,22 @@
           "open_weights": true,
           "notes": "6B open text-to-image model with native Chinese text rendering.",
           "source": "https://huggingface.co/zai-org/CogView4-6B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.37B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogView4-6B"
+            }
+          ]
         },
         {
           "id": "glm-image",
@@ -536,7 +1047,27 @@
           "open_weights": true,
           "notes": "Hybrid autoregressive-plus-diffusion image model with strong text rendering.",
           "source": "https://docs.z.ai/release-notes/new-released.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Z.ai API",
+              "url": "https://docs.z.ai/guides/image/glm-image"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-Image"
+            }
+          ],
+          "facts_source": "https://docs.z.ai/guides/image/glm-image"
         }
       ]
     },
@@ -553,7 +1084,14 @@
           "open_weights": true,
           "notes": "One of the first open large-scale text-to-video transformers.",
           "source": "https://huggingface.co/zai-org/CogVideo",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogVideo"
+            }
+          ]
         },
         {
           "id": "cogvideox",
@@ -568,7 +1106,21 @@
           ],
           "notes": "Open diffusion-transformer video model that also underlies the Ying (Qingying) product.",
           "source": "https://huggingface.co/zai-org/CogVideoX-5b",
-          "verified": true
+          "verified": true,
+          "parameters": "5.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogVideoX-5b"
+            }
+          ]
         },
         {
           "id": "cogvideox1-5",
@@ -581,7 +1133,21 @@
           ],
           "notes": "Longer, higher-resolution CogVideoX update.",
           "source": "https://huggingface.co/zai-org/CogVideoX1.5-5B",
-          "verified": true
+          "verified": true,
+          "parameters": "5.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/CogVideoX1.5-5B"
+            }
+          ]
         },
         {
           "id": "kaleido",
@@ -591,7 +1157,15 @@
           "open_weights": true,
           "notes": "14B subject-to-video generation model.",
           "source": "https://huggingface.co/zai-org/Kaleido-14B-S2V",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/Kaleido-14B-S2V"
+            }
+          ]
         },
         {
           "id": "scail",
@@ -601,7 +1175,15 @@
           "open_weights": true,
           "notes": "Character animation model, first released as SCAIL-Preview.",
           "source": "https://huggingface.co/zai-org/SCAIL-Preview",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/SCAIL-Preview"
+            }
+          ]
         },
         {
           "id": "realvideo",
@@ -611,7 +1193,15 @@
           "open_weights": true,
           "notes": "Real-time streaming conversational video generation.",
           "source": "https://huggingface.co/zai-org/RealVideo",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/RealVideo"
+            }
+          ]
         },
         {
           "id": "scail-2",
@@ -621,7 +1211,21 @@
           "open_weights": true,
           "notes": "Second version of the SCAIL character animation model.",
           "source": "https://huggingface.co/zai-org/SCAIL-2",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/SCAIL-2"
+            }
+          ]
         }
       ]
     },
@@ -638,7 +1242,21 @@
           "open_weights": true,
           "notes": "13B multilingual code generation model and IDE assistant.",
           "source": "https://arxiv.org/abs/2303.17568",
-          "verified": true
+          "verified": true,
+          "parameters": "13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/THUDM/CodeGeeX"
+            }
+          ]
         },
         {
           "id": "codegeex2",
@@ -655,6 +1273,13 @@
               "name": "ChatGLM2-6B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/zai-org/codegeex2-6b"
+            }
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/codegeex2-6b"
             }
           ]
         },
@@ -674,6 +1299,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/zai-org/codegeex4-all-9b"
             }
+          ],
+          "parameters": "9.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/codegeex4-all-9b"
+            }
           ]
         },
         {
@@ -689,7 +1328,22 @@
           ],
           "notes": "Open software-engineering agent models in 7B, 9B and 32B sizes.",
           "source": "https://huggingface.co/zai-org/SWE-Dev-32B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/SWE-Dev-32B"
+            }
+          ]
         }
       ]
     },
@@ -719,6 +1373,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/zai-org/agentlm-7b"
             }
+          ],
+          "parameters": "6.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/agentlm-7b"
+            }
           ]
         },
         {
@@ -742,7 +1410,23 @@
           ],
           "notes": "Open phone-use agent model.",
           "source": "https://huggingface.co/zai-org/AutoGLM-Phone-9B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "934K",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zai-org/AutoGLM-Phone-9B"
+            }
+          ]
         }
       ]
     }

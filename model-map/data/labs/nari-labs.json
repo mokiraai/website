@@ -20,7 +20,17 @@
           "open_weights": true,
           "notes": "Apache-2.0 dialogue TTS model that generates multi-speaker conversations with non-verbal sounds.",
           "source": "https://techcrunch.com/2025/04/22/two-undergrads-built-an-ai-speech-model-to-rival-notebooklm",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.61B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nari-labs/Dia-1.6B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nari-labs/Dia-1.6B"
         },
         {
           "id": "dia2",
@@ -34,7 +44,16 @@
           ],
           "notes": "Streaming dialogue TTS that starts speaking from partial text.",
           "source": "https://raw.githubusercontent.com/nari-labs/dia2/HEAD/README.md",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nari-labs/Dia2-2B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nari-labs/Dia2-2B"
         }
       ]
     }

@@ -20,7 +20,15 @@
           "open_weights": false,
           "notes": "First generative world model for autonomous driving, producing driving video from video, text and action inputs.",
           "source": "https://arxiv.org/abs/2309.17080",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video",
+            "text",
+            "action"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "gaia-2",

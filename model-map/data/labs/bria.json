@@ -73,7 +73,23 @@
           ],
           "notes": "8B-parameter model trained on long structured JSON captions for deterministic, controllable generation.",
           "source": "https://siliconangle.com/2025/11/03/bria-unveils-fibo-foundation-model-predictable-brand-safe-ai-generation",
-          "verified": true
+          "verified": true,
+          "license": "bria-fibo",
+          "parameters": "8.29B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/FIBO"
+            }
+          ],
+          "facts_source": "https://huggingface.co/briaai/FIBO"
         },
         {
           "id": "fibo-edit",
@@ -86,7 +102,22 @@
           ],
           "notes": "JSON-driven image editing counterpart to FIBO.",
           "source": "https://huggingface.co/briaai/Fibo-Edit",
-          "verified": true
+          "verified": true,
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/Fibo-Edit"
+            }
+          ]
         },
         {
           "id": "fibo-1-5",
@@ -100,7 +131,21 @@
           ],
           "notes": "Updated FIBO generation model with matching Edit 1.5 base and turbo checkpoints.",
           "source": "https://huggingface.co/briaai/Fibo-1.5",
-          "verified": true
+          "verified": true,
+          "parameters": "8.29B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/Fibo-1.5"
+            }
+          ]
         },
         {
           "id": "fibo-2-0",
@@ -114,7 +159,23 @@
           ],
           "notes": "Single 8B model handling both image generation and editing with one set of weights.",
           "source": "https://runware.ai/creators/bria",
-          "verified": true
+          "verified": true,
+          "license": "bria-fibo",
+          "parameters": "8.13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/Fibo-2.0-dev"
+            }
+          ],
+          "facts_source": "https://huggingface.co/briaai/Fibo-2.0-dev"
         }
       ]
     },
@@ -131,7 +192,15 @@
           "open_weights": true,
           "notes": "Widely downloaded background-removal model trained on licensed images.",
           "source": "https://huggingface.co/briaai/RMBG-1.4",
-          "verified": true
+          "verified": true,
+          "parameters": "44.1M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/RMBG-1.4"
+            }
+          ]
         },
         {
           "id": "rmbg-2-0",
@@ -149,6 +218,14 @@
               "relation": "architecture",
               "source": "https://huggingface.co/briaai/RMBG-2.0"
             }
+          ],
+          "parameters": "221M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/RMBG-2.0"
+            }
           ]
         },
         {
@@ -159,7 +236,23 @@
           "open_weights": true,
           "notes": "Third-generation image background-removal model.",
           "source": "https://www.llmreference.com/model/rmbg-3.0",
-          "verified": true
+          "verified": true,
+          "license": "bria-fibo",
+          "parameters": "8.13B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/RMBG-3.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/briaai/RMBG-3.0"
         },
         {
           "id": "v-rmbg-2-0",
@@ -169,7 +262,15 @@
           "open_weights": true,
           "notes": "Video background-removal model.",
           "source": "https://huggingface.co/briaai/VRMBG-2.0",
-          "verified": true
+          "verified": true,
+          "parameters": "221M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/VRMBG-2.0"
+            }
+          ]
         },
         {
           "id": "v-rmbg-3-0",
@@ -179,7 +280,23 @@
           "open_weights": true,
           "notes": "Temporally aware video background removal that avoids frame-by-frame flicker.",
           "source": "https://www.prnewswire.com/il/news-releases/bria-launches-v-rmbg-3-0-state-of-the-art-video-background-removal-model-302796516.html",
-          "verified": true
+          "verified": true,
+          "license": "bria-vrmbg-3.0",
+          "parameters": "221M",
+          "inputs": [
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/briaai/VRMBG-3.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/briaai/VRMBG-3.0"
         }
       ]
     }

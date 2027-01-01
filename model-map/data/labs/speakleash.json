@@ -28,7 +28,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2410.18565"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/speakleash/Bielik-7B-v0.1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/speakleash/Bielik-7B-v0.1"
         },
         {
           "id": "bielik-11b-v2",
@@ -54,7 +70,23 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2505.02410"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "11.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/speakleash/Bielik-11B-v2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/speakleash/Bielik-11B-v2"
         },
         {
           "id": "bielik-v3-small",
@@ -68,7 +100,27 @@
           ],
           "notes": "Small 1.5B and 4.5B Polish models.",
           "source": "https://arxiv.org/abs/2505.02550",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/speakleash/Bielik-4.5B-v3"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/speakleash/Bielik-1.5B-v3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/speakleash/Bielik-4.5B-v3"
         },
         {
           "id": "bielik-v3",
@@ -83,7 +135,23 @@
           ],
           "notes": "Apache 2.0 7B and 11B series with a Polish-optimised tokenizer, alongside the Bielik-One decision models; exact date not confirmed.",
           "source": "https://arxiv.org/abs/2604.10799",
-          "verified": false
+          "verified": false,
+          "license": "apache-2.0",
+          "parameters": "11.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/speakleash/Bielik-11B-v3.2-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/speakleash/Bielik-11B-v3.2-Instruct"
         }
       ]
     }

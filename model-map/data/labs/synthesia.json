@@ -40,7 +40,20 @@
           "open_weights": false,
           "notes": "Avatar model Synthesia says beats Express-2 on lip sync, body motion and gestures, launched with its Assistant.",
           "source": "https://www.synthesia.io/assistant-express-3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Synthesia",
+              "url": "https://www.synthesia.io/assistant-express-3"
+            }
+          ]
         }
       ]
     }

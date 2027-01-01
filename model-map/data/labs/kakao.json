@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "6B Korean GPT-3-style model from Kakao Brain.",
           "source": "https://github.com/kakaobrain/kogpt",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-nd-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaobrain/kogpt"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaobrain/kogpt"
         }
       ]
     },
@@ -37,7 +52,22 @@
           "open_weights": true,
           "notes": "unCLIP-based text-to-image model from Kakao Brain.",
           "source": "https://github.com/kakaobrain/karlo",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaobrain/karlo-v1-alpha"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaobrain/karlo-v1-alpha"
         }
       ]
     },
@@ -69,7 +99,23 @@
           "open_weights": true,
           "notes": "First open-weight Kanana model.",
           "source": "https://www.asiae.co.kr/en/article/2025022712224652216",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.09B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-nano-2.1b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaocorp/kanana-nano-2.1b-instruct"
         },
         {
           "id": "kanana-safeguard",
@@ -79,7 +125,22 @@
           "open_weights": true,
           "notes": "Open guardrail models for Korean harmful-content detection.",
           "source": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-safeguard-8b"
+            }
+          ]
         },
         {
           "id": "kanana-o",
@@ -107,7 +168,22 @@
           ],
           "notes": "Four models released as open source under a commercial-use licence.",
           "source": "https://www.kakaocorp.com/page/detail/11654",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-1.5-8b-instruct-2505"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaocorp/kanana-1.5-8b-instruct-2505"
         },
         {
           "id": "kanana-1-5-v-3b",
@@ -117,7 +193,22 @@
           "open_weights": true,
           "notes": "Open lightweight multimodal model.",
           "source": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "3.67B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct"
+            }
+          ]
         },
         {
           "id": "kanana-2",
@@ -133,7 +224,24 @@
           ],
           "notes": "Open generation optimised for agentic AI with base, instruct and first open reasoning variants; four upgraded versions followed on 20 January 2026.",
           "source": "https://www.kakaocorp.com/page/detail/11918",
-          "verified": true
+          "verified": true,
+          "license": "kanana-license",
+          "parameters": "30.7B",
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct"
         },
         {
           "id": "kanana-2-slms",
@@ -143,7 +251,23 @@
           "open_weights": true,
           "notes": "Four open small models for on-device use.",
           "source": "https://www.kakaocorp.com/page/detail/12102?lang=ENG",
-          "verified": true
+          "verified": true,
+          "license": "kanana-open-license",
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-3b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaocorp/kanana-2-3b-instruct"
         },
         {
           "id": "kanana-2-o-1-3b",
@@ -153,7 +277,25 @@
           "open_weights": true,
           "notes": "Open on-device omnimodal model understanding text, images and voice.",
           "source": "https://www.kakaocorp.com/page/detail/12224",
-          "verified": true
+          "verified": true,
+          "license": "kanana-open-license",
+          "parameters": "1.53B",
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
         }
       ]
     }

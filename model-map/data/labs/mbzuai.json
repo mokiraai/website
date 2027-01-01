@@ -28,7 +28,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2509.07604"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "32B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IFM/K2-Think"
+            }
+          ],
+          "facts_source": "https://huggingface.co/IFM/K2-Think"
         },
         {
           "id": "k2-think-v2",
@@ -41,7 +57,24 @@
           ],
           "notes": "70B reasoning system built on MBZUAI's own from-scratch K2-V2 base model, described as fully sovereign and open.",
           "source": "https://mbzuai.ac.ae/news/mbzuai-launches-k2-think-v2-uaes-fully-sovereign-next-generation-reasoning-system/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "70B",
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IFM/K2-Think-V2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/IFM/K2-Think-V2"
         }
       ]
     },
@@ -58,7 +91,16 @@
           "open_weights": true,
           "notes": "Early video conversation model combining a video encoder with an LLM.",
           "source": "https://arxiv.org/abs/2306.05424",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/MBZUAI/Video-ChatGPT-7B"
         },
         {
           "id": "glamm",
@@ -68,7 +110,17 @@
           "open_weights": true,
           "notes": "Grounding large multimodal model producing pixel-level masks in conversation.",
           "source": "https://arxiv.org/abs/2311.03356",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "other"
+          ],
+          "facts_source": "https://huggingface.co/MBZUAI/GLaMM-FullScope"
         },
         {
           "id": "atlas-chat",
@@ -86,7 +138,15 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2409.17912"
             }
-          ]
+          ],
+          "license": "gemma",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/MBZUAI-Paris/Atlas-Chat-9B"
         }
       ]
     }

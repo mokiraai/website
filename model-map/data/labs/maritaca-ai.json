@@ -32,7 +32,16 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2304.07880"
             }
-          ]
+          ],
+          "parameters": "6.74B",
+          "context_window": 2048,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/maritaca-ai/sabia-7b"
         },
         {
           "id": "sabia-2",
@@ -70,7 +79,19 @@
           "open_weights": false,
           "notes": "Reasoning variant available in chat and API; exact date not confirmed.",
           "source": "https://www.maritaca.ai/en/blog/sabia-4-thinking/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Maritaca API",
+              "url": "https://docs.maritaca.ai/en/models"
+            },
+            {
+              "kind": "app",
+              "label": "Maritaca Chat",
+              "url": "https://chat.maritaca.ai"
+            }
+          ]
         },
         {
           "id": "sabia-4",
@@ -83,7 +104,21 @@
           ],
           "notes": "Fourth generation for Brazilian Portuguese, launched with Sabiazinho-4.",
           "source": "https://arxiv.org/abs/2603.10213",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Maritaca API",
+              "url": "https://docs.maritaca.ai/en/models"
+            }
+          ]
         }
       ]
     }

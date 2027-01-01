@@ -35,7 +35,22 @@
           ],
           "notes": "Naver's flagship Korean-centric LLM family behind CLOVA X and CLOVA Studio, later given vision and a lighter DASH tier.",
           "source": "https://techcrunch.com/2023/08/24/koreas-internet-giant-naver-unveils-generative-ai-services/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "CLOVA Studio",
+              "url": "https://api.ncloud-docs.com/docs/en/clovastudio-chatcompletionsv3"
+            }
+          ],
+          "facts_source": "https://api.ncloud-docs.com/docs/en/clovastudio-chatcompletionsv3"
         },
         {
           "id": "hyperclova-x-seed",
@@ -50,7 +65,21 @@
           ],
           "notes": "First open-weight HyperCLOVA X models for commercial use, in 0.5B, 1.5B and 3B (vision) sizes.",
           "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B",
-          "verified": true
+          "verified": true,
+          "parameters": "3.72B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B"
+            }
+          ]
         },
         {
           "id": "hyperclova-x-think",
@@ -70,7 +99,24 @@
           "open_weights": true,
           "notes": "Open-weight lightweight reasoning model.",
           "source": "https://www.asiae.co.kr/en/article/2025072210334575689",
-          "verified": true
+          "verified": true,
+          "license": "HyperCLOVA X SEED License",
+          "parameters": "14.74B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B"
         },
         {
           "id": "hyperclova-x-seed-8b-omni",
@@ -80,7 +126,29 @@
           "open_weights": true,
           "notes": "Open natively omnimodal model taking and producing text, images and audio.",
           "source": "https://arxiv.org/abs/2601.01792",
-          "verified": true
+          "verified": true,
+          "license": "HyperCLOVA X License",
+          "parameters": "8B",
+          "context_window": 32000,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B"
         },
         {
           "id": "hyperclova-x-seed-32b-think",
@@ -90,7 +158,22 @@
           "open_weights": true,
           "notes": "Open reasoning model adding vision, voice and tool use.",
           "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B",
-          "verified": true
+          "verified": true,
+          "parameters": "33.3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B"
+            }
+          ]
         },
         {
           "id": "hyperclova-x-seed-4b",

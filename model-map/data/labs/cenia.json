@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "Open regional model for Latin America and the Caribbean, launched in Chile with partners across the region.",
           "source": "https://www.dawn.com/news/1972511",
-          "verified": true
+          "verified": true,
+          "license": "llama3.1",
+          "parameters": "70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0"
         }
       ]
     }

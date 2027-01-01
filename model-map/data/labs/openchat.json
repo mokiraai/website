@@ -28,6 +28,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/openchat/openchat"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openchat/openchat"
+            }
           ]
         },
         {
@@ -49,6 +62,19 @@
               "name": "LLaMA 13B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/openchat/openchat_v2"
+            }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openchat/openchat_v2"
             }
           ]
         },
@@ -73,6 +99,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/openchat/openchat_v3.2"
             }
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openchat/openchat_v3.2"
+            }
           ]
         },
         {
@@ -95,6 +135,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/openchat/openchat_3.5"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openchat/openchat_3.5"
+            }
           ]
         },
         {
@@ -112,6 +166,21 @@
               "name": "Llama 3 8B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/openchat/openchat-3.6-8b-20240522"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openchat/openchat-3.6-8b-20240522"
             }
           ]
         }

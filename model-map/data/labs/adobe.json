@@ -70,7 +70,22 @@
           "open_weights": false,
           "notes": "Native 4MP generation with prompt-based and layered editing; public beta at MAX 2025 and generally available by March 2026.",
           "source": "https://news.adobe.com/news/2025/10/adobe-max-2025-firefly",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Adobe Firefly API",
+              "url": "https://developer.adobe.com/firefly-services/docs/firefly-api/guides/how-tos/cm-generate-image/feature-guide"
+            }
+          ],
+          "facts_source": "https://developer.adobe.com/firefly-services/docs/firefly-api/guides/how-tos/cm-generate-image/feature-guide"
         }
       ]
     },

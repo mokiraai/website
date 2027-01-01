@@ -77,7 +77,21 @@
           ],
           "notes": "1T-parameter open MoE (32B active) built for agentic tool use and coding.",
           "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "1.03e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+            }
+          ]
         },
         {
           "id": "kimi-k2-thinking",
@@ -87,7 +101,21 @@
           "open_weights": true,
           "notes": "Reasoning version of K2 able to chain hundreds of tool calls.",
           "source": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
-          "verified": true
+          "verified": true,
+          "parameters": "1.03e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+            }
+          ]
         },
         {
           "id": "kimi-k2-5",
@@ -97,7 +125,25 @@
           "open_weights": true,
           "notes": "Natively multimodal K2 successor that introduced Agent Swarm orchestration.",
           "source": "https://arxiv.org/abs/2602.02276",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT",
+          "parameters": "1.03T",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K2.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/moonshotai/Kimi-K2.5"
         },
         {
           "id": "kimi-k2-6",
@@ -107,7 +153,25 @@
           "open_weights": true,
           "notes": "Open 1T MoE update with stronger long-horizon coding and larger agent swarms.",
           "source": "https://siliconangle.com/2026/04/20/moonshot-ai-releases-kimi-k2-6-model-1t-parameters-attention-optimizations/",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT",
+          "parameters": "1.03T",
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K2.6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/moonshotai/Kimi-K2.6"
         },
         {
           "id": "kimi-k2-7-code",
@@ -117,7 +181,22 @@
           "open_weights": true,
           "notes": "Coding-specialised 1T multimodal MoE with 256K context, released under a modified MIT licence.",
           "source": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
-          "verified": true
+          "verified": true,
+          "parameters": "1.03e+03B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+            }
+          ]
         },
         {
           "id": "kimi-k3",
@@ -127,7 +206,30 @@
           "open_weights": true,
           "notes": "2.8T-parameter MoE with 1M context, the largest open-weight model at release (weights published 27 July 2026).",
           "source": "https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html",
-          "verified": true
+          "verified": true,
+          "parameters": "2.78T",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K3"
+            },
+            {
+              "kind": "api",
+              "label": "Kimi API",
+              "url": "https://platform.kimi.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://huggingface.co/moonshotai/Kimi-K3"
         },
         {
           "id": "kimi-k3-1-pro",
@@ -140,7 +242,22 @@
           ],
           "notes": "Post-trained from Kimi K3 with large-scale RL as the first K3.1 model, with open weights following in November 2026.",
           "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-          "verified": true
+          "verified": true,
+          "parameters": "2.78e+03B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            }
+          ]
         }
       ]
     },
@@ -160,7 +277,22 @@
           ],
           "notes": "16B MoE trained with the Muon optimizer to demonstrate its scalability.",
           "source": "https://huggingface.co/moonshotai/Moonlight-16B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "16B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Moonlight-16B-A3B"
+            }
+          ]
         },
         {
           "id": "kimi-vl",
@@ -174,7 +306,23 @@
           ],
           "notes": "Efficient 16B MoE vision-language model with a native-resolution MoonViT encoder.",
           "source": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "16.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct"
+            }
+          ]
         },
         {
           "id": "kimi-linear-48b-a3b",
@@ -188,7 +336,22 @@
           ],
           "notes": "Hybrid linear-attention (Kimi Delta Attention) model that cuts KV cache for long contexts.",
           "source": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "49.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct"
+            }
+          ]
         }
       ]
     },
@@ -213,6 +376,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/moonshotai/Kimi-Dev-72B"
             }
+          ],
+          "license": "mit",
+          "parameters": "72.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-Dev-72B"
+            }
           ]
         }
       ]
@@ -234,7 +412,22 @@
           ],
           "notes": "Open universal audio foundation model for speech recognition, audio understanding and voice chat.",
           "source": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "9.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct"
+            }
+          ]
         }
       ]
     }

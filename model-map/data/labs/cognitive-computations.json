@@ -28,6 +28,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/dolphin-llama-13b"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/dolphin-llama-13b"
+            }
           ]
         },
         {
@@ -53,6 +66,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/dolphin-2.0-mistral-7b"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/dolphin-2.0-mistral-7b"
+            }
           ]
         },
         {
@@ -75,6 +102,21 @@
               "name": "Mixtral 8x7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/dolphin-2.5-mixtral-8x7b"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "46.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/dolphin-2.5-mixtral-8x7b"
             }
           ]
         },
@@ -101,6 +143,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/dolphin-2.9-llama3-8b"
             }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/dolphin-2.9-llama3-8b"
+            }
           ]
         },
         {
@@ -118,6 +175,21 @@
               "name": "Mistral-Small-24B-Instruct-2501",
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition"
             }
           ]
         },
@@ -143,6 +215,15 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B"
             }
+          ],
+          "license": "llama3.1",
+          "parameters": "8.03B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B"
+            }
           ]
         },
         {
@@ -160,6 +241,21 @@
               "name": "Mistral Small 24B (2501)",
               "relation": "fine-tune",
               "source": "https://huggingface.co/cognitivecomputations/Dolphin3.0-R1-Mistral-24B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "23.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dphn/Dolphin3.0-R1-Mistral-24B"
             }
           ]
         }
@@ -183,7 +279,20 @@
           ],
           "notes": "WizardLM retrained on a dataset with refusals filtered out.",
           "source": "https://huggingface.co/QuixiAI/WizardLM-7B-Uncensored",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/QuixiAI/WizardLM-7B-Uncensored"
+            }
+          ]
         },
         {
           "id": "wizard-vicuna-uncensored",
@@ -198,7 +307,20 @@
           ],
           "notes": "Wizard-Vicuna retrained with alignment responses removed.",
           "source": "https://huggingface.co/QuixiAI/Wizard-Vicuna-13B-Uncensored",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/QuixiAI/Wizard-Vicuna-13B-Uncensored"
+            }
+          ]
         },
         {
           "id": "samantha",
@@ -213,7 +335,20 @@
           ],
           "notes": "Companion-style assistant fine-tunes trained on philosophy and personal-relationship dialogue.",
           "source": "https://huggingface.co/QuixiAI/samantha-1.1-llama-13b",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/QuixiAI/samantha-1.1-llama-13b"
+            }
+          ]
         }
       ]
     }

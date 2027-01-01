@@ -30,7 +30,23 @@
           "open_weights": true,
           "notes": "Open-weight distillation of Krea 1 built with Black Forest Labs; retired from the Krea app in November 2026.",
           "source": "https://www.krea.ai/blog/flux-krea-open-source-release",
-          "verified": true
+          "verified": true,
+          "license": "FLUX.1 [dev] Non-Commercial License",
+          "parameters": "11.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
+            }
+          ],
+          "facts_source": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
         },
         {
           "id": "krea-2",
@@ -45,7 +61,23 @@
           ],
           "notes": "First Krea foundation image model built from scratch, focused on aesthetics and style control; the 12B Raw base weights were opened on 2026-06-23.",
           "source": "https://www.krea.ai/blog/krea-2-image-model",
-          "verified": true
+          "verified": true,
+          "license": "Krea 2 Community License",
+          "parameters": "12.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krea/Krea-2-Raw"
+            }
+          ],
+          "facts_source": "https://huggingface.co/krea/Krea-2-Raw"
         },
         {
           "id": "krea-2-turbo",
@@ -63,7 +95,23 @@
               "relation": "distillation",
               "source": "https://huggingface.co/krea/Krea-2-Turbo"
             }
-          ]
+          ],
+          "license": "Krea 2 Community License",
+          "parameters": "12.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krea/Krea-2-Turbo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/krea/Krea-2-Turbo"
         },
         {
           "id": "krea-3",
@@ -76,7 +124,21 @@
           ],
           "notes": "Current default image model in Krea, with an Ultra thinking mode and public API.",
           "source": "https://www.krea.ai/blog/introducing-krea-3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Krea",
+              "url": "https://www.krea.ai/krea-3"
+            }
+          ]
         }
       ]
     },
@@ -104,7 +166,23 @@
               "relation": "distillation",
               "source": "https://huggingface.co/krea/krea-realtime-video"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "14.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krea/krea-realtime-video"
+            }
+          ],
+          "facts_source": "https://huggingface.co/krea/krea-realtime-video"
         }
       ]
     }

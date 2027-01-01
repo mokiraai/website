@@ -20,7 +20,13 @@
           "open_weights": false,
           "notes": "Video model for filmmakers trained only on owned or licensed data, built with Asteria; publicly available from 2025-07-08.",
           "source": "https://techcrunch.com/2025/03/12/moonvalley-releases-a-video-generator-it-claims-was-trained-on-licensed-content",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         }
       ]
     }

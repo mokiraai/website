@@ -20,7 +20,13 @@
           "open_weights": false,
           "notes": "Launch model from the ex-Google Imagen team, notable for reliable text rendering in images.",
           "source": "https://en.wikipedia.org/wiki/Ideogram_(text-to-image_model)",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "ideogram-0-2",
@@ -30,7 +36,13 @@
           "open_weights": false,
           "notes": "Second model with improved photorealism and text rendering.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "ideogram-1-0",
@@ -40,7 +52,13 @@
           "open_weights": false,
           "notes": "First 1.0 release with state-of-the-art typography and the Magic Prompt feature.",
           "source": "https://about.ideogram.ai/1.0",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "ideogram-2-0",
@@ -53,7 +71,22 @@
           ],
           "notes": "Added style modes and colour palettes and launched alongside the Ideogram API and iOS app.",
           "source": "https://docs.ideogram.ai/about-ideogram/blog-posts",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            }
+          ],
+          "facts_source": "https://developer.ideogram.ai/v2/ideogram-api/models"
         },
         {
           "id": "ideogram-2a",
@@ -66,7 +99,21 @@
           ],
           "notes": "Faster, half-price model optimised for graphic design and photography.",
           "source": "https://www.testingcatalog.com/ideogram-2a-arrives-speed-affordability-and-photorealistic-ai-graphics",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            }
+          ],
+          "facts_source": "https://developer.ideogram.ai/v2/ideogram-api/models"
         },
         {
           "id": "ideogram-3-0",
@@ -82,7 +129,22 @@
           ],
           "notes": "Major realism and style-reference upgrade; still the only Ideogram model with style presets and negative prompts.",
           "source": "https://about.ideogram.ai/3.0",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            }
+          ],
+          "facts_source": "https://developer.ideogram.ai/v2/ideogram-api/models"
         },
         {
           "id": "ideogram-4-0",
@@ -98,7 +160,33 @@
           ],
           "notes": "9.3B-parameter design-focused model and Ideogram's first open-weight release (gated, non-commercial licence).",
           "source": "https://ideogram.ai/news/ideogram-4.0/",
-          "verified": true
+          "verified": true,
+          "license": "Ideogram Non-Commercial Model Agreement",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/collections/ideogram-ai/ideogram-4"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ideogram-oss/ideogram-4"
+            }
+          ],
+          "facts_source": "https://ideogram.ai/licensing/"
         },
         {
           "id": "ideogram-4-5",
@@ -108,7 +196,22 @@
           "open_weights": false,
           "notes": "Precision editing model aimed at multi-turn edits without drift, with generate-and-edit and Precise Edit endpoints.",
           "source": "https://runware.ai/docs/models/ideogram-4-5-precise-edit.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            }
+          ],
+          "facts_source": "https://developer.ideogram.ai/v2/ideogram-api/models"
         },
         {
           "id": "ideogram-4-6",
@@ -121,7 +224,27 @@
           ],
           "notes": "Current flagship with native 4K generation and tighter edit fidelity; an open-weight 4.6 Dev was reported on 2026-12-09 but not confirmed here.",
           "source": "https://www.llmreference.com/model/ideogram-4.6",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Ideogram API",
+              "url": "https://developer.ideogram.ai/v2/ideogram-api/models"
+            },
+            {
+              "kind": "app",
+              "label": "Ideogram",
+              "url": "https://ideogram.ai"
+            }
+          ],
+          "facts_source": "https://developer.ideogram.ai/v2/ideogram-api/models"
         }
       ]
     }

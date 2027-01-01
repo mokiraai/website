@@ -26,7 +26,22 @@
           ],
           "notes": "Writer's first openly released decoder models, from 128M to 20B parameters.",
           "source": "https://huggingface.co/Writer/palmyra-large",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/palmyra-large"
+            }
+          ]
         },
         {
           "id": "camel-5b",
@@ -36,7 +51,21 @@
           "open_weights": true,
           "notes": "5B instruction-following model.",
           "source": "https://huggingface.co/Writer/camel-5b-hf",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/camel-5b-hf"
+            }
+          ]
         },
         {
           "id": "instructpalmyra-20b",
@@ -46,7 +75,21 @@
           "open_weights": true,
           "notes": "Instruction-tuned 20B Palmyra.",
           "source": "https://huggingface.co/Writer/InstructPalmyra-20b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/InstructPalmyra-20b"
+            }
+          ]
         },
         {
           "id": "palmyra-20b-chat",
@@ -56,7 +99,21 @@
           "open_weights": true,
           "notes": "Chat-tuned 20B Palmyra.",
           "source": "https://huggingface.co/Writer/palmyra-20b-chat",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/palmyra-20b-chat"
+            }
+          ]
         },
         {
           "id": "palmyra-local-1-7b",
@@ -66,7 +123,15 @@
           "open_weights": true,
           "notes": "Small model for local use.",
           "source": "https://huggingface.co/Writer/Palmyra-local-1_7B",
-          "verified": true
+          "verified": true,
+          "parameters": "1.78B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/Palmyra-local-1_7B"
+            }
+          ]
         },
         {
           "id": "palmyra-mini",
@@ -80,7 +145,22 @@
           ],
           "notes": "Small open models including two thinking variants.",
           "source": "https://huggingface.co/Writer/palmyra-mini",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.78B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/palmyra-mini"
+            }
+          ]
         }
       ]
     },
@@ -114,7 +194,9 @@
           ],
           "notes": "Palmyra X V3 instruct model, removed from the API in July 2026.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-07-13",
+          "facts_source": "https://dev.writer.com/home/models"
         },
         {
           "id": "palmyra-x-004",
@@ -127,7 +209,15 @@
           ],
           "notes": "Flagship with tool calling and 128k context, also known as Palmyra X 004.",
           "source": "https://www.businesswire.com/news/home/20241009659164/en",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://dev.writer.com/home/models"
         },
         {
           "id": "palmyra-x5",
@@ -137,7 +227,16 @@
           "open_weights": false,
           "notes": "Flagship with a 1M-token context window for agents, launched alongside Amazon Bedrock availability.",
           "source": "https://writer.com/blog/long-context-palmyra-x5/",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://dev.writer.com/home/models"
         },
         {
           "id": "palmyra-x6",
@@ -155,7 +254,23 @@
               "relation": "fine-tune",
               "source": "https://techcrunch.com/2026/08/13/writer-introduces-new-ai-model-and-upgraded-harness-to-contain-token-costs/"
             }
-          ]
+          ],
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Writer API",
+              "url": "https://dev.writer.com/home/models"
+            }
+          ],
+          "facts_source": "https://dev.writer.com/home/models"
         }
       ]
     },
@@ -172,7 +287,21 @@
           "open_weights": true,
           "notes": "Medical fine-tune of Palmyra 20B.",
           "source": "https://huggingface.co/Writer/palmyra-med-20b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/palmyra-med-20b"
+            }
+          ]
         },
         {
           "id": "palmyra-med",
@@ -186,7 +315,23 @@
           ],
           "notes": "70B medical model; API access ended July 2026 while weights remain on Hugging Face.",
           "source": "https://writer.com/blog/palmyra-med-fin-models/",
-          "verified": true
+          "verified": true,
+          "license": "Writer Open Model License",
+          "parameters": "70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/Palmyra-Med-70B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Writer/Palmyra-Med-70B"
         },
         {
           "id": "palmyra-fin",
@@ -199,7 +344,21 @@
           ],
           "notes": "70B finance model; API access ended July 2026 while weights remain on Hugging Face.",
           "source": "https://huggingface.co/Writer/Palmyra-Fin-70B-32K",
-          "verified": true
+          "verified": true,
+          "parameters": "72.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/Palmyra-Fin-70B-32K"
+            }
+          ]
         },
         {
           "id": "palmyra-creative",
@@ -209,7 +368,24 @@
           "open_weights": true,
           "notes": "Model tuned for creative ideation and writing.",
           "source": "https://siliconangle.com/2024/12/17/writer-launches-palmyra-creative-address-creativity-gaps-existing-ai-models/",
-          "verified": true
+          "verified": true,
+          "license": "Writer Open Model License",
+          "parameters": "122B",
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/Palmyra-Creative"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Writer/Palmyra-Creative"
         },
         {
           "id": "palmyra-vision",
@@ -219,7 +395,22 @@
           "open_weights": true,
           "notes": "Image-understanding model.",
           "source": "https://huggingface.co/Writer/palmyra-vision",
-          "verified": true
+          "verified": true,
+          "parameters": "8.02B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Writer/palmyra-vision"
+            }
+          ]
         }
       ]
     }

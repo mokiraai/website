@@ -76,7 +76,22 @@
           "open_weights": false,
           "notes": "Later Pika video model; no dedicated official announcement was found and the date comes from a third-party tracker.",
           "source": "https://awesomeagents.ai/models/pika-2-5/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models"
+            }
+          ],
+          "facts_source": "https://dev.pika.art/models"
         },
         {
           "id": "pikastream",
@@ -86,7 +101,15 @@
           "open_weights": false,
           "notes": "Real-time video model behind Pika's video chat for AI agents; the model name is not confirmed from the official post.",
           "source": "https://pika.art/blog/introducing-real-time-video-chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "pika-h3-flex",
@@ -104,7 +127,37 @@
               "relation": "fine-tune",
               "source": "https://pika.art/blog/pika-h3-flex"
             }
-          ]
+          ],
+          "license": "MiniMax H3 Community License Agreement",
+          "parameters": "33B",
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models/pika/pika-h3-flex"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Pika-Labs/Pika-H3-Flex"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Pika-Labs/Pika-H3-Flex"
         },
         {
           "id": "pika-enact",
@@ -114,7 +167,17 @@
           "open_weights": false,
           "notes": "Research preview announced on Pika's blog.",
           "source": "https://pika.art/blog/pika-enact",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ]
         }
       ]
     },
@@ -131,7 +194,26 @@
           "open_weights": false,
           "notes": "Generates synchronised soundscapes from video input.",
           "source": "https://pika.art/blog/pika-soundtrack",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video",
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models"
+            },
+            {
+              "kind": "app",
+              "label": "Pika",
+              "url": "https://pika.art/apps/pika-soundtrack"
+            }
+          ]
         },
         {
           "id": "pika-music",
@@ -141,7 +223,26 @@
           "open_weights": false,
           "notes": "Music generation from text, lyrics, reference voices or existing audio.",
           "source": "https://pika.art/blog/pika-music",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models/pika/pika-audio/pika-music/playground"
+            },
+            {
+              "kind": "app",
+              "label": "Pika",
+              "url": "https://pika.art/apps/pika-music"
+            }
+          ]
         },
         {
           "id": "pika-sfx",
@@ -151,7 +252,25 @@
           "open_weights": false,
           "notes": "Text-to-sound-effects model.",
           "source": "https://pika.art/blog/pika-sfx",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models/pika/pika-audio"
+            },
+            {
+              "kind": "app",
+              "label": "Pika",
+              "url": "https://pika.art/apps/pika-sfx"
+            }
+          ]
         },
         {
           "id": "pika-speech",
@@ -161,7 +280,26 @@
           "open_weights": false,
           "notes": "Text-to-speech model with voice cloning from short reference clips.",
           "source": "https://pika.art/blog/pika-speech",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Pika API",
+              "url": "https://dev.pika.art/models/pika/pika-audio/pika-speech"
+            },
+            {
+              "kind": "app",
+              "label": "Pika",
+              "url": "https://pika.art/apps/pika-speech"
+            }
+          ]
         }
       ]
     }

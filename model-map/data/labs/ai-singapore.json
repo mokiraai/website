@@ -25,7 +25,23 @@
           ],
           "notes": "Southeast Asian languages model trained from scratch in 3B and 7B sizes.",
           "source": "https://huggingface.co/aisingapore/sea-lion-7b",
-          "verified": false
+          "verified": false,
+          "license": "mit",
+          "parameters": "7.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/SEA-LION-v1-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/aisingapore/SEA-LION-v1-7B"
         },
         {
           "id": "sea-lion-v2",
@@ -45,6 +61,21 @@
               "name": "Llama 3 8B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/aisingapore/llama3-8b-cpt-sea-lionv2-base"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Llama-SEA-LION-v2-8B"
             }
           ]
         },
@@ -75,6 +106,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2504.05747"
             }
+          ],
+          "license": "mit",
+          "parameters": "9.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B"
+            }
           ]
         },
         {
@@ -89,7 +135,22 @@
           ],
           "notes": "Hybrid reasoning models built on the Llama-based v3.",
           "source": "https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R",
-          "verified": true
+          "verified": true,
+          "license": "llama3.1",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Llama-SEA-LION-v3.5-8B-R"
+            }
+          ]
         },
         {
           "id": "sea-lion-v4",
@@ -111,6 +172,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT"
             }
+          ],
+          "license": "mit",
+          "parameters": "27.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT"
+            }
           ]
         },
         {
@@ -121,7 +197,23 @@
           "open_weights": true,
           "notes": "Agentic-focused refresh including a Qwen-based 27B instruct model.",
           "source": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "27.8B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+            }
+          ]
         },
         {
           "id": "sea-lion-v5",
@@ -131,7 +223,23 @@
           "open_weights": true,
           "notes": "Reported generation spanning Qwen-, Nemotron- and Gemma-based models up to a 397B MoE; from an aggregator only.",
           "source": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "27.8B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B"
+            }
+          ]
         }
       ]
     }

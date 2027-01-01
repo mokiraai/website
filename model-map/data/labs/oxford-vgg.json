@@ -24,7 +24,19 @@
           ],
           "notes": "Very deep 16- and 19-layer CNNs built from 3x3 convolutions.",
           "source": "https://arxiv.org/abs/1409.1556",
-          "verified": true
+          "verified": true,
+          "license": "Creative Commons Attribution License",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "VGG project page",
+              "url": "https://www.robots.ox.ac.uk/~vgg/research/very_deep/"
+            }
+          ],
+          "facts_source": "https://www.robots.ox.ac.uk/~vgg/research/very_deep/"
         }
       ]
     },
@@ -41,7 +53,28 @@
           "open_weights": true,
           "notes": "Feed-forward transformer that infers cameras, depth and point maps from many views, with Meta AI.",
           "source": "https://arxiv.org/abs/2503.11651",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "1.26B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/VGGT-1B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/vggt"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/VGGT-1B"
         }
       ]
     }

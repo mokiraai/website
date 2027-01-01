@@ -42,7 +42,22 @@
           ],
           "notes": "Open model that topped the Hugging Face leaderboard at launch and moved to Apache 2.0, with a 7B sibling.",
           "source": "https://huggingface.co/tiiuae/falcon-40b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "41.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/falcon-40b"
+            }
+          ]
         },
         {
           "id": "falcon-180b",
@@ -52,7 +67,22 @@
           "open_weights": true,
           "notes": "180B model trained on 3.5 trillion tokens, then the largest openly available LLM.",
           "source": "https://huggingface.co/tiiuae/falcon-180B",
-          "verified": true
+          "verified": true,
+          "license": "unknown",
+          "parameters": "180B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/falcon-180B"
+            }
+          ]
         },
         {
           "id": "falcon-2-11b",
@@ -65,7 +95,22 @@
           ],
           "notes": "Multilingual 11B model with a vision-language variant.",
           "source": "https://huggingface.co/tiiuae/falcon-11B",
-          "verified": true
+          "verified": true,
+          "license": "unknown",
+          "parameters": "11.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/falcon-11B"
+            }
+          ]
         },
         {
           "id": "falcon-mamba-7b",
@@ -92,7 +137,21 @@
           ],
           "notes": "Family of efficient small models from 1B to 10B, including a Mamba variant.",
           "source": "https://huggingface.co/tiiuae/Falcon3-10B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "10.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon3-10B-Instruct"
+            }
+          ]
         },
         {
           "id": "falcon-e",
@@ -106,7 +165,27 @@
           ],
           "notes": "1.58-bit ternary versions of Falcon 3 for extreme edge efficiency.",
           "source": "https://falcon-lm.github.io/blog/falcon-edge/",
-          "verified": true
+          "verified": true,
+          "license": "Falcon-LLM License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon-E-1B-Base"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon-E-3B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tiiuae/Falcon-E-1B-Base"
         },
         {
           "id": "falcon-arabic",
@@ -134,7 +213,22 @@
           ],
           "notes": "Hybrid attention plus state-space (Mamba) family from 0.5B to 34B parameters.",
           "source": "https://www.businesswire.com/news/home/20250521901857/en",
-          "verified": true
+          "verified": true,
+          "license": "Falcon-LLM License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct"
         },
         {
           "id": "falcon-emirati",
@@ -169,7 +263,23 @@
           "open_weights": true,
           "notes": "7B hybrid reasoning model that TII says outperforms models several times its size.",
           "source": "https://www.businesswire.com/news/home/20260105981339/en/TII-Launches-Falcon-Reasoning-Best-7B-AI-Model-Globally-Also-Outperforms-Larger-Models",
-          "verified": true
+          "verified": true,
+          "license": "Falcon-LLM License",
+          "parameters": "7.59B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon-H1R-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tiiuae/Falcon-H1R-7B"
         }
       ]
     },
@@ -196,7 +306,24 @@
           "open_weights": true,
           "notes": "Multimodal perception model for detection and segmentation that TII positions against SAM 3.",
           "source": "https://tii.ae/news/tii-launches-falcon-perception-new-multimodal-ai-model-helps-machines-see-and-understand-world",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "0.6B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tiiuae/Falcon-Perception"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tiiuae/Falcon-Perception"
         }
       ]
     }

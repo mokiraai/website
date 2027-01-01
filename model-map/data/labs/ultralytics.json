@@ -27,7 +27,27 @@
           ],
           "notes": "PyTorch-native YOLO that became the most widely deployed detector.",
           "source": "https://github.com/ultralytics/yolov5/releases/tag/v1.0",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Ultralytics/YOLOv5"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ultralytics/yolov5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Ultralytics/YOLOv5"
         },
         {
           "id": "yolov8",
@@ -44,7 +64,27 @@
           ],
           "notes": "Anchor-free detector with unified detect, segment, pose and classify tasks.",
           "source": "https://docs.ultralytics.com/models/yolov8/",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Ultralytics/YOLOv8"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ultralytics/ultralytics"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Ultralytics/YOLOv8"
         },
         {
           "id": "yolo11",
@@ -61,7 +101,27 @@
           ],
           "notes": "Refined architecture with fewer parameters than YOLOv8 at higher accuracy.",
           "source": "https://docs.ultralytics.com/models/yolo11/",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Ultralytics/YOLO11"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ultralytics/ultralytics"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Ultralytics/YOLO11"
         },
         {
           "id": "yolo26",
@@ -78,7 +138,27 @@
           ],
           "notes": "NMS-free edge-first model announced at YOLO Vision 2025 and released in January 2026.",
           "source": "https://www.businesswire.com/news/home/20260114168538/en",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Ultralytics/YOLO26"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ultralytics/ultralytics"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Ultralytics/YOLO26"
         },
         {
           "id": "yolo27",

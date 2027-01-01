@@ -48,6 +48,17 @@ for (const file of readdirSync(DIR).filter((n) => n.endsWith('.json')).sort()) {
       m.verified = Boolean(m.source) && m.verified !== false;
       m.open_weights = Boolean(m.open_weights);
       m.gid = `${lab.id}/${m.id}`;
+      // Optional facts: drop anything malformed rather than publish it.
+      const IO = ['text', 'image', 'audio', 'video', '3d', 'embedding', 'action', 'other'];
+      for (const k of ['inputs', 'outputs']) if (m[k] !== undefined && !(Array.isArray(m[k]) && m[k].length && m[k].every((x) => IO.includes(x)))) { warn(file, `${at}: ${k} not recognised, dropped`); delete m[k]; }
+      if (m.context_window !== undefined && !(Number.isInteger(m.context_window) && m.context_window > 0)) { warn(file, `${at}: context_window is not a positive integer, dropped`); delete m.context_window; }
+      for (const k of ['license', 'parameters']) if (m[k] !== undefined && (typeof m[k] !== 'string' || !m[k].trim())) { warn(file, `${at}: ${k} is not text, dropped`); delete m[k]; }
+      if (m.retired_on !== undefined && !DATE.test(String(m.retired_on))) { warn(file, `${at}: retired_on is not a date, dropped`); delete m.retired_on; }
+      if (m.facts_source !== undefined && !URL_RE.test(String(m.facts_source))) { warn(file, `${at}: facts_source is not a URL, dropped`); delete m.facts_source; }
+      if (m.access !== undefined) {
+        m.access = (Array.isArray(m.access) ? m.access : []).filter((x) => x && ['api', 'weights', 'app'].includes(x.kind) && x.label && URL_RE.test(String(x.url)));
+        if (!m.access.length) delete m.access;
+      }
       for (const d of m.derived_from || []) {
         if (!RELATIONS.includes(d.relation)) warn(file, `${at}: relation "${d.relation}" not recognised`);
         if (!d.source) warn(file, `${at}: lineage to "${d.name}" has no source`);

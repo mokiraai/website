@@ -26,7 +26,24 @@
           ],
           "notes": "Mistral's first model, a 7.3B Apache 2.0 transformer that established the company; v0.2 and v0.3 followed and the API endpoint was retired in March 2025.",
           "source": "https://mistral.ai/news/announcing-mistral-7b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.25B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-7b-0-3"
         }
       ]
     },
@@ -43,7 +60,24 @@
           "open_weights": true,
           "notes": "Sparse mixture-of-experts model released under Apache 2.0; API endpoint retired March 2025.",
           "source": "https://mistral.ai/news/mixtral-of-experts",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "46.7B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mixtral-8x7b-0-1"
         },
         {
           "id": "mixtral-8x22b",
@@ -53,7 +87,24 @@
           "open_weights": true,
           "notes": "Larger 141B-total-parameter open mixture-of-experts model with native function calling; API endpoint retired March 2025.",
           "source": "https://mistral.ai/news/mixtral-8x22b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "141B",
+          "context_window": 64000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mixtral-8x22b-0-1-0-3"
         }
       ]
     },
@@ -73,7 +124,24 @@
           ],
           "notes": "12B Apache 2.0 model built with NVIDIA and the Tekken tokenizer; API retired 31 July 2026.",
           "source": "https://mistral.ai/news/mistral-nemo",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "12B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-nemo-12b-24-07"
         }
       ]
     },
@@ -93,7 +161,16 @@
           ],
           "notes": "First dedicated Mistral Small (24.02) API model, launched alongside Mistral Large; retired June 2025.",
           "source": "https://mistral.ai/news/mistral-large",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-06-16",
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-1-0-24-02"
         },
         {
           "id": "mistral-small-2-0",
@@ -106,7 +183,24 @@
           ],
           "notes": "22B model (24.09) with weights under the Mistral Research License; API retired November 2025.",
           "source": "https://mistral.ai/news/september-24-release",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Research License",
+          "parameters": "22B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Small-Instruct-2409"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-2-0-24-09"
         },
         {
           "id": "mistral-small-3",
@@ -119,7 +213,24 @@
           ],
           "notes": "24B Apache 2.0 model positioned against much larger models for low-latency use; API retired November 2025.",
           "source": "https://mistral.ai/news/mistral-small-3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-3-0-25-01"
         },
         {
           "id": "mistral-small-3-1",
@@ -129,7 +240,25 @@
           "open_weights": true,
           "notes": "Adds vision input and a 128k context window to the 24B Apache 2.0 Small line.",
           "source": "https://mistral.ai/news/mistral-small-3-1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-3-1-25-03"
         },
         {
           "id": "mistral-small-3-2",
@@ -139,7 +268,16 @@
           "open_weights": true,
           "notes": "Minor update improving instruction following and function calling; API retired 31 July 2026.",
           "source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+            }
+          ]
         },
         {
           "id": "mistral-small-creative",
@@ -149,7 +287,16 @@
           "open_weights": false,
           "notes": "Experimental Labs model tuned for creative writing and role-play; retired 30 April 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-04-30",
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-creative-25-12"
         },
         {
           "id": "mistral-small-4",
@@ -159,7 +306,30 @@
           "open_weights": true,
           "notes": "Apache 2.0 hybrid model unifying instruct, reasoning (reasoning_effort) and coding, replacing Small 3.x, Magistral Small and Devstral Small.",
           "source": "https://mistral.ai/news/mistral-small-4",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "119B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Small-4-2603"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-small-4-0-26-03"
         }
       ]
     },
@@ -179,7 +349,16 @@
           ],
           "notes": "Prototype API-only model (23.12) launched with La Plateforme; retired June 2025.",
           "source": "https://mistral.ai/news/la-plateforme",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-06-16",
+          "facts_source": "https://docs.mistral.ai/models/mistral-medium-1-0-23-12"
         },
         {
           "id": "mistral-next",
@@ -189,7 +368,14 @@
           "open_weights": false,
           "notes": "Prototype model briefly exposed for testing ahead of Mistral Large.",
           "source": "https://voicebot.ai/2024/02/19/mistral-next-generative-ai-model-quietly-starts-testing-on-discord/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-next"
         },
         {
           "id": "mistral-medium-3",
@@ -199,7 +385,17 @@
           "open_weights": false,
           "notes": "Mid-tier multimodal model aimed at frontier-class performance at much lower cost; retired 31 August 2026.",
           "source": "https://mistral.ai/news/mistral-medium-3",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-08-31",
+          "facts_source": "https://docs.mistral.ai/models/mistral-medium-3-25-05"
         },
         {
           "id": "mistral-medium-3-1",
@@ -209,7 +405,17 @@
           "open_weights": false,
           "notes": "Update to Medium 3 with improved tone and performance; retired 31 August 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-08-31",
+          "facts_source": "https://docs.mistral.ai/models/mistral-medium-3-1-25-08"
         },
         {
           "id": "mistral-medium-3-5",
@@ -219,7 +425,30 @@
           "open_weights": true,
           "notes": "128B dense multimodal model with 256k context that became the default in Le Chat and Vibe; deprecated October 2026 in favour of Large 4, with open weights not confirmed here.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT",
+          "parameters": "128B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-medium-3-5-26-04"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-medium-3-5-26-04"
         }
       ]
     },
@@ -239,7 +468,16 @@
           ],
           "notes": "First flagship API model (24.02); retired June 2025.",
           "source": "https://mistral.ai/news/mistral-large",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-06-16",
+          "facts_source": "https://docs.mistral.ai/models/mistral-large-1-0-24-02"
         },
         {
           "id": "mistral-large-2",
@@ -252,7 +490,24 @@
           ],
           "notes": "123B flagship (24.07) released with weights under the Mistral Research License; API retired March 2025.",
           "source": "https://mistral.ai/news/mistral-large-2407",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Research License",
+          "parameters": "123B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-large-2-0-24-07"
         },
         {
           "id": "mistral-large-2-1",
@@ -265,7 +520,24 @@
           ],
           "notes": "24.11 refresh of Large 2 with better long-context and function calling; API retired 31 May 2026.",
           "source": "https://mistral.ai/news/pixtral-large",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Research License",
+          "parameters": "123B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-large-2-1-24-11"
         },
         {
           "id": "mistral-large-3",
@@ -275,7 +547,30 @@
           "open_weights": true,
           "notes": "Apache 2.0 multimodal mixture-of-experts flagship of the Mistral 3 launch; deprecated October 2026 with API retirement set for 30 April 2027.",
           "source": "https://mistral.ai/news/mistral-3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "675B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-large-3-25-12"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-large-3-25-12"
         },
         {
           "id": "mistral-large-4",
@@ -285,7 +580,30 @@
           "open_weights": true,
           "notes": "Roughly 1-trillion-parameter multimodal MoE flagship for agentic coding and cybersecurity; public preview on 6 October 2026, open weights followed on 29 October.",
           "source": "https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Ecosystem Open Weight License",
+          "parameters": "1050B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-large-4-0"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-large-4-0"
         }
       ]
     },
@@ -302,7 +620,30 @@
           "open_weights": true,
           "notes": "Compact open-weight MoE (about 95B total parameters) with 1M-token context, in public preview and co-pretrained with NVIDIA.",
           "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Ecosystem Open Weight License",
+          "parameters": "95.2B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-5-nano"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-5-nano"
         },
         {
           "id": "mistral-5-flash",
@@ -312,7 +653,30 @@
           "open_weights": true,
           "notes": "Open-weight MoE (about 422B total parameters) with 1M-token context balancing capability, speed and cost, in public preview.",
           "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Ecosystem Open Weight License",
+          "parameters": "422.1B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-5-flash"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-5-flash"
         }
       ]
     },
@@ -329,7 +693,16 @@
           "open_weights": false,
           "notes": "Edge-focused API model from the 'les Ministraux' launch; retired 31 December 2025.",
           "source": "https://mistral.ai/news/ministraux",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-12-31",
+          "facts_source": "https://docs.mistral.ai/models/ministral-3b-24-1"
         },
         {
           "id": "ministral-8b",
@@ -339,7 +712,24 @@
           "open_weights": true,
           "notes": "Edge model with weights under the Mistral Research License; API retired 31 December 2025.",
           "source": "https://mistral.ai/news/ministraux",
-          "verified": true
+          "verified": true,
+          "license": "Mistral Research License",
+          "parameters": "8B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/ministral-8b-24-1"
         },
         {
           "id": "ministral-3",
@@ -354,7 +744,39 @@
           ],
           "notes": "Apache 2.0 edge family with base, instruct and reasoning variants and image understanding.",
           "source": "https://mistral.ai/news/mistral-3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/ministral-3"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (3B)",
+              "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (8B)",
+              "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (14B)",
+              "url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/ministral-3"
         }
       ]
     },
@@ -379,7 +801,25 @@
               "relation": "initialised-from",
               "source": "https://mistral.ai/news/pixtral-12b"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "12B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Pixtral-12B-2409"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/pixtral-12b-24-09"
         },
         {
           "id": "pixtral-large",
@@ -397,7 +837,25 @@
               "relation": "initialised-from",
               "source": "https://mistral.ai/news/pixtral-large"
             }
-          ]
+          ],
+          "license": "Mistral Research License",
+          "parameters": "124B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/pixtral-large-24-11"
         }
       ]
     },
@@ -417,7 +875,24 @@
           ],
           "notes": "First open (Apache 2.0) Mistral reasoning model, 24B; 1.1 followed in July 2025.",
           "source": "https://mistral.ai/news/magistral",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 40000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Magistral-Small-2506"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/magistral-small-1-0-25-06"
         },
         {
           "id": "magistral-medium-1-0",
@@ -430,7 +905,16 @@
           ],
           "notes": "Enterprise reasoning model with transparent chain-of-thought; 1.1 followed in July 2025.",
           "source": "https://mistral.ai/news/magistral",
-          "verified": true
+          "verified": true,
+          "context_window": 40000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-11-30",
+          "facts_source": "https://docs.mistral.ai/models/magistral-medium-1-0-25-06"
         },
         {
           "id": "magistral-small-1-2",
@@ -440,7 +924,25 @@
           "open_weights": true,
           "notes": "Adds vision input to the open 24B reasoning model; API retired 31 July 2026 in favour of Small 4.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Magistral-Small-2509"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/magistral-small-1-2-25-09"
         },
         {
           "id": "magistral-medium-1-2",
@@ -450,7 +952,17 @@
           "open_weights": false,
           "notes": "Multimodal update of the hosted reasoning model; retired 31 July 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-31",
+          "facts_source": "https://docs.mistral.ai/models/magistral-medium-1-2-25-09"
         }
       ]
     },
@@ -467,7 +979,16 @@
           "open_weights": false,
           "notes": "24B regional model for Middle Eastern and South Asian languages; retired 30 September 2025.",
           "source": "https://mistral.ai/news/mistral-saba",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-09-30",
+          "facts_source": "https://docs.mistral.ai/models/mistral-saba-25-02"
         }
       ]
     },
@@ -487,7 +1008,24 @@
           ],
           "notes": "22B code model released under the Mistral Non-Production License; API retired June 2025.",
           "source": "https://mistral.ai/news/codestral",
-          "verified": true
+          "verified": true,
+          "license": "Mistral AI Non-Production License",
+          "parameters": "22B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/codestral-24-05"
         },
         {
           "id": "codestral-mamba",
@@ -497,7 +1035,24 @@
           "open_weights": true,
           "notes": "7B Apache 2.0 code model on the Mamba state-space architecture; API retired June 2025.",
           "source": "https://mistral.ai/news/codestral-mamba",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mamba-Codestral-7B-v0.1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/codestral-mamba-7b-0-1"
         },
         {
           "id": "codestral-25-01",
@@ -507,7 +1062,16 @@
           "open_weights": false,
           "notes": "Faster fill-in-the-middle code completion model; retired November 2025.",
           "source": "https://mistral.ai/news/codestral-2501",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-11-30",
+          "facts_source": "https://docs.mistral.ai/models/codestral-25-01"
         },
         {
           "id": "codestral-25-08",
@@ -517,7 +1081,16 @@
           "open_weights": false,
           "notes": "Code completion model at the centre of Mistral's enterprise coding stack; API retirement scheduled for 31 December 2026.",
           "source": "https://mistral.ai/news/codestral-25-08",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-31",
+          "facts_source": "https://docs.mistral.ai/models/codestral-25-08"
         }
       ]
     },
@@ -545,7 +1118,24 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/mistralai/Devstral-Small-2505"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Devstral-Small-2505"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/devstral-small-1-0-25-05"
         },
         {
           "id": "devstral-medium-1-0",
@@ -555,7 +1145,16 @@
           "open_weights": false,
           "notes": "Hosted agentic coding model; retired 31 May 2026.",
           "source": "https://mistral.ai/news/devstral-2507",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-05-31",
+          "facts_source": "https://docs.mistral.ai/models/devstral-medium-1-0-25-07"
         },
         {
           "id": "devstral-2",
@@ -565,7 +1164,24 @@
           "open_weights": true,
           "notes": "123B open-weight agentic coding model launched with the Mistral Vibe CLI; API retired 31 July 2026.",
           "source": "https://mistral.ai/news/devstral-2-vibe-cli",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT",
+          "parameters": "123B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/devstral-2-25-12"
         },
         {
           "id": "devstral-small-2",
@@ -575,7 +1191,25 @@
           "open_weights": true,
           "notes": "24B Apache 2.0 agentic coding model; API retired 31 March 2026.",
           "source": "https://mistral.ai/news/devstral-2-vibe-cli",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/devstral-small-2-25-12"
         }
       ]
     },
@@ -592,7 +1226,29 @@
           "open_weights": true,
           "notes": "24B Apache 2.0 speech-understanding model, Mistral's first with audio input.",
           "source": "https://mistral.ai/news/voxtral",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "24B",
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/voxtral-small-25-07"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/voxtral-small-25-07"
         },
         {
           "id": "voxtral-mini",
@@ -605,7 +1261,24 @@
           ],
           "notes": "3B open speech-understanding model, with a hosted Voxtral Mini Transcribe endpoint; API retired 31 May 2026.",
           "source": "https://mistral.ai/news/voxtral",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.68B",
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/voxtral-mini-25-07"
         },
         {
           "id": "voxtral-mini-transcribe-2",
@@ -615,7 +1288,21 @@
           "open_weights": false,
           "notes": "Transcription model with diarization and context biasing; deprecated October 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-26-02"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/voxtral-mini-transcribe-26-02"
         },
         {
           "id": "voxtral-mini-transcribe-realtime",
@@ -628,7 +1315,28 @@
           ],
           "notes": "Streaming transcription model with configurable latency; deprecated October 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02"
         },
         {
           "id": "voxtral-tts",
@@ -641,7 +1349,29 @@
           ],
           "notes": "Mistral's first text-to-speech model with voice cloning; deprecated October 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/voxtral-tts-26-03"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/voxtral-tts-26-03"
         },
         {
           "id": "voxtral-3",
@@ -657,7 +1387,23 @@
           ],
           "notes": "Audio family in public preview spanning transcription, realtime transcription and TTS; weight availability not confirmed.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release"
         },
         {
           "id": "voxtral-3-1",
@@ -673,7 +1419,23 @@
           ],
           "notes": "Refresh of the Voxtral 3 audio family covering 50+ transcription languages and 39 TTS languages; weight availability not confirmed.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
         }
       ]
     },
@@ -690,7 +1452,17 @@
           "open_weights": false,
           "notes": "Document-understanding OCR API (25.03); retired 31 December 2025.",
           "source": "https://mistral.ai/news/mistral-ocr",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "retired_on": "2025-12-31",
+          "facts_source": "https://docs.mistral.ai/models/ocr-25-03"
         },
         {
           "id": "mistral-ocr-2",
@@ -703,7 +1475,17 @@
           ],
           "notes": "25.05 update adding document annotations; retired 31 May 2026.",
           "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "retired_on": "2026-05-31",
+          "facts_source": "https://docs.mistral.ai/models/ocr-2-25-05"
         },
         {
           "id": "mistral-ocr-3",
@@ -713,7 +1495,23 @@
           "open_weights": false,
           "notes": "Third-generation OCR with improved handwriting, forms and tables; still supported for existing integrations.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/ocr-3-25-12"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/ocr-3-25-12"
         },
         {
           "id": "mistral-ocr-4",
@@ -723,7 +1521,17 @@
           "open_weights": false,
           "notes": "Adds block extraction and flexible page ranges; retired 30 September 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "retired_on": "2026-09-30",
+          "facts_source": "https://docs.mistral.ai/models/ocr-4-0"
         },
         {
           "id": "mistral-ocr-4-1",
@@ -733,7 +1541,23 @@
           "open_weights": false,
           "notes": "Current document extraction model with block-level confidence scores; generally available 31 August 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/ocr-4-1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/ocr-4-1"
         }
       ]
     },
@@ -750,7 +1574,21 @@
           "open_weights": false,
           "notes": "General-purpose 1024-dimension text embedding model launched with La Plateforme.",
           "source": "https://mistral.ai/news/la-plateforme",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-embed-23-12"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-embed-23-12"
         },
         {
           "id": "codestral-embed",
@@ -760,7 +1598,21 @@
           "open_weights": false,
           "notes": "Embedding model specialised for code retrieval.",
           "source": "https://mistral.ai/news/codestral-embed",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/codestral-embed-25-05"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/codestral-embed-25-05"
         },
         {
           "id": "clipstral",
@@ -773,7 +1625,30 @@
           ],
           "notes": "Open-weight multimodal embedding model placing images, video and multilingual text in one space.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.24B",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-multimodal-embed"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-multimodal-embed"
         }
       ]
     },
@@ -790,7 +1665,16 @@
           "open_weights": false,
           "notes": "Multilingual text moderation classifier (24.11); retired 30 June 2026.",
           "source": "https://mistral.ai/news/mistral-moderation",
-          "verified": true
+          "verified": true,
+          "context_window": 8000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "retired_on": "2026-06-30",
+          "facts_source": "https://docs.mistral.ai/models/mistral-moderation-24-11"
         },
         {
           "id": "shieldstral",
@@ -800,7 +1684,25 @@
           "open_weights": true,
           "notes": "Compact multimodal moderation model for text and image safety; exact release date not confirmed.",
           "source": "https://mistral.ai/news/shieldstral/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.8B",
+          "context_window": 32000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Shieldstral-1.0-3B"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/shieldstral-1-0"
         },
         {
           "id": "mistral-moderation-2",
@@ -810,7 +1712,22 @@
           "open_weights": false,
           "notes": "Moderation model with 128k context and jailbreak detection.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-moderation-26-03"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-moderation-26-03"
         }
       ]
     },
@@ -835,7 +1752,23 @@
               "relation": "fine-tune",
               "source": "https://mistral.ai/news/mathstral"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mathstral-7B-v0.1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mathstral-7b-0-1"
         },
         {
           "id": "timestral",
@@ -851,7 +1784,15 @@
           ],
           "notes": "Time-series forecasting foundation models from 5M to 209M parameters; release date and weight availability not confirmed.",
           "source": "https://huggingface.co/mistralai/Timestral-209M",
-          "verified": true
+          "verified": true,
+          "parameters": "209M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mistralai/Timestral-209M"
+            }
+          ]
         },
         {
           "id": "leanstral",
@@ -861,7 +1802,18 @@
           "open_weights": true,
           "notes": "Model for Lean 4 proof engineering released in Labs; retired 30 June 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "119B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-06-30",
+          "facts_source": "https://docs.mistral.ai/models/leanstral-26-03"
         },
         {
           "id": "leanstral-1-5",
@@ -871,7 +1823,17 @@
           "open_weights": false,
           "notes": "Updated Lean 4 proof model; retired 30 September 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "parameters": "119B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-09-30",
+          "facts_source": "https://docs.mistral.ai/models/leanstral-1-5"
         },
         {
           "id": "crashstral",
@@ -881,7 +1843,16 @@
           "open_weights": false,
           "notes": "1.5B physics model predicting frontal crash behaviour, in early preview as Mistral Crash Dynamics.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
-          "verified": true
+          "verified": true,
+          "parameters": "1.5B",
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mistral API",
+              "url": "https://docs.mistral.ai/models/mistral-crash-dynamics-0-1"
+            }
+          ],
+          "facts_source": "https://docs.mistral.ai/models/mistral-crash-dynamics-0-1"
         }
       ]
     }

@@ -64,7 +64,21 @@
           "open_weights": false,
           "notes": "Single multilingual speech-to-text model covering every supported language.",
           "source": "https://www.speechmatics.com/company/articles-and-news/introducing-melia-multilingual-speech-to-text-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Speechmatics API",
+              "url": "https://docs.speechmatics.com/speech-to-text/models"
+            }
+          ],
+          "facts_source": "https://docs.speechmatics.com/speech-to-text/models"
         }
       ]
     },
@@ -81,7 +95,21 @@
           "open_weights": false,
           "notes": "Model behind Agent STT, tuned for semantic accuracy in voice-agent conversations.",
           "source": "https://www.techdogs.com/tech-news/globe-newswire/speechmatics-launches-agent-stt-for-the-speech-errors-that-derail-voice-agents",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Speechmatics API",
+              "url": "https://docs.speechmatics.com/speech-to-text/models"
+            }
+          ],
+          "facts_source": "https://docs.speechmatics.com/speech-to-text/models"
         }
       ]
     },
@@ -98,7 +126,21 @@
           "open_weights": false,
           "notes": "Medical transcription model.",
           "source": "https://speechmatics.featurebase.app/en/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Speechmatics API",
+              "url": "https://docs.speechmatics.com/speech-to-text/models"
+            }
+          ],
+          "facts_source": "https://docs.speechmatics.com/speech-to-text/models"
         }
       ]
     }

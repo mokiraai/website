@@ -37,7 +37,21 @@
           "open_weights": true,
           "notes": "Open-weights 8B LLM released under Apache 2.0.",
           "source": "https://huggingface.co/adept/persimmon-8b-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/adept/persimmon-8b-base"
+            }
+          ]
         }
       ]
     },
@@ -54,7 +68,23 @@
           "open_weights": true,
           "notes": "Multimodal decoder-only model that feeds image patches directly to the transformer.",
           "source": "https://huggingface.co/adept/fuyu-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "9.41B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/adept/fuyu-8b"
+            }
+          ]
         },
         {
           "id": "fuyu-heavy",

@@ -23,7 +23,22 @@
           ],
           "notes": "Arabic-centric bilingual LLM developed with MBZUAI and Cerebras.",
           "source": "https://arxiv.org/abs/2308.16149",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inception42/jais-13b-chat"
+            }
+          ],
+          "facts_source": "https://huggingface.co/inception42/jais-13b-chat"
         },
         {
           "id": "jais-30b",
@@ -36,7 +51,21 @@
           ],
           "notes": "Larger 30B Arabic-English model.",
           "source": "https://www.g42.ai/resources/news/core42-sets-new-benchmark-arabic-large-language-models-release-jais-30b",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inception42/jais-30b-chat-v3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/inception42/jais-30b-chat-v3"
         },
         {
           "id": "jais-family",
@@ -58,6 +87,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/inceptionai/jais-adapted-70b-chat"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "30.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inception42/jais-family-30b-16k-chat"
+            }
           ]
         },
         {
@@ -72,7 +116,22 @@
           ],
           "notes": "70B open-weight Arabic-first model built with MBZUAI and Cerebras.",
           "source": "https://huggingface.co/inception42/Jais-2-8B-Chat",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.09B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inception42/Jais-2-8B-Chat"
+            }
+          ]
         },
         {
           "id": "jais-3",
@@ -82,7 +141,22 @@
           "open_weights": true,
           "notes": "Reported release of six open Arabic models from 900M to 375B parameters with MBZUAI; single-source.",
           "source": "https://www.mediaoffice.abudhabi/en/abu-dhabi-emerging-global-ai-hub/developing-open-source-ai-models-in-abu-dhabi-through-advanced-research-and-international-partnerships/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inception42/Jais-3-32B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/inception42/Jais-3-32B"
         }
       ]
     }

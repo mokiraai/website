@@ -20,7 +20,20 @@
           "open_weights": true,
           "notes": "First open model from Baichuan, a 7B Chinese-English LLM with a commercial-friendly licence.",
           "source": "https://huggingface.co/baichuan-inc/Baichuan-7B",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-7B"
+            }
+          ]
         },
         {
           "id": "baichuan-13b",
@@ -30,7 +43,20 @@
           "open_weights": true,
           "notes": "13B open base and chat models.",
           "source": "https://huggingface.co/baichuan-inc/Baichuan-13B-Chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-13B-Chat"
+            }
+          ]
         },
         {
           "id": "baichuan-53b",
@@ -54,7 +80,21 @@
           ],
           "notes": "Open 7B and 13B models trained from scratch on 2.6T tokens.",
           "source": "https://arxiv.org/abs/2309.10305",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat"
+            }
+          ],
+          "facts_source": "https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat"
         },
         {
           "id": "baichuan2-192k",
@@ -108,7 +148,16 @@
           "open_weights": true,
           "notes": "Open omni-modal model with end-to-end audio generation.",
           "source": "https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "11B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-Omni-1d5"
+            }
+          ]
         }
       ]
     },
@@ -125,7 +174,15 @@
           "open_weights": true,
           "notes": "14B medical LLM trained from scratch on curated medical data.",
           "source": "https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "14.5B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct"
+            }
+          ]
         },
         {
           "id": "baichuan-m2",
@@ -142,6 +199,21 @@
               "name": "Qwen2.5-32B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B"
             }
           ]
         },
@@ -164,6 +236,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "235B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B"
+            }
           ]
         }
       ]
@@ -181,7 +268,16 @@
           "open_weights": true,
           "notes": "End-to-end speech interaction model.",
           "source": "https://huggingface.co/baichuan-inc/Baichuan-Audio-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "10.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baichuan-inc/Baichuan-Audio-Instruct"
+            }
+          ]
         }
       ]
     }

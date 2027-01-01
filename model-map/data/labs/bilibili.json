@@ -25,7 +25,20 @@
           ],
           "notes": "Lightweight open LLM series.",
           "source": "https://huggingface.co/IndexTeam/Index-1.9B-Chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/Index-1.9B-Chat"
+            }
+          ]
         },
         {
           "id": "index-translate",
@@ -41,7 +54,22 @@
           ],
           "notes": "Translation models in 2B, 9B and 35B-A3B sizes, later with omni-modal input.",
           "source": "https://huggingface.co/IndexTeam/Index-Translate-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.65B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/Index-Translate-9B"
+            }
+          ]
         }
       ]
     },
@@ -61,7 +89,21 @@
           ],
           "notes": "Industrial zero-shot TTS with pinyin control.",
           "source": "https://huggingface.co/IndexTeam/Index-TTS",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/Index-TTS"
+            }
+          ]
         },
         {
           "id": "indextts-2",
@@ -71,7 +113,20 @@
           "open_weights": true,
           "notes": "Emotionally expressive, duration-controlled autoregressive TTS.",
           "source": "https://huggingface.co/IndexTeam/IndexTTS-2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/IndexTTS-2"
+            }
+          ]
         },
         {
           "id": "indextts-2-5",
@@ -81,7 +136,20 @@
           "open_weights": true,
           "notes": "Updated expressive TTS.",
           "source": "https://huggingface.co/IndexTeam/IndexTTS-2.5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/IndexTTS-2.5"
+            }
+          ]
         }
       ]
     },
@@ -98,7 +166,15 @@
           "open_weights": true,
           "notes": "Anime video generation model.",
           "source": "https://huggingface.co/IndexTeam/Index-anisora",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/IndexTeam/Index-anisora"
+            }
+          ]
         }
       ]
     }

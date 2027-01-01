@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "First model of the EU-funded project covering all official EU languages, trained on MareNostrum 5.",
           "source": "https://arxiv.org/abs/2409.16235",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/utter-project/EuroLLM-1.7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/utter-project/EuroLLM-1.7B"
         },
         {
           "id": "eurollm-9b",
@@ -30,7 +46,22 @@
           "open_weights": true,
           "notes": "9B multilingual model supporting 35 languages; an improved version shipped alongside EuroLLM-22B.",
           "source": "https://huggingface.co/utter-project/EuroLLM-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/utter-project/EuroLLM-9B"
+            }
+          ]
         },
         {
           "id": "eurovlm",
@@ -44,7 +75,23 @@
           ],
           "notes": "Preview vision-language versions of EuroLLM.",
           "source": "https://huggingface.co/utter-project/EuroVLM-9B-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.57B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/utter-project/EuroVLM-9B-Preview"
+            }
+          ]
         },
         {
           "id": "eurollm-22b",
@@ -54,7 +101,28 @@
           "open_weights": true,
           "notes": "Largest EuroLLM, a fully open 22B model with 32k context trained on about 4 trillion tokens.",
           "source": "https://arxiv.org/abs/2602.05879",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "22.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (base)",
+              "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512"
+            }
+          ],
+          "facts_source": "https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512"
         }
       ]
     }

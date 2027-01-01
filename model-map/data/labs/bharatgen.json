@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "2.9B bilingual Hindi-English foundation model from the government-backed IIT Bombay-led consortium.",
           "source": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.86B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct"
+            }
+          ]
         },
         {
           "id": "param2-17b",
@@ -33,7 +48,22 @@
           ],
           "notes": "17B sovereign multilingual model for 22 Indian languages, launched at the India AI Impact Summit.",
           "source": "https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking"
+            }
+          ]
         }
       ]
     },
@@ -50,7 +80,23 @@
           "open_weights": true,
           "notes": "Vision-language document foundation model.",
           "source": "https://huggingface.co/bharatgenai/patram-7b-instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.67B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bharatgenai/patram-7b-instruct"
+            }
+          ]
         },
         {
           "id": "patram-1-5",
@@ -60,7 +106,23 @@
           "open_weights": true,
           "notes": "Apache 2.0 document-processing model aimed at enterprises; exact date not confirmed.",
           "source": "https://huggingface.co/bharatgenai/Patram1.5-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.76B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bharatgenai/Patram1.5-7B"
+            }
+          ]
         }
       ]
     },
@@ -87,7 +149,21 @@
           "open_weights": true,
           "notes": "Multilingual speech recognition model unveiled at the India AI Impact Summit.",
           "source": "https://huggingface.co/bharatgenai/Shrutam-HindiASR-1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bharatgenai/Shrutam-HindiASR-1.0"
+            }
+          ]
         }
       ]
     }

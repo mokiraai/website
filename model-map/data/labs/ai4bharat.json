@@ -23,7 +23,23 @@
           ],
           "notes": "Multilingual ALBERT for 12 Indian languages, later followed by IndicBERT v2.",
           "source": "https://huggingface.co/ai4bharat/indic-bert",
-          "verified": false
+          "verified": false,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/indic-bert"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/Indic-BERT-v1"
+            }
+          ]
         },
         {
           "id": "indicbart",
@@ -33,7 +49,27 @@
           "open_weights": true,
           "notes": "Pre-trained sequence-to-sequence model for 11 Indic languages.",
           "source": "https://arxiv.org/abs/2109.02903",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/IndicBART"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/indic-bart"
+            }
+          ],
+          "facts_source": "https://github.com/AI4Bharat/indic-bart"
         },
         {
           "id": "airavata",
@@ -51,7 +87,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2401.15006"
             }
-          ]
+          ],
+          "license": "llama2",
+          "parameters": "6.87B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/Airavata"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai4bharat/Airavata"
         }
       ]
     },
@@ -68,7 +120,22 @@
           "open_weights": true,
           "notes": "Translation model trained on the Samanantar corpus for 11 Indic languages.",
           "source": "https://arxiv.org/abs/2104.05596",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/indicTrans"
+            }
+          ],
+          "facts_source": "https://github.com/AI4Bharat/indicTrans"
         },
         {
           "id": "indictrans2",
@@ -78,7 +145,27 @@
           "open_weights": true,
           "notes": "Open translation model covering all 22 scheduled Indian languages.",
           "source": "https://arxiv.org/abs/2305.16307",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/indictrans2-en-indic-1B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/IndicTrans2"
+            }
+          ],
+          "facts_source": "https://github.com/AI4Bharat/IndicTrans2"
         },
         {
           "id": "indictrans3",
@@ -88,7 +175,15 @@
           "open_weights": true,
           "notes": "LLM-based document-level translation model, released as a beta.",
           "source": "https://huggingface.co/ai4bharat/IndicTrans3-beta",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/IndicTrans3-beta"
+            }
+          ]
         }
       ]
     },
@@ -105,7 +200,26 @@
           "open_weights": true,
           "notes": "Self-supervised speech model for 40 Indian languages.",
           "source": "https://arxiv.org/abs/2111.03945",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/indicwav2vec-hindi"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/IndicWav2Vec"
+            }
+          ],
+          "facts_source": "https://github.com/AI4Bharat/IndicWav2Vec"
         },
         {
           "id": "indicwhisper",
@@ -123,7 +237,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2305.15386"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AI4Bharat/vistaar"
+            }
+          ],
+          "facts_source": "https://github.com/AI4Bharat/vistaar"
         },
         {
           "id": "indicconformer",
@@ -133,7 +262,21 @@
           "open_weights": true,
           "notes": "Conformer ASR models for 22 Indian languages.",
           "source": "https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_rnnt_large",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large"
+            }
+          ]
         },
         {
           "id": "indic-parler-tts",
@@ -151,6 +294,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/ai4bharat/indic-parler-tts"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "938M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/indic-parler-tts"
+            }
           ]
         },
         {
@@ -161,7 +319,22 @@
           "open_weights": true,
           "notes": "Near-human polyglot TTS for 11 Indian languages.",
           "source": "https://huggingface.co/ai4bharat/IndicF5",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "351M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai4bharat/IndicF5"
+            }
+          ]
         }
       ]
     }

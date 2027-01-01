@@ -63,6 +63,25 @@ A named product line or research series (GPT, Claude, Gemini, Llama, Imagen, Whi
 }
 ```
 
+### Optional model facts
+
+All optional. Leave a field out when it is not stated by the lab; never estimate.
+
+```json
+{
+  "license": "apache-2.0",            // SPDX id where one exists, else the licence's own name; open-weight models only
+  "parameters": "7.24B",              // total parameters of the main release, as the lab or model card states it
+  "context_window": 200000,           // maximum input context in tokens (language and code models)
+  "inputs": ["text", "image"],        // what the model accepts: text | image | audio | video | 3d | action | other
+  "outputs": ["text"],                // what it produces: text | image | audio | video | 3d | embedding | action | other
+  "access": [                         // where it can be obtained today; omit for retired and research-only models
+    { "kind": "weights", "label": "Hugging Face", "url": "https://…" }   // kind: api | weights | app
+  ],
+  "retired_on": "2024-07-21",         // date it was shut down or withdrawn; retired models only
+  "facts_source": "https://…"         // page these facts came from, when it is not `source`
+}
+```
+
 `status`:
 - `active`: current, available today
 - `preview`: announced or in limited preview, not generally available

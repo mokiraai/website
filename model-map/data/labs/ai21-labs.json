@@ -25,7 +25,13 @@
           ],
           "notes": "AI21's first large language models, with the 178B-parameter J1-Jumbo launched alongside AI21 Studio.",
           "source": "https://www.ai21.com/blog/announcing-ai21-studio-and-jurassic-1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "jurassic-2",
@@ -40,7 +46,13 @@
           ],
           "notes": "Second-generation Jurassic models with instruction following, offered in Ultra, Mid and Light tiers.",
           "source": "https://www.ai21.com/blog/introducing-j2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -57,7 +69,24 @@
           "open_weights": true,
           "notes": "First production-grade hybrid SSM-Transformer (Mamba-based) language model with a 256K context window.",
           "source": "https://www.ai21.com/blog/announcing-jamba",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "52B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/Jamba-v0.1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/Jamba-v0.1"
         },
         {
           "id": "jamba-instruct",
@@ -67,7 +96,13 @@
           "open_weights": false,
           "notes": "Instruction-tuned commercial version of Jamba served through AI21 Studio and cloud partners.",
           "source": "https://www.ai21.com/blog/announcing-jamba-instruct",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "jamba-1-5-mini",
@@ -77,7 +112,24 @@
           "open_weights": true,
           "notes": "52B-total / 12B-active hybrid model with 256K context; API deprecated May 2025.",
           "source": "https://venturebeat.com/ai/ai21-debuts-jamba-1-5-boosting-hybrid-ssm-transformer-model-to-enable-agentic-ai",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "52B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5"
         },
         {
           "id": "jamba-1-5-large",
@@ -87,7 +139,24 @@
           "open_weights": true,
           "notes": "398B-total / 94B-active hybrid model with 256K context; API deprecated May 2025.",
           "source": "https://venturebeat.com/ai/ai21-debuts-jamba-1-5-boosting-hybrid-ssm-transformer-model-to-enable-agentic-ai",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "399B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.5"
         },
         {
           "id": "jamba-1-6-mini",
@@ -97,7 +166,24 @@
           "open_weights": true,
           "notes": "Refresh of Jamba Mini with better accuracy and speed for private enterprise deployment; API deprecated August 2025.",
           "source": "https://docs.ai21.com/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "52B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6"
         },
         {
           "id": "jamba-1-6-large",
@@ -107,7 +193,24 @@
           "open_weights": true,
           "notes": "Refresh of Jamba Large with better accuracy and speed for private enterprise deployment; API deprecated August 2025.",
           "source": "https://docs.ai21.com/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "399B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.6"
         },
         {
           "id": "jamba-1-7-mini",
@@ -117,7 +220,24 @@
           "open_weights": true,
           "notes": "Jamba Mini update with improved grounding and instruction following; API deprecated February 2026.",
           "source": "https://docs.ai21.com/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "52B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7"
         },
         {
           "id": "jamba-1-7-large",
@@ -127,7 +247,29 @@
           "open_weights": true,
           "notes": "Jamba Large update with improved grounding and instruction following; still the current jamba-large API model.",
           "source": "https://docs.ai21.com/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "Jamba Open Model License",
+          "parameters": "398B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AI21 API",
+              "url": "https://docs.ai21.com/docs/jamba-foundation-models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.7"
+            }
+          ],
+          "facts_source": "https://docs.ai21.com/docs/jamba-foundation-models"
         },
         {
           "id": "jamba-reasoning-3b",
@@ -137,7 +279,24 @@
           "open_weights": true,
           "notes": "Compact open-weight reasoning model with 256K context built for on-device use.",
           "source": "https://docs.ai21.com/changelog/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B"
         },
         {
           "id": "jamba2-mini",
@@ -147,7 +306,22 @@
           "open_weights": true,
           "notes": "52B-total / 12B-active Apache 2.0 model with 256K context; the current jamba-mini API model.",
           "source": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "51.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini"
+            }
+          ]
         },
         {
           "id": "jamba2-3b",
@@ -157,7 +331,22 @@
           "open_weights": true,
           "notes": "Dense 3B Apache 2.0 model with 256K context for local deployment.",
           "source": "https://huggingface.co/ai21labs/AI21-Jamba2-3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai21labs/AI21-Jamba2-3B"
+            }
+          ]
         }
       ]
     }

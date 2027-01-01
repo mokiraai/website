@@ -20,7 +20,9 @@
           "open_weights": true,
           "notes": "Multimodal augmentation of a generative model via adapters, research with Heidelberg University that fed Luminous's image input.",
           "source": "https://arxiv.org/abs/2112.05253",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "facts_source": "https://huggingface.co/Aleph-Alpha/magma-research"
         },
         {
           "id": "luminous",
@@ -57,7 +59,20 @@
           ],
           "notes": "7B models released under the Open Aleph License with a control variant, trained on curated data for EU compliance.",
           "source": "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control"
+            }
+          ]
         },
         {
           "id": "pharia-1-embedding-4608-control",
@@ -67,7 +82,14 @@
           "open_weights": true,
           "notes": "Instructable embedding model built on Pharia-1-LLM.",
           "source": "https://huggingface.co/Aleph-Alpha/Pharia-1-Embedding-4608-control",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Aleph-Alpha/Pharia-1-Embedding-4608-control"
+            }
+          ]
         },
         {
           "id": "t-free-hat",
@@ -77,7 +99,9 @@
           "open_weights": true,
           "notes": "Tokenizer-free hierarchical autoregressive transformer architecture announced with AMD and Schwarz Digits.",
           "source": "https://arxiv.org/abs/2501.10322",
-          "verified": true
+          "verified": true,
+          "license": "open-aleph-license",
+          "facts_source": "https://huggingface.co/Aleph-Alpha/llama-3_1-8b-tfree-hat-sft"
         }
       ]
     },

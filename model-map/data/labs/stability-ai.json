@@ -25,7 +25,22 @@
           ],
           "notes": "First public Stable Diffusion release, a latent diffusion model built with CompVis and Runway and funded by Stability AI.",
           "source": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "parameters": "860M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-v1-5",
@@ -35,7 +50,22 @@
           "open_weights": true,
           "notes": "Further-trained v1 checkpoint published by Runway; the most widely fine-tuned Stable Diffusion base.",
           "source": "https://en.wikipedia.org/wiki/Stable_Diffusion",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
         },
         {
           "id": "stable-diffusion-2-0",
@@ -70,7 +100,21 @@
           "open_weights": true,
           "notes": "Research-licence preview of the larger SDXL architecture.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9",
-          "verified": true
+          "verified": true,
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9"
+            }
+          ]
         },
         {
           "id": "sdxl-1-0",
@@ -83,7 +127,22 @@
           ],
           "notes": "1024px base-plus-refiner model that became the standard open image model of 2023-24.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-          "verified": true
+          "verified": true,
+          "license": "openrail++",
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+            }
+          ]
         },
         {
           "id": "japanese-stable-diffusion-xl",
@@ -93,7 +152,21 @@
           "open_weights": true,
           "notes": "SDXL variant specialised for Japanese prompts and styles.",
           "source": "https://huggingface.co/stabilityai/japanese-stable-diffusion-xl",
-          "verified": true
+          "verified": true,
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/japanese-stable-diffusion-xl"
+            }
+          ]
         },
         {
           "id": "sdxl-turbo",
@@ -106,7 +179,21 @@
           ],
           "notes": "One-step SDXL distilled with adversarial diffusion distillation.",
           "source": "https://huggingface.co/stabilityai/sdxl-turbo",
-          "verified": true
+          "verified": true,
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/sdxl-turbo"
+            }
+          ]
         },
         {
           "id": "stable-cascade",
@@ -116,7 +203,20 @@
           "open_weights": true,
           "notes": "Three-stage model built on the Würstchen architecture with a highly compressed latent space.",
           "source": "https://huggingface.co/stabilityai/stable-cascade",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-cascade"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-3",
@@ -143,7 +243,20 @@
           ],
           "notes": "SDXL fine-tune using a cosine-continuous EDM v-prediction objective, with an instruction-editing variant.",
           "source": "https://huggingface.co/stabilityai/cosxl",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/cosxl"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-3-medium",
@@ -153,7 +266,20 @@
           "open_weights": true,
           "notes": "2B-parameter open-weights SD3 model.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-3-medium"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-3-5-large",
@@ -163,7 +289,21 @@
           "open_weights": true,
           "notes": "8B-parameter flagship open image model released under the Stability Community Licence.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
-          "verified": true
+          "verified": true,
+          "parameters": "8.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-3-5-large-turbo",
@@ -173,7 +313,21 @@
           "open_weights": true,
           "notes": "Four-step distilled version of SD 3.5 Large.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo",
-          "verified": true
+          "verified": true,
+          "parameters": "8.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo"
+            }
+          ]
         },
         {
           "id": "stable-diffusion-3-5-medium",
@@ -183,7 +337,21 @@
           "open_weights": true,
           "notes": "2.5B-parameter MMDiT-X model for consumer hardware.",
           "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium",
-          "verified": true
+          "verified": true,
+          "parameters": "2.47B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium"
+            }
+          ]
         }
       ]
     },
@@ -227,7 +395,22 @@
           "open_weights": true,
           "notes": "Cascaded pixel-space diffusion model from Stability's DeepFloyd lab, notable for legible text rendering.",
           "source": "https://stability.ai/news/deepfloyd-if-text-to-image-model",
-          "verified": true
+          "verified": true,
+          "license": "deepfloyd-if-license",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/DeepFloyd/IF-I-XL-v1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/DeepFloyd/IF-I-XL-v1.0"
         }
       ]
     },
@@ -247,7 +430,21 @@
           ],
           "notes": "Image-to-video latent diffusion model in 14-frame and 25-frame (XT) versions.",
           "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid",
-          "verified": true
+          "verified": true,
+          "parameters": "1.52B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid"
+            }
+          ]
         },
         {
           "id": "stable-video-diffusion-1-1",
@@ -257,7 +454,21 @@
           "open_weights": true,
           "notes": "Fine-tuned SVD-XT with more consistent motion.",
           "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1",
-          "verified": true
+          "verified": true,
+          "parameters": "1.52B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1"
+            }
+          ]
         },
         {
           "id": "stable-video-4d",
@@ -267,7 +478,14 @@
           "open_weights": true,
           "notes": "Generates multi-view videos of an object from a single input video.",
           "source": "https://huggingface.co/stabilityai/sv4d",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/sv4d"
+            }
+          ]
         },
         {
           "id": "stable-video-4d-2-0",
@@ -277,7 +495,16 @@
           "open_weights": true,
           "notes": "Upgraded video-to-4D model with higher-fidelity novel views.",
           "source": "https://stability.ai/news-updates/stable-video-4d-20-new-upgrades-for-high-fidelity-novel-views-and-4d-generation-from-a-single-video",
-          "verified": true
+          "verified": true,
+          "license": "Stability AI Community License",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/sv4d2.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stabilityai/sv4d2.0"
         },
         {
           "id": "stable-virtual-camera",
@@ -287,7 +514,23 @@
           "open_weights": true,
           "notes": "Multi-view diffusion model that turns 2D images into videos with controllable camera paths; research preview.",
           "source": "https://techcrunch.com/2025/03/18/stability-ais-new-ai-model-turns-photos-into-3d-scenes",
-          "verified": true
+          "verified": true,
+          "license": "Stability AI Non-Commercial License",
+          "parameters": "1.26B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-virtual-camera"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stabilityai/stable-virtual-camera"
         },
         {
           "id": "stable-part-diffusion-4d",
@@ -304,6 +547,13 @@
               "name": "Stable Video 4D 2.0",
               "relation": "initialised-from",
               "source": "https://huggingface.co/stabilityai/sp4d"
+            }
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/sp4d"
             }
           ]
         }
@@ -322,7 +572,20 @@
           "open_weights": true,
           "notes": "Novel-view synthesis model for image-to-3D, based on Zero123.",
           "source": "https://huggingface.co/stabilityai/stable-zero123",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-zero123"
+            }
+          ]
         },
         {
           "id": "triposr",
@@ -332,7 +595,21 @@
           "open_weights": true,
           "notes": "Fast single-image 3D reconstruction model developed jointly with Tripo AI.",
           "source": "https://huggingface.co/stabilityai/TripoSR",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/TripoSR"
+            }
+          ]
         },
         {
           "id": "stable-video-3d",
@@ -346,7 +623,20 @@
           ],
           "notes": "Generates orbital multi-view video of an object from one image.",
           "source": "https://huggingface.co/stabilityai/sv3d",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/sv3d"
+            }
+          ]
         },
         {
           "id": "stable-fast-3d",
@@ -356,7 +646,21 @@
           "open_weights": true,
           "notes": "Produces a textured, UV-unwrapped mesh from a single image in about half a second.",
           "source": "https://huggingface.co/stabilityai/stable-fast-3d",
-          "verified": true
+          "verified": true,
+          "parameters": "1.01B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-fast-3d"
+            }
+          ]
         },
         {
           "id": "spar3d",
@@ -366,7 +670,21 @@
           "open_weights": true,
           "notes": "Image-to-3D model that combines point-cloud diffusion with mesh regression and allows editing.",
           "source": "https://huggingface.co/stabilityai/stable-point-aware-3d",
-          "verified": true
+          "verified": true,
+          "parameters": "2.03B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-point-aware-3d"
+            }
+          ]
         }
       ]
     },
@@ -383,7 +701,15 @@
           "open_weights": true,
           "notes": "Unconditional audio diffusion models from Stability's Harmonai community lab.",
           "source": "https://huggingface.co/harmonai/unlocked-250k",
-          "verified": false
+          "verified": false,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/harmonai/unlocked-250k"
+            }
+          ]
         },
         {
           "id": "stable-audio-1-0",
@@ -413,7 +739,21 @@
           "open_weights": true,
           "notes": "Open-weights text-to-audio model for samples and sound effects up to 47 seconds.",
           "source": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
-          "verified": true
+          "verified": true,
+          "parameters": "1.21B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0"
+            }
+          ]
         },
         {
           "id": "stable-codec",
@@ -423,7 +763,15 @@
           "open_weights": true,
           "notes": "Transformer speech codec for very low bitrate 16 kHz audio.",
           "source": "https://huggingface.co/stabilityai/stable-codec-speech-16k",
-          "verified": true
+          "verified": true,
+          "parameters": "953M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-codec-speech-16k"
+            }
+          ]
         },
         {
           "id": "stable-audio-open-small",
@@ -433,7 +781,23 @@
           "open_weights": true,
           "notes": "341M-parameter text-to-audio model optimised with Arm for on-device use.",
           "source": "https://stability.ai/news-updates/stability-ai-and-arm-release-stable-audio-open-small-enabling-real-world-deployment-for-on-device-audio-control",
-          "verified": true
+          "verified": true,
+          "license": "Stability AI Community License",
+          "parameters": "497M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-audio-open-small"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stabilityai/stable-audio-open-small"
         },
         {
           "id": "stable-audio-2-5",
@@ -443,7 +807,22 @@
           "open_weights": false,
           "notes": "Enterprise audio model with fast inference and audio inpainting.",
           "source": "https://stability.ai/news-updates/stability-ai-introduces-stable-audio-25-the-first-audio-model-built-for-enterprise-sound-production-at-scale",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Stability AI API",
+              "url": "https://platform.stability.ai/pricing"
+            }
+          ],
+          "facts_source": "https://platform.stability.ai/pricing"
         },
         {
           "id": "stable-audio-3-0",
@@ -459,7 +838,27 @@
           ],
           "notes": "Licensed-data audio family generating tracks over six minutes; Small SFX, Small and Medium are open weights while Large is API and enterprise only.",
           "source": "https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models",
-          "verified": true
+          "verified": true,
+          "license": "Stability AI Community License",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Stability AI API",
+              "url": "https://platform.stability.ai/pricing"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-audio-3-medium"
+            }
+          ]
         },
         {
           "id": "same",
@@ -473,7 +872,15 @@
           ],
           "notes": "Semantically-aligned music autoencoder with 4096x temporal compression, used by Stable Audio 3.",
           "source": "https://huggingface.co/stabilityai/SAME-L",
-          "verified": true
+          "verified": true,
+          "parameters": "852M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/SAME-L"
+            }
+          ]
         }
       ]
     },
@@ -496,7 +903,21 @@
           ],
           "notes": "Stability's first open language models, at 3B and 7B parameters.",
           "source": "https://huggingface.co/stabilityai/stablelm-base-alpha-7b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablelm-base-alpha-7b"
+            }
+          ]
         },
         {
           "id": "stablevicuna",
@@ -506,7 +927,21 @@
           "open_weights": true,
           "notes": "RLHF-tuned open chatbot released as delta weights by Stability's CarperAI lab.",
           "source": "https://huggingface.co/CarperAI/stable-vicuna-13b-delta",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CarperAI/stable-vicuna-13b-delta"
+            }
+          ]
         },
         {
           "id": "stablebeluga",
@@ -522,7 +957,20 @@
           ],
           "notes": "Instruction-tuned Llama-family models, first published as FreeWilly.",
           "source": "https://huggingface.co/stabilityai/StableBeluga2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/StableBeluga2"
+            }
+          ]
         },
         {
           "id": "japanese-stablelm",
@@ -539,7 +987,21 @@
           ],
           "notes": "Japanese-language model series spanning Alpha, Beta, Gamma and later 3B and 1.6B releases.",
           "source": "https://huggingface.co/stabilityai/japanese-stablelm-base-alpha-7b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/japanese-stablelm-base-alpha-7b"
+            }
+          ]
         },
         {
           "id": "stablelm-3b-4e1t",
@@ -549,7 +1011,22 @@
           "open_weights": true,
           "notes": "3B-parameter base model trained for four epochs on 1T tokens.",
           "source": "https://huggingface.co/stabilityai/stablelm-3b-4e1t",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-sa-4.0",
+          "parameters": "2.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablelm-3b-4e1t"
+            }
+          ]
         },
         {
           "id": "japanese-stable-vlm",
@@ -563,7 +1040,21 @@
           ],
           "notes": "Japanese vision-language captioning model, released with Japanese Stable CLIP.",
           "source": "https://huggingface.co/stabilityai/japanese-stable-vlm",
-          "verified": true
+          "verified": true,
+          "parameters": "7.57B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/japanese-stable-vlm"
+            }
+          ]
         },
         {
           "id": "stablelm-zephyr-3b",
@@ -573,7 +1064,21 @@
           "open_weights": true,
           "notes": "3B chat model tuned with the Zephyr recipe for edge devices.",
           "source": "https://huggingface.co/stabilityai/stablelm-zephyr-3b",
-          "verified": true
+          "verified": true,
+          "parameters": "2.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablelm-zephyr-3b"
+            }
+          ]
         },
         {
           "id": "stablelm-2-1-6b",
@@ -587,7 +1092,21 @@
           ],
           "notes": "Small multilingual language model in base, Zephyr and chat versions.",
           "source": "https://huggingface.co/stabilityai/stablelm-2-1_6b",
-          "verified": true
+          "verified": true,
+          "parameters": "1.64B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablelm-2-1_6b"
+            }
+          ]
         },
         {
           "id": "stablelm-2-12b",
@@ -600,7 +1119,21 @@
           ],
           "notes": "12B-parameter multilingual model with a chat variant.",
           "source": "https://huggingface.co/stabilityai/stablelm-2-12b",
-          "verified": true
+          "verified": true,
+          "parameters": "12.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablelm-2-12b"
+            }
+          ]
         },
         {
           "id": "arabic-stablelm-2",
@@ -613,7 +1146,21 @@
           ],
           "notes": "Arabic-language version of Stable LM 2 1.6B.",
           "source": "https://huggingface.co/stabilityai/ar-stablelm-2-base",
-          "verified": true
+          "verified": true,
+          "parameters": "1.64B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/ar-stablelm-2-base"
+            }
+          ]
         }
       ]
     },
@@ -635,7 +1182,21 @@
           ],
           "notes": "First Stability code models, for completion and instruction.",
           "source": "https://huggingface.co/stabilityai/stablecode-completion-alpha-3b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stablecode-completion-alpha-3b"
+            }
+          ]
         },
         {
           "id": "stable-code-3b",
@@ -645,7 +1206,21 @@
           "open_weights": true,
           "notes": "3B code-completion model that runs offline on laptops.",
           "source": "https://huggingface.co/stabilityai/stable-code-3b",
-          "verified": true
+          "verified": true,
+          "parameters": "2.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-code-3b"
+            }
+          ]
         },
         {
           "id": "stable-code-instruct-3b",
@@ -655,7 +1230,21 @@
           "open_weights": true,
           "notes": "Instruction-tuned version of Stable Code 3B.",
           "source": "https://huggingface.co/stabilityai/stable-code-instruct-3b",
-          "verified": true
+          "verified": true,
+          "parameters": "2.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/stable-code-instruct-3b"
+            }
+          ]
         }
       ]
     }

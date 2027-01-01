@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "2.7B-parameter open code-completion model trained on 20 languages.",
           "source": "https://huggingface.co/replit/replit-code-v1-3b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/replit/replit-code-v1-3b"
+            }
+          ]
         },
         {
           "id": "replit-code-v1-5-3b",
@@ -30,7 +44,21 @@
           "open_weights": true,
           "notes": "3.3B-parameter successor trained on 30 languages with a larger context.",
           "source": "https://huggingface.co/replit/replit-code-v1_5-3b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/replit/replit-code-v1_5-3b"
+            }
+          ]
         },
         {
           "id": "replit-code-repair",
@@ -40,7 +68,14 @@
           "open_weights": true,
           "notes": "7B model fine-tuned to fix code from LSP diagnostics inside the Replit workspace.",
           "source": "https://replit.com/blog/code-repair",
-          "verified": true
+          "verified": true,
+          "parameters": "7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     }

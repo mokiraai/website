@@ -20,7 +20,13 @@
           "open_weights": false,
           "notes": "API-only flagship of the launch trio from the original Stable Diffusion authors.",
           "source": "https://bfl.ai/announcing-black-forest-labs/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "flux-1-dev",
@@ -30,7 +36,21 @@
           "open_weights": true,
           "notes": "Guidance-distilled 12B open-weights model under a non-commercial licence.",
           "source": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-          "verified": true
+          "verified": true,
+          "parameters": "11.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev"
+            }
+          ]
         },
         {
           "id": "flux-1-schnell",
@@ -40,7 +60,22 @@
           "open_weights": true,
           "notes": "Few-step Apache 2.0 model.",
           "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "11.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+            }
+          ]
         },
         {
           "id": "flux-1-1-pro",
@@ -50,7 +85,21 @@
           "open_weights": false,
           "notes": "Faster, higher-quality successor to FLUX.1 [pro], launched with the BFL API.",
           "source": "https://bfl.ai/announcing-flux-1-1-pro-and-the-bfl-api/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_models/flux_1_1_pro"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-1-1-pro-ultra",
@@ -63,7 +112,21 @@
           ],
           "notes": "4-megapixel generation mode with an optional Raw photographic look.",
           "source": "https://bfl.ai/flux-1-1-ultra/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_models/flux_1_1_pro_ultra_raw"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-1-tools",
@@ -79,7 +142,15 @@
           ],
           "notes": "Control and editing models: Fill (inpainting), Depth, Canny and Redux (variation).",
           "source": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
-          "verified": true
+          "verified": true,
+          "parameters": "11.9B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
+            }
+          ]
         },
         {
           "id": "flux-1-kontext-pro",
@@ -92,7 +163,22 @@
           ],
           "notes": "In-context image generation and editing model taking text and image prompts.",
           "source": "https://bfl.ai/announcements/flux-1-kontext",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/kontext/kontext_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-1-kontext-dev",
@@ -102,7 +188,22 @@
           "open_weights": true,
           "notes": "Open-weights 12B version of the Kontext editing model.",
           "source": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
-          "verified": true
+          "verified": true,
+          "parameters": "11.9B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+            }
+          ]
         },
         {
           "id": "flux-1-krea-dev",
@@ -112,7 +213,21 @@
           "open_weights": true,
           "notes": "Open-weights text-to-image model trained with Krea for a more photographic aesthetic.",
           "source": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev",
-          "verified": true
+          "verified": true,
+          "parameters": "11.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
+            }
+          ]
         }
       ]
     },
@@ -129,7 +244,22 @@
           "open_weights": false,
           "notes": "Second-generation model with multi-reference editing and 4MP output.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_2/flux2_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-2-flex",
@@ -139,7 +269,22 @@
           "open_weights": false,
           "notes": "Variant exposing steps and guidance for quality and speed trade-offs.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_2/flux2_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-2-dev",
@@ -149,7 +294,22 @@
           "open_weights": true,
           "notes": "32B open-weights generation and editing model.",
           "source": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
-          "verified": true
+          "verified": true,
+          "parameters": "32.2B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev"
+            }
+          ]
         },
         {
           "id": "flux-2-max",
@@ -159,7 +319,22 @@
           "open_weights": false,
           "notes": "Highest-quality FLUX.2 tier.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_2/flux2_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-2-klein",
@@ -175,7 +350,33 @@
           ],
           "notes": "Small, fast unified generation and editing models; 4B is Apache 2.0 and 9B is non-commercial.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0 (4B); FLUX Non-Commercial License (9B)",
+          "parameters": "4B / 9B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_2/flux2_overview"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (4B)",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (9B)",
+              "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B"
+            }
+          ]
         }
       ]
     },
@@ -192,7 +393,22 @@
           "open_weights": false,
           "notes": "Image model of the FLUX 3 multimodal generation announced on 23 July 2026.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_3/flux3_image_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-3-image-klein",
@@ -205,7 +421,28 @@
           ],
           "notes": "5.6B open-weights image model in distilled and base versions.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "license": "FLUX Kommunity License",
+          "parameters": "5.6B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_3/flux3_image_klein"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+            }
+          ]
         },
         {
           "id": "flux-3-1-image",
@@ -215,7 +452,21 @@
           "open_weights": false,
           "notes": "Update to FLUX 3 Image.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview"
+            }
+          ]
         }
       ]
     },
@@ -232,7 +483,23 @@
           "open_weights": false,
           "notes": "First BFL video model, generating clips with synchronised audio; launched in preview.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_3/flux3_overview"
+            }
+          ],
+          "facts_source": "https://docs.bfl.ai/quick_start/pricing"
         },
         {
           "id": "flux-3-1-video",
@@ -242,7 +509,24 @@
           "open_weights": false,
           "notes": "Update to FLUX 3 Video.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_3_1/flux31_video_overview"
+            }
+          ]
         },
         {
           "id": "flux-video-upscale",
@@ -256,7 +540,20 @@
           ],
           "notes": "Video upscaling model offered through the API.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_tools/flux_video_upscale"
+            }
+          ]
         }
       ]
     },
@@ -277,7 +574,20 @@
           ],
           "notes": "Garment try-on model offered through the API.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_tools/flux_vto"
+            }
+          ]
         },
         {
           "id": "flux-deblur",
@@ -287,7 +597,20 @@
           "open_weights": false,
           "notes": "Image deblurring model offered through the API.",
           "source": "https://docs.bfl.ai/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BFL API",
+              "url": "https://docs.bfl.ai/flux_tools/flux_deblur"
+            }
+          ]
         }
       ]
     },
@@ -319,7 +642,14 @@
           ],
           "notes": "Gated open-weights robot action models based on FLUX 3.",
           "source": "https://huggingface.co/black-forest-labs/flux-3-action-base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/flux-3-action-base"
+            }
+          ]
         }
       ]
     },
@@ -336,7 +666,22 @@
           "open_weights": true,
           "notes": "7.9B-parameter language flow model that denoises 128 tokens in parallel, released as a non-commercial research artifact.",
           "source": "https://huggingface.co/black-forest-labs/flung-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "9.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/black-forest-labs/flung-8b"
+            }
+          ]
         }
       ]
     }

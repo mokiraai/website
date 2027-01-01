@@ -133,7 +133,15 @@
           "open_weights": false,
           "notes": "Research model for real-time audio-driven FaceTime-style video generation.",
           "source": "https://arxiv.org/abs/2506.03099",
-          "verified": true
+          "verified": true,
+          "parameters": "18B",
+          "inputs": [
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "ovi",
@@ -143,7 +151,30 @@
           "open_weights": true,
           "notes": "Open-weights twin-backbone model generating synchronised video and audio.",
           "source": "https://arxiv.org/abs/2510.01284",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "11.7B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/character-ai/Ovi"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/chetwinlow1/Ovi"
+            }
+          ],
+          "facts_source": "https://huggingface.co/chetwinlow1/Ovi"
         }
       ]
     }

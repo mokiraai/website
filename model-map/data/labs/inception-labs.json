@@ -30,7 +30,22 @@
           "open_weights": false,
           "notes": "Decision model for high-volume classification with calibrated probabilities.",
           "source": "https://www.inceptionlabs.ai/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inception API",
+              "url": "https://docs.inceptionlabs.ai/get-started/models"
+            }
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         },
         {
           "id": "mercury-2",
@@ -40,7 +55,15 @@
           "open_weights": false,
           "notes": "First reasoning-capable diffusion LLM, generating about 1,000 tokens per second.",
           "source": "https://www.businesswire.com/news/home/20260224034496/en",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         },
         {
           "id": "mercury-2-5",
@@ -50,7 +73,15 @@
           "open_weights": false,
           "notes": "Update to Mercury 2, withdrawn in November 2026 after Mercury 3.",
           "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2-5",
-          "verified": true
+          "verified": true,
+          "context_window": 260000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         },
         {
           "id": "mercury-voice",
@@ -60,7 +91,22 @@
           "open_weights": false,
           "notes": "Low-latency diffusion LLM for voice applications.",
           "source": "https://runtimewire.com/article/inception-mercury-voice-enterprise-launch",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inception API",
+              "url": "https://docs.inceptionlabs.ai/get-started/models"
+            }
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         },
         {
           "id": "mercury-3",
@@ -70,7 +116,22 @@
           "open_weights": false,
           "notes": "Flagship diffusion LLM with a 1M-token context window.",
           "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inception API",
+              "url": "https://docs.inceptionlabs.ai/get-started/models"
+            }
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         }
       ]
     },
@@ -101,7 +162,22 @@
           "open_weights": false,
           "notes": "Coding diffusion model for next-edit prediction.",
           "source": "https://www.inceptionlabs.ai/blog",
-          "verified": false
+          "verified": false,
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inception API",
+              "url": "https://docs.inceptionlabs.ai/get-started/models"
+            }
+          ],
+          "facts_source": "https://docs.inceptionlabs.ai/get-started/models"
         }
       ]
     }

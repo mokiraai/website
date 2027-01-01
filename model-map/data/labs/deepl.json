@@ -30,7 +30,20 @@
           "open_weights": false,
           "notes": "In-house translation-specialised LLM that DeepL says beats GPT-4, Google and Microsoft on translation quality; extended to the API in January 2025.",
           "source": "https://www.deepl.com/en/blog/next-gen-language-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "DeepL Translator",
+              "url": "https://www.deepl.com/en/translator"
+            }
+          ]
         }
       ]
     }

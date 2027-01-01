@@ -30,7 +30,16 @@
           "open_weights": true,
           "notes": "Efficient portrait animation with stitching and retargeting control.",
           "source": "https://arxiv.org/abs/2407.03168",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/KwaiVGI/LivePortrait"
+            }
+          ],
+          "facts_source": "https://huggingface.co/KwaiVGI/LivePortrait"
         },
         {
           "id": "kling-1-5",
@@ -40,7 +49,15 @@
           "open_weights": false,
           "notes": "Added 1080p output and motion-brush control.",
           "source": "https://decrypt.co/250783/kling-1-5-ai-video-generator-arrives-challenge-openai-sora",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-1-6",
@@ -50,7 +67,15 @@
           "open_weights": false,
           "notes": "Improved prompt adherence and motion coherence.",
           "source": "https://pandaily.com/kuaishou-kling-1-6-model-releases/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-2-0",
@@ -63,7 +88,15 @@
           ],
           "notes": "Master-tier model unveiled in Beijing with multimodal editing.",
           "source": "https://www.scmp.com/tech/big-tech/article/3306631/chinas-kuaishou-unveils-worlds-most-powerful-ai-video-generator-rival-openais-sora",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-2-1",
@@ -76,7 +109,15 @@
           ],
           "notes": "Standard, high-quality and Master tiers at lower cost.",
           "source": "https://en.wikipedia.org/wiki/Kling_AI",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-2-5-turbo",
@@ -86,7 +127,15 @@
           "open_weights": false,
           "notes": "Faster, cheaper model with better dynamics.",
           "source": "https://www.barchart.com/story/news/35010248/kling-ai-launches-2-5-turbo-video-model-industry-leading-performance-now-more-affordable",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "univideo",
@@ -96,7 +145,15 @@
           "open_weights": true,
           "notes": "Unified video understanding, generation and editing framework.",
           "source": "https://huggingface.co/KlingTeam/UniVideo",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/KlingTeam/UniVideo"
+            }
+          ]
         },
         {
           "id": "kling-o1",
@@ -106,7 +163,17 @@
           "open_weights": false,
           "notes": "Unified multimodal video model combining generation and editing.",
           "source": "https://www.eweek.com/news/china-kuaishou-kling-o1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-2-6",
@@ -116,7 +183,17 @@
           "open_weights": false,
           "notes": "First Kling model with simultaneous audio-visual generation.",
           "source": "https://kuaishou.gcs-web.com/news-releases/news-release-details/kling-ai-launches-video-26-model-simultaneous-audio-visual",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-3-0",
@@ -130,7 +207,17 @@
           ],
           "notes": "Natively multimodal series with multi-shot clips up to 15 seconds.",
           "source": "https://www.globenewswire.com/news-release/2026/02/05/3232837/0/en/Kling-AI-Launches-3-0-Model-Ushering-in-an-Era-Where-Everyone-Can-Be-a-Director.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-4-0",
@@ -160,7 +247,22 @@
           "open_weights": true,
           "notes": "Open latent-diffusion text-to-image model with strong Chinese text understanding.",
           "source": "https://huggingface.co/Kwai-Kolors/Kolors",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.58B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwai-Kolors/Kolors"
+            }
+          ]
         },
         {
           "id": "kolors-1-5",
@@ -193,7 +295,15 @@
           "open_weights": false,
           "notes": "Unified image generation and editing model from Omni launch week.",
           "source": "https://www.barchart.com/story/news/36401392/kling-ai-launches-o1-the-industry-s-first-unified-multimodal-video-model-revolutionizing-content-creation-and-editing",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-image-3-0",
@@ -206,7 +316,15 @@
           ],
           "notes": "Image models in the Kling 3.0 series with 2K and 4K output.",
           "source": "https://www.globenewswire.com/news-release/2026/02/05/3232837/0/en/Kling-AI-Launches-3-0-Model-Ushering-in-an-Era-Where-Everyone-Can-Be-a-Director.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://kling.ai/llms.txt"
         },
         {
           "id": "kling-image-4-0",
@@ -243,7 +361,23 @@
           "open_weights": true,
           "notes": "8B multimodal model specialised in short-video understanding.",
           "source": "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.7B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview"
+            }
+          ]
         },
         {
           "id": "keye-vl-1-5",
@@ -253,7 +387,23 @@
           "open_weights": true,
           "notes": "Adds slow-fast video encoding for longer videos.",
           "source": "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.7B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B"
+            }
+          ]
         },
         {
           "id": "keye-vl-671b-a37b",
@@ -263,7 +413,23 @@
           "open_weights": true,
           "notes": "Large MoE multimodal model.",
           "source": "https://huggingface.co/Kling-Keye-Official/Keye-VL-671B-A37B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "672B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kling-Keye-Official/Keye-VL-671B-A37B"
+            }
+          ]
         },
         {
           "id": "keye-vl-2-0",
@@ -273,7 +439,23 @@
           "open_weights": true,
           "notes": "Second-generation video-language model.",
           "source": "https://huggingface.co/Kling-Keye-Official/Keye-VL-2.0-30B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "31.1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kling-Keye-Official/Keye-VL-2.0-30B-A3B"
+            }
+          ]
         }
       ]
     },
@@ -290,7 +472,22 @@
           "open_weights": true,
           "notes": "MoE code model produced by pruning and merging.",
           "source": "https://huggingface.co/Kwaipilot/KwaiCoder-23B-A4B-v1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "23.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwaipilot/KwaiCoder-23B-A4B-v1"
+            }
+          ]
         },
         {
           "id": "kat-v1-40b",
@@ -300,7 +497,21 @@
           "open_weights": true,
           "notes": "Model with AutoThink, deciding itself when to reason.",
           "source": "https://huggingface.co/Kwaipilot/KAT-V1-40B",
-          "verified": true
+          "verified": true,
+          "parameters": "40.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwaipilot/KAT-V1-40B"
+            }
+          ]
         },
         {
           "id": "kat-dev",
@@ -314,7 +525,22 @@
           ],
           "notes": "Open agentic coding models; a 72B experimental version followed in October.",
           "source": "https://huggingface.co/Kwaipilot/KAT-Dev",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwaipilot/KAT-Dev"
+            }
+          ]
         },
         {
           "id": "kat-coder",
@@ -342,6 +568,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "34.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev"
+            }
           ]
         }
       ]
@@ -359,7 +600,22 @@
           "open_weights": true,
           "notes": "Code embedding model.",
           "source": "https://huggingface.co/Kwaipilot/OASIS-code-embedding-1.5B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Kwaipilot/OASIS-code-embedding-1.5B"
+            }
+          ]
         }
       ]
     }

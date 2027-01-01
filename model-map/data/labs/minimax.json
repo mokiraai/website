@@ -76,7 +76,21 @@
           "open_weights": true,
           "notes": "456B open model using Lightning (linear) attention with up to 4M-token context.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01",
-          "verified": true
+          "verified": true,
+          "parameters": "456B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01"
+            }
+          ]
         },
         {
           "id": "minimax-vl-01",
@@ -86,7 +100,22 @@
           "open_weights": true,
           "notes": "Vision-language companion to MiniMax-Text-01.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-VL-01",
-          "verified": true
+          "verified": true,
+          "parameters": "456B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-VL-01"
+            }
+          ]
         },
         {
           "id": "minimax-m1",
@@ -100,7 +129,22 @@
           ],
           "notes": "Open hybrid-attention reasoning model with a 1M-token context, trained with the CISPO RL algorithm.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "456B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k"
+            }
+          ]
         },
         {
           "id": "minimax-m2",
@@ -110,7 +154,21 @@
           "open_weights": true,
           "notes": "Compact open MoE built for coding and agent workflows at low cost.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
-          "verified": true
+          "verified": true,
+          "parameters": "229B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+            }
+          ]
         },
         {
           "id": "minimax-m2-1",
@@ -120,7 +178,21 @@
           "open_weights": true,
           "notes": "M2 update with stronger multilingual programming and agent performance.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1",
-          "verified": true
+          "verified": true,
+          "parameters": "229B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1"
+            }
+          ]
         },
         {
           "id": "minimax-m2-5",
@@ -133,7 +205,21 @@
           ],
           "notes": "Open-weight model tuned for coding, tool use and office productivity.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
-          "verified": true
+          "verified": true,
+          "parameters": "229B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+            }
+          ]
         },
         {
           "id": "minimax-m2-7",
@@ -146,7 +232,21 @@
           ],
           "notes": "Final M2-series update, with weights published in April 2026.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
-          "verified": true
+          "verified": true,
+          "parameters": "229B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7"
+            }
+          ]
         },
         {
           "id": "minimax-m3",
@@ -156,7 +256,22 @@
           "open_weights": true,
           "notes": "M-series generation adding multimodal chat input and long-context agentic reasoning.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
-          "verified": true
+          "verified": true,
+          "parameters": "427B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+            }
+          ]
         },
         {
           "id": "minimax-m3-1-flash",
@@ -166,7 +281,22 @@
           "open_weights": true,
           "notes": "Efficient open-weight model for everyday work.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
-          "verified": true
+          "verified": true,
+          "parameters": "427B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+            }
+          ]
         },
         {
           "id": "minimax-m4",
@@ -176,7 +306,25 @@
           "open_weights": false,
           "notes": "2.74T-parameter multimodal MoE flagship with 1M context, optimised for non-Nvidia chips; open weights promised but not yet published.",
           "source": "https://www.minimax.io/blog/m4",
-          "verified": true
+          "verified": true,
+          "parameters": "2.74T",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/guides/text-models-matrix"
         }
       ]
     },
@@ -211,7 +359,21 @@
           ],
           "notes": "Adds natural-language camera-movement control to video generation.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "minimax-hailuo-02",
@@ -221,7 +383,22 @@
           "open_weights": false,
           "notes": "Native 1080p video model with stronger physics and instruction following.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "minimax-hailuo-2-3",
@@ -234,7 +411,22 @@
           ],
           "notes": "Improves motion, expressions and stylisation, with a cheaper Fast tier.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "minimax-h3",
@@ -244,7 +436,15 @@
           "open_weights": true,
           "notes": "2K video generation with native audio, released as an open general-purpose model.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
-          "verified": true
+          "verified": true,
+          "parameters": "33.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+            }
+          ]
         }
       ]
     },
@@ -261,7 +461,22 @@
           "open_weights": false,
           "notes": "MiniMax's first text-to-image API model.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "minimax-h3-image",
@@ -274,7 +489,20 @@
           ],
           "notes": "Open-weight image model from the H3 generation.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"
+            }
+          ]
         }
       ]
     },
@@ -295,7 +523,14 @@
           ],
           "notes": "First-generation MiniMax text-to-speech model with voice cloning.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "speech-02",
@@ -309,7 +544,21 @@
           ],
           "notes": "Zero-shot multilingual TTS that topped public TTS leaderboards.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "speech-2-5",
@@ -319,7 +568,13 @@
           "open_weights": false,
           "notes": "Expands language coverage and cloning fidelity.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "speech-2-6",
@@ -329,7 +584,21 @@
           "open_weights": false,
           "notes": "Low-latency TTS aimed at real-time voice agents.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         },
         {
           "id": "speech-2-8",
@@ -339,7 +608,21 @@
           "open_weights": false,
           "notes": "Adds native sound tags for breaths and fillers plus more expressive cloning.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "MiniMax API",
+              "url": "https://platform.minimax.io/docs/faq/models"
+            }
+          ],
+          "facts_source": "https://platform.minimax.io/docs/faq/models"
         }
       ]
     },
@@ -366,7 +649,13 @@
           "open_weights": false,
           "notes": "Four-minute song generation, in beta from June and generally available in September 2025.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "music-2-0",
@@ -376,7 +665,13 @@
           "open_weights": false,
           "notes": "Improved vocals and arrangement control.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "music-2-5",
@@ -389,7 +684,13 @@
           ],
           "notes": "Higher-fidelity music generation, later extended with instrumental mode.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "music-2-6",
@@ -399,7 +700,13 @@
           "open_weights": false,
           "notes": "Incremental music model update.",
           "source": "https://platform.minimax.io/docs/release-notes/models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "music-3-0",
@@ -409,7 +716,21 @@
           "open_weights": true,
           "notes": "Third-generation music model, with a MiniMax-Music3 repository published on Hugging Face in August 2026.",
           "source": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
-          "verified": true
+          "verified": true,
+          "parameters": "2.43B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+            }
+          ]
         }
       ]
     },
@@ -431,7 +752,22 @@
           ],
           "notes": "Models fine-tuned on synthetic logical-reasoning data to study verifiable-reward RL.",
           "source": "https://huggingface.co/MiniMaxAI/SynLogic-32B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/SynLogic-32B"
+            }
+          ]
         }
       ]
     },
@@ -453,7 +789,15 @@
           ],
           "notes": "Visual tokenizer pre-training models for latent diffusion.",
           "source": "https://huggingface.co/MiniMaxAI/VTP-Large-f16d64",
-          "verified": true
+          "verified": true,
+          "parameters": "732M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MiniMaxAI/VTP-Large-f16d64"
+            }
+          ]
         }
       ]
     }

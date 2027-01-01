@@ -28,6 +28,20 @@
               "relation": "architecture",
               "source": "https://huggingface.co/hexgrad/Kokoro-82M"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+            }
           ]
         },
         {
@@ -48,6 +62,20 @@
               "name": "StyleTTS 2",
               "relation": "architecture",
               "source": "https://huggingface.co/hexgrad/Kokoro-82M"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/hexgrad/Kokoro-82M"
             }
           ]
         }

@@ -20,7 +20,28 @@
           "open_weights": true,
           "notes": "xAI's first model, launched on X; weights and architecture were released openly on 2024-03-17.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "314B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xai-org/grok-1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/xai-org/grok-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/xai-org/grok-1"
         },
         {
           "id": "grok-1-5",
@@ -54,7 +75,16 @@
           ],
           "notes": "Second-generation model; weights (as Grok 2.5) were published in August 2025 under a restrictive community licence.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "license": "Grok 2 Community License Agreement",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xai-org/grok-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/xai-org/grok-2"
         },
         {
           "id": "grok-2-mini",
@@ -84,7 +114,9 @@
           "open_weights": false,
           "notes": "Model trained on the Colossus cluster, introducing Think and DeepSearch modes.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-15",
+          "facts_source": "https://docs.grok.com/developers/migration/may-15-retirement.md"
         },
         {
           "id": "grok-4",
@@ -94,7 +126,9 @@
           "open_weights": false,
           "notes": "Reasoning-native flagship launched with the SuperGrok Heavy plan.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-15",
+          "facts_source": "https://docs.grok.com/developers/migration/may-15-retirement.md"
         },
         {
           "id": "grok-4-heavy",
@@ -114,7 +148,9 @@
           "open_weights": false,
           "notes": "Cost-efficient Grok 4 tier with a 2M-token context.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-15",
+          "facts_source": "https://docs.grok.com/developers/migration/may-15-retirement.md"
         },
         {
           "id": "grok-4-1-fast",
@@ -124,7 +160,9 @@
           "open_weights": false,
           "notes": "Tool-calling-focused fast model released with the Agent Tools API.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-15",
+          "facts_source": "https://docs.grok.com/developers/migration/may-15-retirement.md"
         },
         {
           "id": "grok-4-1",
@@ -152,7 +190,23 @@
           ],
           "notes": "Multi-agent model that entered beta in mid-February 2026 and reached the API in March.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-4.20-0309-reasoning"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-4.20-0309-reasoning"
         },
         {
           "id": "grok-4-3",
@@ -162,7 +216,23 @@
           "open_weights": false,
           "notes": "Update with improved agentic performance and lower pricing.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-4.3"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-4.3"
         },
         {
           "id": "grok-4-5",
@@ -172,7 +242,23 @@
           "open_weights": false,
           "notes": "Model for coding and agentic tasks.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "context_window": 500000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-4.5"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-4.5"
         },
         {
           "id": "grok-4-6",
@@ -182,7 +268,23 @@
           "open_weights": false,
           "notes": "Incremental update between Grok 4.5 and 4.7.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "context_window": 500000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-4.6"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-4.6"
         },
         {
           "id": "grok-4-7",
@@ -192,7 +294,23 @@
           "open_weights": false,
           "notes": "xAI's recommended generally available model for text, reasoning and code.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "context_window": 500000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-4.7"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-4.7"
         },
         {
           "id": "grok-5",
@@ -205,7 +323,23 @@
           ],
           "notes": "Next-generation model in beta, limited to selected enterprise teams.",
           "source": "https://docs.grok.com/docs/models",
-          "verified": false
+          "verified": false,
+          "context_window": 576000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-5-beta"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-5-beta"
         }
       ]
     },
@@ -222,7 +356,9 @@
           "open_weights": false,
           "notes": "Fast, low-cost reasoning model built for agentic coding.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-15",
+          "facts_source": "https://docs.grok.com/developers/migration/may-15-retirement.md"
         },
         {
           "id": "grok-build-0-1",
@@ -259,7 +395,22 @@
           "open_weights": false,
           "notes": "Current Grok Imagine image model.",
           "source": "https://x.ai/news",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-imagine-image-2.0"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-imagine-image-2.0"
         },
         {
           "id": "grok-imagine-image",
@@ -269,7 +420,18 @@
           "open_weights": false,
           "notes": "Next-generation image model behind Grok Imagine, offered in the API as grok-imagine-image.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models"
         }
       ]
     },
@@ -290,7 +452,18 @@
           ],
           "notes": "Video generator with audio launched in the Grok app; reached 1.0 and the API in early 2026.",
           "source": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models"
         },
         {
           "id": "grok-imagine-video-1-5",
@@ -303,7 +476,22 @@
           ],
           "notes": "Current Grok Imagine video model.",
           "source": "https://x.ai/news/grok-imagine-video-1-5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models/grok-imagine-video-1.5"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models/grok-imagine-video-1.5"
         }
       ]
     },
@@ -343,7 +531,21 @@
           ],
           "notes": "Voice model with improved speech reasoning, now deprecated.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models"
         },
         {
           "id": "grok-voice-transcribe-2-0",
@@ -353,7 +555,13 @@
           "open_weights": false,
           "notes": "Speech-to-text model.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "grok-voice-3-0",
@@ -363,7 +571,21 @@
           "open_weights": false,
           "notes": "Current speech-to-speech model, aimed at customer-support agents.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "xAI API",
+              "url": "https://docs.grok.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/docs/models"
         }
       ]
     }

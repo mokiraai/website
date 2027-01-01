@@ -56,6 +56,20 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2409.15997"
             }
+          ],
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "NovelAI",
+              "url": "https://novelai.net/image"
+            }
           ]
         },
         {
@@ -70,7 +84,21 @@
           ],
           "notes": "First fully in-house model with multi-character prompting; Curated Preview in December 2024 and Full on 2025-03-01.",
           "source": "https://docs.novelai.net/en/image/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "NovelAI",
+              "url": "https://novelai.net/image"
+            }
+          ]
         },
         {
           "id": "novelai-diffusion-v4-5",
@@ -84,7 +112,21 @@
           ],
           "notes": "Upgraded V4 released as Curated on 2025-05-21 and Full on 2025-05-29.",
           "source": "https://docs.novelai.net/en/image/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "NovelAI",
+              "url": "https://novelai.net/image"
+            }
+          ]
         },
         {
           "id": "novelai-diffusion-v5",
@@ -98,7 +140,21 @@
           ],
           "notes": "Current model supporting many-character scenes, manga panels and transparent backgrounds.",
           "source": "https://docs.novelai.net/en/image/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "NovelAI",
+              "url": "https://novelai.net/image"
+            }
+          ]
         }
       ]
     }

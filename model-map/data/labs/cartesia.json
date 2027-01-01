@@ -24,7 +24,15 @@
           ],
           "notes": "Low-latency streaming text-to-speech model built on state space models.",
           "source": "https://cartesia.ai/blog/sonic",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-06-01",
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/api-changes"
         },
         {
           "id": "sonic-2",
@@ -34,7 +42,15 @@
           "open_weights": false,
           "notes": "Second-generation model with better voice cloning and about 90 ms latency; shut off in October 2026.",
           "source": "https://docs.cartesia.ai/changelog/2025.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-10-20",
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/api-changes"
         },
         {
           "id": "sonic-turbo",
@@ -44,7 +60,15 @@
           "open_weights": false,
           "notes": "Speed-optimised tier with roughly 40 ms latency; shut off in October 2026.",
           "source": "https://docs.cartesia.ai/changelog/2025.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-10-20",
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/api-changes"
         },
         {
           "id": "sonic-3",
@@ -54,7 +78,21 @@
           "open_weights": false,
           "notes": "Added laughter, emotion tags and 42 languages.",
           "source": "https://docs.cartesia.ai/changelog/2025.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models"
+            }
+          ],
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models"
         },
         {
           "id": "sonic-3-5",
@@ -64,7 +102,20 @@
           "open_weights": false,
           "notes": "Sub-90 ms update to Sonic 3 that previewed in April 2026 and went GA in May.",
           "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/sonic-3-5.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/sonic-3-5"
+            }
+          ]
         },
         {
           "id": "sonic-3-6",
@@ -74,7 +125,21 @@
           "open_weights": false,
           "notes": "Backwards-compatible update to Sonic 3.5 that Cartesia now recommends as its default.",
           "source": "https://cartesia.ai/blog/sonic-3.6/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest"
+            }
+          ],
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest"
         }
       ]
     },
@@ -91,7 +156,21 @@
           "open_weights": false,
           "notes": "Streaming speech-to-text model described by Cartesia as a Whisper variant re-engineered for real-time conversation.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/stt/older-models"
+            }
+          ],
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/stt/older-models"
         },
         {
           "id": "ink-2",
@@ -101,7 +180,21 @@
           "open_weights": false,
           "notes": "Second-generation streaming speech-to-text model, later made multilingual.",
           "source": "https://docs.cartesia.ai/changelog/2026.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/stt/latest"
+            }
+          ],
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/stt/latest"
         },
         {
           "id": "ink-preview",
@@ -111,7 +204,21 @@
           "open_weights": false,
           "notes": "Preview streaming speech-to-text model covering 44 languages with mid-sentence language switching.",
           "source": "https://docs.cartesia.ai/changelog/2026.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cartesia API",
+              "url": "https://docs.cartesia.ai/build-with-cartesia/stt/latest"
+            }
+          ],
+          "facts_source": "https://docs.cartesia.ai/build-with-cartesia/stt/latest"
         }
       ]
     },
@@ -128,7 +235,16 @@
           "open_weights": true,
           "notes": "Open 1.3B-parameter state-space language model released to show on-device inference.",
           "source": "https://huggingface.co/cartesia-ai/Rene-v0.1-1.3b-pytorch",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.43B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/cartesia-ai/Rene-v0.1-1.3b-pytorch"
+            }
+          ]
         }
       ]
     }

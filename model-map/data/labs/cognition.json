@@ -28,7 +28,9 @@
               "relation": "fine-tune",
               "source": "https://cognition.com/blog/kevin-32b"
             }
-          ]
+          ],
+          "parameters": "32.8B",
+          "facts_source": "https://huggingface.co/cognition-ai/Kevin-32B"
         }
       ]
     },
@@ -72,7 +74,15 @@
           ],
           "notes": "Agent model tuned for 'model UX' with more parallel tool calls and less looping, previewed 2026-03-01.",
           "source": "https://cognition.ai/blog/swe-1-6",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         },
         {
           "id": "swe-1-7",
@@ -90,7 +100,15 @@
               "relation": "fine-tune",
               "source": "https://cognition.com/blog/swe-1-7"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         },
         {
           "id": "swe-2",
@@ -108,7 +126,15 @@
               "relation": "fine-tune",
               "source": "https://cognition.com/blog/swe-2"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         },
         {
           "id": "swe-2-flash",
@@ -126,7 +152,15 @@
               "relation": "fine-tune",
               "source": "https://cognition.com/blog/swe-2-flash"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         },
         {
           "id": "swe-2-1",
@@ -148,7 +182,15 @@
               "relation": "fine-tune",
               "source": "https://cognition.com/blog/swe-2-1"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         }
       ]
     },
@@ -165,7 +207,15 @@
           "open_weights": false,
           "notes": "Multi-turn RL-trained fast context retrieval model powering Windsurf's Fast Context subagent.",
           "source": "https://cognition.ai/blog/swe-grep",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         },
         {
           "id": "swe-grep-mini",
@@ -200,7 +250,15 @@
           "open_weights": false,
           "notes": "Small RL-trained model that reviews a diff and flags likely-introduced bugs, previewed in Windsurf Next.",
           "source": "https://cognition.com/blog/swe-check-10x-faster",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Devin",
+              "url": "https://docs.devin.ai/desktop/models"
+            }
+          ],
+          "facts_source": "https://docs.devin.ai/desktop/models"
         }
       ]
     }

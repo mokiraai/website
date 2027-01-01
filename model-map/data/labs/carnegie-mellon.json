@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Segment-level recurrence and relative positions for long-context language modelling, with Google Brain.",
           "source": "https://arxiv.org/abs/1901.02860",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/kimiyoung/transformer-xl"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/transfo-xl/transfo-xl-wt103"
+            }
+          ],
+          "facts_source": "https://github.com/kimiyoung/transformer-xl"
         },
         {
           "id": "xlnet",
@@ -38,7 +52,20 @@
               "relation": "architecture",
               "source": "https://arxiv.org/abs/1906.08237"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/zihangdai/xlnet"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xlnet/xlnet-base-cased"
+            }
+          ],
+          "facts_source": "https://github.com/zihangdai/xlnet"
         }
       ]
     },
@@ -55,7 +82,15 @@
           "open_weights": true,
           "notes": "Real-time multi-person 2D pose estimation with part affinity fields.",
           "source": "https://arxiv.org/abs/1812.08008",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
+            }
+          ],
+          "facts_source": "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
         }
       ]
     }

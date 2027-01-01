@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "First generative pre-trained transformer, a 117M-parameter model released with code and weights.",
           "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/openai/finetune-transformer-lm"
+            }
+          ],
+          "facts_source": "https://github.com/openai/finetune-transformer-lm"
         },
         {
           "id": "gpt-2",
@@ -36,7 +51,22 @@
           ],
           "notes": "1.5B-parameter language model released in stages through November 2019 over misuse concerns.",
           "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/openai/gpt-2"
+            }
+          ],
+          "facts_source": "https://github.com/openai/gpt-2"
         },
         {
           "id": "gpt-3",
@@ -52,7 +82,9 @@
           ],
           "notes": "175B-parameter model that launched the OpenAI API; base engines were shut down on 2024-01-04.",
           "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
-          "verified": true
+          "verified": true,
+          "retired_on": "2024-01-04",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "instructgpt",
@@ -76,7 +108,9 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2203.02155"
             }
-          ]
+          ],
+          "retired_on": "2024-01-04",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "gpt-3-5-text-davinci",
@@ -90,7 +124,9 @@
           ],
           "notes": "Completion models later labelled GPT-3.5; text-davinci-003 followed in November 2022 and both were shut down on 2024-01-04.",
           "source": "https://en.wikipedia.org/wiki/GPT-3",
-          "verified": true
+          "verified": true,
+          "retired_on": "2024-01-04",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "gpt-3-5-turbo",
@@ -104,7 +140,16 @@
           ],
           "notes": "The chat model behind the original ChatGPT (launched 2022-11-30), released in the API in March 2023 and shut down on 2026-10-23.",
           "source": "https://techcrunch.com/2023/03/01/openai-launches-an-api-for-chatgpt-plus-dedicated-capacity-for-enterprise-customers",
-          "verified": true
+          "verified": true,
+          "context_window": 16385,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo"
         },
         {
           "id": "gpt-4",
@@ -118,7 +163,16 @@
           ],
           "notes": "First GPT-4 generation model with image input; shut down in the API on 2026-10-23.",
           "source": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
-          "verified": true
+          "verified": true,
+          "context_window": 8192,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4"
         },
         {
           "id": "davinci-002",
@@ -131,7 +185,15 @@
           ],
           "notes": "Replacement GPT base completion models for the original GPT-3 engines, shut down on 2026-09-28.",
           "source": "https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-09-28",
+          "facts_source": "https://developers.openai.com/api/docs/models/davinci-002"
         },
         {
           "id": "gpt-4-turbo",
@@ -141,7 +203,17 @@
           "open_weights": false,
           "notes": "Cheaper 128K-context GPT-4 announced at DevDay 2023; shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4-turbo"
         },
         {
           "id": "gpt-4o",
@@ -155,7 +227,23 @@
           ],
           "notes": "Natively multimodal 'omni' flagship; deprecated with API shutdown set for 2027-01-14.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4o"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o"
         },
         {
           "id": "gpt-4o-mini",
@@ -168,7 +256,23 @@
           ],
           "notes": "Small low-cost multimodal model that replaced GPT-3.5 Turbo; shutdown set for 2027-01-14.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
         },
         {
           "id": "gpt-4-5",
@@ -178,7 +282,17 @@
           "open_weights": false,
           "notes": "Large non-reasoning research-preview model, removed from the API on 2025-07-14.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-07-14",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4.5-preview"
         },
         {
           "id": "gpt-4-1",
@@ -188,7 +302,23 @@
           "open_weights": false,
           "notes": "API-focused model with 1M-token context; shutdown set for 2027-01-14.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1047576,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4.1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4.1"
         },
         {
           "id": "gpt-4-1-mini",
@@ -198,7 +328,23 @@
           "open_weights": false,
           "notes": "Mid-size GPT-4.1 tier; shutdown set for 2027-01-14.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1047576,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
         },
         {
           "id": "gpt-4-1-nano",
@@ -208,7 +354,17 @@
           "open_weights": false,
           "notes": "Smallest GPT-4.1 tier, shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1047576,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4.1-nano"
         },
         {
           "id": "gpt-5",
@@ -218,7 +374,17 @@
           "open_weights": false,
           "notes": "Unified flagship combining fast and reasoning modes; API model shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5"
         },
         {
           "id": "gpt-5-mini",
@@ -228,7 +394,17 @@
           "open_weights": false,
           "notes": "Mid-size GPT-5 tier, shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5-mini"
         },
         {
           "id": "gpt-5-nano",
@@ -238,7 +414,17 @@
           "open_weights": false,
           "notes": "Smallest GPT-5 tier, shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5-nano"
         },
         {
           "id": "gpt-5-pro",
@@ -248,7 +434,17 @@
           "open_weights": false,
           "notes": "Extended-reasoning GPT-5 tier (API release date; in ChatGPT since August 2025), shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5-pro"
         },
         {
           "id": "gpt-5-1",
@@ -262,7 +458,23 @@
           ],
           "notes": "GPT-5 update with adaptive reasoning; deprecated with shutdown set for 2027-04-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.1"
         },
         {
           "id": "gpt-5-2",
@@ -275,7 +487,23 @@
           ],
           "notes": "Flagship update for professional knowledge work.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.2"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.2"
         },
         {
           "id": "gpt-5-2-pro",
@@ -285,7 +513,23 @@
           "open_weights": false,
           "notes": "Extended-reasoning tier of GPT-5.2.",
           "source": "https://openai.com/index/introducing-gpt-5-2/",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.2-pro"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.2-pro"
         },
         {
           "id": "gpt-5-3-instant",
@@ -295,7 +539,17 @@
           "open_weights": false,
           "notes": "ChatGPT's fast default model, exposed in the API as gpt-5.3-chat-latest and shut down on 2026-08-10.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-08-10",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest"
         },
         {
           "id": "gpt-5-4",
@@ -305,7 +559,23 @@
           "open_weights": false,
           "notes": "Flagship reasoning model released in March 2026.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.4"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.4"
         },
         {
           "id": "gpt-5-4-pro",
@@ -315,7 +585,23 @@
           "open_weights": false,
           "notes": "Extended-reasoning tier of GPT-5.4.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.4-pro"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.4-pro"
         },
         {
           "id": "gpt-5-4-mini",
@@ -325,7 +611,23 @@
           "open_weights": false,
           "notes": "Mid-size GPT-5.4 tier.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
         },
         {
           "id": "gpt-5-4-nano",
@@ -335,7 +637,23 @@
           "open_weights": false,
           "notes": "Smallest GPT-5.4 tier; deprecated with shutdown set for 2027-04-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
         },
         {
           "id": "gpt-5-5",
@@ -345,7 +663,23 @@
           "open_weights": false,
           "notes": "Flagship announced 2026-04-23 and added to the API the next day.",
           "source": "https://openai.com/index/introducing-gpt-5-5/",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.5"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.5"
         },
         {
           "id": "gpt-5-5-pro",
@@ -355,7 +689,23 @@
           "open_weights": false,
           "notes": "Extended-reasoning tier of GPT-5.5.",
           "source": "https://openai.com/index/introducing-gpt-5-5/",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
         },
         {
           "id": "gpt-5-6-sol",
@@ -365,7 +715,23 @@
           "open_weights": false,
           "notes": "Top tier of GPT-5.6, the first release to use the Sol/Terra/Luna tier names.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
         },
         {
           "id": "gpt-5-6-terra",
@@ -375,7 +741,23 @@
           "open_weights": false,
           "notes": "Mid tier of GPT-5.6.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
         },
         {
           "id": "gpt-5-6-luna",
@@ -385,7 +767,23 @@
           "open_weights": false,
           "notes": "Smallest, fastest tier of GPT-5.6.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
         },
         {
           "id": "gpt-6-astra",
@@ -398,7 +796,23 @@
           ],
           "notes": "First GPT-6 model, above Sol in the lineup; limited preview on 2026-09-03 and paid ChatGPT users the next day.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
         },
         {
           "id": "gpt-6-sol",
@@ -408,7 +822,23 @@
           "open_weights": false,
           "notes": "Sol tier of GPT-6.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6-sol"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6-sol"
         },
         {
           "id": "gpt-6-luna",
@@ -421,7 +851,23 @@
           ],
           "notes": "Small, fast GPT-6 tier, the listed replacement for GPT-4o and GPT-4.1.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
         },
         {
           "id": "gpt-6-1-sol",
@@ -434,7 +880,23 @@
           ],
           "notes": "Sol-tier update to GPT-6.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
         },
         {
           "id": "gpt-6-instant",
@@ -457,7 +919,23 @@
           ],
           "notes": "Current mid-tier flagship model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
         },
         {
           "id": "gpt-6-2-astra",
@@ -470,7 +948,23 @@
           ],
           "notes": "Astra-tier update released with GPT-6.2 Sol.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
         },
         {
           "id": "gpt-6-2-sol",
@@ -483,7 +977,23 @@
           ],
           "notes": "Current Sol-tier flagship and the listed replacement for GPT-5 and o3.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
         },
         {
           "id": "gpt-6-3-astra",
@@ -496,7 +1006,24 @@
           ],
           "notes": "OpenAI's most capable generally listed model at the end of 2026.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
         }
       ]
     },
@@ -513,7 +1040,16 @@
           "open_weights": false,
           "notes": "First reasoning ('o-series') model, shut down on 2025-07-28.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-07-28",
+          "facts_source": "https://developers.openai.com/api/docs/models/o1-preview"
         },
         {
           "id": "o1-mini",
@@ -523,7 +1059,16 @@
           "open_weights": false,
           "notes": "Small, cheaper reasoning model, shut down on 2025-10-27.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2025-10-27",
+          "facts_source": "https://developers.openai.com/api/docs/models/o1-mini"
         },
         {
           "id": "o1",
@@ -533,7 +1078,17 @@
           "open_weights": false,
           "notes": "Full o1 reasoning model (ChatGPT in early December, API on 2024-12-17), shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o1"
         },
         {
           "id": "o1-pro",
@@ -543,7 +1098,17 @@
           "open_weights": false,
           "notes": "o1 with more compute, launched with ChatGPT Pro and added to the API on 2025-03-19.",
           "source": "https://openai.com/index/introducing-chatgpt-pro/",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o1-pro"
         },
         {
           "id": "o3-mini",
@@ -553,7 +1118,16 @@
           "open_weights": false,
           "notes": "Small reasoning model with selectable effort, shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o3-mini"
         },
         {
           "id": "o3",
@@ -563,7 +1137,17 @@
           "open_weights": false,
           "notes": "Reasoning model with tool use and visual reasoning, shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/o3"
         },
         {
           "id": "o4-mini",
@@ -573,7 +1157,17 @@
           "open_weights": false,
           "notes": "Small reasoning model released alongside o3, shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o4-mini"
         },
         {
           "id": "o3-pro",
@@ -583,7 +1177,17 @@
           "open_weights": false,
           "notes": "o3 with extended compute, shut down on 2026-12-11.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-11",
+          "facts_source": "https://developers.openai.com/api/docs/models/o3-pro"
         },
         {
           "id": "o3-deep-research",
@@ -593,7 +1197,17 @@
           "open_weights": false,
           "notes": "Deep-research model for multi-step web research in the API, shut down on 2026-07-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o3-deep-research"
         },
         {
           "id": "o4-mini-deep-research",
@@ -603,7 +1217,17 @@
           "open_weights": false,
           "notes": "Smaller deep-research model, shut down on 2026-07-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/o4-mini-deep-research"
         }
       ]
     },
@@ -632,7 +1256,9 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2107.03374"
             }
-          ]
+          ],
+          "retired_on": "2023-03-23",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "codex-mini",
@@ -642,7 +1268,17 @@
           "open_weights": false,
           "notes": "Version of o4-mini tuned for Codex CLI (codex-mini-latest), shut down on 2026-02-12.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-02-12",
+          "facts_source": "https://developers.openai.com/api/docs/models/codex-mini-latest"
         },
         {
           "id": "codex-1",
@@ -673,7 +1309,17 @@
           ],
           "notes": "GPT-5 version optimised for agentic coding (API on 2025-09-23), shut down on 2026-07-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5-codex"
         },
         {
           "id": "gpt-5-1-codex",
@@ -683,7 +1329,17 @@
           "open_weights": false,
           "notes": "Coding-optimised GPT-5.1, shut down on 2026-07-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.1-codex"
         },
         {
           "id": "gpt-5-1-codex-mini",
@@ -693,7 +1349,17 @@
           "open_weights": false,
           "notes": "Smaller, cheaper GPT-5.1 coding model, shut down on 2026-07-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini"
         },
         {
           "id": "gpt-5-1-codex-max",
@@ -703,7 +1369,17 @@
           "open_weights": false,
           "notes": "Long-running agentic coding model with compaction (API on 2025-12-04), shut down on 2026-07-23.",
           "source": "https://openai.com/index/gpt-5-1-codex-max/",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-max"
         },
         {
           "id": "gpt-5-2-codex",
@@ -713,7 +1389,17 @@
           "open_weights": false,
           "notes": "Coding-optimised GPT-5.2 (API on 2026-01-14), shut down on 2026-07-23.",
           "source": "https://openai.com/index/introducing-gpt-5-2-codex/",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.2-codex"
         },
         {
           "id": "gpt-5-3-codex",
@@ -723,7 +1409,23 @@
           "open_weights": false,
           "notes": "Agentic coding model (API on 2026-02-24); deprecated with shutdown set for 2027-04-01.",
           "source": "https://openai.com/index/introducing-gpt-5-3-codex/",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
         },
         {
           "id": "gpt-5-3-codex-spark",
@@ -750,7 +1452,9 @@
           "open_weights": false,
           "notes": "Cyber-permissive GPT-5.4 variant for vetted defenders, shut down on 2026-10-01.",
           "source": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-10-01",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "gpt-5-5-cyber",
@@ -760,7 +1464,15 @@
           "open_weights": false,
           "notes": "Preview cyber model (gpt-5.5-cyber-preview); shutdown set for 2027-02-01.",
           "source": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API (trusted access)",
+              "url": "https://developers.openai.com/api/docs/pricing"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/pricing"
         },
         {
           "id": "gpt-5-6-cyber",
@@ -770,7 +1482,23 @@
           "open_weights": false,
           "notes": "First cyber model released under the OpenAI Daybreak programme.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber"
         },
         {
           "id": "daybreak-blue",
@@ -780,7 +1508,23 @@
           "open_weights": false,
           "notes": "Defensive-security Daybreak model, now deprecated.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest"
         },
         {
           "id": "daybreak-red",
@@ -790,7 +1534,23 @@
           "open_weights": false,
           "notes": "Offensive-security-testing Daybreak model, now deprecated.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 400000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-daybreak-red-latest"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-daybreak-red-latest"
         },
         {
           "id": "gpt-6-cyber",
@@ -800,7 +1560,23 @@
           "open_weights": false,
           "notes": "GPT-6 generation cyber model for approved organisations.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6-cyber"
         },
         {
           "id": "gpt-6-2-cyber",
@@ -810,7 +1586,22 @@
           "open_weights": false,
           "notes": "Current Daybreak cyber model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1050000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
         }
       ]
     },
@@ -831,7 +1622,29 @@
           ],
           "notes": "OpenAI's first open-weight language models since GPT-2, released under Apache 2.0.",
           "source": "https://openai.com/index/introducing-gpt-oss/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "21B / 117B",
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/gpt-oss-120b"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/gpt-oss-20b"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-oss-120b"
         },
         {
           "id": "gpt-oss-safeguard",
@@ -853,7 +1666,27 @@
               "relation": "fine-tune",
               "source": "https://openai.com/index/introducing-gpt-oss-safeguard/"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/gpt-oss-safeguard-120b"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/gpt-oss-safeguard-20b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openai/gpt-oss-safeguard-120b"
         },
         {
           "id": "openai-privacy-filter",
@@ -863,7 +1696,28 @@
           "open_weights": true,
           "notes": "Open-weight model that detects and redacts personally identifiable information in text.",
           "source": "https://openai.com/index/introducing-openai-privacy-filter/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/privacy-filter"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/openai/privacy-filter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openai/privacy-filter"
         }
       ]
     },
@@ -880,7 +1734,22 @@
           "open_weights": false,
           "notes": "Multimodal text-and-image moderation classifier that replaced the text-moderation models.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/omni-moderation-latest"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/omni-moderation-latest"
         },
         {
           "id": "csam-image-classifier",
@@ -890,7 +1759,18 @@
           "open_weights": false,
           "notes": "Image classifier for child sexual abuse material, served as omni-moderation-csam-latest.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API (approved organizations)",
+              "url": "https://developers.openai.com/api/docs/guides/csam-classifier"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/guides/csam-classifier"
         }
       ]
     },
@@ -907,7 +1787,9 @@
           "open_weights": true,
           "notes": "GPT-2-style transformer trained on pixel sequences, showing generative pre-training works for images.",
           "source": "https://openai.com/index/image-gpt/",
-          "verified": true
+          "verified": true,
+          "license": "Modified MIT License",
+          "facts_source": "https://github.com/openai/image-gpt"
         },
         {
           "id": "dall-e",
@@ -927,7 +1809,15 @@
           "open_weights": true,
           "notes": "Text-guided diffusion model; only a small filtered checkpoint was released.",
           "source": "https://arxiv.org/abs/2112.10741",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://github.com/openai/glide-text2im"
         },
         {
           "id": "dall-e-2",
@@ -937,7 +1827,9 @@
           "open_weights": false,
           "notes": "Diffusion image generator built on CLIP latents, shut down on 2026-05-12.",
           "source": "https://fortune.com/2022/04/06/openai-dall-e-2-photorealistic-images-from-text-descriptions/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-12",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "consistency-models",
@@ -947,7 +1839,12 @@
           "open_weights": true,
           "notes": "One-step generative image models released with open checkpoints.",
           "source": "https://arxiv.org/abs/2303.01469",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://github.com/openai/consistency_models"
         },
         {
           "id": "dall-e-3",
@@ -957,7 +1854,9 @@
           "open_weights": false,
           "notes": "Image generator integrated with ChatGPT (API on 2023-11-06), shut down on 2026-05-12.",
           "source": "https://en.wikipedia.org/wiki/DALL-E",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-05-12",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "gpt-image-1",
@@ -967,7 +1866,16 @@
           "open_weights": false,
           "notes": "API release of the native GPT-4o image generation launched in ChatGPT in March 2025; shut down on 2026-10-23.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "retired_on": "2026-10-23",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-1"
         },
         {
           "id": "gpt-image-1-mini",
@@ -977,7 +1885,16 @@
           "open_weights": false,
           "notes": "Cheaper GPT Image 1 tier, shut down on 2026-12-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "retired_on": "2026-12-01",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-1-mini"
         },
         {
           "id": "gpt-image-1-5",
@@ -990,7 +1907,17 @@
           ],
           "notes": "Faster image model with better editing, shut down on 2026-12-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "retired_on": "2026-12-01",
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-1.5"
         },
         {
           "id": "gpt-image-2",
@@ -1000,7 +1927,22 @@
           "open_weights": false,
           "notes": "Second-generation image model; deprecated with shutdown set for 2027-02-10.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-image-2"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-2"
         },
         {
           "id": "gpt-image-2-5-sunburst",
@@ -1010,7 +1952,22 @@
           "open_weights": false,
           "notes": "Higher-quality tier of the GPT-Image-2.5 pair.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst"
         },
         {
           "id": "gpt-image-2-5-flare",
@@ -1020,7 +1977,22 @@
           "open_weights": false,
           "notes": "Faster tier of the GPT-Image-2.5 pair.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare"
         },
         {
           "id": "gpt-image-2-6-sunburst",
@@ -1030,7 +2002,22 @@
           "open_weights": false,
           "notes": "Current higher-quality image model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
         },
         {
           "id": "gpt-image-2-6-flare",
@@ -1040,7 +2027,22 @@
           "open_weights": false,
           "notes": "Current faster image model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare"
         }
       ]
     },
@@ -1070,7 +2072,9 @@
           "open_weights": false,
           "notes": "Video model with synchronised audio launched with the Sora app; app discontinued 2026-03-24 and API shut down 2026-09-24.",
           "source": "https://openai.com/index/sora-2/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-09-24",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "sora-2-pro",
@@ -1080,7 +2084,9 @@
           "open_weights": false,
           "notes": "Higher-quality Sora 2 tier (API release date), shut down on 2026-09-24.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-09-24",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         }
       ]
     },
@@ -1107,7 +2113,12 @@
           "open_weights": true,
           "notes": "Raw-audio music generation model with singing, released with code and weights.",
           "source": "https://arxiv.org/abs/2005.00341",
-          "verified": true
+          "verified": true,
+          "license": "Noncommercial Use License",
+          "outputs": [
+            "audio"
+          ],
+          "facts_source": "https://github.com/openai/jukebox"
         },
         {
           "id": "whisper",
@@ -1123,7 +2134,32 @@
           ],
           "notes": "Open-source multilingual speech recognition model; the hosted whisper-1 is deprecated with shutdown set for 2027-02-26.",
           "source": "https://openai.com/index/whisper/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/openai/whisper"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openai/whisper-large-v3"
+            },
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/whisper-1"
+            }
+          ],
+          "facts_source": "https://github.com/openai/whisper"
         },
         {
           "id": "tts-1",
@@ -1136,7 +2172,21 @@
           ],
           "notes": "First text-to-speech API models; shutdown set for 2027-01-06.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/tts-1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/tts-1"
         },
         {
           "id": "voice-engine",
@@ -1159,7 +2209,16 @@
           ],
           "notes": "Speech-to-speech preview model behind the Realtime API, shut down on 2026-05-07.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o-realtime-preview"
         },
         {
           "id": "gpt-4o-audio",
@@ -1172,7 +2231,16 @@
           ],
           "notes": "Audio input/output preview model for Chat Completions, shut down on 2026-05-07.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o-audio-preview"
         },
         {
           "id": "gpt-4o-transcribe",
@@ -1186,7 +2254,22 @@
           ],
           "notes": "Speech-to-text models that surpassed Whisper; shutdown set for 2027-02-26.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4o-transcribe"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o-transcribe"
         },
         {
           "id": "gpt-4o-mini-tts",
@@ -1196,7 +2279,21 @@
           "open_weights": false,
           "notes": "Steerable text-to-speech model; shutdown set for 2027-01-06.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts"
         },
         {
           "id": "gpt-realtime",
@@ -1206,7 +2303,24 @@
           "open_weights": false,
           "notes": "First generally available speech-to-speech model; shutdown set for 2027-01-20.",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime"
         },
         {
           "id": "gpt-audio",
@@ -1216,7 +2330,23 @@
           "open_weights": false,
           "notes": "Generally available audio chat model; shutdown set for 2027-01-20.",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-audio"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-audio"
         },
         {
           "id": "gpt-realtime-mini",
@@ -1226,7 +2356,24 @@
           "open_weights": false,
           "notes": "Cheaper speech-to-speech tier; shutdown set for 2027-01-20.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-mini"
         },
         {
           "id": "gpt-audio-mini",
@@ -1236,7 +2383,23 @@
           "open_weights": false,
           "notes": "Cheaper audio chat tier; shutdown set for 2027-01-20.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-audio-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-audio-mini"
         },
         {
           "id": "gpt-realtime-1-5",
@@ -1246,7 +2409,24 @@
           "open_weights": false,
           "notes": "Speech-to-speech update, superseded by GPT-Realtime-2.1.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-1.5"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-1.5"
         },
         {
           "id": "gpt-audio-1-5",
@@ -1256,7 +2436,23 @@
           "open_weights": false,
           "notes": "Current audio chat model and listed replacement for gpt-audio.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-audio-1.5"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-audio-1.5"
         },
         {
           "id": "gpt-realtime-2",
@@ -1266,7 +2462,24 @@
           "open_weights": false,
           "notes": "Second-generation realtime voice model; deprecated with shutdown set for 2027-06-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-2"
         },
         {
           "id": "gpt-realtime-translate",
@@ -1276,7 +2489,22 @@
           "open_weights": false,
           "notes": "Live speech-to-speech translation model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-translate"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-translate"
         },
         {
           "id": "gpt-realtime-whisper",
@@ -1286,7 +2514,22 @@
           "open_weights": false,
           "notes": "Streaming transcription model for the Realtime API.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
         },
         {
           "id": "gpt-realtime-2-1",
@@ -1296,7 +2539,24 @@
           "open_weights": false,
           "notes": "Current realtime speech-to-speech model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1"
         },
         {
           "id": "gpt-realtime-2-1-mini",
@@ -1306,7 +2566,24 @@
           "open_weights": false,
           "notes": "Cheaper realtime tier and listed replacement for the TTS models.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini"
         },
         {
           "id": "gpt-transcribe",
@@ -1316,7 +2593,22 @@
           "open_weights": false,
           "notes": "Current speech-to-text model replacing Whisper and GPT-4o Transcribe.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-transcribe"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-transcribe"
         },
         {
           "id": "gpt-live-transcribe",
@@ -1326,7 +2618,22 @@
           "open_weights": false,
           "notes": "Low-latency live transcription model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-transcribe"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-live-transcribe"
         },
         {
           "id": "gpt-live-1",
@@ -1336,7 +2643,23 @@
           "open_weights": false,
           "notes": "First GPT-Live conversational voice model (general-availability date); shutdown set for 2027-06-01.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-live-1"
         },
         {
           "id": "gpt-live-1-1",
@@ -1346,7 +2669,23 @@
           "open_weights": false,
           "notes": "Update to GPT-Live, superseded a month later.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
         },
         {
           "id": "gpt-live-1-2",
@@ -1356,7 +2695,24 @@
           "open_weights": false,
           "notes": "Current GPT-Live voice model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
         }
       ]
     },
@@ -1378,7 +2734,9 @@
           ],
           "notes": "text-similarity, text-search and code-search embedding models built on GPT-3 engines, shut down on 2024-01-04.",
           "source": "https://openai.com/index/introducing-text-and-code-embeddings/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2024-01-04",
+          "facts_source": "https://developers.openai.com/api/docs/deprecations"
         },
         {
           "id": "text-embedding-ada-002",
@@ -1388,7 +2746,21 @@
           "open_weights": false,
           "notes": "Single unified embedding model that replaced the five first-generation families.",
           "source": "https://openai.com/index/new-and-improved-embedding-model/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/text-embedding-ada-002"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/text-embedding-ada-002"
         },
         {
           "id": "text-embedding-3-small",
@@ -1398,7 +2770,21 @@
           "open_weights": false,
           "notes": "Low-cost third-generation embedding model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/text-embedding-3-small"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/text-embedding-3-small"
         },
         {
           "id": "text-embedding-3-large",
@@ -1408,7 +2794,21 @@
           "open_weights": false,
           "notes": "Highest-quality OpenAI embedding model with shortenable dimensions.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API",
+              "url": "https://developers.openai.com/api/docs/models/text-embedding-3-large"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/models/text-embedding-3-large"
         }
       ]
     },
@@ -1430,7 +2830,16 @@
           ],
           "notes": "Contrastive image-text model enabling zero-shot classification, released with open weights.",
           "source": "https://openai.com/index/clip/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "facts_source": "https://github.com/openai/CLIP"
         }
       ]
     },
@@ -1447,7 +2856,12 @@
           "open_weights": true,
           "notes": "Text-to-3D point cloud diffusion model with open weights.",
           "source": "https://arxiv.org/abs/2212.08751",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "outputs": [
+            "3d"
+          ],
+          "facts_source": "https://github.com/openai/point-e"
         },
         {
           "id": "shap-e",
@@ -1457,7 +2871,16 @@
           "open_weights": true,
           "notes": "Text-to-3D model generating implicit functions, with open weights.",
           "source": "https://arxiv.org/abs/2305.02463",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "facts_source": "https://github.com/openai/shap-e"
         }
       ]
     },
@@ -1484,7 +2907,9 @@
           "open_weights": true,
           "notes": "Minecraft agent trained on unlabeled video, released with open weights.",
           "source": "https://arxiv.org/abs/2206.11795",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "facts_source": "https://github.com/openai/Video-Pre-Training"
         },
         {
           "id": "computer-using-agent",
@@ -1514,7 +2939,15 @@
           "open_weights": false,
           "notes": "Life-sciences research model for approved organisations, previewed in April 2026 and generally available from 2026-09-08.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API (trusted access)",
+              "url": "https://developers.openai.com/api/docs/pricing"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/pricing"
         },
         {
           "id": "gpt-6-rosalind",
@@ -1524,7 +2957,15 @@
           "open_weights": false,
           "notes": "GPT-6 generation of the Rosalind life-sciences model.",
           "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "OpenAI API (trusted access)",
+              "url": "https://developers.openai.com/api/docs/pricing"
+            }
+          ],
+          "facts_source": "https://developers.openai.com/api/docs/pricing"
         }
       ]
     }

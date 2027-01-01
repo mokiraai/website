@@ -24,7 +24,22 @@
           ],
           "notes": "142B MoE (14B active) text model, Rednote's first open LLM.",
           "source": "https://huggingface.co/dots-studio/dots.llm1.inst",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "143B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.llm1.inst"
+            }
+          ]
         },
         {
           "id": "dots-ocr",
@@ -34,7 +49,23 @@
           "open_weights": true,
           "notes": "1.7B multilingual document-parsing vision-language model.",
           "source": "https://huggingface.co/dots-studio/dots.ocr",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.04B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.ocr"
+            }
+          ]
         },
         {
           "id": "dots-vlm1",
@@ -44,7 +75,23 @@
           "open_weights": true,
           "notes": "Vision-language model pairing a 1.2B vision encoder with dots.llm1.",
           "source": "https://huggingface.co/dots-studio/dots.vlm1.inst",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "672B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.vlm1.inst"
+            }
+          ]
         },
         {
           "id": "dots-mocr",
@@ -57,7 +104,23 @@
           ],
           "notes": "3B document parser with an image-to-SVG companion.",
           "source": "https://huggingface.co/dots-studio/dots.mocr",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.04B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.mocr"
+            }
+          ]
         },
         {
           "id": "dots3-note-preview",
@@ -67,7 +130,23 @@
           "open_weights": true,
           "notes": "Preview of a third-generation multimodal model.",
           "source": "https://huggingface.co/dots-studio/dots3-note-prev",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "288B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots3-note-prev"
+            }
+          ]
         }
       ]
     },
@@ -89,7 +168,22 @@
           ],
           "notes": "Speech synthesis models, including few-step variants and an editing model.",
           "source": "https://huggingface.co/dots-studio/dots.tts-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.tts-base"
+            }
+          ]
         },
         {
           "id": "dots-scribe",
@@ -109,6 +203,21 @@
               "name": "Qwen3-Omni-30B-A3B-Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/dots-studio/dots.scribe"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "31.7B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/dots-studio/dots.scribe"
             }
           ]
         }

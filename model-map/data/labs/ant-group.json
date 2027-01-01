@@ -26,7 +26,22 @@
           ],
           "notes": "First open Bailing MoE models, trained with domestic accelerators.",
           "source": "https://huggingface.co/inclusionAI/Ling-plus",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "293B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-plus"
+            }
+          ]
         },
         {
           "id": "ring-lite",
@@ -36,7 +51,22 @@
           "open_weights": true,
           "notes": "Reasoning model distilled and trained with RL on the Ling-lite base.",
           "source": "https://huggingface.co/inclusionAI/Ring-lite",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "16.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ring-lite"
+            }
+          ]
         },
         {
           "id": "ui-venus",
@@ -52,7 +82,23 @@
           ],
           "notes": "GUI grounding and navigation agents.",
           "source": "https://huggingface.co/inclusionAI/UI-Venus-Navi-72B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "73.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/UI-Venus-Navi-72B"
+            }
+          ]
         },
         {
           "id": "ling-2-0",
@@ -68,7 +114,22 @@
           ],
           "notes": "Second-generation MoE series in mini and flash sizes, with Ring reasoning counterparts.",
           "source": "https://huggingface.co/inclusionAI/Ling-flash-2.0",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "103B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-flash-2.0"
+            }
+          ]
         },
         {
           "id": "llada-moe",
@@ -78,7 +139,16 @@
           "open_weights": true,
           "notes": "First MoE diffusion language model trained from scratch.",
           "source": "https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.36B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct"
+            }
+          ]
         },
         {
           "id": "ling-1t",
@@ -88,7 +158,22 @@
           "open_weights": true,
           "notes": "Trillion-parameter flagship non-thinking model.",
           "source": "https://huggingface.co/inclusionAI/Ling-1T",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-1T"
+            }
+          ]
         },
         {
           "id": "ring-1t",
@@ -98,7 +183,22 @@
           "open_weights": true,
           "notes": "Trillion-parameter open thinking model.",
           "source": "https://huggingface.co/inclusionAI/Ring-1T",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ring-1T"
+            }
+          ]
         },
         {
           "id": "llada-2-0",
@@ -114,7 +214,22 @@
           ],
           "notes": "Discrete-diffusion LLMs scaled to 100B parameters.",
           "source": "https://huggingface.co/inclusionAI/LLaDA2.0-flash",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "103B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/LLaDA2.0-flash"
+            }
+          ]
         },
         {
           "id": "ui-venus-1-5",
@@ -130,7 +245,23 @@
           ],
           "notes": "Unified end-to-end GUI agent models.",
           "source": "https://huggingface.co/inclusionAI/UI-Venus-1.5-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/UI-Venus-1.5-8B"
+            }
+          ]
         },
         {
           "id": "ling-2-5-1t",
@@ -143,7 +274,22 @@
           ],
           "notes": "Updated trillion-parameter model, with a Ring-2.5-1T reasoning version.",
           "source": "https://huggingface.co/inclusionAI/Ling-2.5-1T",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.01e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-2.5-1T"
+            }
+          ]
         },
         {
           "id": "ling-2-6",
@@ -158,7 +304,22 @@
           ],
           "notes": "Flash and 1T models of the 2.6 generation.",
           "source": "https://huggingface.co/inclusionAI/Ling-2.6-1T",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.03e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T"
+            }
+          ]
         },
         {
           "id": "ling-3-0",
@@ -174,7 +335,22 @@
           ],
           "notes": "Third generation in flash and tiny sizes, with vision and finance variants.",
           "source": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "127B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash"
+            }
+          ]
         },
         {
           "id": "ling-3-1-flash",
@@ -184,7 +360,22 @@
           "open_weights": true,
           "notes": "Incremental flash update.",
           "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "572B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash"
+            }
+          ]
         },
         {
           "id": "ling-3-2",
@@ -198,7 +389,16 @@
           ],
           "notes": "Air and flash models of the 3.2 generation.",
           "source": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "573B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+            }
+          ]
         },
         {
           "id": "agent-venus",
@@ -220,6 +420,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "56.8B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+            }
           ]
         },
         {
@@ -230,7 +446,23 @@
           "open_weights": true,
           "notes": "Native multimodal 560B MoE with 25B active parameters.",
           "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "564B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            }
+          ]
         },
         {
           "id": "llada-3-0",
@@ -244,7 +476,21 @@
           ],
           "notes": "Third-generation diffusion language models, including a live version.",
           "source": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+            }
+          ]
         }
       ]
     },
@@ -265,7 +511,16 @@
           ],
           "notes": "Unified omni model perceiving and generating across modalities.",
           "source": "https://huggingface.co/inclusionAI/Ming-Lite-Omni",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "19.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-Lite-Omni"
+            }
+          ]
         },
         {
           "id": "ming-univision",
@@ -275,7 +530,16 @@
           "open_weights": true,
           "notes": "Joint image understanding and generation with a continuous tokenizer.",
           "source": "https://huggingface.co/inclusionAI/Ming-UniVision-16B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "18.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-UniVision-16B-A3B"
+            }
+          ]
         },
         {
           "id": "ming-flash-omni",
@@ -285,7 +549,16 @@
           "open_weights": true,
           "notes": "Sparse MoE omni model built on Ling-flash-2.0.",
           "source": "https://huggingface.co/inclusionAI/Ming-flash-omni-Preview",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "104B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-flash-omni-Preview"
+            }
+          ]
         },
         {
           "id": "ming-flash-omni-2-0",
@@ -295,7 +568,16 @@
           "open_weights": true,
           "notes": "Second-generation omni model.",
           "source": "https://huggingface.co/inclusionAI/Ming-flash-omni-2.0",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "104B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-flash-omni-2.0"
+            }
+          ]
         }
       ]
     },
@@ -312,7 +594,16 @@
           "open_weights": true,
           "notes": "Unified speech understanding, generation and editing.",
           "source": "https://huggingface.co/inclusionAI/Ming-UniAudio-16B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "18.3B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-UniAudio-16B-A3B"
+            }
+          ]
         },
         {
           "id": "ming-omni-tts",
@@ -326,7 +617,22 @@
           ],
           "notes": "Speech, music and sound generation models.",
           "source": "https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B"
+            }
+          ]
         },
         {
           "id": "ming-3-0-audio",
@@ -342,7 +648,16 @@
           ],
           "notes": "Audio models of the 3.0 generation, with TTS and ASR variants.",
           "source": "https://huggingface.co/inclusionAI/Ming-3.0-audio-flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "128B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-3.0-audio-flash"
+            }
+          ]
         }
       ]
     },
@@ -359,7 +674,22 @@
           "open_weights": true,
           "notes": "Design-oriented image model with layered output.",
           "source": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "6.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design"
+            }
+          ]
         },
         {
           "id": "ming-image-0-2-design",
@@ -369,7 +699,21 @@
           "open_weights": true,
           "notes": "Updated design image model.",
           "source": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
+            }
+          ]
         }
       ]
     }

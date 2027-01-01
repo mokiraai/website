@@ -28,7 +28,24 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION"
             }
-          ]
+          ],
+          "license": "meralion-public-license-v1",
+          "parameters": "9.93B",
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION"
+            }
+          ],
+          "facts_source": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION"
         },
         {
           "id": "meralion-2",
@@ -42,7 +59,21 @@
           ],
           "notes": "Second-generation audio LLM in 10B and 3B sizes.",
           "source": "https://huggingface.co/MERaLiON/MERaLiON-2-10B",
-          "verified": true
+          "verified": true,
+          "parameters": "10.1B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MERaLiON/MERaLiON-2-10B"
+            }
+          ]
         }
       ]
     }

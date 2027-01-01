@@ -31,7 +31,21 @@
               "relation": "fine-tune",
               "source": "https://github.com/nomic-ai/gpt4all"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/gpt4all-j"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/gpt4all-j"
         },
         {
           "id": "gpt4all-j",
@@ -55,6 +69,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/nomic-ai/gpt4all-j"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "6.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/gpt4all-j"
+            }
           ]
         },
         {
@@ -72,6 +101,20 @@
               "name": "LLaMA 13B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/nomic-ai/gpt4all-13b-snoozy"
+            }
+          ],
+          "license": "gpl",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/gpt4all-13b-snoozy"
             }
           ]
         },
@@ -91,6 +134,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/nomic-ai/gpt4all-mpt"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/gpt4all-mpt"
+            }
           ]
         },
         {
@@ -109,6 +166,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/nomic-ai/gpt4all-falcon"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.22B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/gpt4all-falcon"
+            }
           ]
         }
       ]
@@ -126,7 +198,22 @@
           "open_weights": true,
           "notes": "Adds Matryoshka resizable embedding dimensions.",
           "source": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "137M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5"
+            }
+          ]
         },
         {
           "id": "nomic-embed-text-v1",
@@ -136,7 +223,23 @@
           "open_weights": true,
           "notes": "First fully reproducible open long-context (8192-token) text embedder.",
           "source": "https://nomic.ai/news/nomic-embed-text-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "137M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/nomic-embed-text-v1"
         },
         {
           "id": "modernbert-embed",
@@ -154,6 +257,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/nomic-ai/modernbert-embed-base"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/modernbert-embed-base"
+            }
           ]
         },
         {
@@ -167,7 +285,23 @@
           ],
           "notes": "Multilingual embedder and first general-purpose mixture-of-experts embedding model.",
           "source": "https://simonwillison.net/2025/Feb/12/nomic-embed-text-v2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "475M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe"
         }
       ]
     },
@@ -184,7 +318,23 @@
           "open_weights": true,
           "notes": "Vision encoder aligned to the Nomic Embed Text latent space.",
           "source": "https://nomic.ai/news/nomic-embed-vision",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "92.9M",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1"
         },
         {
           "id": "nomic-embed-vision-v1-5",
@@ -194,7 +344,16 @@
           "open_weights": true,
           "notes": "Vision encoder aligned to Nomic Embed Text v1.5.",
           "source": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "92.9M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5"
+            }
+          ]
         },
         {
           "id": "nomic-embed-multimodal",
@@ -208,7 +367,22 @@
           ],
           "notes": "Dense embeddings for interleaved text and document images.",
           "source": "https://nomic.ai/news/nomic-embed-multimodal",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-multimodal-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/nomic-embed-multimodal-7b"
         },
         {
           "id": "colnomic-embed-multimodal",
@@ -222,7 +396,22 @@
           ],
           "notes": "Multi-vector late-interaction embeddings for visual documents.",
           "source": "https://nomic.ai/news/nomic-embed-multimodal",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/colnomic-embed-multimodal-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nomic-ai/colnomic-embed-multimodal-7b"
         }
       ]
     },
@@ -242,7 +431,16 @@
           ],
           "notes": "Compact code-retrieval embedder trained on CoRNStack, released with the CodeRankLLM reranker.",
           "source": "https://huggingface.co/nomic-ai/CodeRankEmbed",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "137M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/CodeRankEmbed"
+            }
+          ]
         },
         {
           "id": "nomic-embed-code",
@@ -252,7 +450,22 @@
           "open_weights": true,
           "notes": "7B code-retrieval embedding model trained on CoRNStack.",
           "source": "https://huggingface.co/nomic-ai/nomic-embed-code",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.07B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nomic-ai/nomic-embed-code"
+            }
+          ]
         }
       ]
     }

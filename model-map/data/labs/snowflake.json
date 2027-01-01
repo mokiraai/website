@@ -24,7 +24,23 @@
           ],
           "notes": "Apache-2.0 enterprise LLM with a dense-MoE hybrid architecture tuned for SQL and coding.",
           "source": "https://snowflake.com/en/news/press-releases/snowflake-launches-arctic-the-most-open-enterprise-grade-large-language-model-2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "480B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Snowflake/snowflake-arctic-instruct"
         },
         {
           "id": "swiftkv",
@@ -47,6 +63,15 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Snowflake/Llama-3.1-SwiftKV-8B-Instruct"
             }
+          ],
+          "license": "llama3.1",
+          "parameters": "8.43B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/Llama-3.1-SwiftKV-8B-Instruct"
+            }
           ]
         },
         {
@@ -62,7 +87,16 @@
           ],
           "notes": "Model family published on Hugging Face in 4B, 8B and 14B sizes.",
           "source": "https://huggingface.co/Snowflake/Arctic-AWM-14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "14.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/Arctic-AWM-14B"
+            }
+          ]
         }
       ]
     },
@@ -86,7 +120,22 @@
           ],
           "notes": "Open retrieval embedding family in five sizes.",
           "source": "https://www.snowflake.com/en/engineering-blog/introducing-snowflake-arctic-embed-snowflakes-state-of-the-art-text-embedding-family-of-models",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m"
         },
         {
           "id": "arctic-embed-1-5",
@@ -96,7 +145,22 @@
           "open_weights": true,
           "notes": "English retrieval model designed for highly compressible embeddings.",
           "source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "109M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5"
+            }
+          ]
         },
         {
           "id": "arctic-embed-2",
@@ -118,7 +182,27 @@
               "relation": "fine-tune",
               "source": "https://www.snowflake.com/en/engineering-blog/snowflake-arctic-embed-2-multilingual"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (medium)",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0"
         }
       ]
     },
@@ -138,7 +222,28 @@
           ],
           "notes": "Compact document-understanding model behind Snowflake Document AI.",
           "source": "https://arxiv.org/abs/2408.04632",
-          "verified": true
+          "verified": true,
+          "parameters": "822M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/snowflake-arctic-tilt-v1.3"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Snowflake-Labs/arctic-tilt"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Snowflake/snowflake-arctic-tilt-v1.3"
         },
         {
           "id": "arctic-extract",
@@ -193,6 +298,15 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Snowflake/Qwen-2.5-coder-Arctic-ExCoT-32B"
             }
+          ],
+          "license": "cc-by-nc-4.0",
+          "parameters": "70.6B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/Llama-3.1-Arctic-ExCoT-70B"
+            }
           ]
         },
         {
@@ -208,7 +322,23 @@
           ],
           "notes": "Reinforcement-learning-trained text-to-SQL family that topped the BIRD leaderboard.",
           "source": "https://arxiv.org/abs/2505.20315",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Snowflake/Arctic-Text2SQL-R1-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Snowflake/Arctic-Text2SQL-R1-7B"
         },
         {
           "id": "arctic-text2sql-r2",

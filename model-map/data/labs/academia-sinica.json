@@ -20,7 +20,18 @@
           "open_weights": true,
           "notes": "Continuation of Darknet YOLO by Bochkovskiy, Wang and Liao with CSPDarknet53.",
           "source": "https://arxiv.org/abs/2004.10934",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/AlexeyAB/darknet"
+            }
+          ],
+          "facts_source": "https://github.com/AlexeyAB/darknet"
         },
         {
           "id": "yolov7",
@@ -30,7 +41,19 @@
           "open_weights": true,
           "notes": "Trainable bag-of-freebies detector with E-ELAN.",
           "source": "https://arxiv.org/abs/2207.02696",
-          "verified": true
+          "verified": true,
+          "license": "gpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/WongKinYiu/yolov7"
+            }
+          ],
+          "facts_source": "https://github.com/WongKinYiu/yolov7"
         },
         {
           "id": "yolov9",
@@ -40,7 +63,19 @@
           "open_weights": true,
           "notes": "Introduces programmable gradient information and GELAN.",
           "source": "https://arxiv.org/abs/2402.13616",
-          "verified": true
+          "verified": true,
+          "license": "gpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/WongKinYiu/yolov9"
+            }
+          ],
+          "facts_source": "https://github.com/WongKinYiu/yolov9"
         }
       ]
     }

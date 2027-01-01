@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "100B-parameter GPT-style model, at release the largest openly available one, under Apache 2.0.",
           "source": "https://github.com/yandex/YaLM-100B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "100B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/yandex/YaLM-100B"
+            }
+          ]
         }
       ]
     },
@@ -85,7 +100,22 @@
           "open_weights": false,
           "notes": "Fifth-generation flagship available in Yandex Cloud and Alice Pro.",
           "source": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0",
-          "verified": true
+          "verified": true,
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Yandex AI Studio",
+              "url": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
+            }
+          ],
+          "facts_source": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
         },
         {
           "id": "yandexgpt-5-lite",
@@ -99,7 +129,29 @@
           ],
           "notes": "8B model whose pretrain and later instruct weights were published, Yandex's first open LLM since YaLM.",
           "source": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0",
-          "verified": true
+          "verified": true,
+          "license": "YandexGPT 5 Lite 8B license",
+          "parameters": "8B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (pretrain)",
+              "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-pretrain"
+            }
+          ],
+          "facts_source": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct"
         },
         {
           "id": "yandexgpt-5-1-pro",
@@ -109,7 +161,22 @@
           "open_weights": false,
           "notes": "Flagship update opened to business customers through the AI Studio API.",
           "source": "https://yandex.cloud/ru/blog/yandexgpt-5-1-pro",
-          "verified": true
+          "verified": true,
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Yandex AI Studio",
+              "url": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
+            }
+          ],
+          "facts_source": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
         }
       ]
     },
@@ -126,7 +193,22 @@
           "open_weights": false,
           "notes": "Flagship of the Alice AI family that succeeded the YandexGPT brand, opened to all AI Studio users in November 2025.",
           "source": "https://en.wikipedia.org/wiki/Alice_AI_(AI_model_family)",
-          "verified": true
+          "verified": true,
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Yandex AI Studio",
+              "url": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
+            }
+          ],
+          "facts_source": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
         },
         {
           "id": "alice-ai-vlm",
@@ -167,7 +249,21 @@
           "open_weights": false,
           "notes": "Image generation model of the Alice AI family.",
           "source": "https://en.wikipedia.org/wiki/Alice_AI_(AI_model_family)",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Yandex AI Studio",
+              "url": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
+            }
+          ],
+          "facts_source": "https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models"
         }
       ]
     }

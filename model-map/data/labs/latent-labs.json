@@ -20,7 +20,15 @@
           "open_weights": false,
           "notes": "Generative model for de novo protein binder design, offered through a no-code web platform.",
           "source": "https://www.businesswire.com/news/home/20250722244481/en",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Latent Labs Platform",
+              "url": "https://platform.latentlabs.com/"
+            }
+          ],
+          "facts_source": "https://www.latentlabs.com/"
         },
         {
           "id": "latent-x2",
@@ -30,7 +38,15 @@
           "open_weights": false,
           "notes": "All-atom model designing antibodies and macrocyclic peptides with drug-like developability.",
           "source": "https://www.businesswire.com/news/home/20251216040546/en/Latent-Labs-Announces-Latent-X2-AI-Generated-Antibodies-With-Drug-Like-Developability-and-Low-Ex-Vivo-Immunogenicity",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Latent Labs Platform",
+              "url": "https://platform.latentlabs.com/"
+            }
+          ],
+          "facts_source": "https://www.latentlabs.com/"
         },
         {
           "id": "latent-x3",
@@ -40,7 +56,15 @@
           "open_weights": false,
           "notes": "Zero-shot molecular design model reported to produce binders for all 24 held-out therapeutic targets tested.",
           "source": "https://www.pharmaceutical-technology.com/news/latent-labs-latent-x3-drug/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Latent Labs Platform",
+              "url": "https://platform.latentlabs.com/"
+            }
+          ],
+          "facts_source": "https://www.latentlabs.com/"
         }
       ]
     },
@@ -57,7 +81,15 @@
           "open_weights": false,
           "notes": "Autonomous drug-design agent built on Latent-X2, opened to researchers worldwide in July 2026.",
           "source": "https://www.businesswire.com/news/home/20260323538522/en",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Latent Labs Platform",
+              "url": "https://platform.latentlabs.com/"
+            }
+          ],
+          "facts_source": "https://www.latentlabs.com/"
         }
       ]
     }

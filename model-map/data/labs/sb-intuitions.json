@@ -25,7 +25,21 @@
           ],
           "notes": "First from-scratch Japanese base models in 7B, 13B and 65B sizes.",
           "source": "https://huggingface.co/sbintuitions/sarashina1-7b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sbintuitions/sarashina1-7b"
+            }
+          ]
         },
         {
           "id": "sarashina2",
@@ -40,7 +54,21 @@
           ],
           "notes": "Improved Japanese base models in 7B, 13B and later 70B sizes.",
           "source": "https://huggingface.co/sbintuitions/sarashina2-7b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sbintuitions/sarashina2-7b"
+            }
+          ]
         },
         {
           "id": "sarashina2-vision",
@@ -54,7 +82,22 @@
           ],
           "notes": "Japanese vision-language models in 8B and 14B sizes.",
           "source": "https://huggingface.co/sbintuitions/sarashina2-vision-8b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "7.99B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sbintuitions/sarashina2-vision-8b"
+            }
+          ]
         },
         {
           "id": "sarashina2-2",
@@ -69,7 +112,22 @@
           ],
           "notes": "Compact instruct models from 0.5B to 3B.",
           "source": "https://www.sbintuitions.co.jp/blog/entry/2025/03/07/093143",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
         },
         {
           "id": "sarashina-mini",
@@ -79,7 +137,13 @@
           "open_weights": false,
           "notes": "First commercial Sarashina API model for enterprises.",
           "source": "https://www.softbank.jp/en/corp/news/press/sbkk/2025/20251105_01/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "sarashina3",
@@ -106,7 +170,22 @@
           "open_weights": true,
           "notes": "Japanese text embedding model built on Sarashina2.1 1B.",
           "source": "https://huggingface.co/sbintuitions/sarashina-embedding-v1-1b",
-          "verified": false
+          "verified": false,
+          "license": "Sarashina Model NonCommercial License Agreement",
+          "parameters": "1.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sbintuitions/sarashina-embedding-v1-1b"
+            }
+          ]
         }
       ]
     }

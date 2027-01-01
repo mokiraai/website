@@ -25,7 +25,21 @@
           ],
           "notes": "RNN language model with transformer-level quality and linear-time inference.",
           "source": "https://huggingface.co/BlinkDL/rwkv-4-pile-169m",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BlinkDL/rwkv-4-pile-169m"
+            }
+          ]
         },
         {
           "id": "rwkv-5-eagle",
@@ -35,7 +49,22 @@
           "open_weights": true,
           "notes": "RWKV generation with matrix-valued states, headlined by the multilingual Eagle 7B.",
           "source": "https://arxiv.org/abs/2404.05892",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BlinkDL/rwkv-5-world"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BlinkDL/rwkv-5-world"
         },
         {
           "id": "rwkv-6-finch",
@@ -45,7 +74,22 @@
           "open_weights": true,
           "notes": "Adds dynamic recurrence to the RWKV-5 design.",
           "source": "https://arxiv.org/abs/2404.05892",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BlinkDL/rwkv-6-world"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BlinkDL/rwkv-6-world"
         },
         {
           "id": "rwkv-8-heron",
@@ -69,7 +113,21 @@
           ],
           "notes": "Reasoning-capable RWKV-7 line with rolling checkpoints up to 13.3B parameters.",
           "source": "https://huggingface.co/BlinkDL/rwkv7-g1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BlinkDL/rwkv7-g1"
+            }
+          ]
         },
         {
           "id": "rwkv-7-goose",
@@ -85,7 +143,22 @@
           ],
           "notes": "Generalised delta-rule RNN architecture with constant memory per token.",
           "source": "https://arxiv.org/abs/2503.14456",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BlinkDL/rwkv-7-world"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BlinkDL/rwkv-7-world"
         }
       ]
     }

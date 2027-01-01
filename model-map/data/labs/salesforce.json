@@ -20,7 +20,27 @@
           "open_weights": true,
           "notes": "1.6B conditional transformer language model steered by control codes.",
           "source": "https://arxiv.org/abs/1909.05858",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/ctrl"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/ctrl"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/ctrl"
         }
       ]
     },
@@ -42,7 +62,21 @@
           ],
           "notes": "7B language models trained with up to 8K sequence length.",
           "source": "https://huggingface.co/Salesforce/xgen-7b-8k-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xgen-7b-8k-base"
+            }
+          ]
         },
         {
           "id": "sfr-iterative-dpo-llama-3-8b-r",
@@ -59,6 +93,21 @@
               "name": "Llama 3 8B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/Salesforce/LLaMA-3-8B-SFR-Iterative-DPO-R"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/LLaMA-3-8B-SFR-Iterative-DPO-R"
             }
           ]
         },
@@ -84,7 +133,28 @@
           ],
           "notes": "Compact enterprise language models in 4B and 9B sizes with long-context performance.",
           "source": "https://www.salesforce.com/blog/xgen-small-enterprise-ready-small-language-models/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "4B / 9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xgen-small-4B-instruct-r"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xgen-small-9B-instruct-r"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/xgen-small-9B-instruct-r"
         },
         {
           "id": "e1-elastic-reasoning",
@@ -99,7 +169,22 @@
           ],
           "notes": "Reasoning models trained to work within separate thinking and solution budgets.",
           "source": "https://huggingface.co/Salesforce/E1-Math-7B",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/E1-Math-7B"
+            }
+          ]
         },
         {
           "id": "fare",
@@ -113,7 +198,16 @@
           ],
           "notes": "Evaluator models in 8B and 20B sizes for judging model outputs.",
           "source": "https://huggingface.co/Salesforce/FARE-20B",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "4.76M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/FARE-20B"
+            }
+          ]
         },
         {
           "id": "llama-fin",
@@ -123,7 +217,15 @@
           "open_weights": true,
           "notes": "8B finance-domain language model.",
           "source": "https://huggingface.co/Salesforce/Llama-Fin-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/Llama-Fin-8b"
+            }
+          ]
         },
         {
           "id": "xrouter",
@@ -133,7 +235,22 @@
           "open_weights": true,
           "notes": "Router model that dispatches requests across language models.",
           "source": "https://huggingface.co/Salesforce/xRouter",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xRouter"
+            }
+          ]
         },
         {
           "id": "st-evidence",
@@ -147,7 +264,15 @@
           ],
           "notes": "3B and 7B models published on Salesforce's Hugging Face organisation.",
           "source": "https://huggingface.co/Salesforce/ST-Evidence-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.44B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/ST-Evidence-7B"
+            }
+          ]
         },
         {
           "id": "retailsim-grpo-4b",
@@ -157,7 +282,14 @@
           "open_weights": true,
           "notes": "4B model published on Salesforce's Hugging Face organisation.",
           "source": "https://huggingface.co/Salesforce/RetailSim-GRPO-4B",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/RetailSim-GRPO-4B"
+            }
+          ]
         },
         {
           "id": "koa",
@@ -174,6 +306,13 @@
               "name": "Nemotron 3 Super",
               "relation": "fine-tune",
               "source": "https://www.salesforce.com/news/stories/koa-reasoning-model/"
+            }
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Agentforce (pilot customers)",
+              "url": "https://www.salesforce.com/agentforce/"
             }
           ]
         }
@@ -192,7 +331,22 @@
           "open_weights": true,
           "notes": "First released large action model for agent tasks.",
           "source": "https://huggingface.co/Salesforce/xLAM-v0.1-r",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "46.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xLAM-v0.1-r"
+            }
+          ]
         },
         {
           "id": "xlam",
@@ -209,7 +363,22 @@
           ],
           "notes": "Large action model family for function calling and agents, from 1B to an 8x22B mixture.",
           "source": "https://huggingface.co/Salesforce/xLAM-1b-fc-r",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "1.35B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xLAM-1b-fc-r"
+            }
+          ]
         },
         {
           "id": "xlam-2",
@@ -226,7 +395,22 @@
           ],
           "notes": "Second-generation action models adding multi-turn conversation and tool use.",
           "source": "https://huggingface.co/Salesforce/xLAM-2-32b-fc-r",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xLAM-2-32b-fc-r"
+            }
+          ]
         },
         {
           "id": "gta1",
@@ -240,7 +424,23 @@
           ],
           "notes": "GUI grounding models for computer-use agents in 7B and 32B sizes.",
           "source": "https://huggingface.co/Salesforce/GTA1-7B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/GTA1-7B"
+            }
+          ]
         },
         {
           "id": "gpa-gui-detector",
@@ -250,7 +450,15 @@
           "open_weights": true,
           "notes": "GUI element detection model published on Salesforce's Hugging Face organisation.",
           "source": "https://huggingface.co/Salesforce/GPA-GUI-Detector",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/GPA-GUI-Detector"
+            }
+          ]
         }
       ]
     },
@@ -272,7 +480,27 @@
           ],
           "notes": "Identifier-aware encoder-decoder model for code understanding and generation.",
           "source": "https://arxiv.org/abs/2109.00859",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/codet5-base"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/CodeT5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/codet5-base"
         },
         {
           "id": "codegen",
@@ -288,7 +516,27 @@
           ],
           "notes": "Autoregressive program-synthesis models from 350M to 16B in NL, multi and mono versions.",
           "source": "https://arxiv.org/abs/2203.13474",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/codegen-16B-mono"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/CodeGen"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/codegen-16B-mono"
         },
         {
           "id": "codegen2",
@@ -304,7 +552,21 @@
           ],
           "notes": "Code models supporting infilling, from 1B to 16B.",
           "source": "https://huggingface.co/Salesforce/codegen2-1B_P",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/codegen2-1B_P"
+            }
+          ]
         },
         {
           "id": "codet5-plus",
@@ -323,7 +585,15 @@
           ],
           "notes": "Flexible encoder-decoder code models from 110M to 16B, with an instruction-tuned InstructCodeT5+.",
           "source": "https://huggingface.co/Salesforce/codet5p-220m",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/codet5p-220m"
+            }
+          ]
         },
         {
           "id": "codegen2-5",
@@ -338,7 +608,21 @@
           ],
           "notes": "7B code model matching larger predecessors in multi, mono and instruct versions.",
           "source": "https://huggingface.co/Salesforce/codegen25-7b-multi_P",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/codegen25-7b-multi_P"
+            }
+          ]
         },
         {
           "id": "coda",
@@ -352,7 +636,22 @@
           ],
           "notes": "Diffusion-based code generation model released as v0 base and instruct.",
           "source": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/CoDA-v0-Instruct"
+            }
+          ]
         }
       ]
     },
@@ -369,7 +668,16 @@
           "open_weights": true,
           "notes": "Vision-language pretraining method that aligns image and text features before fusing them.",
           "source": "https://arxiv.org/abs/2107.07651",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/ALBEF"
+            }
+          ],
+          "facts_source": "https://github.com/salesforce/ALBEF"
         },
         {
           "id": "blip",
@@ -379,7 +687,28 @@
           "open_weights": true,
           "notes": "Bootstrapped vision-language pretraining for captioning, VQA and retrieval.",
           "source": "https://arxiv.org/abs/2201.12086",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/blip-image-captioning-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/BLIP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/blip-image-captioning-large"
         },
         {
           "id": "blip-2",
@@ -395,7 +724,28 @@
           ],
           "notes": "Connects frozen image encoders to frozen language models through a lightweight Q-Former.",
           "source": "https://arxiv.org/abs/2301.12597",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/blip2-opt-2.7b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/LAVIS"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/blip2-opt-2.7b"
         },
         {
           "id": "instructblip",
@@ -411,7 +761,22 @@
           ],
           "notes": "Instruction-tuned BLIP-2 for general-purpose vision-language tasks.",
           "source": "https://huggingface.co/Salesforce/instructblip-vicuna-7b",
-          "verified": true
+          "verified": true,
+          "parameters": "7.91B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/instructblip-vicuna-7b"
+            }
+          ]
         },
         {
           "id": "blip-diffusion",
@@ -421,7 +786,9 @@
           "open_weights": true,
           "notes": "Subject-driven text-to-image generation and editing with a pretrained subject representation.",
           "source": "https://arxiv.org/abs/2305.14720",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://huggingface.co/Salesforce/blipdiffusion"
         },
         {
           "id": "xgen-mm-blip-3",
@@ -437,7 +804,23 @@
           ],
           "notes": "Large multimodal model family built on Phi-3 mini, updated to v1.5 in August 2024.",
           "source": "https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-r-v1",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "4.59B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-r-v1"
+            }
+          ]
         },
         {
           "id": "xgen-mm-vid",
@@ -447,7 +830,23 @@
           "open_weights": true,
           "notes": "Video-language model that represents a whole clip with as few as 32 tokens.",
           "source": "https://huggingface.co/Salesforce/xgen-mm-vid-phi3-mini-r-v1.5-128tokens-8frames",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "4.42B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/xgen-mm-vid-phi3-mini-r-v1.5-128tokens-8frames"
+            }
+          ]
         },
         {
           "id": "taco",
@@ -457,7 +856,16 @@
           "open_weights": true,
           "notes": "Multimodal action models that answer by generating chains of thought and action.",
           "source": "https://huggingface.co/Salesforce/qwen2-siglip-llava-ov-taco-7b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.03B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/qwen2-siglip-llava-ov-taco-7b"
+            }
+          ]
         },
         {
           "id": "blip3-o",
@@ -467,7 +875,21 @@
           "open_weights": true,
           "notes": "Unified multimodal model for both image understanding and image generation.",
           "source": "https://arxiv.org/abs/2505.09568",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BLIP3o/BLIP3o-Model-8B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/JiuhaiChen/BLIP3o"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BLIP3o/BLIP3o-Model-8B"
         },
         {
           "id": "blip3o-next",
@@ -477,7 +899,16 @@
           "open_weights": true,
           "notes": "3B unified image generation and editing model succeeding BLIP3-o.",
           "source": "https://huggingface.co/Salesforce/BLIP3o-NEXT-SFT-3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.82B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/BLIP3o-NEXT-SFT-3B"
+            }
+          ]
         },
         {
           "id": "blip-live",
@@ -491,7 +922,23 @@
           ],
           "notes": "Proactive streaming-video model that learns when to speak while watching a task unfold.",
           "source": "https://huggingface.co/Salesforce/BLIP-Live",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "36B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/BLIP-Live"
+            }
+          ]
         },
         {
           "id": "blip-live-mod",
@@ -501,7 +948,21 @@
           "open_weights": true,
           "notes": "BLIP-Live model that also decides which sensors (RGB, depth or gaze) to activate next.",
           "source": "https://www.salesforce.com/blog/blip-live-mod/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "5.06B",
+          "inputs": [
+            "video",
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/blip-live-mod"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/blip-live-mod"
         }
       ]
     },
@@ -518,7 +979,22 @@
           "open_weights": true,
           "notes": "Text embedding model that topped the MTEB leaderboard at release.",
           "source": "https://huggingface.co/Salesforce/SFR-Embedding-Mistral",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.11B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/SFR-Embedding-Mistral"
+            }
+          ]
         },
         {
           "id": "sfr-embedding-2-r",
@@ -528,7 +1004,22 @@
           "open_weights": true,
           "notes": "Second-generation research text embedding model.",
           "source": "https://huggingface.co/Salesforce/SFR-Embedding-2_R",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.11B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/SFR-Embedding-2_R"
+            }
+          ]
         },
         {
           "id": "sfr-embedding-code",
@@ -542,7 +1033,22 @@
           ],
           "notes": "Code retrieval embedding models in 400M and 2B sizes.",
           "source": "https://huggingface.co/Salesforce/SFR-Embedding-Code-2B_R",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.61B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/SFR-Embedding-Code-2B_R"
+            }
+          ]
         },
         {
           "id": "swerank",
@@ -556,7 +1062,16 @@
           ],
           "notes": "Embedding and reranking models for localising software issues in code.",
           "source": "https://huggingface.co/Salesforce/SweRankEmbed-Large",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.07B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/SweRankEmbed-Large"
+            }
+          ]
         }
       ]
     },
@@ -578,7 +1093,16 @@
           ],
           "notes": "Universal time-series forecasting transformer trained on the LOTSA dataset.",
           "source": "https://huggingface.co/Salesforce/moirai-1.0-R-large",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "311M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/moirai-1.0-R-large"
+            }
+          ]
         },
         {
           "id": "moirai-1-1",
@@ -593,7 +1117,16 @@
           ],
           "notes": "Updated Moirai checkpoints with improved low-frequency forecasting.",
           "source": "https://huggingface.co/Salesforce/moirai-1.1-R-large",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "311M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/moirai-1.1-R-large"
+            }
+          ]
         },
         {
           "id": "moirai-moe",
@@ -607,7 +1140,16 @@
           ],
           "notes": "Moirai variant that uses a sparse mixture of experts for token-level specialisation.",
           "source": "https://huggingface.co/Salesforce/moirai-moe-1.0-R-base",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "935M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/moirai-moe-1.0-R-base"
+            }
+          ]
         },
         {
           "id": "moirai-2-0",
@@ -617,7 +1159,28 @@
           "open_weights": true,
           "notes": "Decoder-only successor that is faster and more accurate than Moirai 1.x.",
           "source": "https://www.salesforce.com/blog/moirai-2-0/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "11.4M",
+          "inputs": [
+            "other"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/moirai-2.0-R-small"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/SalesforceAIResearch/uni2ts"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Salesforce/moirai-2.0-R-small"
         },
         {
           "id": "moirai-agent",
@@ -627,7 +1190,16 @@
           "open_weights": true,
           "notes": "Agentic time-series forecasting release in the Moirai line.",
           "source": "https://huggingface.co/Salesforce/moirai-agent",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "3.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Salesforce/moirai-agent"
+            }
+          ]
         }
       ]
     },
@@ -644,7 +1216,23 @@
           "open_weights": true,
           "notes": "Salesforce's first open-weight speech-recognition model.",
           "source": "https://cryptobriefing.com/salesforce-sov-transcribe-1-open-weights-speech-model/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "26.6B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1"
         },
         {
           "id": "sov-omni-1-mini",
@@ -654,7 +1242,24 @@
           "open_weights": true,
           "notes": "31.4B Apache 2.0 speech-to-action model for voice agents.",
           "source": "https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "31.4B",
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini"
+            }
+          ],
+          "facts_source": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini"
         }
       ]
     },
@@ -688,7 +1293,16 @@
           ],
           "notes": "Scaled-up protein language models of up to 6.4B parameters.",
           "source": "https://arxiv.org/abs/2206.13517",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salesforce/progen"
+            }
+          ],
+          "facts_source": "https://github.com/salesforce/progen"
         }
       ]
     },

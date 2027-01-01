@@ -24,7 +24,23 @@
           ],
           "notes": "Open multilingual models for Spanish, Catalan and 33 other European languages in 2B, 7B and 40B sizes.",
           "source": "https://arxiv.org/abs/2502.08489",
-          "verified": false
+          "verified": false,
+          "license": "apache-2.0",
+          "context_window": 8192,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BSC-LT/salamandra-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/BSC-LT/salamandra-7b"
         },
         {
           "id": "alia-40b",
@@ -34,7 +50,23 @@
           "open_weights": true,
           "notes": "40B model of Spain's public ALIA AI infrastructure.",
           "source": "https://huggingface.co/BSC-LT/ALIA-40b",
-          "verified": false
+          "verified": false,
+          "license": "apache-2.0",
+          "parameters": "40.4B",
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/BSC-LT/ALIA-40b"
+            }
+          ]
         }
       ]
     }

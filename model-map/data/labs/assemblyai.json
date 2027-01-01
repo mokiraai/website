@@ -20,7 +20,13 @@
           "open_weights": false,
           "notes": "Conformer speech recognition model trained on 650,000 hours of audio.",
           "source": "https://www.assemblyai.com/blog/conformer-1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "conformer-2",
@@ -30,7 +36,13 @@
           "open_weights": false,
           "notes": "Follow-up trained on 1.1 million hours with better proper-noun and number handling.",
           "source": "https://www.assemblyai.com/blog/conformer-2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -51,7 +63,13 @@
           ],
           "notes": "Multilingual model trained on 12.5 million hours of audio.",
           "source": "https://www.assemblyai.com/blog/universal-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "universal-2",
@@ -61,7 +79,21 @@
           "open_weights": false,
           "notes": "Improved formatting, proper nouns and alphanumerics over Universal-1.",
           "source": "https://www.assemblyai.com/research/universal-2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         },
         {
           "id": "slam-1",
@@ -71,7 +103,13 @@
           "open_weights": false,
           "notes": "Promptable speech language model that pairs an audio encoder with an LLM decoder.",
           "source": "https://assemblyai.com/blog/speech-language-model-and-improved-streaming-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "universal-streaming",
@@ -81,7 +119,21 @@
           "open_weights": false,
           "notes": "Low-latency streaming model with immutable transcripts for voice agents.",
           "source": "https://assemblyai.com/blog/introducing-universal-streaming",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         },
         {
           "id": "universal-3-pro",
@@ -91,7 +143,21 @@
           "open_weights": false,
           "notes": "Promptable speech model that changes behaviour from natural-language instructions; deprecated in November 2026.",
           "source": "https://www.assemblyai.com/blog/introducing-universal-3-pro",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         },
         {
           "id": "universal-3-pro-streaming",
@@ -101,7 +167,13 @@
           "open_weights": false,
           "notes": "Real-time version of Universal-3 Pro, since retired with requests routed to Universal-3.6 Pro Realtime.",
           "source": "https://assemblyai.com/blog/universal-3-pro-streaming",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "universal-3-5-pro",
@@ -111,7 +183,21 @@
           "open_weights": false,
           "notes": "Pre-recorded flagship update to Universal-3 Pro.",
           "source": "https://www.assemblyai.com/blog/universal-3-5-pro-async",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         },
         {
           "id": "universal-3-5-pro-realtime",
@@ -121,7 +207,21 @@
           "open_weights": false,
           "notes": "Real-time flagship covering 18 languages.",
           "source": "https://www.assemblyai.com/blog/universal-3-5-pro-realtime",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         },
         {
           "id": "universal-3-6-pro",
@@ -134,7 +234,21 @@
           ],
           "notes": "Update with lower error rates on noisy audio, first shipped as a realtime model.",
           "source": "https://www.assemblyai.com/blog/universal-3-6-pro-realtime",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         }
       ]
     },
@@ -155,7 +269,21 @@
           ],
           "notes": "Three-model family for recorded audio, live conversation and voice agents covering 32 languages.",
           "source": "https://assemblyai.com/blog/introducing-assemblyai-stt-3-7",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         }
       ]
     },
@@ -172,7 +300,21 @@
           "open_weights": false,
           "notes": "AssemblyAI's first text-to-speech model.",
           "source": "https://www.assemblyai.com/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "AssemblyAI API",
+              "url": "https://www.assemblyai.com/docs/tts/getting-started/quickstart"
+            }
+          ],
+          "facts_source": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
         }
       ]
     }

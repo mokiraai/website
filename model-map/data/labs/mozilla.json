@@ -28,7 +28,15 @@
               "relation": "architecture",
               "source": "https://github.com/mozilla/DeepSpeech"
             }
-          ]
+          ],
+          "license": "mpl-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://github.com/mozilla/DeepSpeech"
         }
       ]
     }

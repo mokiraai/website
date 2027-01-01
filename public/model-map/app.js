@@ -79,10 +79,26 @@ function setTransform() {
   }
 }
 function tick() { ptr.classList.remove('tick'); ptr.getBoundingClientRect(); ptr.classList.add('tick'); } // the pointer flicks; no sound
+// One swipe is one stop. A trackpad keeps sending movement after the fingers lift, and how far that carries
+// depends on the swipe, so distance alone would sometimes pass two labs. Unless the swipe is a real flick
+// (fast enough to be meant as a spin), the wheel follows the fingers only as far as the next stop and rests there.
+const FLICK = 0.008;                          // radians per millisecond
+let swipe = null;                             // { base, anchor, flick, ema } for the swipe in progress
 function spinBy(d) {
-  const now = performance.now();
-  spin += d;
+  const now = performance.now(), mag = Math.abs(d);
+  // A new swipe: after a pause, or a fresh push arriving while the last one's tail is still dying away.
+  if (!swipe || now - lastSwipe > 120 || (!swipe.flick && mag > 0.012 && mag > 3 * swipe.ema && swipe.ema < 0.01)) {
+    const anchor = stops.length ? nearestStop() : 0;
+    swipe = { anchor, base: stops.length ? spin + wrap(POINTER - (stops[anchor] + spin)) : spin, flick: false, ema: mag };
+  }
+  swipe.ema = 0.7 * swipe.ema + 0.3 * mag;
   vel = 0.55 * vel + 0.45 * (d / Math.max(8, now - lastSwipe)); // radians per millisecond, smoothed
+  if (Math.abs(vel) > FLICK) swipe.flick = true;
+  spin += d;
+  if (!swipe.flick && stops.length > 1) {
+    const n = stops.length, lim = (dir) => Math.abs(wrap(stops[swipe.anchor] - stops[(swipe.anchor - dir + n) % n]));
+    spin = swipe.base + Math.max(-lim(-1), Math.min(lim(1), spin - swipe.base));
+  }
   lastSwipe = now; seek = null;
   startSpin();
 }
@@ -92,6 +108,13 @@ function stepSpin(now) {
   if (!svg) { spinning = false; return; }
   const dt = Math.min(40, now - lastFrame); lastFrame = now;
   if (now - lastSwipe > 90) {                               // the swipe has ended: coast, then settle on a stop
+    if (swipe && !swipe.flick && seek === null && stops.length > 1) { // an ordinary swipe: go to the next stop, no coasting
+      const n = stops.length, moved = spin - swipe.base, dir = Math.sign(moved);
+      const gap = Math.abs(wrap(stops[swipe.anchor] - stops[(swipe.anchor - dir + n) % n]));
+      seek = Math.abs(moved) > Math.min(0.04, 0.15 * gap) ? (swipe.anchor - dir + n) % n : swipe.anchor;
+      vel = 0;
+    }
+    swipe = null;
     if (seek === null && Math.abs(vel) > 0.0004 && !calm.matches) { spin += vel * dt; vel *= Math.pow(0.955, dt / 16.7); }
     else {
       vel = 0;
@@ -126,7 +149,7 @@ function labSpec(lab) {
   const chords = [];
   const groups = lab.families.map((fam) => ({
     label: fam.models.length === 1 && fam.models[0].name.toLowerCase() === fam.name.toLowerCase() ? '' : fam.name,
-    rid: lab.region,
+    rid: lab.region, famRef: lab.id + '|' + fam.id,
     leaves: fam.models.map((m) => {
       const bases = (m.derived_from || []).map((d) => d.ref && byId.get(d.ref)).filter(Boolean);
       for (const base of bases) if (base.lab === lab) chords.push({ from: m.gid, to: base.gid });
@@ -293,6 +316,20 @@ function tipHTML(el) {
       `<dl><dt>Models</dt><dd>${num(all.length)} in ${lab.families.length} ${lab.families.length === 1 ? 'family' : 'families'}</dd><dt>Current</dt><dd>${num(current)}</dd>` +
       (latest ? `<dt>Latest</dt><dd>${esc(latest.name)}, ${fmtDate(latest.released)}</dd>` : '') + `</dl>${bar}<p class="tip-h">Click to open this lab's tree</p>`;
   }
+  if (el.dataset.fam) {
+    const [lid, fid] = el.dataset.fam.split('|'), lab = labs.find((l) => l.id === lid), fam = lab && lab.families.find((x) => x.id === fid);
+    if (!fam) return '';
+    const all = fam.models, dated = all.filter((m) => m.released).sort((x, y) => x.released.localeCompare(y.released));
+    const first = dated[0], latest = dated[dated.length - 1], open = all.filter((m) => m.open_weights).length;
+    const counts = Object.keys(STATUS_LABEL).map((st) => [st, all.filter((m) => m.status === st).length]).filter(([, n]) => n);
+    const bar = `<div class="tip-bar" aria-hidden="true">${counts.map(([st, n]) => `<i class="s-${st}" style="flex:${n}"></i>`).join('')}</div>` +
+      `<p class="tip-key">${counts.map(([st, n]) => `<span><i class="s-${st}"></i>${n} ${STATUS_LABEL[st].toLowerCase()}</span>`).join('')}</p>`;
+    tipEl.className = `tip r-${lab.region}`;
+    return `<p class="tip-k"><b>${esc(lab.name)}</b> · Model family</p><p class="tip-t">${esc(fam.name)}</p>` +
+      `<dl><dt>Type</dt><dd>${MODALITY[fam.modality]}</dd><dt>Models</dt><dd>${num(all.length)}, ${num(all.filter(isCurrent).length)} current</dd>` +
+      (first ? `<dt>Released</dt><dd>${first.released.slice(0, 4) === latest.released.slice(0, 4) ? first.released.slice(0, 4) : first.released.slice(0, 4) + ' to ' + latest.released.slice(0, 4)}</dd><dt>Latest</dt><dd>${esc(latest.name)}, ${fmtDate(latest.released)}</dd>` : '') +
+      `<dt>Weights</dt><dd>${open === all.length ? 'All open' : open ? `${num(open)} open, ${num(all.length - open)} closed` : 'All closed'}</dd></dl>${bar}`;
+  }
   const m = byId.get(el.dataset.id);
   if (!m) return '';
   const base = (m.derived_from || [])[0];
@@ -321,7 +358,7 @@ function wireMap() {
   map.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; pinch = 0; hideTip(); });
   map.addEventListener('pointermove', (e) => {
     tipXY = [e.clientX, e.clientY];
-    const over = e.buttons ? null : e.target.closest('.m, .pill[data-lab], .root');
+    const over = e.buttons ? null : e.target.closest('.m, .pill[data-lab], [data-fam], .root');
     if (over === tipFor) return;
     hideTip();
     tipFor = over;
@@ -549,38 +586,137 @@ function paintLineage(match) {
     : '<p class="empty">No declared derivations match these filters.</p>';
 }
 
+/* ---------- deep links ---------- */
+// The address always describes what is on screen: the view or lab in the hash, and any setting that differs
+// from the default, plus the open model, in the query string. Opening that address restores it.
+const URL_KEYS = { q: 'q', region: 'region', modality: 'type', status: 'status', open: 'open', top: 'labs', current: 'current', from: 'from' };
+const DEFAULTS = { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true, from: '2022' };
+const TOPS = ['world', '10', '20', '50', '100', 'all'], FROMS = ['2012', '2018', '2022', '2024', '2026'];
+function linkURL() {
+  const p = new URLSearchParams();
+  for (const [k, name] of Object.entries(URL_KEYS)) if (state[k] !== DEFAULTS[k]) p.set(name, typeof state[k] === 'boolean' ? (state[k] ? '1' : '0') : state[k]);
+  if (selected) p.set('model', selected);
+  const qs = p.toString().replace(/%2F/g, '/');
+  return location.pathname + (qs ? '?' + qs : '') + location.hash;
+}
+function writeURL() {
+  const url = linkURL();
+  if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
+}
+function readURL() {
+  const p = new URLSearchParams(location.search), ok = {
+    region: (v) => REGIONS.some((r) => r.id === v), modality: (v) => v in MODALITY, status: (v) => v in STATUS_LABEL,
+    top: (v) => TOPS.includes(v), from: (v) => FROMS.includes(v), q: (v) => v.length <= 80,
+  };
+  for (const [k, name] of Object.entries(URL_KEYS)) {
+    if (!p.has(name)) continue;
+    const v = p.get(name);
+    if (typeof DEFAULTS[k] === 'boolean') state[k] = v === '1';
+    else if (ok[k](v)) state[k] = v;
+  }
+  return p.get('model');
+}
+
 /* ---------- detail ---------- */
+function ageOf(d) {
+  if (!d) return '';
+  const now = new Date(), y = +d.slice(0, 4), mo = d.length >= 7 ? +d.slice(5, 7) : null;
+  if (mo === null) { const n = now.getFullYear() - y; return n > 0 ? `about ${n} ${n === 1 ? 'year' : 'years'} ago` : ''; }
+  let months = (now.getFullYear() - y) * 12 + now.getMonth() + 1 - mo;
+  if (d.length === 10 && now.getDate() < +d.slice(8, 10)) months--;
+  if (months < 0) return '';
+  if (months === 0) return 'this month';
+  const yy = Math.floor(months / 12), mm = months % 12;
+  return [yy && `${yy} ${yy === 1 ? 'year' : 'years'}`, mm && `${mm} ${mm === 1 ? 'month' : 'months'}`].filter(Boolean).join(', ') + ' ago';
+}
+// What kind of page a source is, judged by where it lives.
+function sourceKind(url, lab) {
+  let host = '';
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { return ['', '']; }
+  let own = '';
+  try { own = new URL(lab.url).hostname.replace(/^www\./, ''); } catch { /* lab has no site */ }
+  const kind = /huggingface\.co$/.test(host) ? 'Model card' : /arxiv\.org|openreview\.net|aclanthology\.org|nature\.com|biorxiv\.org|science\.org/.test(host) ? 'Paper'
+    : /github\.(com|io)$/.test(host) ? 'Code repository' : /wikipedia\.org$/.test(host) ? 'Encyclopedia'
+    : own && (host === own || host.endsWith('.' + own) || own.endsWith('.' + host)) ? 'Lab’s own site' : 'Press or third party';
+  return [kind, host];
+}
+const IO_LABEL = { text: 'text', image: 'images', audio: 'audio', video: 'video', '3d': '3D', embedding: 'embeddings', action: 'actions', other: 'other' };
+const ACCESS_KIND = { api: 'API', weights: 'Weights', app: 'App' };
 function openDetail(gid) {
   const m = byId.get(gid);
   if (!m) return;
   selected = gid;
-  const link = (x) => `<button type="button" class="mname" data-id="${esc(x.gid)}">${esc(x.name)}</button> <span class="rel">${esc(x.lab.name)}</span>`;
+  const lab = m.lab, fam = m.fam;
+  const btn = (x, text) => `<button type="button" class="mname" data-id="${esc(x.gid)}">${esc(text || x.name)}</button>`;
+  const link = (x) => `${btn(x)} <span class="rel">${esc(x.lab.name)}</span>`;
+  const srcLink = (u) => `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
   const from = (m.derived_from || []).map((d) => {
     const base = d.ref && byId.get(d.ref);
     return `<li>${base ? link(base) : `${esc(d.name)} <span class="rel">${esc(d.lab || '')}</span>`}<div class="rel">${esc(d.relation || '')}${d.source ? ` · <a href="${esc(d.source)}" target="_blank" rel="noopener">declared here</a>` : ''}</div></li>`;
   }).join('');
-  const kids = m.children.map((c) => `<li>${link(c.m)}<div class="rel">${esc(c.relation || '')}</div></li>`).join('');
+  const kidLi = m.children.map((c) => `<li>${link(c.m)}<div class="rel">${esc(c.relation || '')}</div></li>`);
+  const kids = kidLi.length > 8 ? `${kidLi.slice(0, 6).join('')}</ul><details><summary>Show ${kidLi.length - 6} more</summary><ul>${kidLi.slice(6).join('')}</ul></details><ul>` : kidLi.join('');
+  // The declared chain back to the earliest known base, following the first declared base at each step.
+  const chain = [];
+  for (let x = m, seen = new Set([m.gid]); ;) {
+    const d = (x.derived_from || [])[0], base = d && d.ref && byId.get(d.ref);
+    if (!d) break;
+    chain.push(base ? `${btn(base)} <span class="rel">${esc(base.lab.name)}</span>` : `${esc(d.name)} <span class="rel">${esc(d.lab || '')}</span>`);
+    if (!base || seen.has(base.gid)) break;
+    seen.add(base.gid); x = base;
+  }
+  // Place in the family (models are stored oldest first).
+  const sibs = fam.models, at = sibs.indexOf(m), prev = sibs[at - 1], next = sibs[at + 1];
+  const newest = [...sibs].reverse().find(isCurrent);
+  const step = sibs.length > 1 ? `<div class="step"><span>${prev ? `← ${btn(prev)}` : ''}</span><small>${at + 1} of ${sibs.length}</small><span>${next ? `${btn(next)} →` : ''}</span></div>` : '';
+  const LIMIT = 14, from0 = Math.max(0, Math.min(at - 6, sibs.length - LIMIT));
+  const sibList = sibs.length > 1 ? sibs.slice(from0, from0 + LIMIT).map((x) => `<li class="${x === m ? 'here' : ''}">${x === m ? `<b>${esc(x.name)}</b>` : btn(x)} <span class="rel">${x.released ? x.released.slice(0, 4) : ''} · ${STATUS_LABEL[x.status].toLowerCase()}</span></li>`).join('') : '';
+  // What other labs released in the same month, leading labs first.
+  const ym = m.released && m.released.length >= 7 ? m.released.slice(0, 7) : '';
+  const peersAll = ym ? models.filter((x) => x.lab !== lab && x.released && x.released.slice(0, 7) === ym).sort((a, b) => a.lab.rank - b.lab.rank) : [];
+  const peers = peersAll.slice(0, 6).map((x) => `<li>${link(x)}</li>`).join('');
+  const age = ageOf(m.released);
+  const io = m.inputs && m.outputs ? `${m.inputs.map((x) => IO_LABEL[x]).join(', ')} in → ${m.outputs.map((x) => IO_LABEL[x]).join(', ')} out` : '';
+  const [sKind, sHost] = m.source ? sourceKind(m.source, lab) : ['', ''];
+  const region = REGIONS.find((r) => r.id === lab.region);
+  const labAll = lab.families.reduce((n, f) => n + f.models.length, 0);
+  const access = (m.access || []).map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}</a> <span class="rel">${ACCESS_KIND[a.kind]}</span></li>`).join('');
   const el = $('detail');
-  el.className = `detail r-${m.lab.region}`;
+  el.className = `detail r-${lab.region}`;
   el.innerHTML = `<button type="button" class="btn close" aria-label="Close details">✕</button>
-    <p class="crumb"><a href="#lab-${esc(m.lab.id)}">${esc(m.lab.name)}</a> · ${esc(m.fam.name)}</p>
+    <p class="crumb"><a href="#lab-${esc(lab.id)}">${esc(lab.name)}</a> · ${esc(fam.name)}</p>
     <h2>${esc(m.name)}</h2>
     ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
+    ${step}
     <dl>
-      <dt>Released</dt><dd>${fmtDate(m.released)}</dd>
-      <dt>Status</dt><dd>${statusHTML(m.status, m.lab.region)}</dd>
-      <dt>Type</dt><dd>${MODALITY[m.fam.modality]}</dd>
-      <dt>Weights</dt><dd>${m.open_weights ? 'Open' : 'Closed'}</dd>
+      <dt>Released</dt><dd>${fmtDate(m.released)}${age ? ` <span class="rel">${age}</span>` : ''}</dd>
+      <dt>Status</dt><dd>${statusHTML(m.status, lab.region)}</dd>
+      ${m.retired_on ? `<dt>Retired</dt><dd>${fmtDate(m.retired_on)}</dd>` : ''}
+      ${!isCurrent(m) && newest && newest !== m && sibs.indexOf(newest) > at ? `<dt>Newest in family</dt><dd>${btn(newest)}</dd>` : ''}
+      <dt>Type</dt><dd>${MODALITY[fam.modality]}${io ? ` <span class="rel">${io}</span>` : ''}</dd>
+      <dt>Weights</dt><dd>${m.open_weights ? 'Open' : 'Closed'}${m.license ? ` <span class="rel">${esc(m.license)}</span>` : ''}</dd>
+      ${m.parameters ? `<dt>Parameters</dt><dd>${esc(m.parameters)}</dd>` : ''}
+      ${m.context_window ? `<dt>Context window</dt><dd>${num(m.context_window)} tokens</dd>` : ''}
       ${m.variants?.length ? `<dt>Variants</dt><dd>${m.variants.map(esc).join(', ')}</dd>` : ''}
     </dl>
+    ${access ? `<h3>Where to get it</h3><ul>${access}</ul>` : ''}
     <h3>Source</h3>
-    ${m.verified ? `<a class="src" href="${esc(m.source)}" target="_blank" rel="noopener">${esc(m.source.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : `<span class="flag">Unconfirmed</span> <span class="rel">No source has been confirmed for this entry yet.</span>${m.source ? `<br><a class="src" href="${esc(m.source)}" target="_blank" rel="noopener">${esc(m.source.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : ''}`}
+    ${m.verified ? `${srcLink(m.source)}<div class="rel">${sKind}${sHost ? ` · ${esc(sHost)}` : ''}</div>` : `<span class="flag">Unconfirmed</span> <span class="rel">No source has been confirmed for this entry yet.</span>${m.source ? `<br>${srcLink(m.source)}` : ''}`}
+    ${m.facts_source ? `<div class="rel more">Further details from ${srcLink(m.facts_source)}</div>` : ''}
     ${from ? `<h3>Declared as derived from</h3><ul>${from}</ul>` : ''}
-    ${kids ? `<h3>Models that declare this as their base</h3><ul>${kids}</ul>` : ''}`;
+    ${chain.length > 1 ? `<h3>Declared lineage, back to the root</h3><p class="chain">${esc(m.name)} ← ${chain.join(' ← ')}</p>` : ''}
+    ${kids ? `<h3>Models that declare this as their base · ${kidLi.length}</h3><ul>${kids}</ul>` : ''}
+    ${sibList ? `<h3>${esc(fam.name)} family · ${sibs.length} models</h3><ul class="sibs">${sibList}</ul>${sibs.length > LIMIT ? `<p class="rel more">Showing ${LIMIT} of ${sibs.length}. <a href="#lab-${esc(lab.id)}">Open the lab’s tree</a> for all of them.</p>` : ''}` : ''}
+    ${peers ? `<h3>Also released in ${MONTHS[+ym.slice(5) - 1]} ${ym.slice(0, 4)}</h3><ul>${peers}</ul>${peersAll.length > 6 ? `<p class="rel more">and ${num(peersAll.length - 6)} more from other labs.</p>` : ''}` : ''}
+    <h3>About ${esc(lab.name)}</h3>
+    <p class="labline">${esc([region && region.name, KIND[lab.kind], lab.founded && 'founded ' + lab.founded, lab.parent && 'part of ' + lab.parent].filter(Boolean).join(' · '))}<br>${num(labAll)} ${labAll === 1 ? 'model' : 'models'} in ${lab.families.length} ${lab.families.length === 1 ? 'family' : 'families'} · <a href="#lab-${esc(lab.id)}">Open tree</a>${lab.url ? ` · <a href="${esc(lab.url)}" target="_blank" rel="noopener">Website</a>` : ''}</p>
+    <p class="share"><button type="button" class="copy-link">Copy link to this model</button></p>`;
   el.hidden = false;
+  el.scrollTop = 0;
   markSelected();
+  writeURL();
 }
-function closeDetail() { $('detail').hidden = true; selected = null; markSelected(); }
+function closeDetail() { $('detail').hidden = true; selected = null; markSelected(); if (labs.length) writeURL(); }
 
 /* ---------- shell ---------- */
 let timer = 0;
@@ -591,6 +727,7 @@ function paint() {
   $('f-reset').hidden = !filtering();
   paintMap(match); paintTimeline(match); paintCatalog(match); paintLineage(match);
   sync3D();
+  writeURL();
 }
 function route() {
   const h = location.hash.slice(1);
@@ -602,6 +739,7 @@ function route() {
   $('filters').hidden = v === 'method';
   if (v === 'map' && labs.length) { drawMap(); if (!view.touched) fit(); }
   if (v === 'timeline' && labs.length) paintTimeline(matcher());
+  if (labs.length) writeURL();
 }
 function syncInputs() {
   $('m-top').value = state.top; $('m-region').value = state.region; $('m-current').checked = state.current;
@@ -623,6 +761,7 @@ function start(saved) {
   layer.appendChild(tipEl);
   // Restore filters after a page update, but always open on the World view.
   for (const k of Object.keys(state)) if (k !== 'top' && saved && typeof saved[k] === typeof state[k]) state[k] = saved[k];
+  const linked = readURL(); // settings in the address win, so a shared link opens as it was sent
   fetch(new URL('data.json' + STAMP, import.meta.url)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((data) => {
     prepare(data);
     const families = labs.reduce((s, l) => s + l.families.length, 0);
@@ -657,6 +796,7 @@ function start(saved) {
     wireMap();
     route();
     paint();
+    if (linked && byId.has(linked)) openDetail(linked);
   }).catch(() => {
     $('counts').textContent = 'The catalog data could not be loaded. Reload the page to try again.';
   });
@@ -687,17 +827,22 @@ function start(saved) {
     if (location.hash && location.hash !== '#map') location.hash = 'map'; else { mapLab = null; drawMap(); }
     paint();
   };
-  $('m-top').onchange = (e) => { state.top = e.target.value; syncInputs(); drawMap(); };
-  $('tl-top').onchange = (e) => { state.top = e.target.value; syncInputs(); paintTimeline(matcher()); };
-  $('tl-from').onchange = (e) => { state.from = e.target.value; paintTimeline(matcher()); };
+  $('m-top').onchange = (e) => { state.top = e.target.value; syncInputs(); drawMap(); writeURL(); };
+  $('tl-top').onchange = (e) => { state.top = e.target.value; syncInputs(); paintTimeline(matcher()); writeURL(); };
+  $('tl-from').onchange = (e) => { state.from = e.target.value; paintTimeline(matcher()); writeURL(); };
   $('m-region').onchange = (e) => { state.region = e.target.value; syncInputs(); paint(); };
-  $('m-current').onchange = (e) => { state.current = e.target.checked; drawMap(); };
+  $('m-current').onchange = (e) => { state.current = e.target.checked; drawMap(); writeURL(); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button.mname');
     if (b) return openDetail(b.dataset.id);
     const dot = e.target.closest('#tl .m');
     if (dot) return openDetail(dot.dataset.id);
     if (e.target.closest('.detail .close')) return closeDetail();
+    const cp = e.target.closest('.copy-link');
+    if (cp) {
+      const done = (ok) => { cp.textContent = ok ? 'Link copied' : 'Copy failed: use the address bar'; setTimeout(() => { cp.textContent = 'Copy link to this model'; }, 1800); };
+      return void (navigator.clipboard ? navigator.clipboard.writeText(location.origin + linkURL()).then(() => done(true), () => done(false)) : done(false));
+    }
     const j = e.target.closest('[data-jump]');
     if (j) { e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ block: 'start' }); }
   });

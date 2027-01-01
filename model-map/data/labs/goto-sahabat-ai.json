@@ -28,6 +28,15 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
             }
+          ],
+          "license": "gemma",
+          "parameters": "9.24B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
+            }
           ]
         }
       ]

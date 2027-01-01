@@ -95,7 +95,22 @@
           ],
           "notes": "First open-sourced Pangu models: the 718B Ultra MoE and Embedded 1B and 7B.",
           "source": "https://en.wikipedia.org/wiki/Huawei_PanGu",
-          "verified": true
+          "verified": true,
+          "license": "openPangu Model License Agreement Version 1.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model"
         },
         {
           "id": "openpangu-r-72b-2512",
@@ -109,7 +124,23 @@
           ],
           "notes": "72B reasoning model in the open Pangu line.",
           "source": "https://huggingface.co/openpangu/openPangu-R-72B-2512",
-          "verified": false
+          "verified": false,
+          "license": "openPangu Model License Agreement Version 1.0",
+          "parameters": "74B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-R-72B-2512"
+            }
+          ]
         },
         {
           "id": "openpangu-vl-7b",
@@ -119,7 +150,15 @@
           "open_weights": true,
           "notes": "Open vision-language model.",
           "source": "https://huggingface.co/openpangu/openPangu-VL-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.78B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-VL-7B"
+            }
+          ]
         },
         {
           "id": "openpangu-r-7b-diffusion",
@@ -129,7 +168,15 @@
           "open_weights": true,
           "notes": "Diffusion language model in the openPangu family.",
           "source": "https://huggingface.co/openpangu/openPangu-R-7B-Diffusion",
-          "verified": true
+          "verified": true,
+          "parameters": "8.03B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-R-7B-Diffusion"
+            }
+          ]
         },
         {
           "id": "openpangu-2-0-flash",
@@ -139,7 +186,17 @@
           "open_weights": true,
           "notes": "92B member of the openPangu 2.0 generation announced at HDC 2026, with 512K context.",
           "source": "https://pandaily.com/huawei-openpangu-2.0-flash-open-source-jun2026",
-          "verified": true
+          "verified": true,
+          "license": "openPangu Model License Agreement Version 2.0",
+          "parameters": "100B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-2.0-Flash"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openpangu/openPangu-2.0-Flash"
         },
         {
           "id": "openpangu-2-0-pro",
@@ -149,7 +206,15 @@
           "open_weights": true,
           "notes": "505B MoE (18B active) trained entirely on Ascend NPUs.",
           "source": "https://huggingface.co/openpangu/openPangu-2.0-Pro",
-          "verified": true
+          "verified": true,
+          "parameters": "541B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openpangu/openPangu-2.0-Pro"
+            }
+          ]
         }
       ]
     },
@@ -193,7 +258,27 @@
           "open_weights": true,
           "notes": "Efficiently trained diffusion transformer from Huawei Noah's Ark Lab.",
           "source": "https://arxiv.org/abs/2310.00426",
-          "verified": true
+          "verified": true,
+          "license": "openrail++",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/PixArt-alpha/PixArt-alpha"
+            }
+          ],
+          "facts_source": "https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS"
         },
         {
           "id": "pangu-draw",
@@ -213,7 +298,27 @@
           "open_weights": true,
           "notes": "4K text-to-image diffusion transformer.",
           "source": "https://arxiv.org/abs/2403.04692",
-          "verified": true
+          "verified": true,
+          "license": "openrail++",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/PixArt-alpha/PixArt-sigma"
+            }
+          ],
+          "facts_source": "https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS"
         }
       ]
     },
@@ -230,7 +335,15 @@
           "open_weights": true,
           "notes": "3D transformer for global medium-range weather forecasting, later published in Nature.",
           "source": "https://arxiv.org/abs/2211.02556",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/198808xc/Pangu-Weather"
+            }
+          ],
+          "facts_source": "https://github.com/198808xc/Pangu-Weather"
         }
       ]
     },
@@ -247,7 +360,18 @@
           "open_weights": true,
           "notes": "Chinese BERT variant with relative positional encoding.",
           "source": "https://arxiv.org/abs/1909.00204",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/huawei-noah/Pretrained-Language-Model"
+            }
+          ],
+          "facts_source": "https://github.com/huawei-noah/Pretrained-Language-Model"
         },
         {
           "id": "tinybert",
@@ -265,7 +389,23 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/1909.10351"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/huawei-noah/TinyBERT_General_4L_312D"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/huawei-noah/Pretrained-Language-Model"
+            }
+          ],
+          "facts_source": "https://huggingface.co/huawei-noah/TinyBERT_General_4L_312D"
         }
       ]
     }

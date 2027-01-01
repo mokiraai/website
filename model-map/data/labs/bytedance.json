@@ -66,7 +66,16 @@
           ],
           "notes": "E-commerce and short-video oriented vision-language model line.",
           "source": "https://huggingface.co/bytedance-research/Valley-Eagle-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.88B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Valley-Eagle-7B"
+            }
+          ]
         },
         {
           "id": "sa2va",
@@ -76,7 +85,23 @@
           "open_weights": true,
           "notes": "Unifies SAM 2 with a vision-language model for grounded image and video understanding.",
           "source": "https://arxiv.org/abs/2501.04001",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/Sa2VA-4B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/Sa2VA-4B"
         },
         {
           "id": "doubao-1-5-pro",
@@ -111,7 +136,15 @@
           "open_weights": false,
           "notes": "Vision-language foundation model reporting state of the art on many multimodal benchmarks.",
           "source": "https://arxiv.org/abs/2505.07062",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "dolphin",
@@ -125,7 +158,23 @@
           ],
           "notes": "Document image parsing model using an analyse-then-parse approach.",
           "source": "https://huggingface.co/ByteDance/Dolphin",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "398M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/Dolphin"
+            }
+          ]
         },
         {
           "id": "doubao-seed-1-6",
@@ -155,7 +204,21 @@
           ],
           "notes": "7B multilingual translation models covering 28 languages.",
           "source": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "7.51B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B"
+            }
+          ]
         },
         {
           "id": "seed-oss-36b",
@@ -165,7 +228,22 @@
           "open_weights": true,
           "notes": "Open-weight 36B model with a controllable thinking budget and 512K context.",
           "source": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "36.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
+            }
+          ]
         },
         {
           "id": "ouro",
@@ -179,7 +257,22 @@
           ],
           "notes": "Looped language models that reason by iterating in latent space.",
           "source": "https://huggingface.co/ByteDance/Ouro-2.6B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.67B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/Ouro-2.6B"
+            }
+          ]
         },
         {
           "id": "vidi",
@@ -193,7 +286,16 @@
           ],
           "notes": "Multimodal models for video understanding and editing.",
           "source": "https://huggingface.co/bytedance-research/Vidi-7B",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.51B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Vidi-7B"
+            }
+          ]
         },
         {
           "id": "doubao-seed-1-8",
@@ -203,7 +305,14 @@
           "open_weights": false,
           "notes": "Generalised agentic model with stronger multimodal and tool-use ability.",
           "source": "https://seed.bytedance.com/en/blog/official-release-of-seed1-8-a-generalized-agentic-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "doubao-seed-2-0",
@@ -219,7 +328,22 @@
           ],
           "notes": "Agent-era generation with Pro, Lite, Mini and Code models.",
           "source": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ]
         },
         {
           "id": "valley3",
@@ -233,7 +357,16 @@
           ],
           "notes": "Third-generation Valley vision-language models with instruct and thinking versions.",
           "source": "https://huggingface.co/bytedance-research/Valley3-32B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Valley3-32B-Instruct"
+            }
+          ]
         },
         {
           "id": "doubao-seed-2-1",
@@ -247,7 +380,22 @@
           ],
           "notes": "Flagship update with large coding and agent gains, sold as Pro and a cheaper Turbo.",
           "source": "https://seed.bytedance.com/blog/seed2-1-officially-released-advancing-ai-productivity",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ]
         },
         {
           "id": "doubao-seed-2-2-turbo",
@@ -257,7 +405,15 @@
           "open_weights": false,
           "notes": "Turbo-tier update announced at the December 2026 FORCE conference.",
           "source": "https://news.10jqka.com.cn/20261216/c682939308.shtml",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Volcano Engine Ark",
+              "url": "https://docs.volcengine.com/docs/82379/1330310"
+            }
+          ],
+          "facts_source": "https://docs.volcengine.com/docs/82379/1330310"
         }
       ]
     },
@@ -279,7 +435,22 @@
           ],
           "notes": "8B code models trained on a model-curated data pipeline.",
           "source": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.25B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct"
+            }
+          ]
         },
         {
           "id": "seed-diffusion-preview",
@@ -289,7 +460,13 @@
           "open_weights": false,
           "notes": "Discrete-diffusion code model reaching 2,146 tokens per second.",
           "source": "https://arxiv.org/abs/2508.02193",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "doubao-seed-code",
@@ -309,7 +486,22 @@
           "open_weights": true,
           "notes": "Open diffusion-based code model.",
           "source": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.25B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct"
+            }
+          ]
         }
       ]
     },
@@ -334,7 +526,22 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/2402.13929"
             }
-          ]
+          ],
+          "license": "openrail++",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/SDXL-Lightning"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/SDXL-Lightning"
         },
         {
           "id": "hyper-sd",
@@ -344,7 +551,21 @@
           "open_weights": true,
           "notes": "Trajectory-segmented consistency distillation for few-step image synthesis.",
           "source": "https://arxiv.org/abs/2404.13686",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/Hyper-SD"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/Hyper-SD"
         },
         {
           "id": "seededit",
@@ -357,7 +578,14 @@
           ],
           "notes": "Instruction-based image editing model.",
           "source": "https://arxiv.org/abs/2411.06686",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "seedream-2-0",
@@ -367,7 +595,13 @@
           "open_weights": false,
           "notes": "Chinese-English bilingual image foundation model deployed in Doubao and Jimeng.",
           "source": "https://arxiv.org/abs/2503.07703",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "infiniteyou",
@@ -377,7 +611,16 @@
           "open_weights": true,
           "notes": "Identity-preserving photo generation built on FLUX.",
           "source": "https://arxiv.org/abs/2503.16418",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/InfiniteYou"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/InfiniteYou"
         },
         {
           "id": "uno",
@@ -387,7 +630,23 @@
           "open_weights": true,
           "notes": "Subject-driven generation that scales from single to multiple subjects.",
           "source": "https://arxiv.org/abs/2504.02160",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/UNO"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bytedance-research/UNO"
         },
         {
           "id": "seedream-3-0",
@@ -397,7 +656,13 @@
           "open_weights": false,
           "notes": "Native 2K generation with better text rendering.",
           "source": "https://arxiv.org/abs/2504.11346",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "dreamo",
@@ -407,7 +672,16 @@
           "open_weights": true,
           "notes": "Unified framework for image customisation.",
           "source": "https://arxiv.org/abs/2504.16915",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/DreamO"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/DreamO"
         },
         {
           "id": "bagel",
@@ -417,7 +691,24 @@
           "open_weights": true,
           "notes": "7B open unified model for multimodal understanding and generation.",
           "source": "https://arxiv.org/abs/2505.14683",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
         },
         {
           "id": "seedream-4-0",
@@ -427,7 +718,21 @@
           "open_weights": false,
           "notes": "Unified generation and editing model with 4K output.",
           "source": "https://arxiv.org/abs/2509.20427",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ]
         },
         {
           "id": "seedream-4-5",
@@ -437,7 +742,22 @@
           "open_weights": false,
           "notes": "Upgrade improving multi-image consistency and typography.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ],
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
         },
         {
           "id": "seedream-5-0-lite",
@@ -447,7 +767,18 @@
           "open_weights": false,
           "notes": "Adds real-time web retrieval and reasoning to image generation.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ],
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
         },
         {
           "id": "lance",
@@ -465,6 +796,14 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/bytedance-research/Lance"
             }
+          ],
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Lance"
+            }
           ]
         },
         {
@@ -475,7 +814,22 @@
           "open_weights": false,
           "notes": "Generates editable layered designs and complex infographics with native multilingual text.",
           "source": "https://www.news.cn/tech/20260623/acd6f2f27fc34459a7d1684c03278431/c.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ],
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
         },
         {
           "id": "dreamlite2",
@@ -485,7 +839,21 @@
           "open_weights": true,
           "notes": "0.39B hybrid diffusion transformer for on-device image generation and editing.",
           "source": "https://huggingface.co/ByteDance/DreamLite2",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/DreamLite2"
+            }
+          ]
         }
       ]
     },
@@ -502,7 +870,13 @@
           "open_weights": false,
           "notes": "Early latent-diffusion text-to-video model.",
           "source": "https://arxiv.org/abs/2211.11018",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "magicanimate",
@@ -512,7 +886,16 @@
           "open_weights": true,
           "notes": "Temporally consistent human image animation.",
           "source": "https://arxiv.org/abs/2311.16498",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/zcxu-eric/MagicAnimate"
+            }
+          ],
+          "facts_source": "https://huggingface.co/zcxu-eric/MagicAnimate"
         },
         {
           "id": "magicvideo-v2",
@@ -522,7 +905,13 @@
           "open_weights": false,
           "notes": "Multi-stage high-aesthetic video generation pipeline.",
           "source": "https://arxiv.org/abs/2401.04468",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "animatediff-lightning",
@@ -532,7 +921,22 @@
           "open_weights": true,
           "notes": "Cross-model distillation for few-step video generation.",
           "source": "https://arxiv.org/abs/2403.12706",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/AnimateDiff-Lightning"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/AnimateDiff-Lightning"
         },
         {
           "id": "pixeldance",
@@ -560,7 +964,23 @@
           ],
           "notes": "Audio-conditioned latent diffusion model for lip sync.",
           "source": "https://arxiv.org/abs/2412.09262",
-          "verified": true
+          "verified": true,
+          "license": "openrail++",
+          "inputs": [
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/LatentSync-1.6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/LatentSync-1.6"
         },
         {
           "id": "omnihuman-1",
@@ -570,7 +990,10 @@
           "open_weights": false,
           "notes": "Generates realistic human video from one image and motion signals such as audio.",
           "source": "https://arxiv.org/abs/2502.01061",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "goku",
@@ -580,7 +1003,14 @@
           "open_weights": false,
           "notes": "Rectified-flow transformer family for joint image and video generation.",
           "source": "https://arxiv.org/abs/2502.04896",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image",
+            "video"
+          ]
         },
         {
           "id": "phantom",
@@ -590,7 +1020,16 @@
           "open_weights": true,
           "notes": "Subject-consistent video generation through cross-modal alignment.",
           "source": "https://arxiv.org/abs/2502.11079",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Phantom"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bytedance-research/Phantom"
         },
         {
           "id": "dreamactor-m1",
@@ -600,7 +1039,10 @@
           "open_weights": false,
           "notes": "Holistic, expressive human image animation with hybrid guidance.",
           "source": "https://arxiv.org/abs/2504.01724",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "seaweed-7b",
@@ -610,7 +1052,11 @@
           "open_weights": false,
           "notes": "Cost-efficiently trained 7B video foundation model.",
           "source": "https://arxiv.org/abs/2504.08685",
-          "verified": true
+          "verified": true,
+          "parameters": "7B",
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "contentv",
@@ -620,7 +1066,22 @@
           "open_weights": true,
           "notes": "8B open text-to-video model trained with limited compute.",
           "source": "https://huggingface.co/ByteDance/ContentV-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.06B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/ContentV-8B"
+            }
+          ]
         },
         {
           "id": "seedance-1-0",
@@ -635,7 +1096,21 @@
           ],
           "notes": "Multi-shot text- and image-to-video model offered in pro and lite tiers.",
           "source": "https://arxiv.org/abs/2506.09113",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ]
         },
         {
           "id": "seedvr2",
@@ -650,7 +1125,15 @@
           ],
           "notes": "One-step diffusion video restoration.",
           "source": "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/SeedVR2-7B"
+            }
+          ]
         },
         {
           "id": "waver-1-0",
@@ -660,7 +1143,15 @@
           "open_weights": false,
           "notes": "Unified image and video generation foundation model.",
           "source": "https://arxiv.org/abs/2508.15761",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image",
+            "video"
+          ]
         },
         {
           "id": "omnihuman-1-5",
@@ -670,7 +1161,10 @@
           "open_weights": false,
           "notes": "Adds cognitive simulation so avatars act with contextual intent.",
           "source": "https://arxiv.org/abs/2508.19209",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "humo",
@@ -680,7 +1174,21 @@
           "open_weights": true,
           "notes": "Human-centric video generation with text, image and audio conditioning.",
           "source": "https://huggingface.co/bytedance-research/HuMo",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/HuMo"
+            }
+          ]
         },
         {
           "id": "lynx",
@@ -690,7 +1198,21 @@
           "open_weights": true,
           "notes": "High-fidelity personalised video generation from a single image.",
           "source": "https://huggingface.co/ByteDance/lynx",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/lynx"
+            }
+          ]
         },
         {
           "id": "seedance-1-5-pro",
@@ -710,7 +1232,18 @@
           "open_weights": false,
           "notes": "Unified multimodal audio-video generation model.",
           "source": "https://eweek.com/news/bytedance-seedance-2-ai-video-race",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ],
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
         },
         {
           "id": "bernini",
@@ -724,7 +1257,15 @@
           ],
           "notes": "Video diffusion with latent semantic planning.",
           "source": "https://huggingface.co/ByteDance/Bernini-R",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/Bernini-R"
+            }
+          ]
         },
         {
           "id": "seedance-2-5",
@@ -734,7 +1275,24 @@
           "open_weights": false,
           "notes": "Produces 30-second native 4K clips and accepts up to 50 reference inputs.",
           "source": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ]
         },
         {
           "id": "seedance-2-6",
@@ -748,7 +1306,23 @@
           ],
           "notes": "Flagship and Flash versions adding editing and extension, announced before general API access.",
           "source": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "BytePlus ModelArk",
+              "url": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
+            }
+          ],
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1330310"
         }
       ]
     },
@@ -765,7 +1339,15 @@
           "open_weights": true,
           "notes": "Temporal-enhanced text-to-audio generation.",
           "source": "https://arxiv.org/abs/2305.18474",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "facts_source": "https://huggingface.co/ByteDance/Make-An-Audio-2"
         },
         {
           "id": "seed-tts",
@@ -775,7 +1357,13 @@
           "open_weights": false,
           "notes": "Family of high-quality speech generation models behind Doubao voices.",
           "source": "https://arxiv.org/abs/2406.02430",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "seed-asr",
@@ -785,7 +1373,13 @@
           "open_weights": false,
           "notes": "LLM-based speech recognition model.",
           "source": "https://arxiv.org/abs/2407.04675",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "seed-music",
@@ -795,7 +1389,10 @@
           "open_weights": false,
           "notes": "Unified framework for music generation and editing.",
           "source": "https://arxiv.org/abs/2409.09214",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "megatts-3",
@@ -805,7 +1402,21 @@
           "open_weights": true,
           "notes": "Lightweight zero-shot speech synthesis with a sparse-alignment diffusion transformer.",
           "source": "https://huggingface.co/ByteDance/MegaTTS3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance/MegaTTS3"
+            }
+          ]
         },
         {
           "id": "seed-liveinterpret-2-0",
@@ -815,7 +1426,13 @@
           "open_weights": false,
           "notes": "End-to-end simultaneous speech-to-speech interpretation with voice cloning.",
           "source": "https://arxiv.org/abs/2507.17527",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "seed-audio-1-0",
@@ -842,7 +1459,22 @@
           "open_weights": true,
           "notes": "Monocular depth foundation model trained on 62M unlabelled images.",
           "source": "https://arxiv.org/abs/2401.10891",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LiheYoung/depth-anything-large-hf"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LiheYoung/depth-anything-large-hf"
         },
         {
           "id": "depth-anything-v2",
@@ -852,7 +1484,22 @@
           "open_weights": true,
           "notes": "More robust and detailed successor trained with synthetic labels.",
           "source": "https://arxiv.org/abs/2406.09414",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0 (Small); cc-by-nc-4.0 (Base, Large)",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/depth-anything"
         },
         {
           "id": "depth-anything-3",
@@ -862,7 +1509,22 @@
           "open_weights": true,
           "notes": "Recovers consistent geometry from any number of views.",
           "source": "https://arxiv.org/abs/2511.10647",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0 (Small, Base); cc-by-nc-4.0 (Large, Giant, Nested)",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/depth-anything/DA3-GIANT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/depth-anything"
         }
       ]
     },
@@ -879,7 +1541,13 @@
           "open_weights": false,
           "notes": "Generates simulation-ready 3D assets from a single image.",
           "source": "https://arxiv.org/abs/2510.19944",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ]
         },
         {
           "id": "seed3d-3-0",
@@ -906,7 +1574,10 @@
           "open_weights": false,
           "notes": "GPT-style robot manipulation policy pre-trained on video.",
           "source": "https://arxiv.org/abs/2312.13139",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "action"
+          ]
         },
         {
           "id": "gr-2",
@@ -916,7 +1587,10 @@
           "open_weights": false,
           "notes": "Generalist robot agent pre-trained on web-scale video.",
           "source": "https://arxiv.org/abs/2410.06158",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "action"
+          ]
         },
         {
           "id": "ui-tars",
@@ -931,7 +1605,23 @@
           ],
           "notes": "Native GUI agent model that perceives screenshots and performs actions end to end.",
           "source": "https://arxiv.org/abs/2501.12326",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-7B-DPO"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ByteDance-Seed/UI-TARS-7B-DPO"
         },
         {
           "id": "ui-tars-1-5",
@@ -941,7 +1631,23 @@
           "open_weights": true,
           "notes": "Adds reinforcement-learning-based reasoning and strong game-playing results.",
           "source": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B"
+            }
+          ]
         },
         {
           "id": "gr-3",
@@ -951,7 +1657,14 @@
           "open_weights": false,
           "notes": "Large vision-language-action model for generalist robots.",
           "source": "https://arxiv.org/abs/2507.15493",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ]
         },
         {
           "id": "ui-tars-2",
@@ -961,7 +1674,14 @@
           "open_weights": false,
           "notes": "GUI-centred agent trained with multi-turn reinforcement learning in a hybrid environment.",
           "source": "https://arxiv.org/abs/2509.02544",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ]
         },
         {
           "id": "seedworld-1-0-preview",
@@ -992,7 +1712,21 @@
           ],
           "notes": "Multimodal LLM that treats time series as a native modality.",
           "source": "https://huggingface.co/bytedance-research/ChatTS-14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/ChatTS-14B"
+            }
+          ]
         },
         {
           "id": "bfs-prover",
@@ -1007,7 +1741,22 @@
           ],
           "notes": "Lean 4 theorem-proving models using best-first search.",
           "source": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V1-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V1-7B"
+            }
+          ]
         },
         {
           "id": "timer-s1",
@@ -1017,7 +1766,16 @@
           "open_weights": true,
           "notes": "8.3B-parameter sparse time-series foundation model.",
           "source": "https://huggingface.co/bytedance-research/Timer-S1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.3B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bytedance-research/Timer-S1"
+            }
+          ]
         }
       ]
     }

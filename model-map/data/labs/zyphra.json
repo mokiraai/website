@@ -24,7 +24,23 @@
           ],
           "notes": "Apache-2.0 expressive TTS with voice cloning, released as transformer and SSM-hybrid variants.",
           "source": "https://www.zyphra.com/post/beta-release-of-zonos-v0-1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/Zonos-v0.1-transformer"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/Zonos-v0.1-transformer"
         },
         {
           "id": "zonos2",
@@ -34,7 +50,22 @@
           "open_weights": true,
           "notes": "Real-time mixture-of-experts TTS with multilingual, code-switched generation.",
           "source": "https://www.zyphra.com/our-work/zonos2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/ZONOS2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/ZONOS2"
         },
         {
           "id": "zonos3-mini",
@@ -44,7 +75,23 @@
           "open_weights": true,
           "notes": "Sparse mixture-of-experts TTS with about 80 ms to first audio.",
           "source": "https://arxiv.org/abs/2611.16525",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "897M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/ZONOS3-Mini"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/ZONOS3-Mini"
         },
         {
           "id": "zonos3-small",
@@ -54,7 +101,25 @@
           "open_weights": true,
           "notes": "Audio-language model combining TTS, speech recognition and audio understanding.",
           "source": "https://www.zyphra.com/our-work/zonos3-small",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "61B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/ZONOS3-Small"
         }
       ]
     },
@@ -71,7 +136,23 @@
           "open_weights": true,
           "notes": "Hybrid Mamba-transformer small language model.",
           "source": "https://www.zyphra.com/post/zamba",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.23B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/Zamba-7B-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/Zamba-7B-v1"
         },
         {
           "id": "zamba2",
@@ -86,7 +167,22 @@
           ],
           "notes": "Second-generation hybrid small language models.",
           "source": "https://arxiv.org/abs/2411.15242",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Zyphra/Zamba2-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Zyphra/Zamba2-7B"
         }
       ]
     }

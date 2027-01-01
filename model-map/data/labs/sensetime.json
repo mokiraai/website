@@ -102,7 +102,16 @@
           ],
           "notes": "Open omni-modal model for multi-turn audio-visual interaction.",
           "source": "https://huggingface.co/sensenova/InteractiveOmni-8B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "10.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/InteractiveOmni-8B"
+            }
+          ]
         },
         {
           "id": "sensenova-6-7-flash-lite",
@@ -126,7 +135,23 @@
           ],
           "notes": "Agentic vision-language model that combines reasoning with search tools.",
           "source": "https://huggingface.co/sensenova/SenseNova-MARS-32B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "33.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-MARS-32B"
+            }
+          ]
         },
         {
           "id": "sensenova-loop-9b",
@@ -136,7 +161,23 @@
           "open_weights": true,
           "notes": "Open 9B vision-language model with a looped architecture.",
           "source": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.66B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"
+            }
+          ]
         },
         {
           "id": "sensenova-6-9-flash",
@@ -146,7 +187,15 @@
           "open_weights": false,
           "notes": "Multimodal model that builds 3D scenes and code-generated video.",
           "source": "https://technode.com/2026/12/15/sensetime-launches-sensenova-6-9-flash-with-3d-creation-and-code-generated-video",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "SenseNova",
+              "url": "https://www.sensenova.cn/"
+            }
+          ],
+          "facts_source": "https://www.sensenova.cn/"
         }
       ]
     },
@@ -167,7 +216,16 @@
           ],
           "notes": "Unified understanding-and-generation models on the NEO-Unify architecture, without a visual encoder or VAE.",
           "source": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.6B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT"
+            }
+          ]
         },
         {
           "id": "sensenova-vision",
@@ -187,7 +245,16 @@
           "open_weights": true,
           "notes": "Second unified multimodal generation release.",
           "source": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.5B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT"
+            }
+          ]
         },
         {
           "id": "sensenova-u1-6",
@@ -197,7 +264,22 @@
           "open_weights": true,
           "notes": "Latest open unified generation model.",
           "source": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "17.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT"
+            }
+          ]
         }
       ]
     },
@@ -214,7 +296,23 @@
           "open_weights": true,
           "notes": "Generates animated video by writing code.",
           "source": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "27.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video"
+            }
+          ]
         },
         {
           "id": "sensenova-realita-v1-0",
@@ -224,7 +322,14 @@
           "open_weights": true,
           "notes": "Real-time joint speech and motion generation for a character image.",
           "source": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0"
+            }
+          ]
         }
       ]
     },
@@ -256,6 +361,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-8B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.94B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-8B"
+            }
           ]
         },
         {
@@ -270,7 +391,16 @@
           ],
           "notes": "Robot spatial-intelligence model.",
           "source": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "27.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
+            }
+          ]
         }
       ]
     },
@@ -291,7 +421,20 @@
           ],
           "notes": "Chinese general text embedding models.",
           "source": "https://huggingface.co/sensenova/piccolo-large-zh",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/piccolo-large-zh"
+            }
+          ]
         },
         {
           "id": "piccolo-large-zh-v2",
@@ -301,7 +444,14 @@
           "open_weights": true,
           "notes": "Embedding model trained with multi-task hybrid loss.",
           "source": "https://huggingface.co/sensenova/piccolo-large-zh-v2",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sensenova/piccolo-large-zh-v2"
+            }
+          ]
         }
       ]
     },
@@ -318,7 +468,24 @@
           "open_weights": true,
           "notes": "Detection transformer with deformable attention.",
           "source": "https://arxiv.org/abs/2010.04159",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/fundamentalvision/Deformable-DETR"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/SenseTime/deformable-detr"
+            }
+          ],
+          "facts_source": "https://huggingface.co/SenseTime/deformable-detr"
         }
       ]
     }

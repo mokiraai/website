@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "First open Japanese model from the cross-institution LLM-jp collaboration.",
           "source": "https://huggingface.co/llm-jp/llm-jp-13b-v1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/llm-jp/llm-jp-13b-v1.0"
+            }
+          ]
         },
         {
           "id": "llm-jp-3",
@@ -36,7 +50,22 @@
           ],
           "notes": "Apache 2.0 Japanese models from 150M up to 172B parameters.",
           "source": "https://huggingface.co/llm-jp/llm-jp-3-13b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "13.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/llm-jp/llm-jp-3-13b"
+            }
+          ]
         },
         {
           "id": "llm-jp-4",
@@ -51,7 +80,23 @@
           ],
           "notes": "Open models trained on about 12 trillion tokens, first as 8B and 32B-A3B and then a dense 33B in August 2026.",
           "source": "https://www.nii.ac.jp/en/news/release/2026/0403.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 65536,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/llm-jp/llm-jp-4-8b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/llm-jp/llm-jp-4-8b-instruct"
         }
       ]
     }

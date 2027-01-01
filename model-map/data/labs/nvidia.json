@@ -30,7 +30,20 @@
           "open_weights": false,
           "notes": "First Nemotron enterprise LLM family, offered through NVIDIA AI Foundation Models.",
           "source": "https://huggingface.co/nvidia/nemotron-3-8b-base-4k",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/nemotron-3-8b-base-4k"
+            }
+          ]
         },
         {
           "id": "nemotron-4-340b",
@@ -45,7 +58,14 @@
           ],
           "notes": "340B-parameter open model family built for synthetic data generation.",
           "source": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct"
+            }
+          ]
         },
         {
           "id": "llama-3-1-nemotron-70b",
@@ -63,6 +83,14 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct"
             }
+          ],
+          "license": "llama3.1",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct"
+            }
           ]
         },
         {
@@ -78,7 +106,21 @@
           ],
           "notes": "Reasoning-capable Llama derivatives in Nano, Super and Ultra sizes for agentic AI.",
           "source": "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1",
-          "verified": true
+          "verified": true,
+          "parameters": "49.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1"
+            }
+          ]
         },
         {
           "id": "nemotron-h",
@@ -88,7 +130,22 @@
           "open_weights": true,
           "notes": "Hybrid Mamba-Transformer models trading attention for faster inference.",
           "source": "https://arxiv.org/abs/2504.03624",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Internal Scientific Research and Development Model License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K"
         },
         {
           "id": "nemotron-nano-2",
@@ -98,7 +155,21 @@
           "open_weights": true,
           "notes": "9B hybrid Mamba-Transformer reasoning model with a configurable thinking budget.",
           "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2",
-          "verified": true
+          "verified": true,
+          "parameters": "8.89B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2"
+            }
+          ]
         },
         {
           "id": "nemotron-3-nano",
@@ -108,7 +179,24 @@
           "open_weights": true,
           "notes": "First released Nemotron 3 model, a small hybrid mixture-of-experts for efficient agents.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Nemotron Open Model License",
+          "parameters": "30B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
         },
         {
           "id": "nemotron-3-super",
@@ -118,7 +206,24 @@
           "open_weights": true,
           "notes": "120B-parameter open model with 12B active parameters for multi-agent systems.",
           "source": "https://www.deeplearning.ai/the-batch/nvidias-open-nemotron-3-super-120b-a12b-model-sets-new-paces-in-its-class",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Nemotron Open Model License",
+          "parameters": "120B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
         },
         {
           "id": "nemotron-3-ultra",
@@ -128,7 +233,24 @@
           "open_weights": true,
           "notes": "550B-parameter (55B active) mixture-of-experts flagship for long-running agents; date is its GTC 2026 announcement.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "550B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
         },
         {
           "id": "nemotron-3-omni",
@@ -138,7 +260,27 @@
           "open_weights": true,
           "notes": "Nemotron 3 model integrating audio, vision and language understanding.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model Agreement",
+          "parameters": "31B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
         },
         {
           "id": "nemotron-3-5-decision",
@@ -148,7 +290,21 @@
           "open_weights": true,
           "notes": "Nemotron 3.5 model announced on 1 December 2026 with release planned for mid-December; shipment not confirmed.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "8.49B",
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
         },
         {
           "id": "nemotron-4-super",
@@ -175,7 +331,27 @@
           "open_weights": true,
           "notes": "Visual language model family studying pretraining for multi-image reasoning.",
           "source": "https://arxiv.org/abs/2312.07533",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Efficient-Large-Model/VILA-13b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/VILA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Efficient-Large-Model/VILA-13b"
         },
         {
           "id": "nvila",
@@ -185,7 +361,27 @@
           "open_weights": true,
           "notes": "Efficiency-focused frontier visual language models.",
           "source": "https://arxiv.org/abs/2412.04468",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Efficient-Large-Model/NVILA-15B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/VILA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Efficient-Large-Model/NVILA-15B"
         },
         {
           "id": "eagle-2",
@@ -195,7 +391,23 @@
           "open_weights": true,
           "notes": "Vision-language models built with a data-centric post-training strategy, used inside GR00T.",
           "source": "https://arxiv.org/abs/2501.14818",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Eagle2-9B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Eagle2-9B"
         }
       ]
     },
@@ -212,7 +424,23 @@
           "open_weights": true,
           "notes": "LLM-based generalist text embedding model that topped MTEB.",
           "source": "https://arxiv.org/abs/2405.17428",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.85B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-Embed-v2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NV-Embed-v2"
         },
         {
           "id": "nv-embed-v2",
@@ -222,7 +450,22 @@
           "open_weights": true,
           "notes": "Improved embedding model with latent-attention pooling and hard-negative mining.",
           "source": "https://huggingface.co/nvidia/NV-Embed-v2",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "7.85B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-Embed-v2"
+            }
+          ]
         },
         {
           "id": "llama-embed-nemotron-8b",
@@ -232,7 +475,21 @@
           "open_weights": true,
           "notes": "Multilingual universal text embedding model.",
           "source": "https://huggingface.co/nvidia/llama-embed-nemotron-8b",
-          "verified": true
+          "verified": true,
+          "parameters": "7.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/llama-embed-nemotron-8b"
+            }
+          ]
         }
       ]
     },
@@ -249,7 +506,19 @@
           "open_weights": true,
           "notes": "Flow-based vocoder generating speech from mel-spectrograms.",
           "source": "https://arxiv.org/abs/1811.00002",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVIDIA/waveglow"
+            }
+          ],
+          "facts_source": "https://github.com/NVIDIA/waveglow"
         },
         {
           "id": "bigvgan",
@@ -259,7 +528,27 @@
           "open_weights": true,
           "notes": "Universal neural vocoder with large-scale training.",
           "source": "https://arxiv.org/abs/2206.04658",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVIDIA/BigVGAN"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x"
         },
         {
           "id": "parakeet",
@@ -274,7 +563,22 @@
           ],
           "notes": "English ASR model family built with Suno.ai in NeMo.",
           "source": "https://research.nvidia.com/labs/conv-ai/blogs/2024/2024-01-parakeet",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/parakeet-tdt-1.1b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/parakeet-tdt-1.1b"
         },
         {
           "id": "audio-flamingo",
@@ -284,7 +588,22 @@
           "open_weights": true,
           "notes": "Audio language model with few-shot learning and dialogue abilities.",
           "source": "https://arxiv.org/abs/2402.01831",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/audio-flamingo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/audio-flamingo"
         },
         {
           "id": "canary-1b",
@@ -294,7 +613,21 @@
           "open_weights": true,
           "notes": "Multilingual speech recognition and translation model.",
           "source": "https://huggingface.co/nvidia/canary-1b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/canary-1b"
+            }
+          ]
         },
         {
           "id": "fugatto",
@@ -314,7 +647,22 @@
           "open_weights": true,
           "notes": "Faster multilingual ASR and translation variant of Canary.",
           "source": "https://huggingface.co/nvidia/canary-1b-flash",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "811M",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/canary-1b-flash"
+            }
+          ]
         },
         {
           "id": "audio-flamingo-2",
@@ -324,7 +672,23 @@
           "open_weights": true,
           "notes": "Adds long-audio understanding and expert reasoning.",
           "source": "https://arxiv.org/abs/2503.03983",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA OneWay Noncommercial License",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/audio-flamingo-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/audio-flamingo-2"
         },
         {
           "id": "parakeet-tdt-0-6b-v2",
@@ -334,7 +698,21 @@
           "open_weights": true,
           "notes": "600M English ASR model that topped the Open ASR Leaderboard.",
           "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+            }
+          ]
         },
         {
           "id": "canary-qwen-2-5b",
@@ -344,7 +722,22 @@
           "open_weights": true,
           "notes": "Speech-augmented language model pairing a Canary encoder with a Qwen LLM.",
           "source": "https://huggingface.co/nvidia/canary-qwen-2.5b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "2.56B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/canary-qwen-2.5b"
+            }
+          ]
         },
         {
           "id": "audio-flamingo-3",
@@ -354,7 +747,23 @@
           "open_weights": true,
           "notes": "Open large audio-language model unifying speech, sound and music understanding.",
           "source": "https://arxiv.org/abs/2507.08128",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA OneWay Noncommercial License",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/audio-flamingo-3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/audio-flamingo-3"
         },
         {
           "id": "parakeet-tdt-0-6b-v3",
@@ -364,7 +773,22 @@
           "open_weights": true,
           "notes": "Extends Parakeet to 25 European languages with automatic language detection.",
           "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "627M",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+            }
+          ]
         },
         {
           "id": "canary-1b-v2",
@@ -374,7 +798,22 @@
           "open_weights": true,
           "notes": "Multilingual ASR and translation across 25 languages trained on the Granary dataset.",
           "source": "https://huggingface.co/nvidia/canary-1b-v2",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "979M",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/canary-1b-v2"
+            }
+          ]
         },
         {
           "id": "personaplex",
@@ -384,7 +823,15 @@
           "open_weights": true,
           "notes": "Full-duplex conversational speech model with controllable persona and voice.",
           "source": "https://huggingface.co/nvidia/personaplex-7b-v1",
-          "verified": true
+          "verified": true,
+          "parameters": "8.37B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/personaplex-7b-v1"
+            }
+          ]
         },
         {
           "id": "nemotron-3-voicechat",
@@ -411,7 +858,17 @@
           "open_weights": true,
           "notes": "Progressive growing of GANs enabling megapixel face synthesis.",
           "source": "https://arxiv.org/abs/1710.10196",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/tkarras/progressive_growing_of_gans"
+            }
+          ]
         },
         {
           "id": "stylegan",
@@ -421,7 +878,17 @@
           "open_weights": true,
           "notes": "Style-based generator architecture that set the standard for photorealistic faces.",
           "source": "https://arxiv.org/abs/1812.04948",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/stylegan"
+            }
+          ]
         },
         {
           "id": "gaugan",
@@ -434,7 +901,20 @@
           ],
           "notes": "SPADE-based model turning segmentation sketches into photorealistic landscapes.",
           "source": "https://arxiv.org/abs/1903.07291",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/SPADE"
+            }
+          ]
         },
         {
           "id": "stylegan2",
@@ -447,7 +927,17 @@
           ],
           "notes": "Redesigned StyleGAN removing characteristic artifacts.",
           "source": "https://arxiv.org/abs/1912.04958",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/stylegan2"
+            }
+          ]
         },
         {
           "id": "stylegan3",
@@ -457,7 +947,17 @@
           "open_weights": true,
           "notes": "Alias-free generator with translation and rotation equivariance.",
           "source": "https://arxiv.org/abs/2106.12423",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/stylegan3"
+            }
+          ]
         },
         {
           "id": "ediff-i",
@@ -487,7 +987,27 @@
           "open_weights": true,
           "notes": "Efficient high-resolution text-to-image model using a deep-compression autoencoder and linear diffusion transformer, with MIT.",
           "source": "https://arxiv.org/abs/2410.10629",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/Sana"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px"
         },
         {
           "id": "sana-1-5",
@@ -497,7 +1017,27 @@
           "open_weights": true,
           "notes": "Scaled-up Sana with efficient training-time and inference-time compute scaling.",
           "source": "https://arxiv.org/abs/2501.18427",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/Sana"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px"
         },
         {
           "id": "sana-sprint",
@@ -507,7 +1047,27 @@
           "open_weights": true,
           "notes": "One-step distilled Sana for near-real-time generation.",
           "source": "https://arxiv.org/abs/2503.09641",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Efficient-Large-Model/Sana_Sprint_1.6B_1024px"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/Sana"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Efficient-Large-Model/Sana_Sprint_1.6B_1024px"
         }
       ]
     },
@@ -604,7 +1164,23 @@
           "open_weights": true,
           "notes": "Simple, efficient transformer design for semantic segmentation.",
           "source": "https://arxiv.org/abs/2105.15203",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/SegFormer"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512"
         },
         {
           "id": "radio",
@@ -617,7 +1193,26 @@
           ],
           "notes": "Agglomerative vision foundation model distilling CLIP, DINOv2 and SAM into one backbone.",
           "source": "https://arxiv.org/abs/2312.06709",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/C-RADIOv2-H"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/RADIO"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/C-RADIOv2-H"
         }
       ]
     },
@@ -638,7 +1233,24 @@
           ],
           "notes": "World foundation model platform for physical AI, with Predict, Transfer and tokenizer models.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos-1.0-Diffusion-7B-Text2World"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos-1.0-Diffusion-7B-Text2World"
         },
         {
           "id": "cosmos-reason",
@@ -648,7 +1260,24 @@
           "open_weights": true,
           "notes": "Reasoning vision-language model for physical-world understanding and planning.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos-Reason1-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos-Reason1-7B"
         },
         {
           "id": "cosmos-predict-2",
@@ -662,7 +1291,25 @@
           ],
           "notes": "Second-generation world generation models, later updated as Predict 2.5 and Transfer 2.5.",
           "source": "https://developer.nvidia.com/blog/develop-custom-physical-ai-foundation-models-with-nvidia-cosmos-predict-2/",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "image",
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos-Predict2-14B-Video2World"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos-Predict2-14B-Video2World"
         },
         {
           "id": "cosmos-3-super",
@@ -672,7 +1319,31 @@
           "open_weights": true,
           "notes": "Highest-fidelity Cosmos 3 open omni world model for post-training robotics and AV models.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "64.6B",
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "action"
+          ],
+          "outputs": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos3-Super"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos3-Super"
         },
         {
           "id": "cosmos-3-nano",
@@ -682,7 +1353,17 @@
           "open_weights": true,
           "notes": "Fast Cosmos 3 model for video and action reasoning.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "15.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos3-Nano"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos3-Nano"
         },
         {
           "id": "cosmos-3-edge",
@@ -692,7 +1373,17 @@
           "open_weights": true,
           "notes": "Cosmos 3 tier for real-time edge inference, announced as coming soon.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "3.86B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Cosmos3-Edge"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Cosmos3-Edge"
         }
       ]
     },
@@ -709,7 +1400,24 @@
           "open_weights": true,
           "notes": "First open foundation model for generalist humanoid robots, with a dual-system architecture.",
           "source": "https://arxiv.org/abs/2503.14734",
-          "verified": true
+          "verified": true,
+          "parameters": "2.19B",
+          "inputs": [
+            "text",
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/GR00T-N1-2B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/GR00T-N1-2B"
         },
         {
           "id": "gr00t-n1-5",
@@ -719,7 +1427,24 @@
           "open_weights": true,
           "notes": "Update improving language following and generalisation.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-powers-humanoid-robot-industry-with-cloud-to-robot-computing-platforms-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "parameters": "2.72B",
+          "inputs": [
+            "text",
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/GR00T-N1.5-3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/GR00T-N1.5-3B"
         },
         {
           "id": "gr00t-n1-6",
@@ -729,7 +1454,24 @@
           "open_weights": true,
           "notes": "Update integrating Cosmos Reason for whole-body loco-manipulation.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-accelerates-robotics-research-and-development-with-new-open-models-and-simulation-libraries",
-          "verified": true
+          "verified": true,
+          "parameters": "3.29B",
+          "inputs": [
+            "text",
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/GR00T-N1.6-3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/GR00T-N1.6-3B"
         },
         {
           "id": "nitrogen",
@@ -739,7 +1481,14 @@
           "open_weights": true,
           "notes": "Foundation model for generalist gaming agents trained on gameplay video.",
           "source": "https://huggingface.co/nvidia/NitroGen",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NitroGen"
+            }
+          ]
         },
         {
           "id": "gr00t-n1-7",
@@ -749,7 +1498,30 @@
           "open_weights": true,
           "notes": "Open humanoid VLA that NVIDIA describes as commercially viable for real-world deployment.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "parameters": "3B",
+          "inputs": [
+            "text",
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/GR00T-N1.7-3B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVIDIA/Isaac-GR00T"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/GR00T-N1.7-3B"
         },
         {
           "id": "gr00t-n2",
@@ -786,7 +1558,27 @@
           "open_weights": true,
           "notes": "Open reasoning VLA family for autonomous vehicles announced at CES 2026.",
           "source": "https://nvidianews.nvidia.com/news/alpamayo-autonomous-vehicle-development",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "10.5B",
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Alpamayo-R1-10B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Alpamayo-R1-10B"
         },
         {
           "id": "alpamayo-1-5",
@@ -796,7 +1588,17 @@
           "open_weights": true,
           "notes": "Adds navigation guidance, prompt conditioning and flexible multi-camera support.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "11.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Alpamayo-1.5-10B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Alpamayo-1.5-10B"
         },
         {
           "id": "alpamayo-2-edge",
@@ -806,7 +1608,26 @@
           "open_weights": true,
           "notes": "Edge-deployable Alpamayo 2 model, with a robotics variant.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "parameters": "2.65B",
+          "inputs": [
+            "text",
+            "image",
+            "other"
+          ],
+          "outputs": [
+            "text",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/Alpamayo2-Edge"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/Alpamayo2-Edge"
         }
       ]
     },
@@ -823,7 +1644,27 @@
           "open_weights": true,
           "notes": "Fourier-neural-operator global weather model, an early data-driven forecaster.",
           "source": "https://arxiv.org/abs/2202.11214",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "other"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/fourcastnet1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/NVlabs/FourCastNet"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/fourcastnet1"
         },
         {
           "id": "corrdiff",
@@ -833,7 +1674,22 @@
           "open_weights": true,
           "notes": "Generative diffusion model for kilometre-scale weather downscaling.",
           "source": "https://arxiv.org/abs/2309.15214",
-          "verified": true
+          "verified": true,
+          "license": "OpenMDW-1.1",
+          "inputs": [
+            "other"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/corrdiff-era5-hrrr"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/corrdiff-era5-hrrr"
         },
         {
           "id": "cbottle",
@@ -843,7 +1699,16 @@
           "open_weights": true,
           "notes": "Climate in a Bottle, a generative foundation model for kilometre-scale global climate.",
           "source": "https://arxiv.org/abs/2505.06474",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/cbottle"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/cbottle"
         },
         {
           "id": "fourcastnet-3",
@@ -853,7 +1718,23 @@
           "open_weights": true,
           "notes": "Geometric probabilistic ensemble weather forecasting model.",
           "source": "https://arxiv.org/abs/2507.12144",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "711M",
+          "inputs": [
+            "other"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/fourcastnet3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/fourcastnet3"
         },
         {
           "id": "earth-2-open-models",
@@ -895,7 +1776,17 @@
           "open_weights": true,
           "notes": "Generalist discrete-diffusion model for molecule generation.",
           "source": "https://arxiv.org/abs/2501.06158",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "parameters": "89M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-GenMol-89M-v2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NV-GenMol-89M-v2"
         },
         {
           "id": "proteina",
@@ -905,7 +1796,15 @@
           "open_weights": true,
           "notes": "Flow-based protein backbone generation model.",
           "source": "https://arxiv.org/abs/2503.00710",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-Proteina-200M-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NV-Proteina-200M-v1"
         },
         {
           "id": "codonfm",
@@ -915,7 +1814,14 @@
           "open_weights": true,
           "notes": "RNA codon foundation models in the Clara family.",
           "source": "https://huggingface.co/nvidia/NV-CodonFM-Encodon-1B-v1",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-CodonFM-Encodon-1B-v1"
+            }
+          ]
         },
         {
           "id": "proteina-complexa",
@@ -925,7 +1831,17 @@
           "open_weights": true,
           "notes": "Protein binder design model announced at GTC 2026.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-expands-open-model-families-to-power-the-next-wave-of-agentic-physical-and-healthcare-ai",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "parameters": "160M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1"
         },
         {
           "id": "codonfm-5b",
@@ -935,7 +1851,16 @@
           "open_weights": true,
           "notes": "5B-parameter codon foundation model made available through BioNeMo.",
           "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
-          "verified": true
+          "verified": true,
+          "license": "NVIDIA Open Model License",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1"
         },
         {
           "id": "kumo-transaction",

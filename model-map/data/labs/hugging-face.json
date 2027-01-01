@@ -32,7 +32,16 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/1910.01108"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/distilbert/distilbert-base-uncased"
+            }
+          ],
+          "facts_source": "https://huggingface.co/distilbert/distilbert-base-uncased"
         }
       ]
     },
@@ -61,6 +70,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/HuggingFaceH4/starchat-beta"
             }
+          ],
+          "license": "bigcode-openrail-m",
+          "parameters": "15.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceH4/starchat-alpha"
+            }
           ]
         },
         {
@@ -83,7 +107,23 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta"
             }
-          ]
+          ],
+          "license": "mit",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta"
+            }
+          ],
+          "facts_source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta"
         },
         {
           "id": "zephyr-7b-gemma",
@@ -100,6 +140,20 @@
               "name": "Gemma 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+            }
+          ],
+          "parameters": "8.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1"
             }
           ]
         },
@@ -118,6 +172,21 @@
               "name": "Mixtral 8x22B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "141B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1"
             }
           ]
         }
@@ -140,7 +209,21 @@
           ],
           "notes": "Open reproduction of DeepMind's Flamingo visual language model in 9B and 80B sizes.",
           "source": "https://huggingface.co/HuggingFaceM4/idefics-80b",
-          "verified": true
+          "verified": true,
+          "parameters": "80B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceM4/idefics-80b"
+            }
+          ]
         },
         {
           "id": "idefics2",
@@ -157,6 +240,22 @@
               "name": "Mistral 7B v0.1",
               "relation": "initialised-from",
               "source": "https://huggingface.co/HuggingFaceM4/idefics2-8b"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceM4/idefics2-8b"
             }
           ]
         },
@@ -178,6 +277,22 @@
               "name": "Llama 3.1 8B Instruct",
               "relation": "initialised-from",
               "source": "https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.46B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3"
             }
           ]
         }
@@ -216,7 +331,22 @@
           ],
           "notes": "Second-generation small models with better instruction following and function calling.",
           "source": "https://arxiv.org/abs/2502.02737",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct"
         },
         {
           "id": "smollm3",
@@ -310,7 +440,22 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/2311.00430"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/distil-whisper/distil-large-v3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/distil-whisper/distil-large-v3"
         },
         {
           "id": "parler-tts",
@@ -324,7 +469,22 @@
           ],
           "notes": "Open text-to-speech model controllable through natural-language voice descriptions.",
           "source": "https://huggingface.co/parler-tts/parler_tts_mini_v0.1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "647M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/parler-tts/parler_tts_mini_v0.1"
+            }
+          ]
         }
       ]
     }

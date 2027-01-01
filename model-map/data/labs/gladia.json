@@ -20,7 +20,13 @@
           "open_weights": false,
           "notes": "Gladia's reworked Whisper-based transcription system aimed at removing hallucinations.",
           "source": "https://www.gladia.io/blog/introducing-whisper-zero",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -37,7 +43,21 @@
           "open_weights": false,
           "notes": "Multilingual real-time speech-to-text model covering 100 languages.",
           "source": "https://gladia.io/blog/introducing-solaria-the-first-truly-universal-speech-to-text-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gladia API",
+              "url": "https://docs.gladia.io/chapters/introduction/models"
+            }
+          ],
+          "facts_source": "https://docs.gladia.io/chapters/introduction/models"
         },
         {
           "id": "solaria-3",
@@ -47,7 +67,21 @@
           "open_weights": false,
           "notes": "Speech-to-text model focused on accuracy in European languages.",
           "source": "https://dev.to/gladia-io/introducing-solaria-3-the-most-accurate-speech-to-text-model-for-european-languages-1b86",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gladia API",
+              "url": "https://docs.gladia.io/chapters/introduction/models"
+            }
+          ],
+          "facts_source": "https://docs.gladia.io/chapters/introduction/models"
         }
       ]
     }

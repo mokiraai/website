@@ -40,7 +40,15 @@
           "open_weights": false,
           "notes": "Improved geometry accuracy over 2.0, offered via web app and API.",
           "source": "https://cgworld.jp/flashnews/202501-Tripo25.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
         },
         {
           "id": "tripo-3-0",
@@ -53,7 +61,22 @@
           ],
           "notes": "Redesigned geometry and texture pipeline with standard and Ultra modes; the engine behind Tripo Studio.",
           "source": "https://www.businesswire.com/news/home/20250820723593/en/Tripo-the-Frontrunner-of-3D-AI-Boom-Supercharges-New-Era-in-Content-Creation-with-3.0-Upgrade",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tripo API",
+              "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
+            }
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
         },
         {
           "id": "tripo-p1-0",
@@ -63,7 +86,22 @@
           "open_weights": false,
           "notes": "Structured mesh-generation model producing clean low-poly topology in about two seconds, debuted at GDC 2026.",
           "source": "https://www.newsfilecorp.com/release/289194",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tripo API",
+              "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/p"
+            }
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/p"
         },
         {
           "id": "tripo-h3-1",
@@ -73,7 +111,22 @@
           "open_weights": false,
           "notes": "High-fidelity image-to-3D model in the H series focused on geometry accuracy and texture detail.",
           "source": "https://programminginsider.com/tripo-ai-introduces-h3-1-advancing-high-fidelity-ai-3d-generation-for-production/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tripo API",
+              "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
+            }
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
         },
         {
           "id": "tripo-p2-0",
@@ -83,7 +136,22 @@
           "open_weights": false,
           "notes": "Production-series model that the company says is the first to generate quad meshes natively; previewed in August 2026.",
           "source": "https://3dprintingindustry.com/news/native-quad-meshes-arrive-in-ai-3d-generation-with-tripo-p2-0-255368/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tripo API",
+              "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/p"
+            }
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/p"
         },
         {
           "id": "tripo-h3-5",
@@ -93,7 +161,22 @@
           "open_weights": false,
           "notes": "Latest H-series model aimed at print-ready, high-poly reconstruction; previewed in Tripo Studio on 25 November 2026.",
           "source": "https://gamesbeat.com/tripo-ai-unveils-h3-5-its-print-ready-true-fidelity-frontier-3d-native-foundation-model/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tripo API",
+              "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
+            }
+          ],
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
         }
       ]
     },
@@ -110,7 +193,27 @@
           "open_weights": true,
           "notes": "Fast feed-forward single-image 3D reconstruction model released jointly with Stability AI under the MIT licence.",
           "source": "https://arxiv.org/abs/2403.02151",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stabilityai/TripoSR"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VAST-AI-Research/TripoSR"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stabilityai/TripoSR"
         },
         {
           "id": "triposg",
@@ -120,7 +223,28 @@
           "open_weights": true,
           "notes": "1.5B-parameter open-source rectified-flow image-to-3D shape model released in VAST's open-source month.",
           "source": "https://www.tripo3d.ai/blog/vast-open-source-month",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.5B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/VAST-AI/TripoSG"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VAST-AI-Research/TripoSG"
+            }
+          ],
+          "facts_source": "https://huggingface.co/VAST-AI/TripoSG"
         },
         {
           "id": "triposf",
@@ -130,7 +254,27 @@
           "open_weights": true,
           "notes": "Open-source high-resolution 3D shape model built on the SparseFlex representation.",
           "source": "https://www.tripo3d.ai/blog/vast-open-source-month",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/VAST-AI/TripoSF"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VAST-AI-Research/TripoSF"
+            }
+          ],
+          "facts_source": "https://huggingface.co/VAST-AI/TripoSF"
         }
       ]
     }

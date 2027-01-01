@@ -20,7 +20,16 @@
           "open_weights": true,
           "notes": "Diffusion generative model for molecular docking.",
           "source": "https://arxiv.org/abs/2210.01776",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/gcorso/DiffDock"
+            }
+          ],
+          "facts_source": "https://github.com/gcorso/DiffDock"
         }
       ]
     }

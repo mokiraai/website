@@ -40,7 +40,20 @@
           "open_weights": false,
           "notes": "Avatar model that separates a recorded performance from appearance, needing about 15 seconds of reference footage.",
           "source": "https://www.heygen.com/blog/announcing-avatar-v",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "HeyGen",
+              "url": "https://app.heygen.com/avatar"
+            }
+          ]
         }
       ]
     }

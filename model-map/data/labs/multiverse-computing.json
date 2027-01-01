@@ -71,6 +71,21 @@
               "relation": "initialised-from",
               "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "58.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MultiverseComputingCAI/HyperNova-60B"
+            }
           ]
         },
         {
@@ -89,7 +104,23 @@
               "relation": "initialised-from",
               "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "60B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MultiverseComputingCAI/Hypernova-60B-2602"
+            }
+          ],
+          "facts_source": "https://huggingface.co/MultiverseComputingCAI/Hypernova-60B-2602"
         }
       ]
     },
@@ -114,7 +145,17 @@
               "relation": "initialised-from",
               "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "16.15B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MultiverseComputingCAI/Pulsar-16B-BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/MultiverseComputingCAI/Pulsar-16B-BF16"
         },
         {
           "id": "comet-60b",
@@ -132,7 +173,25 @@
               "relation": "initialised-from",
               "source": "https://www.hpcwire.com/aiwire/2026/10/15/multiverse-computing-launches-comet-60b-in-collaboration-with-nvidia/"
             }
-          ]
+          ],
+          "license": "openmdw-1.1",
+          "parameters": "61.1B",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/MultiverseComputingCAI/Comet_60B_A12B_BF16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/MultiverseComputingCAI/Comet_60B_A12B_BF16"
         }
       ]
     }

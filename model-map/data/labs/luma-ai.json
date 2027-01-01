@@ -63,7 +63,15 @@
           "open_weights": false,
           "notes": "Video model trained with roughly 10x the compute of Ray1, with more natural motion and physics.",
           "source": "https://lumalabs.ai/changelog/introducing-ray2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://docs.lumalabs.ai/docs/video-generation"
         },
         {
           "id": "ray2-flash",
@@ -73,7 +81,15 @@
           "open_weights": false,
           "notes": "Faster and cheaper version of Ray2.",
           "source": "https://cgworld.jp/flashnews/202503-Luma-Ray2-update.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://docs.lumalabs.ai/docs/video-generation"
         },
         {
           "id": "ray3",
@@ -93,7 +109,13 @@
           "open_weights": false,
           "notes": "Ray3 model for modifying existing footage using character references and start/end frames.",
           "source": "https://lumalabs.ai/news/ray3-modify",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "ray3-14",
@@ -103,7 +125,10 @@
           "open_weights": false,
           "notes": "Ray3 update with native 1080p output, about 4x faster generation and 3x lower price.",
           "source": "https://lumalabs.ai/news/ray3_14",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "ray3-2",
@@ -113,7 +138,18 @@
           "open_weights": false,
           "notes": "Adds frame-level control and exposes the full Ray control surface through an API.",
           "source": "https://lumalabs.ai/news/introducing-ray-3-2",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Luma API",
+              "url": "https://docs.agents.lumalabs.ai/"
+            }
+          ],
+          "facts_source": "https://docs.agents.lumalabs.ai/"
         }
       ]
     },
@@ -133,7 +169,15 @@
           ],
           "notes": "Luma's first image generation model, launched alongside the redesigned Dream Machine.",
           "source": "https://www.businesswire.com/news/home/20241125632294/en",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://docs.lumalabs.ai/docs/image-generation"
         }
       ]
     },
@@ -160,7 +204,21 @@
           "open_weights": false,
           "notes": "Updated Uni model released with a public API for image generation and natural-language editing.",
           "source": "https://lumalabs.ai/news/uni-1-1-api",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Luma API",
+              "url": "https://lumalabs.ai/news/uni-1-1-api"
+            }
+          ]
         }
       ]
     }

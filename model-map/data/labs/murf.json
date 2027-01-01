@@ -50,7 +50,21 @@
           ],
           "notes": "Successor with a claimed sub-100 ms time to first audio.",
           "source": "https://www.gradually.ai/en/ai-audio-model-comparison/murf-falcon-2.1-vs-speechify-simba-3.0/",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Murf API",
+              "url": "https://murf.ai/api/docs/models/falcon-2-1"
+            }
+          ],
+          "facts_source": "https://murf.ai/api/docs/models/falcon-2-1"
         }
       ]
     }

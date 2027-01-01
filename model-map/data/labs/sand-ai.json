@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Autoregressive chunk-by-chunk video generation model.",
           "source": "https://huggingface.co/sand-ai/MAGI-1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sand-ai/MAGI-1"
+            }
+          ]
         },
         {
           "id": "magi-2",
@@ -33,7 +47,21 @@
           ],
           "notes": "482B audio-video generation model with about 27B active parameters, previewed in August 2026.",
           "source": "https://huggingface.co/sand-ai/MAGI-2",
-          "verified": true
+          "verified": true,
+          "parameters": "482B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sand-ai/MAGI-2"
+            }
+          ]
         }
       ]
     }

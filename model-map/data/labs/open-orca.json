@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Preview model trained on a slice of the OpenOrca dataset reproducing Microsoft's Orca data recipe.",
           "source": "https://huggingface.co/Open-Orca/OpenOrca",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Open-Orca/OpenOrca"
+            }
+          ]
         },
         {
           "id": "openorcaxopenchat-preview2-13b",
@@ -37,6 +51,20 @@
               "name": "Llama 2 13B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/Open-Orca/OpenOrcaxOpenChat-Preview2-13B"
+            }
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Open-Orca/OpenOrcaxOpenChat-Preview2-13B"
             }
           ]
         },
@@ -62,6 +90,20 @@
               "relation": "merge",
               "source": "https://huggingface.co/Open-Orca/OpenOrca-Platypus2-13B"
             }
+          ],
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Open-Orca/OpenOrca-Platypus2-13B"
+            }
           ]
         },
         {
@@ -80,6 +122,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Open-Orca/Mistral-7B-OpenOrca"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Open-Orca/Mistral-7B-OpenOrca"
+            }
           ]
         },
         {
@@ -97,6 +153,20 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/Open-Orca/Mistral-7B-SlimOrca"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Open-Orca/Mistral-7B-SlimOrca"
             }
           ]
         }

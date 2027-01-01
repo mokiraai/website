@@ -28,6 +28,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/togethercomputer/GPT-JT-6B-v1"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/GPT-JT-6B-v1"
+            }
           ]
         }
       ]
@@ -53,6 +67,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B"
+            }
           ]
         },
         {
@@ -70,6 +98,20 @@
               "name": "Pythia-6.9B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B"
             }
           ]
         }
@@ -94,7 +136,22 @@
           ],
           "notes": "Open base, chat and instruct models trained on the RedPajama dataset.",
           "source": "https://www.together.ai/blog/redpajama-models-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct"
         }
       ]
     },
@@ -122,6 +179,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/togethercomputer/LLaMA-2-7B-32K"
             }
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/LLaMA-2-7B-32K"
+            }
           ]
         }
       ]
@@ -144,7 +215,21 @@
           ],
           "notes": "Long-context Monarch Mixer retrieval embedding models.",
           "source": "https://huggingface.co/togethercomputer/m2-bert-80M-8k-retrieval",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/m2-bert-80M-8k-retrieval"
+            }
+          ]
         }
       ]
     },
@@ -165,7 +250,23 @@
           ],
           "notes": "Hybrid signal-processing/attention architecture offered as a non-Transformer alternative.",
           "source": "https://www.together.ai/blog/stripedhyena-7b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.65B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/StripedHyena-Nous-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/togethercomputer/StripedHyena-Nous-7B"
         }
       ]
     },
@@ -185,7 +286,23 @@
           ],
           "notes": "Vision-language model using multi-resolution zoom-and-select image encoding.",
           "source": "https://arxiv.org/abs/2406.00977",
-          "verified": true
+          "verified": true,
+          "license": "llama3",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/togethercomputer/Llama-3-8B-Dragonfly-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/togethercomputer/Llama-3-8B-Dragonfly-v1"
         }
       ]
     },

@@ -32,7 +32,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2311.16079"
             }
-          ]
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/epfl-llm/meditron-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/epfl-llm/meditron-7b"
         }
       ]
     }

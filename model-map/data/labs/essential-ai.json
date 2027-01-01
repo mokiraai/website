@@ -23,7 +23,22 @@
           ],
           "notes": "8B-parameter open-weight dense model trained from scratch for code, math and agentic reasoning.",
           "source": "https://huggingface.co/EssentialAI/rnj-1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.31B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EssentialAI/rnj-1"
+            }
+          ]
         }
       ]
     }

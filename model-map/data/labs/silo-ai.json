@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "Open Finnish-English model trained on the LUMI supercomputer with TurkuNLP and HPLT.",
           "source": "https://www.amd.com/en/blogs/2023/poro-a-family-of-open-models-that-bring-european-languages-to-the-frontier.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Poro-34B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LumiOpen/Poro-34B"
         },
         {
           "id": "poro-2",
@@ -48,7 +64,28 @@
               "relation": "fine-tune",
               "source": "https://www.amd.com/en/blogs/2025/silo-ai-continued-pretraining-provides-blueprint-for-gla.html"
             }
-          ]
+          ],
+          "license": "llama3.3",
+          "parameters": "8.03B / 70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-70B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct"
         },
         {
           "id": "poro-2-8b-long",
@@ -61,7 +98,23 @@
           ],
           "notes": "Extends Poro 2 8B to a 131k context, with a preview maths-reasoning variant.",
           "source": "https://www.amd.com/en/blogs/2026/extending-context-and-exploring-multilingual-reasoning-with-poro.html",
-          "verified": true
+          "verified": true,
+          "license": "llama3.3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Long-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Long-Instruct"
         }
       ]
     },
@@ -83,7 +136,33 @@
           ],
           "notes": "Open models for the Nordic languages, English and code in 7B, 13B and 33B sizes.",
           "source": "https://www.amd.com/en/blogs/2024/viking-7b-the-first-open-llm-for-the-nordic-languages.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.55B / 14B / 33.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Viking-7B"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Viking-13B"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LumiOpen/Viking-33B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LumiOpen/Viking-7B"
         }
       ]
     }

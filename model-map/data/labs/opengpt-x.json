@@ -20,7 +20,27 @@
           "open_weights": true,
           "notes": "Open 7B model trained from scratch on all 24 official EU languages with a multilingual tokenizer.",
           "source": "https://www.iais.fraunhofer.de/en/press-events/press-releases/press-release-241126.html",
-          "verified": true
+          "verified": true,
+          "parameters": "7.45B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-research-v0.4"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-research-v0.4"
         }
       ]
     }

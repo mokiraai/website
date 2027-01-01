@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "Taming Transformers model combining a convolutional VQGAN with an autoregressive transformer.",
           "source": "https://arxiv.org/abs/2012.09841",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/CompVis/taming-transformers"
+            }
+          ],
+          "facts_source": "https://github.com/CompVis/taming-transformers"
         }
       ]
     },
@@ -37,7 +53,23 @@
           "open_weights": true,
           "notes": "Diffusion in a learned latent space, the architecture behind Stable Diffusion.",
           "source": "https://arxiv.org/abs/2112.10752",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/CompVis/latent-diffusion"
+            }
+          ],
+          "facts_source": "https://github.com/CompVis/latent-diffusion"
         },
         {
           "id": "stable-diffusion-v1",
@@ -53,7 +85,22 @@
           ],
           "notes": "First public Stable Diffusion checkpoints, trained with Stability AI and Runway on LAION data.",
           "source": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "parameters": "860M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4"
+            }
+          ]
         }
       ]
     }

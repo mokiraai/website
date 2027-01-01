@@ -20,7 +20,28 @@
           "open_weights": true,
           "notes": "560B MoE built for fast agentic use.",
           "source": "https://arxiv.org/abs/2509.01322",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "560B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Chat"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/meituan-longcat/LongCat-Flash-Chat"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Chat"
         },
         {
           "id": "longcat-flash-thinking",
@@ -33,7 +54,22 @@
           ],
           "notes": "Reasoning version with formal and agentic thinking.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "562B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking"
+            }
+          ]
         },
         {
           "id": "longcat-flash-omni",
@@ -43,7 +79,16 @@
           "open_weights": true,
           "notes": "Real-time audio-visual interaction model.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Omni",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "561B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Omni"
+            }
+          ]
         },
         {
           "id": "longcat-flash-lite",
@@ -53,7 +98,22 @@
           "open_weights": true,
           "notes": "Lighter Flash model.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "69.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite"
+            }
+          ]
         },
         {
           "id": "longcat-next",
@@ -63,7 +123,16 @@
           "open_weights": true,
           "notes": "Native multimodal model handling text, vision and audio under one autoregressive objective.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Next",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "74.3B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Next"
+            }
+          ]
         },
         {
           "id": "longcat-2-0",
@@ -73,7 +142,22 @@
           "open_weights": true,
           "notes": "1.6-trillion-parameter MoE language model with about 48B active.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-2.0",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.78e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-2.0"
+            }
+          ]
         },
         {
           "id": "longcat-2-5",
@@ -83,7 +167,23 @@
           "open_weights": true,
           "notes": "Native multimodal MoE for long-horizon agentic tasks.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-2.5",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.78e+03B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-2.5"
+            }
+          ]
         }
       ]
     },
@@ -100,7 +200,21 @@
           "open_weights": true,
           "notes": "13.6B model unifying text-to-video, image-to-video and continuation.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Video",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Video"
+            }
+          ]
         },
         {
           "id": "longcat-video-avatar",
@@ -114,7 +228,15 @@
           ],
           "notes": "Audio-driven avatar video generation.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar"
+            }
+          ]
         }
       ]
     },
@@ -135,7 +257,21 @@
           ],
           "notes": "6B bilingual image generation and editing model.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-Image",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Image"
+            }
+          ]
         }
       ]
     },
@@ -152,7 +288,16 @@
           "open_weights": true,
           "notes": "Diffusion-transformer speech generation in 1B and 3.5B sizes.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT-3.5B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.83B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT-3.5B"
+            }
+          ]
         },
         {
           "id": "longcat-audiodit2",
@@ -162,7 +307,21 @@
           "open_weights": true,
           "notes": "Second generation with autoregressive and non-autoregressive versions.",
           "source": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B"
+            }
+          ]
         }
       ]
     }

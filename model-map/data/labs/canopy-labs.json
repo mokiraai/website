@@ -24,7 +24,22 @@
           ],
           "notes": "Apache-2.0 LLM-based text-to-speech model with emotive tags.",
           "source": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.78B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
+            }
+          ]
         },
         {
           "id": "orpheus-v1",
@@ -38,7 +53,14 @@
           ],
           "notes": "Hosted English and Saudi Arabic models launched on GroqCloud.",
           "source": "https://groq.com/blog/canopy-labs-orpheus-tts-is-live-on-groqcloud",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "facts_source": "https://console.groq.com/docs/models"
         }
       ]
     }

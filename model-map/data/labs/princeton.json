@@ -28,7 +28,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2104.08821"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/princeton-nlp/sup-simcse-roberta-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/princeton-nlp/SimCSE"
+            }
+          ],
+          "facts_source": "https://github.com/princeton-nlp/SimCSE"
         }
       ]
     },
@@ -57,7 +77,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2310.06770"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/princeton-nlp/SWE-Llama-13b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/princeton-nlp/SWE-Llama-13b"
         },
         {
           "id": "swe-agent-lm-32b",
@@ -74,6 +108,21 @@
               "name": "Qwen2.5-Coder-32B-Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B"
             }
           ]
         }

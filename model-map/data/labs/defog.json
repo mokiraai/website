@@ -28,6 +28,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/defog/sqlcoder"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/sqlcoder"
+            }
           ]
         },
         {
@@ -41,7 +54,20 @@
           ],
           "notes": "Retrained 15B SQLCoder, released alongside a 7B version.",
           "source": "https://huggingface.co/defog/sqlcoder2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/sqlcoder2"
+            }
+          ]
         },
         {
           "id": "sqlcoder-34b",
@@ -58,6 +84,20 @@
               "name": "CodeLlama-34B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/defog/sqlcoder-34b-alpha"
+            }
+          ],
+          "license": "cc-by-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/sqlcoder-34b-alpha"
             }
           ]
         },
@@ -77,6 +117,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/defog/sqlcoder-70b-alpha"
             }
+          ],
+          "license": "cc-by-sa-4.0",
+          "parameters": "69B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/sqlcoder-70b-alpha"
+            }
           ]
         },
         {
@@ -95,6 +150,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/defog/sqlcoder-7b-2"
             }
+          ],
+          "license": "cc-by-sa-4.0",
+          "parameters": "6.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/sqlcoder-7b-2"
+            }
           ]
         },
         {
@@ -112,6 +182,21 @@
               "name": "Llama 3 8B Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/defog/llama-3-sqlcoder-8b"
+            }
+          ],
+          "license": "cc-by-sa-4.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/defog/llama-3-sqlcoder-8b"
             }
           ]
         }

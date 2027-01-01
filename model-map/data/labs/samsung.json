@@ -57,7 +57,8 @@
           "open_weights": true,
           "notes": "7M-parameter recursive network from Samsung SAIL Montreal that beat large LLMs on ARC-AGI puzzles.",
           "source": "https://arxiv.org/abs/2510.04871",
-          "verified": true
+          "verified": true,
+          "parameters": "7M"
         }
       ]
     }

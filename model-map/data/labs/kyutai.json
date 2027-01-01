@@ -25,7 +25,24 @@
           ],
           "notes": "Full-duplex real-time speech-to-speech dialogue model, demoed in July 2024 and open-sourced in September 2024 with the Mimi codec.",
           "source": "https://kyutai.org/blog/2024-07-03-meet-moshi",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "7.69B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/moshiko-pytorch-bf16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/moshiko-pytorch-bf16"
         },
         {
           "id": "moshivis",
@@ -35,7 +52,25 @@
           "open_weights": true,
           "notes": "Adds image understanding to Moshi so it can talk about pictures in real time.",
           "source": "https://arxiv.org/abs/2503.15633",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "8.72B",
+          "inputs": [
+            "audio",
+            "image"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/moshika-vis-pytorch-bf16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/moshika-vis-pytorch-bf16"
         }
       ]
     },
@@ -52,7 +87,23 @@
           "open_weights": true,
           "notes": "Simultaneous speech-to-speech translation model that preserves the speaker's voice.",
           "source": "https://arxiv.org/abs/2502.03382",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16"
         },
         {
           "id": "hibiki-zero",
@@ -62,7 +113,24 @@
           "open_weights": true,
           "notes": "3B simultaneous translation model trained without word-level aligned data using reinforcement learning.",
           "source": "https://kyutai.org/blog/2026-02-12-hibiki-zero",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "parameters": "3B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16"
         }
       ]
     },
@@ -82,7 +150,21 @@
           ],
           "notes": "2B multilingual text model for edge devices, previewed in January 2025 and finalised in April 2025.",
           "source": "https://kyutai.org/blog/2025-01-13-helium/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/helium-1-2b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/helium-1-2b"
         }
       ]
     },
@@ -99,7 +181,14 @@
           "open_weights": true,
           "notes": "Modular voice system wrapping any text LLM with Kyutai's streaming STT and TTS, open-sourced in July 2025.",
           "source": "https://kyutai.org/blog/2025-05-22-unmute/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/kyutai-labs/unmute"
+            }
+          ]
         },
         {
           "id": "kyutai-stt",
@@ -113,7 +202,22 @@
           ],
           "notes": "Streaming speech-to-text models with semantic voice activity detection.",
           "source": "https://kyutai.org/blog/2025-06-19-stt-open-source",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/stt-1b-en_fr"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/stt-1b-en_fr"
         },
         {
           "id": "kyutai-tts-1-6b",
@@ -123,7 +227,23 @@
           "open_weights": true,
           "notes": "Streaming text-to-speech model that starts speaking before the full text is known.",
           "source": "https://kyutai.org/blog/2025-07-03-kyutai-tts-1-6b/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "1.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/tts-1.6b-en_fr"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/tts-1.6b-en_fr"
         },
         {
           "id": "pocket-tts",
@@ -133,7 +253,22 @@
           "open_weights": true,
           "notes": "100M-parameter text-to-speech model that runs in real time on a CPU.",
           "source": "https://kyutai.org/tts/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kyutai/pocket-tts"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kyutai/pocket-tts"
         },
         {
           "id": "muscriptor",
@@ -153,7 +288,10 @@
           "open_weights": true,
           "notes": "Speech-native maths reasoning models that skip the text LLM.",
           "source": "https://arxiv.org/abs/2609.18677",
-          "verified": true
+          "verified": true,
+          "license": "glm-4-voice-license",
+          "parameters": "9.54B",
+          "facts_source": "https://huggingface.co/kyutai/glm-4-voice-of-reason-9b"
         }
       ]
     },
@@ -170,7 +308,13 @@
           "open_weights": true,
           "notes": "2.4B vision-language-action model for robotics released under a non-commercial licence.",
           "source": "https://kyutai.org/reki/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "parameters": "2.41B",
+          "outputs": [
+            "action"
+          ],
+          "facts_source": "https://huggingface.co/kyutai/reki-2b"
         }
       ]
     },
@@ -187,7 +331,14 @@
           "open_weights": true,
           "notes": "Streaming audio-driven avatar model in 1.3B and 5B sizes.",
           "source": "https://kyutai.org/blog/2026-11-20-aura/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "facts_source": "https://huggingface.co/kyutai/AURA-5B"
         }
       ]
     }

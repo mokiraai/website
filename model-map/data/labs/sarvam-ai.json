@@ -31,6 +31,21 @@
               "relation": "fine-tune",
               "source": "https://www.sarvam.ai/blogs/announcing-openhathi"
             }
+          ],
+          "license": "llama2",
+          "parameters": "6.87B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base"
+            }
           ]
         },
         {
@@ -41,7 +56,21 @@
           "open_weights": true,
           "notes": "Small Indic model trained from scratch on 4 trillion tokens.",
           "source": "https://huggingface.co/sarvamai/sarvam-2b-v0.5",
-          "verified": true
+          "verified": true,
+          "parameters": "2.51B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-1-v0.5"
+            }
+          ]
         },
         {
           "id": "sarvam-1",
@@ -51,7 +80,21 @@
           "open_weights": true,
           "notes": "2B model optimised for ten Indian languages.",
           "source": "https://huggingface.co/sarvamai/sarvam-1",
-          "verified": true
+          "verified": true,
+          "parameters": "2.53B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-1"
+            }
+          ]
         },
         {
           "id": "sarvam-m",
@@ -68,6 +111,21 @@
               "name": "Mistral Small 3.1",
               "relation": "fine-tune",
               "source": "https://huggingface.co/sarvamai/sarvam-m"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "23.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-m"
             }
           ]
         },
@@ -87,6 +145,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/sarvamai/sarvam-translate"
             }
+          ],
+          "license": "gpl-3.0",
+          "parameters": "4.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-translate"
+            }
           ]
         },
         {
@@ -97,7 +170,22 @@
           "open_weights": true,
           "notes": "Apache 2.0 mixture-of-experts model trained from scratch, launched at the India AI Impact Summit.",
           "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-30b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/sarvamai/sarvam-30b"
         },
         {
           "id": "sarvam-105b",
@@ -110,7 +198,28 @@
           ],
           "notes": "Apache 2.0 flagship MoE model trained from scratch, later upgraded at the Sarvam Epoch event.",
           "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/sarvam-105b"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         }
       ]
     },
@@ -134,6 +243,22 @@
               "name": "Llama 3 8B Instruct",
               "relation": "initialised-from",
               "source": "https://huggingface.co/sarvamai/shuka_v1"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.73B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sarvamai/shuka-1"
             }
           ]
         },
@@ -172,7 +297,21 @@
           ],
           "notes": "Expressive TTS across 11 languages announced at Sarvam Epoch, with a Flash tier; exact date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-features/sarvams-biggest-leap-yet-all-that-happened-at-epoch",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         },
         {
           "id": "saaras-v4",
@@ -182,7 +321,21 @@
           "open_weights": false,
           "notes": "Speech recognition update announced at Sarvam Epoch; exact date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-features/sarvams-biggest-leap-yet-all-that-happened-at-epoch",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         },
         {
           "id": "bulbul-v3",
@@ -192,7 +345,21 @@
           "open_weights": false,
           "notes": "Text-to-speech model of the February 2026 launch.",
           "source": "https://www.republicworld.com/tech/sarvamais-daily-drops-bulbul-v3-sarvam-vision-samvaad-audio-and-dub",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         },
         {
           "id": "saaras-v3",
@@ -202,7 +369,21 @@
           "open_weights": false,
           "notes": "Speech-to-text model of the February 2026 launch.",
           "source": "https://business-standard.com/technology/tech-news/saaras-v3-beats-gemini-gpt-4o-on-indian-speech-benchmarks-says-sarvam-ai-126021200384_1.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         }
       ]
     },
@@ -232,7 +413,15 @@
           "open_weights": false,
           "notes": "3B document-parsing vision-language model for Indian languages.",
           "source": "https://www.republicworld.com/tech/sarvamais-daily-drops-bulbul-v3-sarvam-vision-samvaad-audio-and-dub",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sarvam AI API",
+              "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
+            }
+          ],
+          "facts_source": "https://docs.sarvam.ai/api-reference-docs/getting-started/models"
         }
       ]
     }

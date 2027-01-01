@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "Diffusion-based language model experiment; details not confirmed.",
           "source": "https://huggingface.co/trillionlabs/Trida-7B-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.53B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/trillionlabs/Trida-7B-Preview"
+            }
+          ]
         },
         {
           "id": "trillion-7b-preview",
@@ -30,7 +45,22 @@
           "open_weights": true,
           "notes": "Korean-centric multilingual model trained with cross-lingual document attention.",
           "source": "https://huggingface.co/trillionlabs/Trillion-7B-preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.53B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/trillionlabs/Trillion-7B-preview"
+            }
+          ]
         },
         {
           "id": "tri-21b",
@@ -43,7 +73,21 @@
           ],
           "notes": "21B from-scratch Korean model, alongside a refreshed Tri-7B.",
           "source": "https://huggingface.co/trillionlabs/Tri-21B",
-          "verified": true
+          "verified": true,
+          "parameters": "20.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/trillionlabs/Tri-21B"
+            }
+          ]
         },
         {
           "id": "tri-70b-preview-sft",
@@ -53,7 +97,22 @@
           "open_weights": true,
           "notes": "Preview checkpoint of a 70B model.",
           "source": "https://huggingface.co/trillionlabs/Tri-70B-preview-SFT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "70.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/trillionlabs/Tri-70B-preview-SFT"
+            }
+          ]
         },
         {
           "id": "tri-21b-think",
@@ -66,7 +125,24 @@
           ],
           "notes": "Open-weight reasoning version of Tri-21B.",
           "source": "https://artificialanalysis.ai/models/releases/tri-21b-think-v0-5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.7B",
+          "context_window": 32768,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/trillionlabs/Tri-21B-Think"
+            }
+          ],
+          "facts_source": "https://huggingface.co/trillionlabs/Tri-21B-Think"
         }
       ]
     }

@@ -20,7 +20,27 @@
           "open_weights": true,
           "notes": "Open-source speech denoiser and enhancer.",
           "source": "https://pypi.org/project/resemble-enhance/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/resemble-enhance"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/resemble-ai/resemble-enhance"
+            }
+          ],
+          "facts_source": "https://github.com/resemble-ai/resemble-enhance"
         }
       ]
     },
@@ -54,7 +74,27 @@
           "open_weights": true,
           "notes": "MIT-licensed zero-shot text-to-speech model with emotion exaggeration control and built-in watermarking.",
           "source": "https://github.com/resemble-ai/chatterbox",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/resemble-ai/chatterbox"
+            }
+          ]
         },
         {
           "id": "chatterbox-multilingual",
@@ -64,7 +104,27 @@
           "open_weights": true,
           "notes": "Extended Chatterbox to 23 languages.",
           "source": "https://github.com/resemble-ai/chatterbox",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/resemble-ai/chatterbox"
+            }
+          ]
         },
         {
           "id": "chatterbox-turbo",
@@ -74,7 +134,21 @@
           "open_weights": true,
           "notes": "350M-parameter English model with one-step decoding and paralinguistic tags.",
           "source": "https://huggingface.co/ResembleAI/chatterbox-turbo",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox-turbo"
+            }
+          ]
         },
         {
           "id": "chatterbox-multilingual-v3",
@@ -84,7 +158,28 @@
           "open_weights": true,
           "notes": "25-language release with embedded watermarking.",
           "source": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "0.5B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/resemble-ai/chatterbox"
+            }
+          ]
         },
         {
           "id": "chatterbox-nano",
@@ -94,7 +189,23 @@
           "open_weights": true,
           "notes": "Small Chatterbox model for edge devices.",
           "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "110M",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox-nano"
+            }
+          ]
         },
         {
           "id": "chatterbox-flash",
@@ -104,7 +215,21 @@
           "open_weights": true,
           "notes": "Chatterbox model optimised for server throughput.",
           "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/chatterbox-flash"
+            }
+          ]
         }
       ]
     },
@@ -121,7 +246,28 @@
           "open_weights": true,
           "notes": "English-only expressive voice model.",
           "source": "https://www.resemble.ai/resources/dramabox-tts-saving-drama-for-the-performance-not-the-security-review",
-          "verified": true
+          "verified": true,
+          "license": "LTX-2 Community License Agreement",
+          "parameters": "3.3B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ResembleAI/Dramabox"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/resemble-ai/DramaBox"
+            }
+          ]
         }
       ]
     }

@@ -255,7 +255,7 @@ export function renderRadial({ groups, center, chords = [], rot = 0 }) {
         const famLabel = String(g.leaves[i].fam).split('\u0000')[0]; // `fam` may carry a unique suffix after NUL
         if (famLabel) {
           const ext = f(((s1 - s0 + 1) / S) * span * rF);
-          fams.push(`<g class="fam r-${g.rid}" data-ext="${ext}" data-min="13" data-up="${aF.toFixed(5)}" transform="${place(rF, aF)}"><g${fl ? ' transform="rotate(180)"' : ''}><g class="ls"><text x="${fl ? -6 : 6}" dy="3.5"${fl ? ' text-anchor="end"' : ''}>${esc(famLabel)}</text></g></g></g>`);
+          fams.push(`<g class="fam r-${g.rid}"${g.lab ? ` data-fam="${esc(g.lab + '|' + String(g.leaves[i].fam).split('\u0000')[1])}"` : ''} data-ext="${ext}" data-min="13" data-up="${aF.toFixed(5)}" transform="${place(rF, aF)}"><g${fl ? ' transform="rotate(180)"' : ''}><g class="ls"><text x="${fl ? -6 : 6}" dy="3.5"${fl ? ' text-anchor="end"' : ''}>${esc(famLabel)}</text></g></g></g>`);
         }
         i = j + 1;
       }
@@ -266,7 +266,7 @@ export function renderRadial({ groups, center, chords = [], rot = 0 }) {
       // Two-level: the pill lies on the trunk, ending at the node. Three-level: it starts at the node and runs outward.
       const w = g.label.length * 7.3 + 18, out = three !== flipped(aG), fl = flipped(aG);
       const ext = f(((g.s1 - g.s0 + 1) / S) * span * rG);
-      pills.push(`<g class="pill grp r-${g.rid}"${g.lab ? ` data-lab="${esc(g.lab)}"` : ''} data-ext="${ext}" data-min="${three ? 13 : 22}" data-stop="${aG.toFixed(5)}" data-up="${aG.toFixed(5)}" transform="${place(rG, aG)}"><g${fl ? ' transform="rotate(180)"' : ''}><g class="ls"><rect x="${out ? -8 : f(-w + 8)}" y="-10" width="${f(w)}" height="20" rx="10"/><text x="${out ? 1 : -1}" text-anchor="${out ? 'start' : 'end'}" dy="4.4">${esc(g.label)}</text></g></g></g>`);
+      pills.push(`<g class="pill grp r-${g.rid}"${g.lab ? ` data-lab="${esc(g.lab)}"` : ''}${g.famRef ? ` data-fam="${esc(g.famRef)}"` : ''} data-ext="${ext}" data-min="${three ? 13 : 22}" data-stop="${aG.toFixed(5)}" data-up="${aG.toFixed(5)}" transform="${place(rG, aG)}"><g${fl ? ' transform="rotate(180)"' : ''}><g class="ls"><rect x="${out ? -8 : f(-w + 8)}" y="-10" width="${f(w)}" height="20" rx="10"/><text x="${out ? 1 : -1}" text-anchor="${out ? 'start' : 'end'}" dy="4.4">${esc(g.label)}</text></g></g></g>`);
     }
   }
   // Labs-and-models view: a small label for each region on the outer circle, beyond the model names.

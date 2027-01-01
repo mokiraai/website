@@ -20,7 +20,15 @@
           "open_weights": false,
           "notes": "Roughly 3B-parameter on-device model behind the first Apple Intelligence features.",
           "source": "https://arxiv.org/abs/2407.21075",
-          "verified": true
+          "verified": true,
+          "parameters": "~3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://machinelearning.apple.com/research/introducing-apple-foundation-models"
         },
         {
           "id": "afm-server",
@@ -30,7 +38,14 @@
           "open_weights": false,
           "notes": "Larger server model running on Private Cloud Compute for Apple Intelligence.",
           "source": "https://arxiv.org/abs/2407.21075",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://machinelearning.apple.com/research/introducing-apple-foundation-models"
         },
         {
           "id": "afm-2025",
@@ -44,7 +59,15 @@
           ],
           "notes": "Second-generation on-device and PT-MoE server models described in Apple's 2025 tech report and exposed via the Foundation Models framework.",
           "source": "https://arxiv.org/abs/2507.13575",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://machinelearning.apple.com/research/apple-foundation-models-2025-updates"
         },
         {
           "id": "afm-3-core",
@@ -54,7 +77,15 @@
           "open_weights": false,
           "notes": "Third-generation 3B-parameter dense on-device model, part of a family Apple says was custom-built in collaboration with Google.",
           "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
-          "verified": true
+          "verified": true,
+          "parameters": "3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "afm-3-core-advanced",
@@ -64,7 +95,17 @@
           "open_weights": false,
           "notes": "Natively multimodal sparse on-device model with 20B total parameters activating 1-4B per request.",
           "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
-          "verified": true
+          "verified": true,
+          "parameters": "20B",
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ]
         },
         {
           "id": "afm-3-cloud",
@@ -74,7 +115,14 @@
           "open_weights": false,
           "notes": "Server-side workhorse model running on Private Cloud Compute.",
           "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "afm-3-cloud-pro",
@@ -84,7 +132,14 @@
           "open_weights": false,
           "notes": "Most capable server model for agentic tool use and complex reasoning, run on NVIDIA GPUs in Google Cloud under Private Cloud Compute.",
           "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -101,7 +156,15 @@
           "open_weights": true,
           "notes": "Instruction-based image editing guided by a multimodal LLM, developed with UC Santa Barbara.",
           "source": "https://arxiv.org/abs/2309.17102",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://github.com/apple/ml-mgie"
         },
         {
           "id": "mdm",
@@ -111,7 +174,14 @@
           "open_weights": true,
           "notes": "End-to-end high-resolution diffusion using nested multi-resolution denoising.",
           "source": "https://arxiv.org/abs/2310.15111",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image",
+            "video"
+          ]
         },
         {
           "id": "starflow",
@@ -121,7 +191,15 @@
           "open_weights": true,
           "notes": "Normalizing-flow image generator scaled with autoregressive transformers in latent space.",
           "source": "https://arxiv.org/abs/2506.06276",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://huggingface.co/apple/starflow"
         },
         {
           "id": "manzano",
@@ -131,7 +209,15 @@
           "open_weights": false,
           "notes": "Unified model for image understanding and generation using a hybrid vision tokenizer.",
           "source": "https://arxiv.org/abs/2509.16197",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ]
         },
         {
           "id": "adm-3-cloud-image",
@@ -141,7 +227,14 @@
           "open_weights": false,
           "notes": "Server image generation and editing model powering Image Playground and photo tools.",
           "source": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ]
         }
       ]
     },
@@ -158,7 +251,13 @@
           "open_weights": false,
           "notes": "Reference resolution reframed as a language-modelling problem for on-screen and conversational context.",
           "source": "https://arxiv.org/abs/2403.20329",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "openelm",
@@ -174,7 +273,21 @@
           ],
           "notes": "Efficient small language models (270M-3B) with layer-wise scaling for on-device use.",
           "source": "https://arxiv.org/abs/2404.14619",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/OpenELM-3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/OpenELM-3B"
         },
         {
           "id": "dclm-7b",
@@ -187,7 +300,16 @@
           ],
           "notes": "7B model trained on the DataComp-LM curated dataset to show the value of data curation.",
           "source": "https://huggingface.co/apple/DCLM-7B",
-          "verified": true
+          "verified": true,
+          "license": "apple-ascl",
+          "parameters": "6.89B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/DCLM-7B"
+            }
+          ]
         },
         {
           "id": "diffucoder",
@@ -197,7 +319,16 @@
           "open_weights": true,
           "notes": "Masked diffusion model for code generation.",
           "source": "https://arxiv.org/abs/2506.20639",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/apple/DiffuCoder-7B-cpGRPO"
         }
       ]
     },
@@ -214,7 +345,22 @@
           "open_weights": true,
           "notes": "Multimodal LLM that refers to and grounds arbitrary image regions.",
           "source": "https://arxiv.org/abs/2310.07704",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-ferret"
+            }
+          ],
+          "facts_source": "https://github.com/apple/ml-ferret"
         },
         {
           "id": "mm1",
@@ -224,7 +370,14 @@
           "open_weights": false,
           "notes": "Study and family of multimodal LLMs up to 30B parameters.",
           "source": "https://arxiv.org/abs/2403.09611",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "ferret-ui",
@@ -234,7 +387,14 @@
           "open_weights": true,
           "notes": "Ferret adapted to understand mobile UI screens.",
           "source": "https://arxiv.org/abs/2404.05719",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "ferret-ui-2",
@@ -244,7 +404,14 @@
           "open_weights": false,
           "notes": "Universal UI understanding across phone, tablet, web and TV platforms.",
           "source": "https://arxiv.org/abs/2410.18967",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "fastvlm",
@@ -254,7 +421,28 @@
           "open_weights": true,
           "notes": "Vision-language model with the fast FastViTHD encoder for low time-to-first-token on device.",
           "source": "https://arxiv.org/abs/2412.13303",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/FastVLM-7B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-fastvlm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/FastVLM-7B"
         }
       ]
     },
@@ -271,7 +459,23 @@
           "open_weights": true,
           "notes": "Lightweight mobile-friendly vision transformer.",
           "source": "https://arxiv.org/abs/2110.02178",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/mobilevit-small"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-cvnets"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/mobilevit-small"
         },
         {
           "id": "fastvit",
@@ -281,7 +485,18 @@
           "open_weights": true,
           "notes": "Fast hybrid vision transformer using structural reparameterisation.",
           "source": "https://arxiv.org/abs/2303.14189",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-fastvit"
+            }
+          ],
+          "facts_source": "https://github.com/apple/ml-fastvit"
         },
         {
           "id": "dfn-clip",
@@ -291,7 +506,22 @@
           "open_weights": true,
           "notes": "CLIP models trained on data filtered by Data Filtering Networks.",
           "source": "https://arxiv.org/abs/2309.17425",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-378"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-378"
         },
         {
           "id": "mobileclip",
@@ -301,7 +531,27 @@
           "open_weights": true,
           "notes": "Fast image-text models trained with multi-modal reinforced training.",
           "source": "https://arxiv.org/abs/2311.17049",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/MobileCLIP-S2"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-mobileclip"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/MobileCLIP-S2"
         },
         {
           "id": "4m",
@@ -314,7 +564,20 @@
           ],
           "notes": "Massively multimodal masked modelling framework for any-to-any vision tasks, built with EPFL.",
           "source": "https://arxiv.org/abs/2312.06647",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-4m"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EPFL-VILAB/4M-21_XL"
+            }
+          ],
+          "facts_source": "https://github.com/apple/ml-4m"
         },
         {
           "id": "aim",
@@ -324,7 +587,23 @@
           "open_weights": true,
           "notes": "Autoregressive image models pretrained at scale.",
           "source": "https://arxiv.org/abs/2401.08541",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/AIM-7B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-aim"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/AIM-7B"
         },
         {
           "id": "aimv2",
@@ -334,7 +613,27 @@
           "open_weights": true,
           "notes": "Multimodal autoregressive pretraining of large vision encoders.",
           "source": "https://arxiv.org/abs/2411.14402",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/aimv2-large-patch14-224"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-aim"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/aimv2-large-patch14-224"
         },
         {
           "id": "mobileclip2",
@@ -344,7 +643,28 @@
           "open_weights": true,
           "notes": "Improved multi-modal reinforced training for low-latency image-text models.",
           "source": "https://arxiv.org/abs/2508.20691",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/MobileCLIP2-S4"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-mobileclip"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/MobileCLIP2-S4"
         }
       ]
     },
@@ -361,7 +681,24 @@
           "open_weights": true,
           "notes": "Sharp zero-shot metric monocular depth estimation in under a second.",
           "source": "https://arxiv.org/abs/2410.02073",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/DepthPro"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-depth-pro"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/DepthPro"
         },
         {
           "id": "sharp",
@@ -371,7 +708,27 @@
           "open_weights": true,
           "notes": "Single-image photorealistic view synthesis producing a 3D Gaussian scene in under a second.",
           "source": "https://arxiv.org/abs/2512.10685",
-          "verified": true
+          "verified": true,
+          "license": "apple-amlr",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/apple/Sharp"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-sharp"
+            }
+          ],
+          "facts_source": "https://huggingface.co/apple/Sharp"
         }
       ]
     },
@@ -388,7 +745,16 @@
           "open_weights": true,
           "notes": "Protein folding model using plain flow-matching transformers without specialised modules.",
           "source": "https://arxiv.org/abs/2509.18480",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/apple/ml-simplefold"
+            }
+          ],
+          "facts_source": "https://github.com/apple/ml-simplefold"
         }
       ]
     }

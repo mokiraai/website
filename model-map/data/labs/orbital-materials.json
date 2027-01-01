@@ -20,7 +20,16 @@
           "open_weights": true,
           "notes": "Open-source universal interatomic potential for simulating advanced materials.",
           "source": "https://orbitalmaterials.com/post/introducing-orb",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/orbital-materials/orb-models"
+            }
+          ],
+          "facts_source": "https://github.com/orbital-materials/orb-models"
         },
         {
           "id": "orb-v2",
@@ -30,7 +39,16 @@
           "open_weights": true,
           "notes": "Second-generation Orb potentials described in the Orb paper.",
           "source": "https://arxiv.org/abs/2410.22570",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/orbital-materials/orb-models"
+            }
+          ],
+          "facts_source": "https://github.com/orbital-materials/orb-models"
         },
         {
           "id": "orb-v3",
@@ -40,7 +58,16 @@
           "open_weights": true,
           "notes": "Family of potentials for atomistic simulation at scale, released under Apache 2.0.",
           "source": "https://arxiv.org/abs/2504.06231",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/orbital-materials/orb-models"
+            }
+          ],
+          "facts_source": "https://github.com/orbital-materials/orb-models"
         },
         {
           "id": "orbmol",
@@ -50,7 +77,15 @@
           "open_weights": true,
           "notes": "Extension of Orb-v3 to molecular systems trained on the OMol25 dataset.",
           "source": "https://huggingface.co/Orbital-Materials/OrbMol",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Orbital-Materials/OrbMol"
+            }
+          ]
         },
         {
           "id": "orb-v4",

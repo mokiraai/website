@@ -20,7 +20,14 @@
           "open_weights": true,
           "notes": "Zero-shot multi-speaker and multilingual TTS built on VITS, distributed through Coqui TTS.",
           "source": "https://arxiv.org/abs/2112.02418",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ]
         }
       ]
     },
@@ -37,7 +44,20 @@
           "open_weights": true,
           "notes": "Voice-cloning multilingual TTS model from a few seconds of reference audio.",
           "source": "https://huggingface.co/coqui/XTTS-v1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/coqui/XTTS-v1"
+            }
+          ]
         },
         {
           "id": "xtts-v2",
@@ -47,7 +67,22 @@
           "open_weights": true,
           "notes": "17-language update that stayed widely used after Coqui shut down in January 2024.",
           "source": "https://huggingface.co/coqui/XTTS-v2",
-          "verified": false
+          "verified": false,
+          "license": "Coqui Public Model License",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/coqui/XTTS-v2"
+            }
+          ]
         }
       ]
     }

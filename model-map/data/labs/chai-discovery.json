@@ -20,7 +20,20 @@
           "open_weights": true,
           "notes": "Multimodal biomolecular structure prediction model with code and weights under Apache 2.0.",
           "source": "https://github.com/chaidiscovery/chai-lab",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/chaidiscovery/chai-lab"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/chaidiscovery/chai-1"
+            }
+          ]
         },
         {
           "id": "chai-1r",

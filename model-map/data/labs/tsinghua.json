@@ -28,7 +28,9 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/1905.07129"
             }
-          ]
+          ],
+          "license": "mit",
+          "facts_source": "https://github.com/thunlp/ERNIE"
         }
       ]
     },
@@ -45,7 +47,27 @@
           "open_weights": true,
           "notes": "Large-scale generative Chinese pre-trained model built with BAAI.",
           "source": "https://arxiv.org/abs/2012.00413",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TsinghuaAI/CPM-Generate"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/TsinghuaAI/CPM-1-Generate"
+            }
+          ],
+          "facts_source": "https://huggingface.co/TsinghuaAI/CPM-Generate"
         }
       ]
     },
@@ -62,7 +84,22 @@
           "open_weights": true,
           "notes": "Open bilingual 130B-parameter model from Tsinghua KEG and Zhipu.",
           "source": "https://arxiv.org/abs/2210.02414",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/zai-org/GLM-130B"
+            }
+          ],
+          "facts_source": "https://github.com/zai-org/GLM-130B"
         }
       ]
     },
@@ -91,7 +128,27 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/2310.04378"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/luosiallen/latent-consistency-model"
+            }
+          ],
+          "facts_source": "https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7"
         }
       ]
     },
@@ -116,7 +173,24 @@
           ],
           "notes": "NMS-free real-time end-to-end object detector.",
           "source": "https://arxiv.org/abs/2405.14458",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/THU-MIG/yolov10"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jameslahm/yolov10x"
+            }
+          ],
+          "facts_source": "https://github.com/THU-MIG/yolov10"
         }
       ]
     }

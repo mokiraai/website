@@ -55,7 +55,20 @@
           "open_weights": true,
           "notes": "389B-parameter MoE model (52B active), Tencent's first large open-weight LLM.",
           "source": "https://huggingface.co/tencent/Tencent-Hunyuan-Large",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Tencent-Hunyuan-Large"
+            }
+          ]
         },
         {
           "id": "hunyuan-7b",
@@ -65,7 +78,20 @@
           "open_weights": true,
           "notes": "Small dense open-weight Hunyuan model with pretrain and instruct checkpoints.",
           "source": "https://huggingface.co/tencent/Hunyuan-7B-Instruct-0124",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan-7B-Instruct-0124"
+            }
+          ]
         },
         {
           "id": "hunyuan-turbos",
@@ -95,7 +121,21 @@
           "open_weights": true,
           "notes": "80B-parameter MoE with 13B active parameters and switchable fast and slow thinking.",
           "source": "https://huggingface.co/tencent/Hunyuan-A13B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "80.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan-A13B-Instruct"
+            }
+          ]
         },
         {
           "id": "hunyuan-small-2025",
@@ -111,7 +151,21 @@
           ],
           "notes": "Family of edge-oriented open models from 0.5B to 7B parameters with 256K context.",
           "source": "https://huggingface.co/tencent/Hunyuan-4B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "4.22B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan-4B-Instruct"
+            }
+          ]
         },
         {
           "id": "hunyuan-2-0",
@@ -139,7 +193,22 @@
           ],
           "notes": "WeChat's diffusion language model that decodes in parallel under causal attention.",
           "source": "https://huggingface.co/tencent/WeDLM-8B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/WeDLM-8B-Instruct"
+            }
+          ]
         },
         {
           "id": "youtu-llm",
@@ -153,7 +222,21 @@
           ],
           "notes": "2B-parameter agent-oriented LLM from Tencent Youtu Lab with 128K context.",
           "source": "https://huggingface.co/tencent/Youtu-LLM-2B",
-          "verified": true
+          "verified": true,
+          "parameters": "1.96B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Youtu-LLM-2B"
+            }
+          ]
         },
         {
           "id": "hy3-preview",
@@ -166,7 +249,24 @@
           ],
           "notes": "295B MoE (21B active) preview, the first model after Tencent rebuilt its training infrastructure.",
           "source": "https://www.tencent.com/en-us/articles/2202320.html",
-          "verified": true
+          "verified": true,
+          "license": "Tencent Hy Community License",
+          "parameters": "295B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy3-preview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/Hy3-preview"
         },
         {
           "id": "hy3",
@@ -179,7 +279,24 @@
           ],
           "notes": "Production release of the 295B reasoning-and-agent model, published with open weights.",
           "source": "https://www.tencent.com/en-us/articles/2202386.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "295B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/Hy3"
         },
         {
           "id": "contextpilot",
@@ -202,6 +319,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/tencent/ContextPilot-8B"
             }
+          ],
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/ContextPilot-8B"
+            }
           ]
         },
         {
@@ -212,7 +343,24 @@
           "open_weights": true,
           "notes": "770B-parameter MoE (49B active) with a context window above 1M tokens, released as an open preview.",
           "source": "https://technode.com/2026/08/28/tencent-open-sources-hy4-preview-with-770b-parameters-and-a-1m-token-context/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "770B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy4-preview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/Hy4-preview"
         },
         {
           "id": "hy-memory-30b-a3b",
@@ -222,7 +370,22 @@
           "open_weights": true,
           "notes": "Compact model specialised in writing long-term memories for agent memory frameworks.",
           "source": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B"
+            }
+          ]
         },
         {
           "id": "hy4",
@@ -236,7 +399,22 @@
           ],
           "notes": "Official release of the 770B flagship, with weights and a base checkpoint published afterwards.",
           "source": "https://huggingface.co/tencent/Hy4",
-          "verified": true
+          "verified": true,
+          "parameters": "774B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy4"
+            }
+          ]
         },
         {
           "id": "wepocketmodel-1-0",
@@ -258,6 +436,15 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/tencent/WePocketModel1.0-2B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "2.21B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/WePocketModel1.0-2B"
+            }
           ]
         },
         {
@@ -271,7 +458,22 @@
           ],
           "notes": "Smaller, faster open-weight member of the Hy4 generation.",
           "source": "https://huggingface.co/tencent/Hy4-flash",
-          "verified": true
+          "verified": true,
+          "parameters": "220B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy4-flash"
+            }
+          ]
         },
         {
           "id": "hy4-1-flash",
@@ -281,7 +483,22 @@
           "open_weights": true,
           "notes": "Multimodal-input update to the flash tier of the Hy4 line.",
           "source": "https://huggingface.co/tencent/Hy4.1-flash",
-          "verified": true
+          "verified": true,
+          "parameters": "220B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy4.1-flash"
+            }
+          ]
         }
       ]
     },
@@ -298,7 +515,22 @@
           "open_weights": true,
           "notes": "ARC Lab model for structured understanding of short videos.",
           "source": "https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.64B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B"
+            }
+          ]
         },
         {
           "id": "points-reader",
@@ -308,7 +540,23 @@
           "open_weights": true,
           "notes": "WeChat's compact document-conversion vision-language model.",
           "source": "https://huggingface.co/tencent/POINTS-Reader",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.11B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/POINTS-Reader"
+            }
+          ]
         },
         {
           "id": "hunyuanocr",
@@ -318,7 +566,22 @@
           "open_weights": true,
           "notes": "1B-parameter end-to-end OCR vision-language model.",
           "source": "https://huggingface.co/tencent/HunyuanOCR",
-          "verified": true
+          "verified": true,
+          "parameters": "1.12B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanOCR"
+            }
+          ]
         },
         {
           "id": "youtu-vl",
@@ -328,7 +591,22 @@
           "open_weights": true,
           "notes": "4B vision-language model from Youtu Lab.",
           "source": "https://huggingface.co/tencent/Youtu-VL-4B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "5.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Youtu-VL-4B-Instruct"
+            }
+          ]
         },
         {
           "id": "penguin-vl",
@@ -349,6 +627,21 @@
               "name": "Qwen3-8B",
               "relation": "initialised-from",
               "source": "https://huggingface.co/tencent/Penguin-VL-8B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.65B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Penguin-VL-8B"
             }
           ]
         },
@@ -372,6 +665,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/tencent/UI-Mate-27B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "27.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/UI-Mate-27B"
+            }
           ]
         },
         {
@@ -388,7 +697,23 @@
           ],
           "notes": "WeChat's video-understanding model family from 2B to 35B.",
           "source": "https://huggingface.co/tencent/WeMM-Video-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "10.5B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/WeMM-Video-9B"
+            }
+          ]
         }
       ]
     },
@@ -408,7 +733,21 @@
           ],
           "notes": "Translation model covering 33 languages that won most WMT25 tracks it entered.",
           "source": "https://huggingface.co/tencent/Hunyuan-MT-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan-MT-7B"
+            }
+          ]
         },
         {
           "id": "hy-mt1-5",
@@ -422,7 +761,21 @@
           ],
           "notes": "Second-generation translation models in 1.8B and 7B sizes.",
           "source": "https://huggingface.co/tencent/HY-MT1.5-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-MT1.5-7B"
+            }
+          ]
         },
         {
           "id": "hy-mt2",
@@ -437,7 +790,22 @@
           ],
           "notes": "Translation family that adds a 30B-A3B MoE model.",
           "source": "https://huggingface.co/tencent/Hy-MT2-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-MT2-7B"
+            }
+          ]
         },
         {
           "id": "hy-simulmt-30b-a3b",
@@ -447,7 +815,22 @@
           "open_weights": true,
           "notes": "Simultaneous machine-translation model.",
           "source": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B"
+            }
+          ]
         },
         {
           "id": "hy-mt3",
@@ -462,7 +845,22 @@
           ],
           "notes": "Third-generation open translation models.",
           "source": "https://huggingface.co/tencent/Hy-MT3-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-MT3-7B"
+            }
+          ]
         }
       ]
     },
@@ -479,7 +877,27 @@
           "open_weights": true,
           "notes": "Lightweight adapters that add structural control to text-to-image diffusion models.",
           "source": "https://arxiv.org/abs/2302.08453",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TencentARC/T2I-Adapter"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/TencentARC/T2I-Adapter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/TencentARC/T2I-Adapter"
         },
         {
           "id": "photomaker",
@@ -492,7 +910,21 @@
           ],
           "notes": "ARC Lab method for identity-preserving personalised image generation.",
           "source": "https://huggingface.co/TencentARC/PhotoMaker",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TencentARC/PhotoMaker"
+            }
+          ]
         },
         {
           "id": "hunyuan-dit",
@@ -506,7 +938,22 @@
           ],
           "notes": "Bilingual diffusion-transformer text-to-image model, Tencent's first open image generator.",
           "source": "https://arxiv.org/abs/2405.08748",
-          "verified": true
+          "verified": true,
+          "license": "Tencent Hunyuan Community License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT"
         },
         {
           "id": "instantcharacter",
@@ -516,7 +963,22 @@
           "open_weights": true,
           "notes": "Character-personalisation model built on a diffusion transformer.",
           "source": "https://arxiv.org/abs/2504.12395",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/InstantCharacter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/InstantCharacter"
         },
         {
           "id": "hunyuanimage-2-0",
@@ -536,7 +998,20 @@
           "open_weights": true,
           "notes": "Open text-to-image model producing native 2K images.",
           "source": "https://huggingface.co/tencent/HunyuanImage-2.1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanImage-2.1"
+            }
+          ]
         },
         {
           "id": "hunyuanimage-3-0",
@@ -546,7 +1021,21 @@
           "open_weights": true,
           "notes": "80B-parameter native multimodal autoregressive image model.",
           "source": "https://huggingface.co/tencent/HunyuanImage-3.0",
-          "verified": true
+          "verified": true,
+          "parameters": "83B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanImage-3.0"
+            }
+          ]
         },
         {
           "id": "hy-image-3-5-preview",
@@ -569,7 +1058,22 @@
           ],
           "notes": "Instruction-following variant of HunyuanImage 3.0 for editing and reasoning-driven generation.",
           "source": "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "83B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct"
+            }
+          ]
         },
         {
           "id": "hy-wu",
@@ -586,6 +1090,14 @@
               "name": "HunyuanImage-3.0-Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/tencent/HY-WU"
+            }
+          ],
+          "parameters": "8.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-WU"
             }
           ]
         }
@@ -604,7 +1116,27 @@
           "open_weights": true,
           "notes": "Pose-guided human motion video generation.",
           "source": "https://arxiv.org/abs/2406.19680",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/MimicMotion"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Tencent/MimicMotion"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/MimicMotion"
         },
         {
           "id": "hunyuanvideo",
@@ -617,7 +1149,23 @@
           ],
           "notes": "13B-parameter open video generation model.",
           "source": "https://arxiv.org/abs/2412.03603",
-          "verified": true
+          "verified": true,
+          "license": "Tencent Hunyuan Community License",
+          "parameters": ">13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanVideo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/HunyuanVideo"
         },
         {
           "id": "hunyuancustom",
@@ -627,7 +1175,20 @@
           "open_weights": true,
           "notes": "Multimodal-conditioned customised video generation.",
           "source": "https://huggingface.co/tencent/HunyuanCustom",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanCustom"
+            }
+          ]
         },
         {
           "id": "hunyuanportrait",
@@ -637,7 +1198,20 @@
           "open_weights": true,
           "notes": "Portrait animation from a single image and a driving video.",
           "source": "https://huggingface.co/tencent/HunyuanPortrait",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanPortrait"
+            }
+          ]
         },
         {
           "id": "hunyuanvideo-avatar",
@@ -647,7 +1221,20 @@
           "open_weights": true,
           "notes": "Audio-driven multi-character human animation.",
           "source": "https://huggingface.co/tencent/HunyuanVideo-Avatar",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanVideo-Avatar"
+            }
+          ]
         },
         {
           "id": "hunyuanvideo-1-5",
@@ -657,7 +1244,20 @@
           "open_weights": true,
           "notes": "Lightweight 8.3B video model that runs on consumer GPUs.",
           "source": "https://huggingface.co/tencent/HunyuanVideo-1.5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanVideo-1.5"
+            }
+          ]
         },
         {
           "id": "hy-omniweaving",
@@ -675,6 +1275,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/tencent/HY-OmniWeaving"
             }
+          ],
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-OmniWeaving"
+            }
           ]
         },
         {
@@ -685,7 +1298,20 @@
           "open_weights": true,
           "notes": "Real-time streaming avatar model for a single consumer GPU.",
           "source": "https://huggingface.co/tencent/Joi-C1-Avatar",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Joi-C1-Avatar"
+            }
+          ]
         }
       ]
     },
@@ -702,7 +1328,20 @@
           "open_weights": true,
           "notes": "Generates synchronised sound effects for video.",
           "source": "https://huggingface.co/tencent/HunyuanVideo-Foley",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanVideo-Foley"
+            }
+          ]
         },
         {
           "id": "songprep",
@@ -712,7 +1351,21 @@
           "open_weights": true,
           "notes": "Song pre-processing model for structure and lyric transcription.",
           "source": "https://huggingface.co/tencent/SongPrep-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "7.73B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/SongPrep-7B"
+            }
+          ]
         },
         {
           "id": "covo-audio",
@@ -722,7 +1375,15 @@
           "open_weights": true,
           "notes": "7B end-to-end audio language model for spoken dialogue.",
           "source": "https://huggingface.co/tencent/Covo-Audio-Chat",
-          "verified": true
+          "verified": true,
+          "parameters": "8.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Covo-Audio-Chat"
+            }
+          ]
         },
         {
           "id": "auk",
@@ -735,7 +1396,21 @@
           ],
           "notes": "Open foundation model for speech generation and editing.",
           "source": "https://huggingface.co/tencent/AuK",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/AuK"
+            }
+          ]
         }
       ]
     },
@@ -752,7 +1427,27 @@
           "open_weights": true,
           "notes": "ARC Lab feed-forward single-image-to-mesh model.",
           "source": "https://arxiv.org/abs/2404.07191",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TencentARC/InstantMesh"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/TencentARC/InstantMesh"
+            }
+          ],
+          "facts_source": "https://huggingface.co/TencentARC/InstantMesh"
         },
         {
           "id": "hunyuan3d-1-0",
@@ -762,7 +1457,23 @@
           "open_weights": true,
           "notes": "First open Hunyuan text- and image-to-3D model.",
           "source": "https://arxiv.org/abs/2411.02293",
-          "verified": true
+          "verified": true,
+          "license": "Tencent Hunyuan Community License",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan3D-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/Hunyuan3D-1"
         },
         {
           "id": "hunyuan3d-2-0",
@@ -776,7 +1487,22 @@
           ],
           "notes": "Two-stage shape and texture system for high-resolution 3D assets.",
           "source": "https://arxiv.org/abs/2501.12202",
-          "verified": true
+          "verified": true,
+          "license": "Tencent Hunyuan Community License",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan3D-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/Hunyuan3D-2"
         },
         {
           "id": "hunyuan3d-2-5",
@@ -796,7 +1522,20 @@
           "open_weights": true,
           "notes": "Fully open 3D generator with physically based rendering textures.",
           "source": "https://huggingface.co/tencent/Hunyuan3D-2.1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan3D-2.1"
+            }
+          ]
         },
         {
           "id": "hunyuan3d-3-0",
@@ -816,7 +1555,20 @@
           "open_weights": true,
           "notes": "Controllable 3D generation conditioned on point clouds, voxels, boxes and skeletons.",
           "source": "https://huggingface.co/tencent/Hunyuan3D-Omni",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan3D-Omni"
+            }
+          ]
         },
         {
           "id": "hunyuan3d-part",
@@ -826,7 +1578,14 @@
           "open_weights": true,
           "notes": "Part-level 3D shape generation.",
           "source": "https://huggingface.co/tencent/Hunyuan3D-Part",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan3D-Part"
+            }
+          ]
         },
         {
           "id": "hy-motion-1-0",
@@ -836,7 +1595,20 @@
           "open_weights": true,
           "notes": "Billion-parameter text-to-3D-human-motion model.",
           "source": "https://huggingface.co/tencent/HY-Motion-1.0",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-Motion-1.0"
+            }
+          ]
         },
         {
           "id": "hy3d-3-6",
@@ -863,7 +1635,20 @@
           "open_weights": true,
           "notes": "Generates explorable 3D worlds from text or a single image.",
           "source": "https://huggingface.co/tencent/HunyuanWorld-1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanWorld-1"
+            }
+          ]
         },
         {
           "id": "hunyuan-gamecraft",
@@ -873,7 +1658,20 @@
           "open_weights": true,
           "notes": "Interactive game-video generation controlled by keyboard and mouse.",
           "source": "https://huggingface.co/tencent/Hunyuan-GameCraft-1.0",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hunyuan-GameCraft-1.0"
+            }
+          ]
         },
         {
           "id": "hunyuanworld-voyager",
@@ -883,7 +1681,20 @@
           "open_weights": true,
           "notes": "Camera-controlled RGB-D video diffusion for long-range world exploration.",
           "source": "https://huggingface.co/tencent/HunyuanWorld-Voyager",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanWorld-Voyager"
+            }
+          ]
         },
         {
           "id": "hunyuanworld-mirror",
@@ -893,7 +1704,21 @@
           "open_weights": true,
           "notes": "Feed-forward 3D reconstruction model that accepts varied geometric priors.",
           "source": "https://huggingface.co/tencent/HunyuanWorld-Mirror",
-          "verified": true
+          "verified": true,
+          "parameters": "1.26B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HunyuanWorld-Mirror"
+            }
+          ]
         },
         {
           "id": "hy-world-1-5-worldplay",
@@ -903,7 +1728,20 @@
           "open_weights": true,
           "notes": "Real-time interactive world model with long-term geometric consistency.",
           "source": "https://huggingface.co/tencent/HY-WorldPlay",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-WorldPlay"
+            }
+          ]
         },
         {
           "id": "hy-embodied-0-5",
@@ -918,7 +1756,22 @@
           ],
           "notes": "Embodied foundation model family from Tencent Robotics X and the HY vision team.",
           "source": "https://huggingface.co/tencent/HY-Embodied-0.5",
-          "verified": true
+          "verified": true,
+          "parameters": "3.79B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-Embodied-0.5"
+            }
+          ]
         },
         {
           "id": "hy-world-2-0",
@@ -933,7 +1786,20 @@
           ],
           "notes": "Multimodal world model that generates, reconstructs and simulates editable 3D scenes.",
           "source": "https://huggingface.co/tencent/HY-World-2.0",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/HY-World-2.0"
+            }
+          ]
         },
         {
           "id": "hy-embodied-rxbrain-1-0",
@@ -943,7 +1809,16 @@
           "open_weights": true,
           "notes": "Embodied cognition model with joint language-visual reasoning and imagination.",
           "source": "https://huggingface.co/tencent/Hy-Embodied-RxBrain-1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.21B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-Embodied-RxBrain-1.0"
+            }
+          ]
         },
         {
           "id": "hy-embodied-vlm-1-0",
@@ -953,7 +1828,23 @@
           "open_weights": true,
           "notes": "Vision-language model for embodied perception and planning.",
           "source": "https://huggingface.co/tencent/Hy-Embodied-VLM-1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.5B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-Embodied-VLM-1.0"
+            }
+          ]
         },
         {
           "id": "worldcrafter",
@@ -963,7 +1854,21 @@
           "open_weights": true,
           "notes": "ARC Lab world-generation models in fast and base variants.",
           "source": "https://huggingface.co/TencentARC/WorldCrafter-Base",
-          "verified": true
+          "verified": true,
+          "parameters": "14.3B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TencentARC/WorldCrafter-Base"
+            }
+          ]
         },
         {
           "id": "hy-nomas",
@@ -973,7 +1878,15 @@
           "open_weights": true,
           "notes": "Interactive video world model steered by multi-turn text instructions and camera control.",
           "source": "https://huggingface.co/tencent/Hy-Nomas",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-Nomas"
+            }
+          ]
         },
         {
           "id": "hy-embodied-apexio-1-0",
@@ -983,7 +1896,16 @@
           "open_weights": true,
           "notes": "Embodied action model family released in nano, small and medium sizes.",
           "source": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.77B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05"
+            }
+          ]
         }
       ]
     },
@@ -1000,7 +1922,21 @@
           "open_weights": true,
           "notes": "General-purpose text embedding model from Youtu Lab.",
           "source": "https://huggingface.co/tencent/Youtu-Embedding",
-          "verified": true
+          "verified": true,
+          "parameters": "2.41B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Youtu-Embedding"
+            }
+          ]
         },
         {
           "id": "kalm-embedding-gemma3-12b-2511",
@@ -1010,7 +1946,21 @@
           "open_weights": true,
           "notes": "Multilingual embedding model built on Gemma 3 12B.",
           "source": "https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511",
-          "verified": true
+          "verified": true,
+          "parameters": "11.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511"
+            }
+          ]
         },
         {
           "id": "r3-embedding-and-rerank",
@@ -1023,7 +1973,22 @@
           ],
           "notes": "0.6B embedding and reranking pair.",
           "source": "https://huggingface.co/tencent/R3-embedding-0.6b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "596M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/R3-embedding-0.6b"
+            }
+          ]
         },
         {
           "id": "wemm-embedding",
@@ -1039,7 +2004,21 @@
           ],
           "notes": "WeChat multimodal embedding models, later extended to an omni-modal series.",
           "source": "https://huggingface.co/tencent/WeMM-Embedding-4B",
-          "verified": true
+          "verified": true,
+          "parameters": "5.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/WeMM-Embedding-4B"
+            }
+          ]
         },
         {
           "id": "evie",
@@ -1054,7 +2033,16 @@
           ],
           "notes": "Late-interaction visual document retriever.",
           "source": "https://huggingface.co/tencent/EVIE-4.5B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.54B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/EVIE-4.5B"
+            }
+          ]
         },
         {
           "id": "tencent-yuanbao-reranker-v1-5",
@@ -1068,7 +2056,15 @@
           ],
           "notes": "Rerankers used in the Yuanbao assistant.",
           "source": "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
-          "verified": true
+          "verified": true,
+          "parameters": "2.37B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B"
+            }
+          ]
         }
       ]
     },
@@ -1085,7 +2081,21 @@
           "open_weights": true,
           "notes": "Blind face-restoration model that uses a generative facial prior.",
           "source": "https://arxiv.org/abs/2101.04061",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/TencentARC/GFPGAN"
+            }
+          ],
+          "facts_source": "https://github.com/TencentARC/GFPGAN"
         },
         {
           "id": "depthcrafter",
@@ -1095,7 +2105,23 @@
           "open_weights": true,
           "notes": "Consistent long depth-sequence estimation for open-world video.",
           "source": "https://arxiv.org/abs/2409.02095",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/tencent/DepthCrafter"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Tencent/DepthCrafter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/tencent/DepthCrafter"
         }
       ]
     }

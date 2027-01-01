@@ -23,7 +23,29 @@
           ],
           "notes": "Amazon's first open-weight model, a 1.1T-parameter (55B active) mixture-of-experts for software engineering and agentic work with a 1M-token context.",
           "source": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
-          "verified": true
+          "verified": true,
+          "license": "Amazon Ergo Open-Weights License",
+          "parameters": "1.1T",
+          "context_window": 1048576,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Amazon-FMR/Ergo"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
         }
       ]
     },
@@ -40,7 +62,22 @@
           "open_weights": false,
           "notes": "Text-only, lowest-latency model of the first Nova generation.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html"
         },
         {
           "id": "nova-lite",
@@ -50,7 +87,24 @@
           "open_weights": false,
           "notes": "Low-cost multimodal model accepting text, image and video.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "context_window": 300000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html"
         },
         {
           "id": "nova-pro",
@@ -60,7 +114,24 @@
           "open_weights": false,
           "notes": "Balanced multimodal model of the first Nova generation.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "context_window": 300000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-pro.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-pro.html"
         },
         {
           "id": "nova-premier",
@@ -70,7 +141,17 @@
           "open_weights": false,
           "notes": "Most capable first-generation Nova, generally available April 2025 and listed for Bedrock end of life on 14 September 2026.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
         },
         {
           "id": "nova-2-lite",
@@ -80,7 +161,24 @@
           "open_weights": false,
           "notes": "Fast, low-cost reasoning model with built-in web grounding and code execution.",
           "source": "https://press.aboutamazon.com/2025/12/amazon-introduces-four-new-frontier-nova-models-a-pioneering-nova-forge-service-for-organizations-to-build-their-own-models-and-nova-act-for-building-reliable-browser-agents",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html"
         },
         {
           "id": "nova-2-pro",
@@ -117,7 +215,15 @@
           "open_weights": false,
           "notes": "Browser-agent model and SDK from Amazon's AGI Lab, generally available as an AWS service since December 2025.",
           "source": "https://techcrunch.com/2025/03/31/amazon-unveils-nova-act-an-ai-agent-that-uses-a-web-browser/?stream=top",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Nova Act",
+              "url": "https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html"
         }
       ]
     },
@@ -134,7 +240,16 @@
           "open_weights": false,
           "notes": "Unified speech-to-speech model for real-time voice conversations.",
           "source": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-sonic-speech-to-speech-conversations-bedrock",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "retired_on": "2026-09-14",
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
         },
         {
           "id": "nova-2-sonic",
@@ -144,7 +259,23 @@
           "open_weights": false,
           "notes": "Second-generation speech-to-speech model, refreshed in place in March and May 2026.",
           "source": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/release-notes.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html"
         }
       ]
     },
@@ -161,7 +292,16 @@
           "open_weights": false,
           "notes": "Image generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "retired_on": "2026-09-30",
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
         }
       ]
     },
@@ -181,7 +321,16 @@
           ],
           "notes": "Video generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
           "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "retired_on": "2026-09-30",
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
         }
       ]
     },
@@ -198,7 +347,24 @@
           "open_weights": false,
           "notes": "Unified embedding model for text, documents, images, video and audio.",
           "source": "https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-nova-multimodal-embeddings",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
         }
       ]
     },
@@ -246,7 +412,21 @@
           "open_weights": false,
           "notes": "First Titan embedding model, generally available with Bedrock in September 2023.",
           "source": "https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-embeddings-g1---text.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-embeddings-g1---text.html"
         },
         {
           "id": "titan-multimodal-embeddings",
@@ -256,7 +436,22 @@
           "open_weights": false,
           "notes": "Joint text-image embedding model for search and recommendations.",
           "source": "https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-titan-multimodal-embeddings-model-bedrock",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-multimodal-embeddings-g1.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-multimodal-embeddings-g1.html"
         },
         {
           "id": "titan-text-embeddings-v2",
@@ -266,7 +461,21 @@
           "open_weights": false,
           "notes": "Second-generation text embeddings with flexible dimensions, optimised for RAG.",
           "source": "https://aws.amazon.com/about-aws/whats-new/2024/04/amazon-titan-text-embeddings-v2-amazon-bedrock",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Amazon Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html"
+            }
+          ],
+          "facts_source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html"
         }
       ]
     },
@@ -354,7 +563,16 @@
           ],
           "notes": "T5-based pretrained time-series forecasting models that tokenise values like language.",
           "source": "https://arxiv.org/abs/2403.07815",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/amazon/chronos-t5-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/amazon/chronos-t5-large"
         },
         {
           "id": "chronos-bolt",
@@ -370,7 +588,16 @@
           ],
           "notes": "Patch-based Chronos models that are much faster and more accurate.",
           "source": "https://huggingface.co/amazon/chronos-bolt-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "205M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/amazon/chronos-bolt-base"
+            }
+          ]
         },
         {
           "id": "chronos-2",
@@ -380,7 +607,17 @@
           "open_weights": true,
           "notes": "Universal forecasting model handling univariate, multivariate and covariate-informed tasks zero-shot.",
           "source": "https://arxiv.org/abs/2510.15821",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "119M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/amazon/chronos-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/amazon/chronos-2"
         }
       ]
     }

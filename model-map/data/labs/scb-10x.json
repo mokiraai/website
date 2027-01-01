@@ -28,7 +28,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2312.13951"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/typhoon-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/typhoon-ai/typhoon-7b"
         },
         {
           "id": "typhoon-1-5",
@@ -50,6 +66,21 @@
               "name": "Llama 3",
               "relation": "fine-tune",
               "source": "https://huggingface.co/scb10x/llama-3-typhoon-v1.5-8b-instruct"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct"
             }
           ]
         },
@@ -80,7 +111,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2412.13702"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/llama3.1-typhoon2-70b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/typhoon-ai/llama3.1-typhoon2-70b-instruct"
         },
         {
           "id": "typhoon-t1",
@@ -90,7 +135,22 @@
           "open_weights": true,
           "notes": "Open Thai reasoning model.",
           "source": "https://huggingface.co/typhoon-ai/llama3.2-typhoon2-t1-3b-research-preview",
-          "verified": true
+          "verified": true,
+          "license": "llama3.2",
+          "parameters": "3.21B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/llama3.2-typhoon2-t1-3b-research-preview"
+            }
+          ]
         },
         {
           "id": "typhoon-2-1-gemma",
@@ -112,6 +172,21 @@
               "relation": "fine-tune",
               "source": "https://deepmind.google/models/gemma/gemmaverse/typhoon/"
             }
+          ],
+          "license": "gemma",
+          "parameters": "11.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/typhoon2.1-gemma3-12b"
+            }
           ]
         },
         {
@@ -122,7 +197,16 @@
           "open_weights": true,
           "notes": "Minimal open post-training recipe and models for sovereign LLMs; details not confirmed.",
           "source": "https://arxiv.org/abs/2601.18129",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/typhoon-ai/typhoon-s-thaillm-8b-instruct-research-preview"
         }
       ]
     },
@@ -139,7 +223,21 @@
           "open_weights": true,
           "notes": "Thai audio-language model preview.",
           "source": "https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-audio-preview",
-          "verified": true
+          "verified": true,
+          "license": "llama3",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-audio-preview"
+            }
+          ]
         },
         {
           "id": "typhoon-ocr",
@@ -149,7 +247,23 @@
           "open_weights": true,
           "notes": "Thai-English document OCR vision-language model.",
           "source": "https://huggingface.co/scb10x/typhoon-ocr-7b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/typhoon-ocr-7b"
+            }
+          ]
         },
         {
           "id": "typhoon-isan",
@@ -159,7 +273,26 @@
           "open_weights": true,
           "notes": "Open speech recognition model for the Isan language; exact date not confirmed.",
           "source": "https://www.scbx.com/en/news/scb-10x-unveils-typhoon-isan/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/typhoon-isan-asr-realtime"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/typhoon-ai/typhoon-isan-asr-whisper"
+            }
+          ],
+          "facts_source": "https://huggingface.co/typhoon-ai/typhoon-isan-asr-realtime"
         }
       ]
     }

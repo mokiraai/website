@@ -20,7 +20,15 @@
           "open_weights": true,
           "notes": "Efficient word-embedding method that popularised dense vector representations of words.",
           "source": "https://arxiv.org/abs/1301.3781",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "facts_source": "https://github.com/tmikolov/word2vec"
         },
         {
           "id": "seq2seq",
@@ -30,7 +38,13 @@
           "open_weights": false,
           "notes": "Sequence-to-sequence learning with LSTMs, the template for neural translation.",
           "source": "https://arxiv.org/abs/1409.3215",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "gnmt",
@@ -43,7 +57,13 @@
           ],
           "notes": "Google Neural Machine Translation, the LSTM system that replaced phrase-based Google Translate.",
           "source": "https://arxiv.org/abs/1609.08144",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "transformer",
@@ -53,7 +73,13 @@
           "open_weights": false,
           "notes": "The 'Attention Is All You Need' architecture underlying virtually all modern language models.",
           "source": "https://arxiv.org/abs/1706.03762",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "universal-transformer",
@@ -63,7 +89,13 @@
           "open_weights": false,
           "notes": "Recurrent-in-depth Transformer variant with adaptive computation.",
           "source": "https://arxiv.org/abs/1807.03819",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "transformer-xl",
@@ -73,7 +105,22 @@
           "open_weights": true,
           "notes": "Transformer with segment-level recurrence for long contexts, from Google Brain and CMU.",
           "source": "https://arxiv.org/abs/1901.02860",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/kimiyoung/transformer-xl"
+            }
+          ],
+          "facts_source": "https://github.com/kimiyoung/transformer-xl"
         },
         {
           "id": "xlnet",
@@ -83,7 +130,18 @@
           "open_weights": true,
           "notes": "Permutation-language-model pretraining from CMU and Google Brain that outperformed BERT at release.",
           "source": "https://arxiv.org/abs/1906.08237",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xlnet/xlnet-base-cased"
+            }
+          ],
+          "facts_source": "https://huggingface.co/xlnet/xlnet-base-cased"
         },
         {
           "id": "pegasus",
@@ -93,7 +151,22 @@
           "open_weights": true,
           "notes": "Pretraining with gap-sentence generation for abstractive summarisation.",
           "source": "https://arxiv.org/abs/1912.08777",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/pegasus-large"
+            }
+          ],
+          "facts_source": "https://github.com/google-research/pegasus"
         },
         {
           "id": "reformer",
@@ -103,7 +176,22 @@
           "open_weights": true,
           "notes": "Memory-efficient Transformer using locality-sensitive hashing attention.",
           "source": "https://arxiv.org/abs/2001.04451",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/reformer-enwik8"
+            }
+          ],
+          "facts_source": "https://github.com/google/trax"
         },
         {
           "id": "meena",
@@ -113,7 +201,14 @@
           "open_weights": false,
           "notes": "2.6B-parameter open-domain chatbot that preceded LaMDA.",
           "source": "https://arxiv.org/abs/2001.09977",
-          "verified": true
+          "verified": true,
+          "parameters": "2.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "bigbird",
@@ -123,7 +218,19 @@
           "open_weights": true,
           "notes": "Sparse-attention Transformer for long sequences.",
           "source": "https://arxiv.org/abs/2007.14062",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/bigbird-roberta-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/bigbird-roberta-base"
         },
         {
           "id": "switch-transformer",
@@ -133,7 +240,22 @@
           "open_weights": true,
           "notes": "Sparse mixture-of-experts Transformer scaled to over a trillion parameters.",
           "source": "https://arxiv.org/abs/2101.03961",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/switch-base-8"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/switch-base-8"
         },
         {
           "id": "mum",
@@ -153,7 +275,14 @@
           "open_weights": false,
           "notes": "DeepMind's 280B-parameter autoregressive language model.",
           "source": "https://arxiv.org/abs/2112.11446",
-          "verified": true
+          "verified": true,
+          "parameters": "280B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "chinchilla",
@@ -163,7 +292,14 @@
           "open_weights": false,
           "notes": "DeepMind 70B model that established compute-optimal data/parameter scaling.",
           "source": "https://arxiv.org/abs/2203.15556",
-          "verified": true
+          "verified": true,
+          "parameters": "70B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -185,7 +321,19 @@
           ],
           "notes": "Bidirectional masked-language-model encoder that reset NLP benchmarks and later powered Google Search.",
           "source": "https://arxiv.org/abs/1810.04805",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google-bert/bert-base-uncased"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google-bert/bert-base-uncased"
         },
         {
           "id": "albert",
@@ -195,7 +343,19 @@
           "open_weights": true,
           "notes": "Parameter-shared 'lite' BERT with factorised embeddings.",
           "source": "https://arxiv.org/abs/1909.11942",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/albert/albert-base-v2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/albert/albert-base-v2"
         },
         {
           "id": "electra",
@@ -205,7 +365,19 @@
           "open_weights": true,
           "notes": "Encoder pretrained with replaced-token detection for much better sample efficiency than BERT.",
           "source": "https://arxiv.org/abs/2003.10555",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/electra-base-discriminator"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/electra-base-discriminator"
         },
         {
           "id": "mobilebert",
@@ -215,7 +387,19 @@
           "open_weights": true,
           "notes": "Compact task-agnostic BERT for resource-limited devices.",
           "source": "https://arxiv.org/abs/2004.02984",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/mobilebert-uncased"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/mobilebert-uncased"
         }
       ]
     },
@@ -239,7 +423,22 @@
           ],
           "notes": "Text-to-Text Transfer Transformer framing every NLP task as text generation.",
           "source": "https://arxiv.org/abs/1910.10683",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google-t5/t5-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google-t5/t5-base"
         },
         {
           "id": "mt5",
@@ -249,7 +448,22 @@
           "open_weights": true,
           "notes": "Multilingual T5 covering 101 languages.",
           "source": "https://arxiv.org/abs/2010.11934",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/mt5-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/mt5-base"
         },
         {
           "id": "byt5",
@@ -259,7 +473,22 @@
           "open_weights": true,
           "notes": "Byte-level tokenizer-free T5.",
           "source": "https://arxiv.org/abs/2105.13626",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/byt5-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/byt5-base"
         },
         {
           "id": "ul2",
@@ -269,7 +498,23 @@
           "open_weights": true,
           "notes": "Unified pretraining with a mixture of denoisers.",
           "source": "https://arxiv.org/abs/2205.05131",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/ul2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/ul2"
         },
         {
           "id": "flan-t5",
@@ -294,7 +539,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2210.11416"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/flan-t5-xxl"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/flan-t5-xxl"
         },
         {
           "id": "flan-ul2",
@@ -311,6 +571,14 @@
               "name": "UL2",
               "relation": "fine-tune",
               "source": "https://huggingface.co/google/flan-ul2"
+            }
+          ],
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/flan-ul2"
             }
           ]
         }
@@ -332,7 +600,13 @@
           ],
           "notes": "Dialogue-trained language model that powered the first version of Bard in 2023.",
           "source": "https://blog.google/technology/ai/lamda/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "palm",
@@ -347,7 +621,14 @@
           ],
           "notes": "540B-parameter Pathways Language Model; exposed via the PaLM API (text-bison) in 2023.",
           "source": "https://research.google/blog/pathways-language-model-palm-scaling-to-540-billion-parameters-for-breakthrough-performance/",
-          "verified": true
+          "verified": true,
+          "parameters": "540B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "palm-e",
@@ -357,7 +638,15 @@
           "open_weights": false,
           "notes": "Embodied multimodal language model combining PaLM with ViT for robotics.",
           "source": "https://arxiv.org/abs/2303.03378",
-          "verified": true
+          "verified": true,
+          "parameters": "562B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "palm-2",
@@ -393,7 +682,9 @@
           ],
           "notes": "First Gemini model, launched in Bard and the API in December 2023.",
           "source": "https://blog.google/technology/ai/google-gemini-ai/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-04-21",
+          "facts_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
         },
         {
           "id": "gemini-1-0-ultra",
@@ -432,7 +723,9 @@
           ],
           "notes": "Introduced the 1M-token context window.",
           "source": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-09",
+          "facts_source": "https://aistudio.google.com/docs/changelog"
         },
         {
           "id": "gemini-1-5-flash",
@@ -442,7 +735,9 @@
           "open_weights": false,
           "notes": "First Flash tier: a lighter, faster 1.5 model announced at I/O 2024.",
           "source": "https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-09",
+          "facts_source": "https://aistudio.google.com/docs/changelog"
         },
         {
           "id": "gemini-1-5-flash-8b",
@@ -452,7 +747,8 @@
           "open_weights": false,
           "notes": "Smaller, cheaper 8B-parameter variant of 1.5 Flash.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-09"
         },
         {
           "id": "gemini-2-0-flash",
@@ -462,7 +758,19 @@
           "open_weights": false,
           "notes": "First Gemini 2.0 model, built for the 'agentic era' with native tool use; shut down on the Gemini API 1 June 2026.",
           "source": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-06-01",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.0-flash"
         },
         {
           "id": "gemini-2-0-flash-thinking",
@@ -476,7 +784,8 @@
           ],
           "notes": "Experimental reasoning model that exposed its thinking process.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-12-02"
         },
         {
           "id": "gemini-2-0-pro",
@@ -489,7 +798,9 @@
           ],
           "notes": "Experimental 2.0 Pro tier with 2M context; never reached general availability.",
           "source": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-12-09",
+          "facts_source": "https://aistudio.google.com/docs/changelog"
         },
         {
           "id": "gemini-2-0-flash-lite",
@@ -499,7 +810,19 @@
           "open_weights": false,
           "notes": "First Flash-Lite tier, the cheapest 2.0 model; shut down 1 June 2026.",
           "source": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-06-01",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.0-flash-lite"
         },
         {
           "id": "gemini-2-5-pro",
@@ -509,7 +832,19 @@
           "open_weights": false,
           "notes": "First 'thinking' Pro model; GA June 2025 and deprecated on the Gemini API in November 2026, with requests routed to 3.8 Flash.",
           "source": "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-01",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-pro"
         },
         {
           "id": "gemini-2-5-flash",
@@ -519,7 +854,19 @@
           "open_weights": false,
           "notes": "Hybrid-reasoning Flash model with a controllable thinking budget; requests routed to 3.5 Flash-Lite from 1 December 2026.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-12-01",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-flash"
         },
         {
           "id": "gemini-2-5-flash-lite",
@@ -529,7 +876,25 @@
           "open_weights": false,
           "notes": "Lowest-cost 2.5 model, still served (to prior 2.5 users) with no shutdown date.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite"
         },
         {
           "id": "gemini-2-5-deep-think",
@@ -549,7 +914,17 @@
           "open_weights": false,
           "notes": "Preview model specialised for controlling browser UIs; shut down July 2026.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-07-28",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-computer-use-preview-10-2025"
         },
         {
           "id": "gemini-3-pro",
@@ -559,7 +934,19 @@
           "open_weights": false,
           "notes": "Flagship Gemini 3 launch model; preview endpoint shut down 9 March 2026 in favour of 3.1 Pro.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "retired_on": "2026-03-09",
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3-pro-preview"
         },
         {
           "id": "gemini-3-deep-think",
@@ -582,7 +969,25 @@
           "open_weights": false,
           "notes": "Flash tier of Gemini 3; still served under a preview ID.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3-flash-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3-flash-preview"
         },
         {
           "id": "gemini-3-1-pro",
@@ -592,7 +997,25 @@
           "open_weights": false,
           "notes": "Upgraded Pro model with more than double 3 Pro's reasoning performance; remains the last Gemini 3-series Pro, still under a preview ID.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
         },
         {
           "id": "gemini-3-1-flash-lite",
@@ -602,7 +1025,25 @@
           "open_weights": false,
           "notes": "Fast, low-cost tier; GA 7 May 2026 with shutdown scheduled for May 2027.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite"
         },
         {
           "id": "gemini-3-5-flash",
@@ -612,7 +1053,18 @@
           "open_weights": false,
           "notes": "First Gemini 3.5 model, launched GA at I/O 2026; deprecated in October 2026 and routed to 3.6 Flash.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.5-flash"
         },
         {
           "id": "gemini-3-5-pro",
@@ -642,7 +1094,25 @@
           "open_weights": false,
           "notes": "Mid-2026 Flash refresh aimed at production agents.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.6-flash"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.6-flash"
         },
         {
           "id": "gemini-3-5-flash-lite",
@@ -652,7 +1122,25 @@
           "open_weights": false,
           "notes": "Current lightweight, lowest-cost general model.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
         },
         {
           "id": "gemini-3-7-flash",
@@ -662,7 +1150,18 @@
           "open_weights": false,
           "notes": "Workhorse coding/agent model that lasted eight weeks before being routed to 3.8 Flash.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.7-flash"
         },
         {
           "id": "gemini-3-8-flash-cyber",
@@ -682,7 +1181,25 @@
           "open_weights": false,
           "notes": "Current Flash model with stronger long-horizon software engineering.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
         },
         {
           "id": "gemini-4-argon",
@@ -695,7 +1212,18 @@
           ],
           "notes": "First Gemini 4 frontier reasoning model, replacing the cancelled 3.5 Pro; API GA 13 October and routed to Carbon from 15 December 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-argon"
         },
         {
           "id": "gemini-4-carbon",
@@ -705,7 +1233,25 @@
           "open_weights": false,
           "notes": "Most powerful Gemini 4 model, for long-horizon engineering and cyber defence; broadly available from 10 November 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-carbon"
         },
         {
           "id": "gemini-4-hydrogen",
@@ -715,7 +1261,25 @@
           "open_weights": false,
           "notes": "Speed- and efficiency-focused Gemini 4 model with four thinking levels; succeeded by Helium.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
         },
         {
           "id": "gemini-4-neon",
@@ -725,7 +1289,25 @@
           "open_weights": false,
           "notes": "Gemini 4 model pairing high-end reasoning with fast task completion.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-neon"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-neon"
         },
         {
           "id": "gemini-titanium",
@@ -745,7 +1327,25 @@
           "open_weights": false,
           "notes": "Fast, efficient successor to Hydrogen and the default in the Gemini app's Auto mode.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-helium"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-helium"
         }
       ]
     },
@@ -766,7 +1366,26 @@
           ],
           "notes": "Research agent exposed in the Gemini API, refreshed in April 2026.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/deep-research-preview-04-2026"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/deep-research-preview-04-2026"
         },
         {
           "id": "gemini-deep-research-max",
@@ -776,7 +1395,26 @@
           "open_weights": false,
           "notes": "Higher-effort autonomous research agent.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026"
         },
         {
           "id": "gemini-decision-1",
@@ -786,7 +1424,25 @@
           "open_weights": false,
           "notes": "First model for the Decisions API, returning calibrated probabilities instead of text.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-decision-1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-decision-1"
         },
         {
           "id": "gemini-decision-2",
@@ -796,7 +1452,25 @@
           "open_weights": false,
           "notes": "Multimodal decision model outputting calibrated scores for yes/no, multiple-choice and rubric questions.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-          "verified": true
+          "verified": true,
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-decision-2"
         }
       ]
     },
@@ -813,7 +1487,9 @@
           "open_weights": false,
           "notes": "First Live API model for real-time voice and video; shut down 9 December 2025.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-12-09",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "gemini-2-5-flash-tts",
@@ -823,7 +1499,21 @@
           "open_weights": false,
           "notes": "Controllable text-to-speech preview, scheduled to shut down 30 January 2027.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts"
         },
         {
           "id": "gemini-2-5-pro-tts",
@@ -833,7 +1523,21 @@
           "open_weights": false,
           "notes": "Higher-quality 2.5 text-to-speech preview, scheduled to shut down 30 January 2027.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts"
         },
         {
           "id": "gemini-2-5-flash-native-audio",
@@ -847,7 +1551,24 @@
           ],
           "notes": "Native-audio Live API model; latest snapshot December 2025, shutdown scheduled March 2027.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "video",
+            "text"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025"
         },
         {
           "id": "gemini-3-1-flash-live",
@@ -857,7 +1578,24 @@
           "open_weights": false,
           "notes": "Low-latency conversational audio model behind Search Live and Gemini Live.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-live/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview"
         },
         {
           "id": "gemini-3-1-flash-tts",
@@ -867,7 +1605,21 @@
           "open_weights": false,
           "notes": "Text-to-speech preview superseded by the 3.8 TTS models.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview"
         },
         {
           "id": "gemini-3-5-live-translate",
@@ -877,7 +1629,22 @@
           "open_weights": false,
           "notes": "Live speech-to-speech translation across 70+ languages that preserves intonation.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview"
         },
         {
           "id": "gemini-3-5-transcribe",
@@ -890,7 +1657,21 @@
           ],
           "notes": "Speech-to-text model with batch and live variants.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe"
         },
         {
           "id": "gemini-3-8-live",
@@ -900,7 +1681,24 @@
           "open_weights": false,
           "notes": "Fast audio model for everyday voice conversation.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.8-live"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.8-live"
         },
         {
           "id": "gemini-3-8-live-extended-thinking",
@@ -910,7 +1708,24 @@
           "open_weights": false,
           "notes": "Speech-to-speech model for multi-step reasoning.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking"
         },
         {
           "id": "gemini-3-8-flash-tts",
@@ -920,7 +1735,21 @@
           "open_weights": false,
           "notes": "Expressive text-to-speech with prompt-directed custom voices.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts"
         },
         {
           "id": "gemini-3-8-flash-lite-tts",
@@ -930,7 +1759,21 @@
           "open_weights": false,
           "notes": "Lower-cost expressive text-to-speech.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts"
         },
         {
           "id": "gemini-4-live",
@@ -940,7 +1783,25 @@
           "open_weights": false,
           "notes": "Gemini 4-generation real-time voice model.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-live"
         },
         {
           "id": "gemini-4-live-translate",
@@ -950,7 +1811,22 @@
           "open_weights": false,
           "notes": "Gemini 4-generation live speech translation model.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
         },
         {
           "id": "gemini-transcribe-1",
@@ -960,7 +1836,21 @@
           "open_weights": false,
           "notes": "Transcribes recordings up to eight hours in 93 languages with timestamps and diarisation.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
         },
         {
           "id": "gemini-transcribe-live-1",
@@ -970,7 +1860,21 @@
           "open_weights": false,
           "notes": "Real-time speech-to-text for voice agents in 88 languages.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
         },
         {
           "id": "gemini-live-1",
@@ -980,7 +1884,25 @@
           "open_weights": false,
           "notes": "Production voice model powering the Gemini app's global voice engine.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-live-1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-live-1"
         },
         {
           "id": "gemini-live-duplex-1",
@@ -990,7 +1912,23 @@
           "open_weights": false,
           "notes": "Full-duplex audio-visual model that can see, hear and speak simultaneously.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-live-duplex-1"
         }
       ]
     },
@@ -1007,7 +1945,9 @@
           "open_weights": false,
           "notes": "Experimental native image output in Gemini 2.0 Flash; shut down November 2025.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-11-14",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "nano-banana",
@@ -1020,7 +1960,23 @@
           ],
           "notes": "Gemini 2.5 Flash Image, the viral conversational image editor; shutdown scheduled for March 2027.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-2.5-flash-image"
         },
         {
           "id": "nano-banana-pro",
@@ -1033,7 +1989,23 @@
           ],
           "notes": "Gemini 3 Pro Image, with studio-quality output and accurate text rendering; GA 28 May 2026.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3-pro-image"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3-pro-image"
         },
         {
           "id": "nano-banana-2",
@@ -1046,7 +2018,24 @@
           ],
           "notes": "Gemini 3.1 Flash Image, combining Pro image capabilities with Flash speed; deprecation announced October 2026.",
           "source": "https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-image"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-image"
         },
         {
           "id": "nano-banana-2-lite",
@@ -1059,7 +2048,24 @@
           ],
           "notes": "Gemini 3.1 Flash-Lite Image, the fastest and cheapest Gemini image model.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image"
         },
         {
           "id": "nano-banana-2-1",
@@ -1069,7 +2075,24 @@
           "open_weights": false,
           "notes": "Incremental image model update and the first with a 'gemini-nano-banana' API ID.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1"
         },
         {
           "id": "nano-banana-3",
@@ -1079,7 +2102,24 @@
           "open_weights": false,
           "notes": "Adds object-level edits, layered and transparent outputs, and upscaling to 8K.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
         }
       ]
     },
@@ -1096,7 +2136,13 @@
           "open_weights": false,
           "notes": "Text-to-image diffusion model built on a frozen T5 text encoder.",
           "source": "https://arxiv.org/abs/2205.11487",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "parti",
@@ -1106,7 +2152,14 @@
           "open_weights": false,
           "notes": "Autoregressive text-to-image model scaled to 20B parameters.",
           "source": "https://arxiv.org/abs/2206.10789",
-          "verified": true
+          "verified": true,
+          "parameters": "20B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "dreambooth",
@@ -1116,7 +2169,14 @@
           "open_weights": false,
           "notes": "Subject-driven fine-tuning method for text-to-image diffusion models.",
           "source": "https://arxiv.org/abs/2208.12242",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "muse",
@@ -1126,7 +2186,14 @@
           "open_weights": false,
           "notes": "Masked generative Transformer for fast text-to-image generation.",
           "source": "https://arxiv.org/abs/2301.00704",
-          "verified": true
+          "verified": true,
+          "parameters": "900M, 3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "imagen-2",
@@ -1146,7 +2213,9 @@
           "open_weights": false,
           "notes": "Announced at I/O 2024 and released in August 2024; shut down on the Gemini API in November 2025.",
           "source": "https://blog.google/innovation-and-ai/products/google-generative-ai-veo-imagen-3/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-06-30",
+          "facts_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
         },
         {
           "id": "imagen-4",
@@ -1160,7 +2229,9 @@
           ],
           "notes": "Last Imagen generation; deprecated June 2026 and shut down in August 2026 in favour of Nano Banana.",
           "source": "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-08-17",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         }
       ]
     },
@@ -1177,7 +2248,13 @@
           "open_weights": false,
           "notes": "Cascaded diffusion text-to-video system.",
           "source": "https://arxiv.org/abs/2210.02303",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "phenaki",
@@ -1187,7 +2264,13 @@
           "open_weights": false,
           "notes": "Variable-length video generation from sequences of text prompts.",
           "source": "https://arxiv.org/abs/2210.02399",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "videopoet",
@@ -1197,7 +2280,13 @@
           "open_weights": false,
           "notes": "LLM-style autoregressive model for zero-shot video generation.",
           "source": "https://arxiv.org/abs/2312.14125",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "lumiere",
@@ -1207,7 +2296,13 @@
           "open_weights": false,
           "notes": "Space-time U-Net diffusion model for coherent video.",
           "source": "https://arxiv.org/abs/2401.12945",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ]
         },
         {
           "id": "veo",
@@ -1227,7 +2322,9 @@
           "open_weights": false,
           "notes": "Improved physics and 4K output; API endpoint shut down June 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/video-image-generation-update-december-2024/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-06-30",
+          "facts_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
         },
         {
           "id": "veo-3",
@@ -1240,7 +2337,9 @@
           ],
           "notes": "First Veo with natively generated synchronised audio; shut down June 2026.",
           "source": "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-06-30",
+          "facts_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
         },
         {
           "id": "veo-3-1",
@@ -1253,7 +2352,23 @@
           ],
           "notes": "Richer audio, reference images and scene extension; Gemini API endpoints deprecated October 2026 in favour of Gemini Omni.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vertex AI (Gemini Enterprise Agent Platform)",
+              "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate"
+            }
+          ],
+          "facts_source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate"
         },
         {
           "id": "veo-3-1-lite",
@@ -1273,7 +2388,9 @@
           "open_weights": false,
           "notes": "First Gemini Omni any-to-any model, starting with video; announced at I/O and in API preview from 30 June 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-10-22",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "gemini-omni-1-1-flash",
@@ -1283,7 +2400,9 @@
           "open_weights": false,
           "notes": "Added scene extension, frame interpolation and 4K upscaling; routed to 1.2 from December 2026.",
           "source": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-12-10",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "gemini-omni-1-2-flash",
@@ -1293,7 +2412,25 @@
           "open_weights": false,
           "notes": "Native 15-second clips with multi-turn conversational editing at 30% lower cost.",
           "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-omni-flash"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-omni-flash"
         }
       ]
     },
@@ -1310,7 +2447,13 @@
           "open_weights": false,
           "notes": "Language-modelling approach to audio generation.",
           "source": "https://arxiv.org/abs/2209.03143",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "musiclm",
@@ -1320,7 +2463,13 @@
           "open_weights": false,
           "notes": "Text-to-music model later offered in AI Test Kitchen.",
           "source": "https://arxiv.org/abs/2301.11325",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "lyria",
@@ -1340,7 +2489,21 @@
           "open_weights": false,
           "notes": "High-fidelity music model for Music AI Sandbox and Vertex AI.",
           "source": "https://deepmind.google/blog/music-ai-sandbox-now-with-new-features-and-broader-access/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vertex AI",
+              "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/lyria/lyria-002"
+            }
+          ],
+          "facts_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/lyria/lyria-002"
         },
         {
           "id": "lyria-realtime",
@@ -1350,7 +2513,15 @@
           "open_weights": false,
           "notes": "Interactive streaming music model; experimental API shut down 15 December 2026.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-12-15",
+          "facts_source": "https://aistudio.google.com/docs/models/lyria-realtime-exp"
         },
         {
           "id": "lyria-3",
@@ -1363,7 +2534,23 @@
           ],
           "notes": "Generates 30-second tracks from text or images in the Gemini app.",
           "source": "https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/lyria-3-clip-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/lyria-3-clip-preview"
         },
         {
           "id": "lyria-3-pro",
@@ -1373,7 +2560,23 @@
           "open_weights": false,
           "notes": "Tracks up to three minutes with structural control over sections.",
           "source": "https://blog.google/innovation-and-ai/technology/ai/lyria-3-pro/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/lyria-3-pro-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/lyria-3-pro-preview"
         },
         {
           "id": "lyria-3-5",
@@ -1383,7 +2586,23 @@
           "open_weights": false,
           "notes": "Improved musicality, lyrics and vocals for Google Flow Music; API GA 3 September 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/lyria-3.5"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/lyria-3.5"
         },
         {
           "id": "lyria-4",
@@ -1393,7 +2612,23 @@
           "open_weights": false,
           "notes": "Plans tracks in timestamped sections and lets users revise a single section or stem.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio",
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/lyria-4"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/lyria-4"
         }
       ]
     },
@@ -1410,7 +2645,13 @@
           "open_weights": false,
           "notes": "Autoregressive raw-audio generative model that transformed text-to-speech.",
           "source": "https://deepmind.google/blog/wavenet-a-generative-model-for-raw-audio/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "tacotron",
@@ -1420,7 +2661,13 @@
           "open_weights": false,
           "notes": "End-to-end text-to-spectrogram speech synthesis.",
           "source": "https://arxiv.org/abs/1703.10135",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "parallel-wavenet",
@@ -1438,6 +2685,12 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/1711.10433"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
           ]
         },
         {
@@ -1448,7 +2701,13 @@
           "open_weights": false,
           "notes": "Tacotron with a WaveNet vocoder reaching near-human naturalness.",
           "source": "https://arxiv.org/abs/1712.05884",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "soundstream",
@@ -1458,7 +2717,13 @@
           "open_weights": false,
           "notes": "Neural audio codec underpinning AudioLM and Lyra.",
           "source": "https://arxiv.org/abs/2107.03312",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "usm",
@@ -1471,7 +2736,13 @@
           ],
           "notes": "Universal Speech Model, a 2B-parameter ASR model covering 300+ languages.",
           "source": "https://arxiv.org/abs/2303.01037",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "soundstorm",
@@ -1501,7 +2772,21 @@
           "open_weights": false,
           "notes": "Second-generation Cloud speech-to-text model.",
           "source": "https://cloud.google.com/speech-to-text/v2/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cloud Speech-to-Text API",
+              "url": "https://cloud.google.com/speech-to-text/v2/docs/chirp_2-model"
+            }
+          ],
+          "facts_source": "https://cloud.google.com/speech-to-text/v2/docs/chirp_2-model"
         },
         {
           "id": "chirp-3",
@@ -1515,7 +2800,21 @@
           ],
           "notes": "Cloud speech model family spanning transcription, HD voices and instant custom voice.",
           "source": "https://cloud.google.com/speech-to-text/v2/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cloud Speech-to-Text API",
+              "url": "https://cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
+            }
+          ],
+          "facts_source": "https://cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
         }
       ]
     },
@@ -1556,7 +2855,15 @@
           "open_weights": false,
           "notes": "Gemini API text embedding model, shut down 14 January 2026.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "retired_on": "2026-01-14",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "gemini-embedding",
@@ -1570,7 +2877,21 @@
           ],
           "notes": "First Gemini-based embedding model (gemini-embedding-001, GA July 2025), served until 2028.",
           "source": "https://aistudio.google.com/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-embedding-001"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-embedding-001"
         },
         {
           "id": "gemini-embedding-2",
@@ -1580,7 +2901,24 @@
           "open_weights": false,
           "notes": "Natively multimodal embedding model, GA 22 April 2026.",
           "source": "https://aistudio.google.com/docs/deprecations.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-embedding-2"
         }
       ]
     },
@@ -1602,7 +2940,23 @@
           ],
           "notes": "First open-weights family built from Gemini research.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-7b-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-1/"
         },
         {
           "id": "codegemma",
@@ -1618,7 +2972,23 @@
           ],
           "notes": "Gemma variants for code completion and generation.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/codegemma-7b-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/codegemma-7b-it"
         },
         {
           "id": "recurrentgemma",
@@ -1632,7 +3002,23 @@
           ],
           "notes": "Gemma built on the Griffin recurrent architecture.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/recurrentgemma-2b-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/recurrentgemma/model-card/"
         },
         {
           "id": "paligemma",
@@ -1656,7 +3042,24 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2407.07726"
             }
-          ]
+          ],
+          "license": "Gemma Terms of Use",
+          "parameters": "3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/paligemma-3b-pt-224"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/paligemma/model-card-v1/"
         },
         {
           "id": "gemma-2",
@@ -1672,7 +3075,23 @@
           ],
           "notes": "Second generation with a strong 27B flagship.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 9B, 27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-2-9b-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-2/"
         },
         {
           "id": "shieldgemma",
@@ -1682,7 +3101,23 @@
           "open_weights": true,
           "notes": "Safety-classifier models built on Gemma 2.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 9B, 27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/shieldgemma-2b"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/shieldgemma/model-card-v1/"
         },
         {
           "id": "datagemma",
@@ -1692,7 +3127,23 @@
           "open_weights": true,
           "notes": "Gemma grounded in Data Commons statistics via RIG and RAG.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/datagemma-rag-27b-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/datagemma-rag-27b-it"
         },
         {
           "id": "gemma-aps",
@@ -1706,7 +3157,23 @@
           ],
           "notes": "Gemma tuned for abstractive proposition segmentation.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "2B, 7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-7b-aps-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-aps/"
         },
         {
           "id": "paligemma-2",
@@ -1722,7 +3189,24 @@
           ],
           "notes": "PaliGemma rebuilt on Gemma 2 at three sizes and resolutions.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "3B, 10B, 28B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/paligemma2-3b-pt-224"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/paligemma/model-card-v2/"
         },
         {
           "id": "txgemma",
@@ -1732,7 +3216,23 @@
           "open_weights": true,
           "notes": "Gemma-based models for therapeutic-development prediction tasks.",
           "source": "https://developers.googleblog.com/en/introducing-txgemma-open-models-improving-therapeutics-development/",
-          "verified": true
+          "verified": true,
+          "license": "Health AI Developer Foundations Terms of Use",
+          "parameters": "2B, 9B, 27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/txgemma-2b-predict"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/txgemma-2b-predict"
         },
         {
           "id": "gemma-3",
@@ -1749,7 +3249,25 @@
           ],
           "notes": "Multimodal generation with a 128K context and 140+ languages.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "270M, 1B, 4B, 12B, 27B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-3-27b-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-3/"
         },
         {
           "id": "shieldgemma-2",
@@ -1759,7 +3277,24 @@
           "open_weights": true,
           "notes": "Image-safety classifier built on Gemma 3.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/shieldgemma-2-4b-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/shieldgemma/model-card-v2/"
         },
         {
           "id": "dolphingemma",
@@ -1785,7 +3320,24 @@
           ],
           "notes": "Open Gemma 3 variants for medical text and image comprehension.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Health AI Developer Foundations Terms of Use",
+          "parameters": "4B, 27B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/medgemma-4b-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/medgemma-4b-it"
         },
         {
           "id": "gemma-3n",
@@ -1799,7 +3351,26 @@
           ],
           "notes": "Mobile-first multimodal model with audio input and a MatFormer architecture.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "E2B, E4B",
+          "context_window": 32000,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-3n-E4B-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-3n/model-card/"
         },
         {
           "id": "t5gemma",
@@ -1809,7 +3380,22 @@
           "open_weights": true,
           "notes": "Encoder-decoder models adapted from Gemma decoders.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/t5gemma-2b-2b-ul2-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/t5gemma-2b-2b-ul2-it"
         },
         {
           "id": "embeddinggemma",
@@ -1819,7 +3405,23 @@
           "open_weights": true,
           "notes": "308M-parameter on-device text embedding model.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "308M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/embeddinggemma-300m"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/embeddinggemma/model-card-v1/"
         },
         {
           "id": "vaultgemma",
@@ -1829,7 +3431,22 @@
           "open_weights": true,
           "notes": "1B Gemma trained from scratch with differential privacy.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/vaultgemma-1b"
+            }
+          ]
         },
         {
           "id": "c2s-scale",
@@ -1839,7 +3456,16 @@
           "open_weights": true,
           "notes": "27B Gemma-based single-cell model that produced a validated cancer-therapy hypothesis.",
           "source": "https://blog.google/innovation-and-ai/products/google-gemma-ai-cancer-therapy-discovery/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "27B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B"
         },
         {
           "id": "functiongemma",
@@ -1849,7 +3475,24 @@
           "open_weights": true,
           "notes": "270M model specialised for function calling on device.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "270M",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/functiongemma-270m-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/functiongemma/model-card/"
         },
         {
           "id": "t5gemma-2",
@@ -1864,7 +3507,23 @@
           ],
           "notes": "Multimodal encoder-decoder models based on Gemma 3.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "270M-270M, 1B-1B, 4B-4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/t5gemma-2-4b-4b"
+            }
+          ]
         },
         {
           "id": "medgemma-1-5",
@@ -1874,7 +3533,24 @@
           "open_weights": true,
           "notes": "Updated 4B medical model with broader imaging support.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Health AI Developer Foundations Terms of Use",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/medgemma-1.5-4b-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/medgemma-1.5-4b-it"
         },
         {
           "id": "translategemma",
@@ -1889,7 +3565,23 @@
           ],
           "notes": "Open translation models in three sizes.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Gemma Terms of Use",
+          "parameters": "4B, 12B, 27B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/translategemma-27b-it"
+            }
+          ]
         },
         {
           "id": "gemma-4",
@@ -1907,7 +3599,27 @@
           ],
           "notes": "Apache 2.0-licensed generation built from Gemini 3 research, from phone-sized to a 31B flagship.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "E2B, E4B, 12B, 26B A4B, 31B",
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/gemma-4-31B-it"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/gemma-4/model-card/"
         },
         {
           "id": "embeddinggemma-2",
@@ -1925,7 +3637,27 @@
               "relation": "architecture",
               "source": "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "740M",
+          "context_window": 8192,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/embeddinggemma-2"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/embeddinggemma/model-card-v2/"
         },
         {
           "id": "cellgemma",
@@ -1938,7 +3670,24 @@
           ],
           "notes": "Open foundation model predicting how human cells respond to candidate medicines.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8B",
+          "context_window": 16000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/cellgemma-e4b"
+            }
+          ],
+          "facts_source": "https://gemma.ai/models/cellgemma/model-card/"
         },
         {
           "id": "medgemma-2",
@@ -1960,7 +3709,17 @@
               "relation": "fine-tune",
               "source": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
             }
-          ]
+          ],
+          "license": "Health AI Developer Foundations Terms of Use",
+          "parameters": "E4B, 26B A4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/medgemma-2-E4B-it"
         },
         {
           "id": "embeddinggemma-for-biomedicine",
@@ -1970,7 +3729,24 @@
           "open_weights": true,
           "notes": "Biomedical text-and-image embedding model shipped as a 740M unified checkpoint.",
           "source": "https://gemma.ai/models/releases/",
-          "verified": true
+          "verified": true,
+          "license": "Health AI Developer Foundations Terms of Use",
+          "parameters": "740M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/embeddinggemma-biomed"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/embeddinggemma-biomed"
         }
       ]
     },
@@ -1991,7 +3767,10 @@
           ],
           "notes": "ILSVRC-2014-winning convolutional network.",
           "source": "https://arxiv.org/abs/1409.4842",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ]
         },
         {
           "id": "mobilenet",
@@ -2005,7 +3784,10 @@
           ],
           "notes": "Efficient convolutional networks for mobile vision.",
           "source": "https://arxiv.org/abs/1704.04861",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ]
         },
         {
           "id": "efficientnet",
@@ -2015,7 +3797,19 @@
           "open_weights": true,
           "notes": "Compound-scaled convolutional networks.",
           "source": "https://arxiv.org/abs/1905.11946",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/efficientnet-b0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/efficientnet-b0"
         },
         {
           "id": "bit",
@@ -2025,7 +3819,19 @@
           "open_weights": true,
           "notes": "Big Transfer, large-scale supervised pretraining for vision.",
           "source": "https://arxiv.org/abs/1912.11370",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/bit-50"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/bit-50"
         },
         {
           "id": "simclr",
@@ -2035,7 +3841,10 @@
           "open_weights": true,
           "notes": "Simple contrastive framework for self-supervised visual representations.",
           "source": "https://arxiv.org/abs/2002.05709",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ]
         },
         {
           "id": "vit",
@@ -2050,7 +3859,19 @@
           ],
           "notes": "Vision Transformer, applying a pure Transformer to image patches.",
           "source": "https://arxiv.org/abs/2010.11929",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/vit-base-patch16-224"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/vit-base-patch16-224"
         },
         {
           "id": "align",
@@ -2060,7 +3881,14 @@
           "open_weights": false,
           "notes": "Noisy-text contrastive image-text model trained on 1.8B pairs.",
           "source": "https://arxiv.org/abs/2102.05918",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ]
         },
         {
           "id": "perceiver",
@@ -2073,7 +3901,16 @@
           ],
           "notes": "DeepMind's modality-agnostic attention architecture, extended by Perceiver IO.",
           "source": "https://arxiv.org/abs/2103.03206",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepmind/language-perceiver"
+            }
+          ],
+          "facts_source": "https://huggingface.co/deepmind/language-perceiver"
         },
         {
           "id": "flamingo",
@@ -2083,7 +3920,15 @@
           "open_weights": false,
           "notes": "DeepMind few-shot visual language model.",
           "source": "https://arxiv.org/abs/2204.14198",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "coca",
@@ -2093,7 +3938,14 @@
           "open_weights": false,
           "notes": "Contrastive captioner image-text foundation model.",
           "source": "https://arxiv.org/abs/2205.01917",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "owl-vit",
@@ -2106,7 +3958,20 @@
           ],
           "notes": "Open-vocabulary object detector built on ViT.",
           "source": "https://arxiv.org/abs/2205.06230",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/owlvit-base-patch32"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/owlvit-base-patch32"
         },
         {
           "id": "pali",
@@ -2116,7 +3981,14 @@
           "open_weights": false,
           "notes": "Jointly scaled multilingual language-image model.",
           "source": "https://arxiv.org/abs/2209.06794",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "siglip",
@@ -2126,7 +3998,23 @@
           "open_weights": true,
           "notes": "Sigmoid-loss image-text pretraining, a widely used open vision encoder.",
           "source": "https://arxiv.org/abs/2303.15343",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/siglip-so400m-patch14-384"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/siglip-so400m-patch14-384"
         },
         {
           "id": "pali-x",
@@ -2136,7 +4024,14 @@
           "open_weights": false,
           "notes": "55B-parameter scaled-up PaLI.",
           "source": "https://arxiv.org/abs/2305.18565",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "pali-3",
@@ -2146,7 +4041,15 @@
           "open_weights": false,
           "notes": "Smaller 5B PaLI using a SigLIP vision encoder.",
           "source": "https://arxiv.org/abs/2310.09199",
-          "verified": true
+          "verified": true,
+          "parameters": "5B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "siglip-2",
@@ -2156,7 +4059,24 @@
           "open_weights": true,
           "notes": "Multilingual vision-language encoders with improved localisation and dense features.",
           "source": "https://arxiv.org/abs/2502.14786",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "86M, 303M, 400M, 1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/siglip2-so400m-patch14-384"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/siglip2-so400m-patch14-384"
         }
       ]
     },
@@ -2337,7 +4257,8 @@
           "open_weights": false,
           "notes": "Generative interactive environments learned from unlabelled video.",
           "source": "https://arxiv.org/abs/2402.15391",
-          "verified": true
+          "verified": true,
+          "parameters": "11B"
         },
         {
           "id": "genie-2",
@@ -2367,7 +4288,24 @@
           "open_weights": false,
           "notes": "Real-time interactive world simulation with native audio; in Project Genie and GA in the Gemini API since 19 November 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "action"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/genie-4"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/genie-4"
         }
       ]
     },
@@ -2384,7 +4322,23 @@
           "open_weights": true,
           "notes": "Robotics Transformer for real-world control at scale.",
           "source": "https://arxiv.org/abs/2212.06817",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-research/robotics_transformer"
+            }
+          ],
+          "facts_source": "https://github.com/google-research/robotics_transformer"
         },
         {
           "id": "robocat",
@@ -2426,6 +4380,13 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2307.15818"
             }
+          ],
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
           ]
         },
         {
@@ -2440,7 +4401,23 @@
           ],
           "notes": "Models trained on the cross-embodiment Open X-Embodiment dataset.",
           "source": "https://arxiv.org/abs/2310.08864",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/open_x_embodiment"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/open_x_embodiment"
         },
         {
           "id": "gemini-robotics",
@@ -2472,7 +4449,9 @@
           ],
           "notes": "Embodied-reasoning model for spatial understanding and planning.",
           "source": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-08-31",
+          "facts_source": "https://aistudio.google.com/docs/deprecations"
         },
         {
           "id": "gemini-robotics-on-device",
@@ -2518,7 +4497,24 @@
           ],
           "notes": "Most capable embodied-reasoning model, in public preview in the Gemini API.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Gemini API",
+              "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview"
+            }
+          ],
+          "facts_source": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview"
         },
         {
           "id": "gemini-robotics-2-5",
@@ -2545,7 +4541,16 @@
           "open_weights": true,
           "notes": "Deep-learning variant caller for sequencing data.",
           "source": "https://research.google/blog/deepvariant-highly-accurate-genomes-with-deep-neural-networks/",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google/deepvariant"
+            }
+          ],
+          "facts_source": "https://github.com/google/deepvariant"
         },
         {
           "id": "alphafold",
@@ -2568,7 +4573,16 @@
           ],
           "notes": "Solved single-chain protein structure prediction at CASP14; code and weights opened July 2021.",
           "source": "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/alphafold"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/alphafold"
         },
         {
           "id": "enformer",
@@ -2618,7 +4632,15 @@
           "open_weights": false,
           "notes": "Unified DNA sequence model predicting regulatory effects of variants.",
           "source": "https://deepmind.google/discover/blog/alphagenome-ai-for-better-understanding-the-genome/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "AlphaGenome API",
+              "url": "https://github.com/google-deepmind/alphagenome"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/alphagenome"
         },
         {
           "id": "alphaprotein-novo",
@@ -2716,7 +4738,16 @@
           ],
           "notes": "Neuro-symbolic solver for olympiad geometry.",
           "source": "https://www.nature.com/articles/s41586-023-06747-5",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/alphageometry"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/alphageometry"
         },
         {
           "id": "alphaproof",
@@ -2736,7 +4767,15 @@
           "open_weights": true,
           "notes": "RL chip-floorplanning method used for TPU layouts, first published in Nature in 2021.",
           "source": "https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-research/circuit_training"
+            }
+          ],
+          "facts_source": "https://github.com/google-research/circuit_training"
         },
         {
           "id": "alphaqubit",
@@ -2820,7 +4859,15 @@
           "open_weights": true,
           "notes": "Graph neural network producing 10-day global forecasts in under a minute.",
           "source": "https://arxiv.org/abs/2212.12794",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/weathernext"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/weathernext"
         },
         {
           "id": "neuralgcm",
@@ -2830,7 +4877,16 @@
           "open_weights": true,
           "notes": "Hybrid physics and machine-learning atmospheric model.",
           "source": "https://arxiv.org/abs/2311.07222",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-sa-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/neuralgcm/neuralgcm"
+            }
+          ],
+          "facts_source": "https://github.com/neuralgcm/neuralgcm"
         },
         {
           "id": "gencast",
@@ -2840,7 +4896,15 @@
           "open_weights": true,
           "notes": "Diffusion-based probabilistic ensemble weather model.",
           "source": "https://arxiv.org/abs/2312.15796",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/weathernext"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/weathernext"
         },
         {
           "id": "weathernext",
@@ -2874,7 +4938,16 @@
           "open_weights": true,
           "notes": "Eight-times-faster forecasting with hourly resolution; open-sourced for research in August 2026.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/google-deepmind/weathernext"
+            }
+          ],
+          "facts_source": "https://github.com/google-deepmind/weathernext"
         },
         {
           "id": "weathernext-3",
@@ -2919,6 +4992,12 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2212.13138"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
           ]
         },
         {
@@ -2937,6 +5016,12 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2305.09617"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
           ]
         },
         {
@@ -2998,7 +5083,15 @@
           ],
           "notes": "Decoder-only foundation model for time-series forecasting, with open weights since 2024.",
           "source": "https://arxiv.org/abs/2310.10688",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/google/timesfm-2.5-200m-pytorch"
+            }
+          ],
+          "facts_source": "https://huggingface.co/google/timesfm-2.5-200m-pytorch"
         }
       ]
     }

@@ -28,6 +28,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/teknium/OpenHermes-13B"
             }
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/teknium/OpenHermes-13B"
+            }
           ]
         },
         {
@@ -46,6 +60,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/teknium/OpenHermes-2-Mistral-7B"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/teknium/OpenHermes-2-Mistral-7B"
+            }
           ]
         },
         {
@@ -63,6 +91,21 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B"
             }
           ]
         }

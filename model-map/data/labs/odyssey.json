@@ -83,7 +83,19 @@
           ],
           "notes": "Foundation world model pitched as general-purpose physical intelligence for robots, vehicles and drones; opened for public use on 2026-10-08.",
           "source": "https://odyssey.systems/introducing-odyssey-3",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Odyssey",
+              "url": "https://experience.odyssey.systems"
+            },
+            {
+              "kind": "api",
+              "label": "Odyssey API",
+              "url": "https://developer.odyssey.ml"
+            }
+          ]
         }
       ]
     },

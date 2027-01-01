@@ -36,7 +36,21 @@
           ],
           "notes": "First open-weight Qwen models, starting with Qwen-7B.",
           "source": "https://huggingface.co/Qwen/Qwen-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "7.72B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-7B"
+            }
+          ]
         },
         {
           "id": "tongyi-qianwen-2-0",
@@ -66,7 +80,21 @@
           ],
           "notes": "Refreshed open family from 0.5B to 110B with 32K context.",
           "source": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
-          "verified": true
+          "verified": true,
+          "parameters": "72.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat"
+            }
+          ]
         },
         {
           "id": "tongyi-qianwen-2-5",
@@ -93,7 +121,21 @@
           ],
           "notes": "Open family from 0.5B to 72B with a 57B MoE variant.",
           "source": "https://huggingface.co/Qwen/Qwen2-72B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "72.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2-72B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen2-5",
@@ -115,7 +157,22 @@
           ],
           "notes": "Widely adopted open family (0.5B-72B) that became a common base for fine-tunes and distillations.",
           "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwq-32b-preview",
@@ -125,7 +182,22 @@
           "open_weights": true,
           "notes": "Experimental open reasoning model.",
           "source": "https://huggingface.co/Qwen/QwQ-32B-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/QwQ-32B-Preview"
+            }
+          ]
         },
         {
           "id": "qvq-72b-preview",
@@ -145,6 +217,21 @@
               "name": "Qwen2-VL-72B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/Qwen/QVQ-72B-Preview"
+            }
+          ],
+          "parameters": "73.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/QVQ-72B-Preview"
             }
           ]
         },
@@ -166,7 +253,22 @@
           "open_weights": true,
           "notes": "32B RL-trained reasoning model claimed to rival DeepSeek-R1.",
           "source": "https://huggingface.co/Qwen/QwQ-32B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/QwQ-32B"
+            }
+          ]
         },
         {
           "id": "qwen3",
@@ -187,7 +289,22 @@
           ],
           "notes": "Hybrid-thinking open family under Apache 2.0, with dense models from 0.6B to 32B and two MoEs.",
           "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "235B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B"
+            }
+          ]
         },
         {
           "id": "qwen3-max",
@@ -215,7 +332,22 @@
           ],
           "notes": "Preview of a hybrid linear-attention, ultra-sparse MoE architecture.",
           "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "81.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen3guard",
@@ -229,7 +361,22 @@
           ],
           "notes": "Safety moderation models in generative and streaming variants.",
           "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B"
+            }
+          ]
         },
         {
           "id": "qwen3-5",
@@ -251,7 +398,29 @@
           ],
           "notes": "Natively multimodal generation led by the open Qwen3.5-397B-A17B (hosted as Qwen3.5-Plus).",
           "source": "https://www.alibabagroup.com/document-1960233590314762240",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3.5-27B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Qwen/Qwen3.5-27B"
         },
         {
           "id": "qwen3-6-plus",
@@ -264,7 +433,24 @@
           ],
           "notes": "Hosted flagship aimed at enterprise agentic coding and reasoning.",
           "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen3-6-35b-a3b",
@@ -277,7 +463,31 @@
           ],
           "notes": "Open-weight Qwen3.6 models for agentic coding on local hardware.",
           "source": "https://www.alibabacloud.com/blog/alibaba-open-sources-qwen3-6-35b-a3b-wan2-7-tops-design-arena_603042",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "35B",
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
         },
         {
           "id": "qwen3-6-max-preview",
@@ -300,7 +510,24 @@
           ],
           "notes": "Closed agent-focused flagship ('The Agent Frontier') with no open weights.",
           "source": "https://tech-insider.org/au/qwen3-7-max-launch-2026/",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen3-7-plus",
@@ -310,7 +537,24 @@
           "open_weights": false,
           "notes": "Lighter, cheaper tier of the Qwen3.7 generation.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen3-7-flash",
@@ -320,7 +564,24 @@
           "open_weights": false,
           "notes": "Fast low-cost Qwen3.7 tier.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen3-8-max",
@@ -333,7 +594,21 @@
           ],
           "notes": "2.4T-parameter MoE (95B active) and the first Max-class Qwen released as open weights, as Qwen3.8-2.4T-A95B.",
           "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
-          "verified": true
+          "verified": true,
+          "parameters": "2.45e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+            }
+          ]
         },
         {
           "id": "qwen3-8-27b",
@@ -343,7 +618,26 @@
           "open_weights": true,
           "notes": "Open 27B dense model of the Qwen3.8 generation.",
           "source": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "27B",
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Qwen/Qwen3.8-27B"
         },
         {
           "id": "qwen3-8-flash",
@@ -353,7 +647,24 @@
           "open_weights": false,
           "notes": "Hosted fast tier of Qwen3.8.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen3-8-flash-next",
@@ -363,7 +674,22 @@
           "open_weights": true,
           "notes": "Open experimental preview of the Qwen4 architecture.",
           "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
-          "verified": true
+          "verified": true,
+          "parameters": "180B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+            }
+          ]
         },
         {
           "id": "qwen4-max",
@@ -376,7 +702,24 @@
           ],
           "notes": "Ultra-sparse flagship of the Qwen4 series for long-horizon agentic work, preceded by a short Qwen4-Max-Preview.",
           "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model"
         },
         {
           "id": "qwen4-35b-a3b",
@@ -386,7 +729,23 @@
           "open_weights": true,
           "notes": "First open-weight Qwen4 model, with hybrid linear/sparse attention and a native 1M-token context under Apache 2.0.",
           "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "56.8B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            }
+          ]
         }
       ]
     },
@@ -408,7 +767,20 @@
           ],
           "notes": "First Qwen vision-language model with grounding and text reading.",
           "source": "https://huggingface.co/Qwen/Qwen-VL",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-VL"
+            }
+          ]
         },
         {
           "id": "qwen2-vl",
@@ -423,7 +795,23 @@
           ],
           "notes": "Dynamic-resolution VLM able to understand videos over 20 minutes long.",
           "source": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen2-5-vl",
@@ -439,7 +827,22 @@
           ],
           "notes": "Adds document parsing, precise localisation and computer-use agent abilities.",
           "source": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "73.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen3-vl",
@@ -459,7 +862,23 @@
           ],
           "notes": "Vision-language generation of Qwen3 with 256K context and visual agent skills.",
           "source": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "236B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+            }
+          ]
         }
       ]
     },
@@ -480,7 +899,15 @@
           ],
           "notes": "End-to-end Thinker-Talker model that takes text, image, audio and video and streams speech.",
           "source": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "10.7B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B"
+            }
+          ]
         },
         {
           "id": "qwen3-omni",
@@ -496,7 +923,15 @@
           ],
           "notes": "Natively omni-modal Qwen3 model with real-time speech output.",
           "source": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "35.3B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen3-5-omni",
@@ -510,7 +945,25 @@
           ],
           "notes": "Hosted omni-modal models in Plus and Flash tiers with realtime variants.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/omni"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/omni"
         },
         {
           "id": "qwen3-8-omni-flash",
@@ -523,7 +976,24 @@
           ],
           "notes": "Hosted omni-modal model of the Qwen3.8 generation.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/omni"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/omni"
         }
       ]
     },
@@ -540,7 +1010,21 @@
           "open_weights": true,
           "notes": "7B code-specialised model built on Qwen1.5.",
           "source": "https://huggingface.co/Qwen/CodeQwen1.5-7B",
-          "verified": true
+          "verified": true,
+          "parameters": "7.25B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/CodeQwen1.5-7B"
+            }
+          ]
         },
         {
           "id": "qwen2-5-coder",
@@ -558,7 +1042,22 @@
           ],
           "notes": "Open code family whose 32B model matched GPT-4o on coding benchmarks at release.",
           "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen3-coder",
@@ -574,7 +1073,22 @@
           ],
           "notes": "480B MoE agentic coding model released with the Qwen Code CLI.",
           "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "480B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct"
+            }
+          ]
         },
         {
           "id": "qwen3-coder-next",
@@ -587,7 +1101,22 @@
           ],
           "notes": "Open coding-agent model built for local development.",
           "source": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "79.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+            }
+          ]
         }
       ]
     },
@@ -607,7 +1136,21 @@
           ],
           "notes": "Universal audio-understanding language model.",
           "source": "https://huggingface.co/Qwen/Qwen-Audio",
-          "verified": true
+          "verified": true,
+          "parameters": "8.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Audio"
+            }
+          ]
         },
         {
           "id": "qwen2-audio",
@@ -620,7 +1163,23 @@
           ],
           "notes": "Adds voice chat and audio analysis modes.",
           "source": "https://huggingface.co/Qwen/Qwen2-Audio-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.4B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen2-Audio-7B"
+            }
+          ]
         },
         {
           "id": "qwen3-livetranslate-flash",
@@ -634,7 +1193,23 @@
           ],
           "notes": "Real-time audio-video simultaneous interpretation model.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/omni"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/omni"
         },
         {
           "id": "qwen3-tts",
@@ -651,7 +1226,22 @@
           ],
           "notes": "Open TTS family with voice cloning and voice design, after hosted Qwen3-TTS-Flash in 2025.",
           "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.92B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+            }
+          ]
         },
         {
           "id": "qwen3-asr",
@@ -667,7 +1257,22 @@
           ],
           "notes": "Open multilingual speech recognition models with a forced aligner.",
           "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.35B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+            }
+          ]
         },
         {
           "id": "qwen-audio-3-0",
@@ -684,7 +1289,15 @@
           ],
           "notes": "Hosted speech suite covering TTS, ASR and realtime voice.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
         },
         {
           "id": "qwen-audio-3-1",
@@ -702,7 +1315,15 @@
           ],
           "notes": "Updated speech suite shown at Apsara 2026, including TTS-Next for cinematic soundscapes.",
           "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
         },
         {
           "id": "qwen-audio-4",
@@ -717,7 +1338,15 @@
           ],
           "notes": "Fourth-generation hosted speech models for ASR, TTS and live voice.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/s2s-model"
         }
       ]
     },
@@ -734,7 +1363,26 @@
           "open_weights": true,
           "notes": "Non-autoregressive speech recognition model at the core of the FunASR toolkit.",
           "source": "https://arxiv.org/abs/2206.08317",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/asr-model"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/funasr/paraformer-zh"
+            }
+          ],
+          "facts_source": "https://huggingface.co/funasr/paraformer-zh"
         },
         {
           "id": "cosyvoice",
@@ -749,7 +1397,23 @@
           ],
           "notes": "Zero-shot multilingual TTS based on supervised semantic tokens.",
           "source": "https://arxiv.org/abs/2407.05407",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M"
+            }
+          ],
+          "facts_source": "https://huggingface.co/FunAudioLLM/CosyVoice-300M"
         },
         {
           "id": "sensevoice",
@@ -759,7 +1423,20 @@
           "open_weights": true,
           "notes": "Multilingual speech understanding model with emotion and audio-event detection.",
           "source": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+            }
+          ]
         },
         {
           "id": "cosyvoice-2",
@@ -769,7 +1446,28 @@
           "open_weights": true,
           "notes": "Streaming-capable successor with lower latency.",
           "source": "https://arxiv.org/abs/2412.10117",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/tts-model"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
         },
         {
           "id": "thinksound",
@@ -779,7 +1477,15 @@
           "open_weights": true,
           "notes": "Video-to-audio generation guided by chain-of-thought reasoning.",
           "source": "https://huggingface.co/FunAudioLLM/ThinkSound",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/ThinkSound"
+            }
+          ]
         },
         {
           "id": "cosyvoice-3",
@@ -793,7 +1499,21 @@
           ],
           "notes": "In-the-wild zero-shot TTS, released as Fun-CosyVoice3-0.5B.",
           "source": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+            }
+          ]
         },
         {
           "id": "fun-asr-nano",
@@ -806,7 +1526,21 @@
           ],
           "notes": "End-to-end speech recognition model trained on large-scale real-world audio.",
           "source": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512"
+            }
+          ]
         },
         {
           "id": "fun-audio-chat",
@@ -816,7 +1550,16 @@
           "open_weights": true,
           "notes": "8B speech-to-speech conversational model.",
           "source": "https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.45B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B"
+            }
+          ]
         },
         {
           "id": "fun-cineforge",
@@ -826,7 +1569,21 @@
           "open_weights": true,
           "notes": "Film-dubbing speech generation model.",
           "source": "https://huggingface.co/FunAudioLLM/Fun-CineForge",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/Fun-CineForge"
+            }
+          ]
         },
         {
           "id": "prismaudio",
@@ -836,7 +1593,21 @@
           "open_weights": true,
           "notes": "Video-to-audio generation successor to ThinkSound.",
           "source": "https://huggingface.co/FunAudioLLM/PrismAudio",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FunAudioLLM/PrismAudio"
+            }
+          ]
         }
       ]
     },
@@ -859,7 +1630,22 @@
           ],
           "notes": "Text embedding and reranker series built on Qwen3 that topped MTEB multilingual.",
           "source": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+            }
+          ]
         },
         {
           "id": "qwen3-vl-embedding",
@@ -874,7 +1660,22 @@
           ],
           "notes": "Multimodal embedding and reranking models built on Qwen3-VL.",
           "source": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.14B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B"
+            }
+          ]
         },
         {
           "id": "qwen3-7-text-embedding",
@@ -884,7 +1685,21 @@
           "open_weights": false,
           "notes": "Hosted text embedding model of the Qwen3.7 generation.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/models"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/models"
         }
       ]
     },
@@ -906,7 +1721,22 @@
           ],
           "notes": "General Text Embeddings trained with multi-stage contrastive learning.",
           "source": "https://huggingface.co/thenlper/gte-large",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "335M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thenlper/gte-large"
+            }
+          ]
         },
         {
           "id": "gte-qwen",
@@ -921,7 +1751,22 @@
           ],
           "notes": "LLM-based embedding models built on Qwen1.5 and Qwen2.",
           "source": "https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.61B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct"
+            }
+          ]
         },
         {
           "id": "gte-v1-5",
@@ -935,7 +1780,22 @@
           ],
           "notes": "Long-context (8192-token) English encoders.",
           "source": "https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "434M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5"
+            }
+          ]
         },
         {
           "id": "mgte",
@@ -945,7 +1805,22 @@
           "open_weights": true,
           "notes": "Multilingual long-context encoder and reranker covering 70+ languages.",
           "source": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "305M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base"
+            }
+          ]
         },
         {
           "id": "gte-modernbert",
@@ -963,6 +1838,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Alibaba-NLP/gte-modernbert-base"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/gte-modernbert-base"
+            }
           ]
         },
         {
@@ -978,7 +1868,22 @@
           ],
           "notes": "Embedding models released in 2B, 4B and 9B sizes.",
           "source": "https://huggingface.co/Alibaba-NLP/UEmbed-9B",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "parameters": "8.39B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/UEmbed-9B"
+            }
+          ]
         },
         {
           "id": "core-emb",
@@ -994,7 +1899,21 @@
           ],
           "notes": "Embedding and reranker models in 2B and 8B sizes.",
           "source": "https://huggingface.co/Alibaba-NLP/core-emb-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/core-emb-8b"
+            }
+          ]
         }
       ]
     },
@@ -1014,7 +1933,22 @@
           ],
           "notes": "20B MMDiT image model with state-of-the-art Chinese and English text rendering.",
           "source": "https://huggingface.co/Qwen/Qwen-Image",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Image"
+            }
+          ]
         },
         {
           "id": "qwen-image-edit",
@@ -1028,7 +1962,23 @@
           ],
           "notes": "Instruction-based image editing built on Qwen-Image.",
           "source": "https://huggingface.co/Qwen/Qwen-Image-Edit",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Image-Edit"
+            }
+          ]
         },
         {
           "id": "qwen-image-layered",
@@ -1038,7 +1988,16 @@
           "open_weights": true,
           "notes": "Decomposes an image into editable RGBA layers.",
           "source": "https://huggingface.co/Qwen/Qwen-Image-Layered",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Image-Layered"
+            }
+          ]
         },
         {
           "id": "qwen-image-2-0",
@@ -1051,7 +2010,22 @@
           ],
           "notes": "Hosted unified generation-and-editing model (date is the Model Studio listing).",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/image-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/image-model"
         },
         {
           "id": "qwen-image-3-0",
@@ -1064,7 +2038,22 @@
           ],
           "notes": "Hosted third-generation image model, first released as the Pro tier.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/image-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/image-model"
         },
         {
           "id": "qwen-image-2-1",
@@ -1078,7 +2067,21 @@
           ],
           "notes": "Compact 7B open model unifying text-to-image, editing and transparent-layer generation.",
           "source": "https://huggingface.co/Qwen/Qwen-Image-2.1",
-          "verified": true
+          "verified": true,
+          "parameters": "7.12B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+            }
+          ]
         },
         {
           "id": "qwen-image-3-1",
@@ -1098,7 +2101,22 @@
           "open_weights": false,
           "notes": "Latest hosted Qwen image model.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/image-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/image-model"
         }
       ]
     },
@@ -1115,7 +2133,22 @@
           "open_weights": true,
           "notes": "Distilled 6B single-stream DiT that generates photorealistic images in 8 steps.",
           "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+            }
+          ]
         },
         {
           "id": "z-image",
@@ -1125,7 +2158,22 @@
           "open_weights": true,
           "notes": "Full (non-distilled) base model of the Z-Image family.",
           "source": "https://huggingface.co/Tongyi-MAI/Z-Image",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tongyi-MAI/Z-Image"
+            }
+          ]
         }
       ]
     },
@@ -1142,7 +2190,22 @@
           "open_weights": true,
           "notes": "1.7B diffusion model from DAMO that was among the first widely used open text-to-video models.",
           "source": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "1.41B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b"
+            }
+          ]
         },
         {
           "id": "tongyi-wanxiang",
@@ -1169,7 +2232,22 @@
           ],
           "notes": "Open-source video foundation models (1.3B and 14B) under Apache 2.0.",
           "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "14.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B"
+            }
+          ]
         },
         {
           "id": "wan2-2",
@@ -1187,7 +2265,21 @@
           ],
           "notes": "MoE diffusion video models with cinematic aesthetic control, and the newest Wan generation with open weights.",
           "source": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B"
+            }
+          ]
         },
         {
           "id": "wan2-5",
@@ -1197,7 +2289,23 @@
           "open_weights": false,
           "notes": "Hosted preview adding native audio-synchronised video generation.",
           "source": "https://the-decoder.com/alibabas-wan2-5-preview-lets-users-turn-photos-and-text-prompts-into-videos-with-matching-audio/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         },
         {
           "id": "wan2-6",
@@ -1213,7 +2321,24 @@
           ],
           "notes": "Hosted series with multi-shot storytelling and reference-to-video.",
           "source": "https://www.alibabacloud.com/press-room/alibaba-unveils-wan2-6-series-enabling-everyone",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         },
         {
           "id": "wan2-7",
@@ -1231,7 +2356,25 @@
           ],
           "notes": "Hosted image and video generation suite with editing and thinking mode.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         },
         {
           "id": "wan-dancer-14b",
@@ -1241,7 +2384,21 @@
           "open_weights": true,
           "notes": "Open dance/character video generation model.",
           "source": "https://huggingface.co/Wan-AI/Wan-Dancer-14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Wan-AI/Wan-Dancer-14B"
+            }
+          ]
         },
         {
           "id": "wan3-0",
@@ -1255,7 +2412,23 @@
           ],
           "notes": "Hosted model producing videos up to 30 seconds from richer inputs including documents.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         },
         {
           "id": "happywan",
@@ -1268,7 +2441,25 @@
           ],
           "notes": "Video model listed on Model Studio in December 2026; details not confirmed.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         }
       ]
     },
@@ -1291,7 +2482,24 @@
           ],
           "notes": "Hosted text-, image- and reference-to-video model with video editing.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         },
         {
           "id": "happyhorse-1-1",
@@ -1301,7 +2509,23 @@
           "open_weights": false,
           "notes": "Update to the HappyHorse video model.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model"
         }
       ]
     },
@@ -1318,7 +2542,23 @@
           "open_weights": false,
           "notes": "Hosted interactive world-generation models in adventure, directing and acting modes.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "action"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview"
         },
         {
           "id": "happyoyster-1-5",
@@ -1328,7 +2568,23 @@
           "open_weights": false,
           "notes": "Update to the HappyOyster adventure model.",
           "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "action"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Alibaba Cloud Model Studio",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview"
+            }
+          ],
+          "facts_source": "https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview"
         }
       ]
     },
@@ -1386,7 +2642,15 @@
           ],
           "notes": "Modular multimodal LLM from DAMO Academy.",
           "source": "https://arxiv.org/abs/2304.14178",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/MAGAer13/mplug-owl-llama-7b"
         },
         {
           "id": "video-llama",
@@ -1396,7 +2660,17 @@
           "open_weights": true,
           "notes": "Audio-visual language model for video understanding.",
           "source": "https://arxiv.org/abs/2306.02858",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "inputs": [
+            "text",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/DAMO-NLP-SG/Video-LLaMA-Series"
         },
         {
           "id": "videollama-3",
@@ -1414,6 +2688,22 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-7B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.04B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-7B"
+            }
           ]
         },
         {
@@ -1424,7 +2714,16 @@
           "open_weights": true,
           "notes": "Preference model trained on 15M forum samples for scalable human-preference modelling.",
           "source": "https://huggingface.co/Qwen/WorldPM-72B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "72.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/WorldPM-72B"
+            }
+          ]
         },
         {
           "id": "tongyi-deepresearch",
@@ -1434,7 +2733,22 @@
           "open_weights": true,
           "notes": "30B agentic model trained for long-horizon deep-research tasks.",
           "source": "https://huggingface.co/Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-NLP/Tongyi-DeepResearch-30B-A3B"
+            }
+          ]
         },
         {
           "id": "qwenlong-l1-5",
@@ -1447,7 +2761,22 @@
           ],
           "notes": "Long-context reasoning model, after QwenLong-L1 in May 2025.",
           "source": "https://huggingface.co/Tongyi-Zhiwen/QwenLong-L1.5-30B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tongyi-Zhiwen/QwenLong-L1.5-30B-A3B"
+            }
+          ]
         }
       ]
     },
@@ -1468,7 +2797,23 @@
           ],
           "notes": "GUI agent foundation models for phone and computer use.",
           "source": "https://huggingface.co/Tongyi-MAI/MAI-UI-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tongyi-MAI/MAI-UI-8B"
+            }
+          ]
         },
         {
           "id": "rynnbrain",
@@ -1487,7 +2832,23 @@
           ],
           "notes": "Embodied-intelligence foundation model from DAMO Academy for perception, planning and navigation.",
           "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.77B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-8B"
+            }
+          ]
         },
         {
           "id": "webworld",
@@ -1502,7 +2863,22 @@
           ],
           "notes": "Open-web world models for training and evaluating browser agents.",
           "source": "https://huggingface.co/Qwen/WebWorld-32B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "677K",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/WebWorld-32B"
+            }
+          ]
         },
         {
           "id": "qwen-agentworld-35b-a3b",
@@ -1512,7 +2888,22 @@
           "open_weights": true,
           "notes": "Agent world model released by the Qwen team.",
           "source": "https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B"
+            }
+          ]
         },
         {
           "id": "rynnworld",
@@ -1528,7 +2919,21 @@
           ],
           "notes": "World models for robot teleoperation and 4D scenes.",
           "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnWorld-4D",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnWorld-4D"
+            }
+          ]
         },
         {
           "id": "rynnbrain-1-1",
@@ -1543,7 +2948,23 @@
           ],
           "notes": "Updated embodied brain models up to a 122B MoE.",
           "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.41B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-9B"
+            }
+          ]
         },
         {
           "id": "qwen-drive-1-0-4b",
@@ -1553,7 +2974,23 @@
           "open_weights": true,
           "notes": "Driving-oriented model from the Qwen team.",
           "source": "https://huggingface.co/Qwen/Qwen-Drive-1.0-4B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.54B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen-Drive-1.0-4B"
+            }
+          ]
         },
         {
           "id": "rynnunify",
@@ -1568,7 +3005,16 @@
           ],
           "notes": "Unified embodied models for reasoning and world-action modelling.",
           "source": "https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "15.7B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Base"
+            }
+          ]
         }
       ]
     }

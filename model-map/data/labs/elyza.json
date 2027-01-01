@@ -34,6 +34,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b"
             }
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b"
+            }
           ]
         },
         {
@@ -55,6 +69,21 @@
               "name": "Llama 3 8B Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B"
             }
           ]
         },
@@ -78,6 +107,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B"
+            }
           ]
         },
         {
@@ -88,7 +132,23 @@
           "open_weights": true,
           "notes": "Japanese text-diffusion language model; reported by a secondary source only.",
           "source": "https://webtan.impress.co.jp/n/2026/01/19/52030",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/elyza/ELYZA-Diffusion-Instruct-1.0-Dream-7B"
         }
       ]
     }

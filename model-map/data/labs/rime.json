@@ -20,7 +20,14 @@
           "open_weights": false,
           "notes": "Fast text-to-speech model for high-volume business calls; retired on 3 December 2026.",
           "source": "https://docs.rime.ai/docs/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-12-03"
         },
         {
           "id": "mist-v2",
@@ -30,7 +37,14 @@
           "open_weights": false,
           "notes": "Faster Mist with deterministic pronunciation control; retired on 3 December 2026.",
           "source": "https://docs.rime.ai/docs/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "retired_on": "2026-12-03"
         },
         {
           "id": "mist-v3",
@@ -43,7 +57,21 @@
           ],
           "notes": "Low-latency model serving English, French, German and Spanish.",
           "source": "https://docs.rime.ai/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Rime API",
+              "url": "https://docs.rime.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.rime.ai/docs/models"
         }
       ]
     },
@@ -100,7 +128,21 @@
           "open_weights": false,
           "notes": "Flagship model pairing an LLM backbone with a speech engine trained on full-duplex conversation.",
           "source": "https://docs.rime.ai/docs/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Rime API",
+              "url": "https://docs.rime.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.rime.ai/docs/models"
         },
         {
           "id": "coda-v2",
@@ -110,7 +152,20 @@
           "open_weights": false,
           "notes": "Added per-request pronunciation control to Coda.",
           "source": "https://docs.rime.ai/docs/models",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Rime API",
+              "url": "https://docs.rime.ai/docs/models"
+            }
+          ]
         }
       ]
     },
@@ -127,7 +182,21 @@
           "open_weights": false,
           "notes": "Fine-tunable speech-to-speech model for enterprise voice applications.",
           "source": "https://audioxpress.com/news/rime-launches-fine-tunable-speech-to-speech-model-for-enterprise-voice-applications",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Rime API",
+              "url": "https://docs.rime.ai/docs/prism/overview"
+            }
+          ],
+          "facts_source": "https://docs.rime.ai/docs/prism/overview"
         }
       ]
     }

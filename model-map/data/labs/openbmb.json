@@ -20,7 +20,25 @@
           "open_weights": true,
           "notes": "10B Chinese pre-trained model from the CPM-Live open training project.",
           "source": "https://github.com/OpenBMB/CPM-Live",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/cpm-ant-10b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenBMB/CPM-Live"
+            }
+          ]
         },
         {
           "id": "cpm-bee",
@@ -36,7 +54,20 @@
           ],
           "notes": "10B bilingual base model open for commercial use.",
           "source": "https://huggingface.co/openbmb/cpm-bee-10b",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/cpm-bee-10b"
+            }
+          ]
         },
         {
           "id": "viscpm",
@@ -50,7 +81,20 @@
           ],
           "notes": "Multilingual multimodal chat and image-generation models built on CPM-Bee.",
           "source": "https://huggingface.co/openbmb/VisCPM-Chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/VisCPM-Chat"
+            }
+          ]
         },
         {
           "id": "eurus",
@@ -60,7 +104,22 @@
           "open_weights": true,
           "notes": "Reasoning-specialised fine-tunes trained on the UltraInteract dataset.",
           "source": "https://huggingface.co/openbmb/Eurus-70b-nca",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "69B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/Eurus-70b-nca"
+            }
+          ]
         }
       ]
     },
@@ -82,7 +141,20 @@
           ],
           "notes": "2.4B on-device language model.",
           "source": "https://huggingface.co/openbmb/MiniCPM-2B-sft-bf16",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-2B-sft-bf16"
+            }
+          ]
         },
         {
           "id": "minicpm3-4b",
@@ -92,7 +164,21 @@
           "open_weights": true,
           "notes": "4B model with function calling and a code interpreter.",
           "source": "https://huggingface.co/openbmb/MiniCPM3-4B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM3-4B"
+            }
+          ]
         },
         {
           "id": "agentcpm-gui",
@@ -102,7 +188,23 @@
           "open_weights": true,
           "notes": "On-device GUI agent for Android apps.",
           "source": "https://huggingface.co/openbmb/AgentCPM-GUI",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/AgentCPM-GUI"
+            }
+          ]
         },
         {
           "id": "minicpm4",
@@ -117,7 +219,22 @@
           ],
           "notes": "Efficient on-device models with sparse attention and ternary BitCPM4 variants.",
           "source": "https://huggingface.co/openbmb/MiniCPM4-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM4-8B"
+            }
+          ]
         },
         {
           "id": "minicpm4-1",
@@ -127,7 +244,22 @@
           "open_weights": true,
           "notes": "Adds hybrid reasoning to the 8B on-device model.",
           "source": "https://huggingface.co/openbmb/MiniCPM4.1-8B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM4.1-8B"
+            }
+          ]
         },
         {
           "id": "agentcpm-explore",
@@ -140,7 +272,22 @@
           ],
           "notes": "Small agent model for long-horizon exploration tasks.",
           "source": "https://huggingface.co/openbmb/AgentCPM-Explore",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.02B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/AgentCPM-Explore"
+            }
+          ]
         },
         {
           "id": "minicpm-sala",
@@ -150,7 +297,22 @@
           "open_weights": true,
           "notes": "On-device model mixing sparse and linear attention for long context.",
           "source": "https://huggingface.co/openbmb/MiniCPM-SALA",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.48B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-SALA"
+            }
+          ]
         },
         {
           "id": "minicpm5",
@@ -165,7 +327,22 @@
           ],
           "notes": "Fifth-generation small language models, growing from 1B and 2B to a 15B-A2.5B MoE.",
           "source": "https://huggingface.co/openbmb/MiniCPM5-1B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.08B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM5-1B"
+            }
+          ]
         }
       ]
     },
@@ -185,7 +362,22 @@
           ],
           "notes": "First efficient on-device vision-language model in the series.",
           "source": "https://huggingface.co/openbmb/MiniCPM-V",
-          "verified": true
+          "verified": true,
+          "parameters": "3.43B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V"
+            }
+          ]
         },
         {
           "id": "minicpm-v-2-0",
@@ -195,7 +387,22 @@
           "open_weights": true,
           "notes": "2.8B model with strong OCR and high-resolution input.",
           "source": "https://huggingface.co/openbmb/MiniCPM-V-2",
-          "verified": true
+          "verified": true,
+          "parameters": "3.43B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-2"
+            }
+          ]
         },
         {
           "id": "minicpm-llama3-v-2-5",
@@ -213,6 +420,21 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5"
             }
+          ],
+          "parameters": "8.54B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5"
+            }
           ]
         },
         {
@@ -223,7 +445,23 @@
           "open_weights": true,
           "notes": "Adds multi-image and video understanding.",
           "source": "https://arxiv.org/abs/2408.01800",
-          "verified": true
+          "verified": true,
+          "parameters": "8.1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openbmb/MiniCPM-V-2_6"
         },
         {
           "id": "minicpm-o-2-6",
@@ -233,7 +471,16 @@
           "open_weights": true,
           "notes": "End-to-end omni model with real-time speech and vision streaming.",
           "source": "https://huggingface.co/openbmb/MiniCPM-o-2_6",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.67B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-o-2_6"
+            }
+          ]
         },
         {
           "id": "minicpm-v-4-0",
@@ -243,7 +490,23 @@
           "open_weights": true,
           "notes": "4.1B vision-language model for phones.",
           "source": "https://huggingface.co/openbmb/MiniCPM-V-4",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.06B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-4"
+            }
+          ]
         },
         {
           "id": "minicpm-v-4-5",
@@ -253,7 +516,24 @@
           "open_weights": true,
           "notes": "8B model with high-frame-rate video understanding.",
           "source": "https://arxiv.org/abs/2509.18154",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.7B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-4_5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openbmb/MiniCPM-V-4_5"
         },
         {
           "id": "minicpm-o-4-5",
@@ -263,7 +543,22 @@
           "open_weights": true,
           "notes": "Real-time full-duplex omni-modal interaction.",
           "source": "https://pandaily.com/model-best-open-sources-next-generation-multimodal-ai-model-mini-cpm-o-4-5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.37B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenBMB/MiniCPM-o"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
         },
         {
           "id": "minicpm-v-4-6",
@@ -276,7 +571,24 @@
           ],
           "notes": "1.3B multimodal model built for phones.",
           "source": "https://rits.shanghai.nyu.edu/ai/minicpm-v-4-6-a-1-3b-multimodal-model-built-for-phones/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-4.6"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openbmb/MiniCPM-V-4.6"
         },
         {
           "id": "minicpm-v-4-7",
@@ -290,7 +602,23 @@
           ],
           "notes": "Released as a 1B model and a 35B-A3B MoE.",
           "source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "35.2B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B"
+            }
+          ]
         },
         {
           "id": "minicpm-ocr-1-0",
@@ -300,7 +628,23 @@
           "open_weights": true,
           "notes": "Dedicated OCR model.",
           "source": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.3B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0"
+            }
+          ]
         },
         {
           "id": "minicpm-o-5-5",
@@ -310,7 +654,16 @@
           "open_weights": true,
           "notes": "Omni model that sees, listens and speaks while thinking and acting.",
           "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "35.9B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+            }
+          ]
         }
       ]
     },
@@ -327,7 +680,21 @@
           "open_weights": true,
           "notes": "Tokenizer-free TTS with context-aware generation and voice cloning.",
           "source": "https://huggingface.co/openbmb/VoxCPM-0.5B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/VoxCPM-0.5B"
+            }
+          ]
         },
         {
           "id": "voxcpm1-5",
@@ -337,7 +704,22 @@
           "open_weights": true,
           "notes": "Higher-fidelity update.",
           "source": "https://huggingface.co/openbmb/VoxCPM1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "802M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/VoxCPM1.5"
+            }
+          ]
         },
         {
           "id": "voxcpm2",
@@ -347,7 +729,22 @@
           "open_weights": true,
           "notes": "Second-generation speech generation model.",
           "source": "https://huggingface.co/openbmb/VoxCPM2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.29B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/VoxCPM2"
+            }
+          ]
         }
       ]
     },
@@ -368,7 +765,21 @@
           ],
           "notes": "Bilingual text embedding model with a companion reranker.",
           "source": "https://huggingface.co/openbmb/MiniCPM-Embedding",
-          "verified": true
+          "verified": true,
+          "parameters": "2.72B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-Embedding"
+            }
+          ]
         },
         {
           "id": "visrag-ret",
@@ -378,7 +789,29 @@
           "open_weights": true,
           "notes": "Vision-language retriever for document RAG.",
           "source": "https://arxiv.org/abs/2410.10594",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "3.43B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/VisRAG-Ret"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenBMB/VisRAG"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openbmb/VisRAG-Ret"
         }
       ]
     },
@@ -398,7 +831,16 @@
           ],
           "notes": "Manipulation and tracking models built on MiniCPM.",
           "source": "https://huggingface.co/openbmb/MiniCPM-RobotManip",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.54B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openbmb/MiniCPM-RobotManip"
+            }
+          ]
         }
       ]
     }

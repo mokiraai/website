@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "Open 30B model for Baltic and Eastern European languages trained on the LUMI supercomputer.",
           "source": "https://www.amd.com/en/blogs/2025/tilde-trains-30b--balto-slavic-llm-on-amd-instinct---gpus.html",
-          "verified": false
+          "verified": false,
+          "license": "cc-by-4.0",
+          "parameters": "30.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TildeAI/TildeOpen-30b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/TildeAI/TildeOpen-30b"
         }
       ]
     }

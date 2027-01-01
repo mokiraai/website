@@ -23,7 +23,18 @@
           ],
           "notes": "Image-to-video model built around cinematic camera-motion control.",
           "source": "https://higgsfield.ai/blog/Introducing-Higgsfield-DoP-preview",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Higgsfield",
+              "url": "https://higgsfield.ai"
+            }
+          ],
+          "facts_source": "https://higgsfield.ai/about"
         }
       ]
     },
@@ -53,7 +64,17 @@
           "open_weights": false,
           "notes": "Cinematic-grade image model listed among Higgsfield's in-house models; release date not confirmed.",
           "source": "https://higgsfield.ai/about",
-          "verified": false
+          "verified": false,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Higgsfield",
+              "url": "https://higgsfield.ai"
+            }
+          ]
         },
         {
           "id": "soul-2-0",
@@ -63,7 +84,18 @@
           "open_weights": false,
           "notes": "Second-generation Soul image model for fashion and editorial imagery; sources disagree on the release date.",
           "source": "https://design-offset.com/20260220-higgsfield-soul-v2-0/",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Higgsfield",
+              "url": "https://higgsfield.ai"
+            }
+          ],
+          "facts_source": "https://higgsfield.ai/about"
         }
       ]
     }

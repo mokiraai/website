@@ -77,7 +77,22 @@
           "open_weights": false,
           "notes": "Preview of Leonardo's first foundation model, replacing its Stable Diffusion-based stack with strong prompt adherence and text rendering.",
           "source": "https://www.testingcatalog.com/leonardoai-released-phoenix-its-new-image-gen-moden",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/phoenix"
+            }
+          ],
+          "facts_source": "https://docs.leonardo.ai/docs/phoenix"
         },
         {
           "id": "phoenix-1-0",
@@ -87,7 +102,21 @@
           "open_weights": false,
           "notes": "Full release of the Phoenix foundation model, also integrated into Canva's Dream Lab.",
           "source": "https://docs.leonardo.ai/docs/phoenix",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/phoenix"
+            }
+          ]
         }
       ]
     },
@@ -104,7 +133,21 @@
           "open_weights": false,
           "notes": "Model built for cinematic, photo-like visuals and video start frames.",
           "source": "https://x.com/LeonardoAi/status/1930046253636657397",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/lucid-realism"
+            }
+          ],
+          "facts_source": "https://docs.leonardo.ai/docs/lucid-realism"
         },
         {
           "id": "lucid-origin",
@@ -114,7 +157,21 @@
           "open_weights": false,
           "notes": "Leonardo's most adaptable and prompt-responsive image model, with Full HD output and text rendering.",
           "source": "https://www.leonardo.ai/news/lucid-origin-ai-image-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/lucid-origin"
+            }
+          ],
+          "facts_source": "https://docs.leonardo.ai/docs/lucid-origin"
         }
       ]
     },
@@ -144,7 +201,21 @@
           ],
           "notes": "Leonardo's own text- and image-to-video model at 480p and 720p.",
           "source": "https://docs.leonardo.ai/docs/motion-20",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/motion-20"
+            }
+          ]
         },
         {
           "id": "lucid-motion",
@@ -154,7 +225,24 @@
           "open_weights": false,
           "notes": "Beta model that turns a written brief into 5 to 30 second motion-graphics videos with animated text, shapes and 3D.",
           "source": "https://docs.leonardo.ai/docs/lucid-motion",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "3d"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Leonardo.Ai API",
+              "url": "https://docs.leonardo.ai/docs/lucid-motion"
+            }
+          ]
         }
       ]
     }

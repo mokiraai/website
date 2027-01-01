@@ -26,7 +26,26 @@
           ],
           "notes": "Russian GPT-2-architecture models up to 1.3B parameters trained on the Christofari supercomputer.",
           "source": "https://github.com/ai-forever/ru-gpts",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/ru-gpts"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/rugpt3large_based_on_gpt2"
+            }
+          ]
         },
         {
           "id": "rugpt-3-5-13b",
@@ -36,7 +55,23 @@
           "open_weights": true,
           "notes": "13B model that underpinned the first GigaChat, released openly.",
           "source": "https://en.wikipedia.org/wiki/GigaChat",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/ruGPT-3.5-13B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-forever/ruGPT-3.5-13B"
         }
       ]
     },
@@ -57,7 +92,13 @@
           ],
           "notes": "Sber's multimodal chat service and model, launched as a Russian answer to ChatGPT.",
           "source": "https://en.wikipedia.org/wiki/GigaChat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "gigachat-max",
@@ -67,7 +108,13 @@
           "open_weights": false,
           "notes": "Top-tier model of the first GigaChat generation.",
           "source": "https://en.wikipedia.org/wiki/GigaChat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "gigachat-20b-a3b",
@@ -77,7 +124,22 @@
           "open_weights": true,
           "notes": "Mixture-of-experts GigaChat Lite model released as open weights.",
           "source": "https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "20.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-sage/GigaChat-20B-A3B-instruct"
+            }
+          ]
         },
         {
           "id": "gigachat-2",
@@ -92,7 +154,13 @@
           ],
           "notes": "Second-generation Lite, Pro and Max models with larger context.",
           "source": "https://en.wikipedia.org/wiki/GigaChat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "gigachat-3-ultra",
@@ -106,7 +174,15 @@
           ],
           "notes": "702B mixture-of-experts flagship trained from scratch and open-sourced under MIT, with a small Lightning sibling.",
           "source": "https://habr.com/ru/companies/sberdevices/articles/968904/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "702B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "gigachat-3-5-ultra",
@@ -116,7 +192,23 @@
           "open_weights": true,
           "notes": "Updated flagship available in the assistant and as open weights.",
           "source": "https://www.sostav.ru/publication/sber-predstavil-gigachat-3-5-ultra-85054.html",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "432B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B"
         },
         {
           "id": "gigachat-4",
@@ -126,7 +218,24 @@
           "open_weights": true,
           "notes": "Agent-oriented generation with 1M-token context in two MoE sizes, open-sourced under MIT at AI Journey.",
           "source": "https://www.unite.ai/ru/gigachat-4-debuts-with-1m-token-context-and-two-model-sizes/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "708B",
+          "context_window": 1048576,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
         }
       ]
     },
@@ -147,7 +256,25 @@
           ],
           "notes": "Russian-language DALL-E-style image generator, the predecessor of Kandinsky.",
           "source": "https://github.com/ai-forever/ru-dalle",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/ru-dalle"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/rudalle-Malevich"
+            }
+          ]
         },
         {
           "id": "kandinsky-2-0",
@@ -157,7 +284,15 @@
           "open_weights": true,
           "notes": "First multilingual latent diffusion model of the line.",
           "source": "https://huggingface.co/ai-forever/Kandinsky_2.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/Kandinsky_2.0"
+            }
+          ]
         },
         {
           "id": "kandinsky-2-1",
@@ -167,7 +302,28 @@
           "open_weights": true,
           "notes": "Adds a CLIP image prior in the style of unCLIP.",
           "source": "https://iz.ru/1493234/2023-04-04/v-rossii-predstavlena-neiroset-kandinsky-21",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/Kandinsky_2.1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/Kandinsky-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-forever/Kandinsky_2.1"
         },
         {
           "id": "kandinsky-2-2",
@@ -177,7 +333,28 @@
           "open_weights": true,
           "notes": "Higher-resolution update with ControlNet support.",
           "source": "https://habr.com/en/companies/sberdevices/articles/747446",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kandinsky-community/kandinsky-2-2-decoder"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/Kandinsky-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/kandinsky-community/kandinsky-2-2-decoder"
         },
         {
           "id": "kandinsky-3-0",
@@ -190,7 +367,27 @@
           ],
           "notes": "Rebuilt text-to-image model with a larger U-Net and Flan-UL2 text encoder.",
           "source": "https://arxiv.org/abs/2312.03511",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/Kandinsky3.0"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/Kandinsky-3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-forever/Kandinsky3.0"
         },
         {
           "id": "kandinsky-5-0-image",
@@ -200,7 +397,22 @@
           "open_weights": true,
           "notes": "Image branch of the open Kandinsky 5.0 family.",
           "source": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite-sft-Diffusers",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "6.02B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite-sft-Diffusers"
+            }
+          ]
         },
         {
           "id": "kandinsky-6-5",
@@ -227,7 +439,27 @@
           "open_weights": true,
           "notes": "Sber's first text-to-video model.",
           "source": "https://arxiv.org/abs/2311.13073",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/KandinskyVideo"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/KandinskyVideo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ai-forever/KandinskyVideo"
         },
         {
           "id": "kandinsky-4-0",
@@ -237,7 +469,27 @@
           "open_weights": true,
           "notes": "Video generation model with a fast Flash variant and video-to-audio.",
           "source": "https://github.com/ai-forever/Kandinsky-4",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai-forever/Kandinsky-4"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-forever/kandinsky-4-t2v-flash"
+            }
+          ]
         },
         {
           "id": "kandinsky-5-0-video",
@@ -251,7 +503,15 @@
           ],
           "notes": "Open Lite and Pro video generation models.",
           "source": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2V-Lite-sft-5s",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2V-Lite-sft-5s"
+            }
+          ]
         }
       ]
     },
@@ -272,7 +532,26 @@
           ],
           "notes": "Open family of Russian speech recognition foundation models.",
           "source": "https://github.com/salute-developers/GigaAM",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/salute-developers/GigaAM"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ai-sage/GigaAM-v3"
+            }
+          ]
         }
       ]
     }

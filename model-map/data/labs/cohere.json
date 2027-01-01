@@ -54,7 +54,22 @@
           ],
           "notes": "35B retrieval-augmented-generation and tool-use model with 128K context, released with research-only open weights.",
           "source": "https://huggingface.co/CohereLabs/c4ai-command-r-v01",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "35B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/c4ai-command-r-v01"
+            }
+          ]
         },
         {
           "id": "command-r-plus",
@@ -68,7 +83,22 @@
           ],
           "notes": "104B flagship RAG and multi-step tool-use model with research-only open weights.",
           "source": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "104B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
+            }
+          ]
         },
         {
           "id": "command-r7b",
@@ -81,7 +111,22 @@
           ],
           "notes": "Smallest and fastest model of the R series at 7B parameters.",
           "source": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024"
+            }
+          ]
         },
         {
           "id": "command-a",
@@ -91,7 +136,22 @@
           "open_weights": true,
           "notes": "111B enterprise flagship with 256K context designed to run on two GPUs.",
           "source": "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "111B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025"
+            }
+          ]
         },
         {
           "id": "command-a-vision",
@@ -101,7 +161,23 @@
           "open_weights": true,
           "notes": "Command A variant that accepts image inputs for document and chart understanding.",
           "source": "https://huggingface.co/CohereLabs/command-a-vision-07-2025",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "112B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/command-a-vision-07-2025"
+            }
+          ]
         },
         {
           "id": "command-a-reasoning",
@@ -111,7 +187,22 @@
           "open_weights": true,
           "notes": "Command A variant with controllable reasoning for agentic enterprise tasks.",
           "source": "https://huggingface.co/CohereLabs/command-a-reasoning-08-2025",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "111B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/command-a-reasoning-08-2025"
+            }
+          ]
         },
         {
           "id": "command-a-translate",
@@ -121,7 +212,22 @@
           "open_weights": true,
           "notes": "Command A variant specialised for machine translation across 23 languages.",
           "source": "https://huggingface.co/CohereLabs/command-a-translate-08-2025",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "111B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/command-a-translate-08-2025"
+            }
+          ]
         },
         {
           "id": "command-a-plus",
@@ -131,7 +237,30 @@
           "open_weights": true,
           "notes": "218B-total / 25B-active mixture-of-experts model combining vision, reasoning, translation and agentic use, Cohere's first Apache 2.0 flagship.",
           "source": "https://cohere.com/blog/command-a-plus",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "218B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16"
         }
       ]
     },
@@ -148,7 +277,29 @@
           "open_weights": true,
           "notes": "Cohere's first agentic coding model, a 30B-total / 3B-active open-weight mixture-of-experts.",
           "source": "https://cohere.com/blog/north-mini-code",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "30.5B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0"
         },
         {
           "id": "north-micro-vision-instruct",
@@ -158,7 +309,23 @@
           "open_weights": true,
           "notes": "2.4B native-resolution vision-language model released by Cohere Labs under Apache 2.0.",
           "source": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.48B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct"
+            }
+          ]
         },
         {
           "id": "north-small-translate",
@@ -168,7 +335,27 @@
           "open_weights": true,
           "notes": "218B-total / 25B-active open-weight machine-translation model covering 50+ languages, licensed CC BY-NC.",
           "source": "https://cohere.com/blog/north-small-translate",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0"
         }
       ]
     },
@@ -185,7 +372,16 @@
           "open_weights": true,
           "notes": "Massively multilingual instruction-following model covering 101 languages from the Aya open-science project.",
           "source": "https://huggingface.co/CohereLabs/aya-101",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "12.9B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/aya-101"
+            }
+          ]
         },
         {
           "id": "aya-23",
@@ -199,7 +395,22 @@
           ],
           "notes": "Multilingual open-weight models in 8B and 35B sizes covering 23 languages.",
           "source": "https://huggingface.co/CohereLabs/aya-23-8B",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/aya-23-8B"
+            }
+          ]
         },
         {
           "id": "aya-expanse",
@@ -213,7 +424,22 @@
           ],
           "notes": "Multilingual research models in 8B and 32B sizes; the 8B API model was retired on 4 April 2026.",
           "source": "https://huggingface.co/CohereLabs/aya-expanse-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/aya-expanse-8b"
+            }
+          ]
         },
         {
           "id": "aya-vision",
@@ -227,7 +453,23 @@
           ],
           "notes": "Multilingual vision-language models in 8B and 32B sizes; the 8B API model was retired on 4 April 2026.",
           "source": "https://huggingface.co/CohereLabs/aya-vision-8b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "8.63B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/aya-vision-8b"
+            }
+          ]
         },
         {
           "id": "tiny-aya",
@@ -245,7 +487,28 @@
           ],
           "notes": "Family of small open-weight multilingual models for 70+ languages that run offline on laptops.",
           "source": "https://techcrunch.com/2026/02/17/cohere-launches-a-family-of-open-multilingual-models/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "3.35B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/tiny-aya-global"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CohereLabs/tiny-aya-global"
         }
       ]
     },
@@ -267,7 +530,9 @@
           ],
           "notes": "Second-generation English and multilingual text embedding models, shut down on 4 April 2026.",
           "source": "https://docs.cohere.com/changelog/2026-04-04-embed-v2-aya-8b-retirement",
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-04-04",
+          "facts_source": "https://docs.cohere.com/docs/deprecations"
         },
         {
           "id": "embed-v3",
@@ -283,7 +548,14 @@
           ],
           "notes": "Embedding family with content-quality-aware retrieval, later extended with image input.",
           "source": "https://huggingface.co/CohereLabs/Cohere-embed-english-v3.0",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/Cohere-embed-english-v3.0"
+            }
+          ]
         },
         {
           "id": "embed-4",
@@ -293,7 +565,22 @@
           "open_weights": false,
           "notes": "Multimodal embedding model for long, visually rich enterprise documents with Matryoshka dimensions.",
           "source": "https://cohere.com/blog/embed-4",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         },
         {
           "id": "embed-5",
@@ -307,7 +594,22 @@
           ],
           "notes": "Embedding family released in Pro and Fast tiers for enterprise retrieval.",
           "source": "https://www.hpcwire.com/aiwire/2026/10/01/cohere-releases-embed-5-with-pro-and-fast-tiers-for-enterprise-ai/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         }
       ]
     },
@@ -328,7 +630,8 @@
           ],
           "notes": "English and multilingual cross-encoder rerankers, shut down on 30 April 2025.",
           "source": "https://docs.cohere.com/docs/deprecations",
-          "verified": false
+          "verified": false,
+          "retired_on": "2025-04-30"
         },
         {
           "id": "rerank-3",
@@ -342,7 +645,14 @@
           ],
           "notes": "Reranker for enterprise search with 4K context and semi-structured data support.",
           "source": "https://huggingface.co/CohereLabs/rerank-english-v3.0",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/rerank-english-v3.0"
+            }
+          ]
         },
         {
           "id": "rerank-3-5",
@@ -352,7 +662,18 @@
           "open_weights": false,
           "notes": "Single multilingual reranker with improved reasoning over complex queries.",
           "source": "https://docs.cohere.com/docs/deprecations",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         },
         {
           "id": "rerank-4",
@@ -366,7 +687,18 @@
           ],
           "notes": "Reranker with a 32K per-document context window in Pro and Fast variants.",
           "source": "https://cohere.com/blog/rerank-4",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         },
         {
           "id": "rerank-5",
@@ -380,7 +712,18 @@
           ],
           "notes": "Reranking family with passage-level context focus and calibrated scores in Pro and Fast tiers.",
           "source": "https://www.marktechpost.com/2026/10/22/cohere-rerank-5-context-focus/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         }
       ]
     },
@@ -413,7 +756,28 @@
           ],
           "notes": "Second-generation open-weight speech recognition with word timestamps and language detection, plus a 450M Nano model.",
           "source": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.15B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
         }
       ]
     },
@@ -430,7 +794,15 @@
           "open_weights": false,
           "notes": "2.3B vision-language model that converts PDFs, slides and images into structured Markdown.",
           "source": "https://cohere.com/blog/parse",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         },
         {
           "id": "cohere-parse-5-1",
@@ -440,7 +812,15 @@
           "open_weights": false,
           "notes": "Update to the Parse document-conversion model that replaces Parse 5.0 in the same API.",
           "source": "https://docs.cohere.com/docs/deprecations",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Cohere API",
+              "url": "https://docs.cohere.com/docs/models"
+            }
+          ],
+          "facts_source": "https://docs.cohere.com/docs/models"
         }
       ]
     }

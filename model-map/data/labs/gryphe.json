@@ -34,6 +34,19 @@
               "relation": "merge",
               "source": "https://huggingface.co/Gryphe/MythoMax-L2-13b"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Gryphe/MythoMax-L2-13b"
+            }
           ]
         }
       ]

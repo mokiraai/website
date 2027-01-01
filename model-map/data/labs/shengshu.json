@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Single transformer diffusion model for all image-text distributions, from the Tsinghua group behind Shengshu.",
           "source": "https://arxiv.org/abs/2303.06555",
-          "verified": true
+          "verified": true,
+          "license": "agpl-3.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thu-ml/unidiffuser-v1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/thu-ml/unidiffuser"
+            }
+          ],
+          "facts_source": "https://huggingface.co/thu-ml/unidiffuser-v1"
         },
         {
           "id": "vidu",
@@ -60,7 +74,22 @@
           "open_weights": false,
           "notes": "1080p model with first-and-last-frame control and sound effects.",
           "source": "https://technode.global/prnasia/vidu-q1-model-launches-globally-offering-unmatched-realistic-vfx-capabilities-from-generating-cinematic-transitions-to-high-fidelity-sound-effects-with-just-a-few-simple-inputs/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vidu API",
+              "url": "https://platform.vidu.com"
+            }
+          ],
+          "facts_source": "https://platform.vidu.com/docs/api-reference/updates"
         },
         {
           "id": "vidu-q2",
@@ -70,7 +99,24 @@
           "open_weights": false,
           "notes": "Improved acting and camera language, with reference-to-video and an enterprise API.",
           "source": "https://www.scmp.com/tech/tech-trends/article/3329800/chinese-ai-start-shengshu-unveils-vidu-q2-challenge-openais-sora",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "video",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vidu API",
+              "url": "https://platform.vidu.com"
+            }
+          ],
+          "facts_source": "https://platform.vidu.com/docs/api-reference/updates"
         },
         {
           "id": "turbodiffusion",
@@ -80,7 +126,27 @@
           "open_weights": true,
           "notes": "Acceleration framework built with Tsinghua for near-real-time video diffusion.",
           "source": "https://github.com/thu-ml/TurboDiffusion",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/thu-ml/TurboDiffusion"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/TurboDiffusion/TurboWan2.1-T2V-14B-720P"
+            }
+          ]
         },
         {
           "id": "vidu-q3",
@@ -93,7 +159,23 @@
           ],
           "notes": "Audio-video generation up to 16 seconds.",
           "source": "https://cgworld.jp/flashnews/01-202602-ViduQ3.html",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vidu API",
+              "url": "https://platform.vidu.com"
+            }
+          ],
+          "facts_source": "https://platform.vidu.com/docs/api-reference/updates"
         },
         {
           "id": "vidu-s1",
@@ -113,7 +195,23 @@
           "open_weights": false,
           "notes": "First preview of the next flagship with 4K output and stronger character performance.",
           "source": "https://www.pandaily.com/shengshu-vidu-q4-preview-4k-video-model-reference-audio-0-09-yuan-per-second",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Vidu API",
+              "url": "https://platform.vidu.com"
+            }
+          ],
+          "facts_source": "https://platform.vidu.com/docs/api-reference/updates"
         },
         {
           "id": "vidu-s3",
@@ -128,7 +226,35 @@
           ],
           "notes": "Real-time 1080p model family for avatars and live editing, released with downloadable weights under a community licence.",
           "source": "https://rits.shanghai.nyu.edu/ai/shengshu-opens-vidu-s3-while-its-q4-flagship-stays-closed/",
-          "verified": true
+          "verified": true,
+          "license": "Vidu S3 Community Model License Agreement",
+          "inputs": [
+            "image",
+            "audio",
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/GensPI/Vidu-S3"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/shengshu-ai/Vidu-S3"
+            },
+            {
+              "kind": "api",
+              "label": "Vidu API",
+              "url": "https://platform.vidu.com"
+            }
+          ],
+          "facts_source": "https://huggingface.co/GensPI/Vidu-S3"
         }
       ]
     }

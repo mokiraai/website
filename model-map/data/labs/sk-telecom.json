@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Korean BERT that became a standard baseline.",
           "source": "https://github.com/SKTBrain/KoBERT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "92.2M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/SKTBrain/KoBERT"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/kobert-base-v1"
+            }
+          ]
         },
         {
           "id": "kogpt2",
@@ -30,7 +44,27 @@
           "open_weights": true,
           "notes": "Open Korean GPT-2.",
           "source": "https://github.com/SKT-AI/KoGPT2",
-          "verified": false
+          "verified": false,
+          "license": "cc-by-nc-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/kogpt2-base-v2"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/SKT-AI/KoGPT2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/skt/kogpt2-base-v2"
         }
       ]
     },
@@ -50,7 +84,22 @@
           ],
           "notes": "34B from-scratch Korean model released openly after a 7B Lite version.",
           "source": "https://huggingface.co/skt/A.X-3.1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "34.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/A.X-3.1"
+            }
+          ]
         },
         {
           "id": "a-x-4-0",
@@ -72,6 +121,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/skt/A.X-4.0"
             }
+          ],
+          "parameters": "71.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/A.X-4.0"
+            }
           ]
         },
         {
@@ -82,7 +145,24 @@
           "open_weights": true,
           "notes": "519B-parameter mixture-of-experts model, Korea's first at 500B scale, built for the sovereign AI project.",
           "source": "https://www.prnewswire.com/apac/news-releases/sk-telecom-unveils-ax-k1-koreas-first-500b-scale-hyperscale-ai-model-302649836.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "519B",
+          "context_window": 131072,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/A.X-K1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/skt/A.X-K1"
         },
         {
           "id": "a-x-k2",
@@ -96,7 +176,24 @@
           ],
           "notes": "688B Apache 2.0 successor released with lightweight vision and audio models.",
           "source": "https://en.sedaily.com/technology/2026/07/29/sk-telecom-unveils-second-dopamo-ai-model-with-enhanced",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "688B",
+          "context_window": 262144,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/skt/A.X-K2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/skt/A.X-K2"
         }
       ]
     }

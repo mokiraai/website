@@ -24,7 +24,21 @@
           ],
           "notes": "Generative protein model reasoning over sequence, structure and function; a small open version is downloadable and the 98B model is served via Forge.",
           "source": "https://www.businesswire.com/news/home/20240625717839/en",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EvolutionaryScale/esm3-sm-open-v1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Biohub/esm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EvolutionaryScale/esm3-sm-open-v1"
         },
         {
           "id": "esm-c",
@@ -39,7 +53,21 @@
           ],
           "notes": "Protein representation-learning model family succeeding ESM-2.",
           "source": "https://evolutionaryscale.ai/blog/esm-cambrian",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "300M, 600M, 6B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EvolutionaryScale/esmc-300m-2024-12"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Biohub/esm"
+            }
+          ]
         },
         {
           "id": "esmfold2",
@@ -49,7 +77,20 @@
           "open_weights": true,
           "notes": "Structure prediction and design model built on ESM C, released open source by Biohub after it absorbed the EvolutionaryScale team.",
           "source": "https://github.com/Biohub/esm",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/biohub/ESMFold2.1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Biohub/esm"
+            }
+          ]
         }
       ]
     }

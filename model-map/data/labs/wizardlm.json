@@ -34,7 +34,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2304.12244"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2"
         },
         {
           "id": "wizardlm-2",
@@ -49,7 +63,15 @@
           ],
           "notes": "Microsoft AI release of 7B, 70B and 8x22B models whose official weights were withdrawn shortly after publication.",
           "source": "https://wizardlm.github.io/WizardLM2/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7B, 8x22B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         }
       ]
     },
@@ -79,7 +101,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2306.08568"
             }
-          ]
+          ],
+          "license": "bigscience-openrail-m",
+          "parameters": "15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/WizardLMTeam/WizardCoder-15B-V1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/WizardLMTeam/WizardCoder-15B-V1.0"
         }
       ]
     },
@@ -109,7 +147,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2308.09583"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/WizardLMTeam/WizardMath-7B-V1.1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/WizardLMTeam/WizardMath-7B-V1.1"
         }
       ]
     }

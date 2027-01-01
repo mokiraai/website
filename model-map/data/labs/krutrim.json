@@ -33,7 +33,15 @@
           "open_weights": true,
           "notes": "7B Indic model open-sourced at the launch of Krutrim AI Labs.",
           "source": "https://huggingface.co/krutrim-ai-labs/Krutrim-1-instruct",
-          "verified": true
+          "verified": true,
+          "parameters": "7.35B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krutrim-ai-labs/Krutrim-1-instruct"
+            }
+          ]
         },
         {
           "id": "krutrim-2",
@@ -51,6 +59,13 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct"
             }
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct"
+            }
           ]
         },
         {
@@ -61,7 +76,22 @@
           "open_weights": true,
           "notes": "Vision-language model for Indian languages built on Krutrim-1.",
           "source": "https://huggingface.co/krutrim-ai-labs/Chitrarth",
-          "verified": true
+          "verified": true,
+          "parameters": "7.8B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krutrim-ai-labs/Chitrarth"
+            }
+          ]
         }
       ]
     },
@@ -78,7 +108,14 @@
           "open_weights": true,
           "notes": "Speech LLM for Indic speech translation.",
           "source": "https://huggingface.co/krutrim-ai-labs/Dhwani",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krutrim-ai-labs/Dhwani"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +132,15 @@
           "open_weights": true,
           "notes": "Indic sentence embedding model.",
           "source": "https://huggingface.co/krutrim-ai-labs/Vyakyarth",
-          "verified": true
+          "verified": true,
+          "parameters": "278M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/krutrim-ai-labs/Vyakyarth"
+            }
+          ]
         }
       ]
     }

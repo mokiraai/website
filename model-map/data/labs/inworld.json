@@ -37,7 +37,21 @@
           ],
           "notes": "Real-time update in Max and Mini tiers, now deprecated.",
           "source": "https://inworld.ai/blog/introducing-inworld-tts-1-5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inworld API",
+              "url": "https://docs.inworld.ai/tts/tts-models"
+            }
+          ],
+          "facts_source": "https://docs.inworld.ai/tts/tts-models"
         },
         {
           "id": "inworld-tts-2",
@@ -47,7 +61,21 @@
           "open_weights": false,
           "notes": "Flagship model with natural-language steering that uses audio context from the whole conversation.",
           "source": "https://www.businesswire.com/news/home/20260505096579/en/Inworld-Launches-New-Frontier-Voice-Model-That-Gives-AI-Agents-Contextual-Empathy",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inworld API",
+              "url": "https://docs.inworld.ai/tts/tts-models"
+            }
+          ],
+          "facts_source": "https://docs.inworld.ai/tts/tts-models"
         },
         {
           "id": "inworld-tts-2-flash",
@@ -57,7 +85,21 @@
           "open_weights": false,
           "notes": "Lowest-latency TTS-2 tier.",
           "source": "https://docs.inworld.ai/release-notes/tts",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Inworld API",
+              "url": "https://docs.inworld.ai/tts/tts-models"
+            }
+          ],
+          "facts_source": "https://docs.inworld.ai/tts/tts-models"
         }
       ]
     }

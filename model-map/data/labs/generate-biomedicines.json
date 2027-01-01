@@ -20,7 +20,15 @@
           "open_weights": true,
           "notes": "Programmable diffusion model for protein design, published in Nature in November 2023 with code and gated weights.",
           "source": "https://github.com/generatebio/chroma",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/generatebio/chroma"
+            }
+          ]
         }
       ]
     }

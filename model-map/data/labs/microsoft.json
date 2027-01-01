@@ -28,7 +28,23 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/microsoft/MAI-DS-R1"
             }
-          ]
+          ],
+          "license": "mit",
+          "parameters": "671B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/MAI-DS-R1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/MAI-DS-R1"
         },
         {
           "id": "mai-1-preview",
@@ -48,7 +64,27 @@
           "open_weights": false,
           "notes": "Microsoft's first reasoning model, a 35B-active-parameter mixture-of-experts with 256K context trained without distillation.",
           "source": "https://microsoft.ai/news/introducing-mai-thinking-1/",
-          "verified": true
+          "verified": true,
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            },
+            {
+              "kind": "app",
+              "label": "MAI Labs",
+              "url": "https://microsoft.ai/models/mai-thinking-1/"
+            }
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         },
         {
           "id": "decision-1-1",
@@ -58,7 +94,20 @@
           "open_weights": false,
           "notes": "Model-routing model that sends work to larger models only when needed.",
           "source": "https://microsoft.ai/news/microsoft-ignite-2026/",
-          "verified": true
+          "verified": true,
+          "context_window": 32000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         }
       ]
     },
@@ -115,7 +164,15 @@
           "open_weights": false,
           "notes": "Coding model for everyday enterprise tasks, available in GitHub Copilot.",
           "source": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "GitHub Copilot",
+              "url": "https://github.com/features/copilot"
+            }
+          ],
+          "facts_source": "https://microsoft.ai/models/mai-code-2/"
         },
         {
           "id": "mai-code-2-flash",
@@ -125,7 +182,15 @@
           "open_weights": false,
           "notes": "Lower-cost coding model for high-volume routine tasks.",
           "source": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "GitHub Copilot",
+              "url": "https://github.com/features/copilot"
+            }
+          ],
+          "facts_source": "https://microsoft.ai/models/mai-code-2/"
         },
         {
           "id": "mai-cyber-2-flash",
@@ -175,7 +240,15 @@
           "open_weights": false,
           "notes": "High-fidelity image generation and editing model launched at Build 2026.",
           "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         },
         {
           "id": "mai-image-2-5-flash",
@@ -185,7 +258,15 @@
           "open_weights": false,
           "notes": "Faster, cheaper variant of MAI Image 2.5 for high-volume work.",
           "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         },
         {
           "id": "mai-image-2-5-pro",
@@ -195,7 +276,15 @@
           "open_weights": false,
           "notes": "Highest-fidelity tier of the MAI Image 2.5 line.",
           "source": "https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         },
         {
           "id": "mai-image-2-6",
@@ -205,7 +294,22 @@
           "open_weights": false,
           "notes": "Image model that debuted at No. 2 on the Arena leaderboard.",
           "source": "https://microsoft.ai/news/mai-image-2-6-launches-at-no-2-on-arena-ahead-of-google-meta-and-xai/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image"
+            }
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
         },
         {
           "id": "mai-image-2-7",
@@ -218,7 +322,27 @@
           ],
           "notes": "Current MAI image generation and editing model, with a Flash variant for high volume.",
           "source": "https://microsoft.ai/news/mai-image-2-7-debut/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image"
+            },
+            {
+              "kind": "app",
+              "label": "MAI Labs",
+              "url": "https://microsoft.ai/models/mai-image-2-7/"
+            }
+          ],
+          "facts_source": "https://microsoft.ai/models/mai-image-2-7/"
         }
       ]
     },
@@ -285,7 +409,21 @@
           "open_weights": false,
           "notes": "Multilingual transcription model that also underpins Dragon Copilot Transcribe.",
           "source": "https://microsoft.ai/news/mai-transcribe-2-is-the-fastest-most-accurate-and-cheapest-speech-recognition-model-in-the-world/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Azure Speech",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
+            }
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
         },
         {
           "id": "mai-transcribe-2-5",
@@ -295,7 +433,26 @@
           "open_weights": false,
           "notes": "Listed on Microsoft AI's model pages, apparently the streaming transcription model announced 1 October 2026; name-to-date match not confirmed.",
           "source": "https://microsoft.ai/news/mai-transcribe-2",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Azure Speech",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
+            },
+            {
+              "kind": "app",
+              "label": "MAI Labs",
+              "url": "https://microsoft.ai/models/mai-transcribe-2-5/"
+            }
+          ],
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
         },
         {
           "id": "dragon-copilot-transcribe",
@@ -315,7 +472,21 @@
           "open_weights": false,
           "notes": "Microsoft's first live speech-to-speech model for low-latency conversation.",
           "source": "https://microsoft.ai/news/introducing-mai-realtime-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "MAI Labs",
+              "url": "https://microsoft.ai/models/mai-realtime-1/"
+            }
+          ],
+          "facts_source": "https://microsoft.ai/models/mai-realtime-1/"
         }
       ]
     },
@@ -332,7 +503,23 @@
           "open_weights": true,
           "notes": "1.3B-parameter Python coding model trained on textbook-quality data.",
           "source": "https://arxiv.org/abs/2306.11644",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/phi-1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/phi-1"
         },
         {
           "id": "phi-1-5",
@@ -342,7 +529,23 @@
           "open_weights": true,
           "notes": "1.3B model showing common-sense reasoning from synthetic data.",
           "source": "https://arxiv.org/abs/2309.05463",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/phi-1_5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/phi-1_5"
         },
         {
           "id": "phi-2",
@@ -352,7 +555,24 @@
           "open_weights": true,
           "notes": "2.7B small language model that popularised the SLM category.",
           "source": "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "2.7B",
+          "context_window": 2048,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/phi-2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/phi-2"
         },
         {
           "id": "phi-3",
@@ -368,7 +588,22 @@
           ],
           "notes": "Small model family (mini, small, medium, vision) for on-device and cloud use.",
           "source": "https://arxiv.org/abs/2404.14219",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face (Phi-3-mini)",
+              "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"
         },
         {
           "id": "phi-silica",
@@ -393,7 +628,22 @@
           ],
           "notes": "Refresh adding a mixture-of-experts model and updated vision model.",
           "source": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.82B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct"
+            }
+          ]
         },
         {
           "id": "phi-4",
@@ -403,7 +653,24 @@
           "open_weights": true,
           "notes": "14B model strong at mathematical reasoning.",
           "source": "https://arxiv.org/abs/2412.08905",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "14B",
+          "context_window": 16000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/phi-4"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/phi-4"
         },
         {
           "id": "phi-4-mini",
@@ -413,7 +680,24 @@
           "open_weights": true,
           "notes": "3.8B text model with function calling.",
           "source": "https://azure.microsoft.com/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.8B",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
         },
         {
           "id": "phi-4-multimodal",
@@ -423,7 +707,26 @@
           "open_weights": true,
           "notes": "5.6B model unifying speech, vision and text input.",
           "source": "https://azure.microsoft.com/blog/empowering-innovation-the-next-generation-of-the-phi-family/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "5.6B",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
         },
         {
           "id": "phi-4-reasoning",
@@ -445,7 +748,24 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2504.21318"
             }
-          ]
+          ],
+          "license": "mit",
+          "parameters": "14B",
+          "context_window": 32000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-4-reasoning"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Phi-4-reasoning"
         },
         {
           "id": "mu",
@@ -465,7 +785,24 @@
           "open_weights": true,
           "notes": "3.8B reasoning model on a hybrid architecture with up to 10x higher throughput.",
           "source": "https://azure.microsoft.com/en-us/blog/reasoning-reimagined-introducing-phi-4-mini-flash-reasoning/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.8B",
+          "context_window": 64000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning"
         },
         {
           "id": "phi-4-reasoning-vision-15b",
@@ -475,7 +812,23 @@
           "open_weights": true,
           "notes": "15B open-weight multimodal model combining Phi-4-Reasoning with a SigLIP-2 encoder that decides when to reason.",
           "source": "https://huggingface.co/microsoft/phi-4-reasoning-vision-15b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "15.1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
+            }
+          ]
         }
       ]
     },
@@ -512,7 +865,22 @@
           "open_weights": true,
           "notes": "First open-weight native 1.58-bit LLM at 2B parameters.",
           "source": "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "850M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T"
+            }
+          ]
         }
       ]
     },
@@ -543,7 +911,22 @@
           ],
           "notes": "Small models taught varied reasoning strategies.",
           "source": "https://arxiv.org/abs/2311.11045",
-          "verified": true
+          "verified": true,
+          "license": "Microsoft Research License",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Orca-2-13b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Orca-2-13b"
         }
       ]
     },
@@ -560,7 +943,16 @@
           "open_weights": true,
           "notes": "Multi-task deep neural network for language understanding.",
           "source": "https://arxiv.org/abs/1901.11504",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/namisan/mt-dnn"
+            }
+          ],
+          "facts_source": "https://github.com/namisan/mt-dnn"
         },
         {
           "id": "unilm",
@@ -570,7 +962,21 @@
           "open_weights": true,
           "notes": "Unified pretraining for understanding and generation.",
           "source": "https://arxiv.org/abs/1905.03197",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/unilm-base-cased"
+            }
+          ],
+          "facts_source": "https://github.com/microsoft/unilm"
         },
         {
           "id": "dialogpt",
@@ -580,7 +986,27 @@
           "open_weights": true,
           "notes": "GPT-2-based conversational response model trained on Reddit.",
           "source": "https://arxiv.org/abs/1911.00536",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/DialoGPT-medium"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/DialoGPT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/DialoGPT-medium"
         },
         {
           "id": "turing-nlg",
@@ -600,7 +1026,21 @@
           "open_weights": true,
           "notes": "Disentangled-attention encoder that first surpassed human baseline on SuperGLUE.",
           "source": "https://arxiv.org/abs/2006.03654",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/deberta-base"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/DeBERTa"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/deberta-base"
         },
         {
           "id": "biogpt",
@@ -610,7 +1050,27 @@
           "open_weights": true,
           "notes": "Generative transformer pretrained on biomedical literature.",
           "source": "https://arxiv.org/abs/2210.10341",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/biogpt"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/BioGPT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/biogpt"
         }
       ]
     },
@@ -627,7 +1087,21 @@
           "open_weights": true,
           "notes": "Bimodal pretrained model for programming and natural languages.",
           "source": "https://arxiv.org/abs/2002.08155",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/codebert-base"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/CodeBERT"
+            }
+          ],
+          "facts_source": "https://github.com/microsoft/CodeBERT"
         }
       ]
     },
@@ -654,7 +1128,24 @@
           "open_weights": true,
           "notes": "Added grounding of text to image regions.",
           "source": "https://arxiv.org/abs/2306.14824",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.66B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/kosmos-2-patch14-224"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/kosmos-2-patch14-224"
         },
         {
           "id": "kosmos-2-5",
@@ -664,7 +1155,24 @@
           "open_weights": true,
           "notes": "Multimodal literate model for text-intensive images.",
           "source": "https://arxiv.org/abs/2309.11419",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.37B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/kosmos-2.5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/kosmos-2.5"
         }
       ]
     },
@@ -681,7 +1189,23 @@
           "open_weights": true,
           "notes": "Deep residual networks from Microsoft Research Asia that became the default vision backbone.",
           "source": "https://arxiv.org/abs/1512.03385",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/resnet-50"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/KaimingHe/deep-residual-networks"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/resnet-50"
         },
         {
           "id": "layoutlm",
@@ -691,7 +1215,22 @@
           "open_weights": true,
           "notes": "Pretraining of text and layout for document understanding.",
           "source": "https://arxiv.org/abs/1912.13318",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "113M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/layoutlm-base-uncased"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/layoutlm-base-uncased"
         },
         {
           "id": "swin-transformer",
@@ -701,7 +1240,23 @@
           "open_weights": true,
           "notes": "Hierarchical shifted-window vision transformer.",
           "source": "https://arxiv.org/abs/2103.14030",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/swin-base-patch4-window7-224"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/Swin-Transformer"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/swin-base-patch4-window7-224"
         },
         {
           "id": "beit",
@@ -711,7 +1266,23 @@
           "open_weights": true,
           "notes": "BERT-style masked image modelling pretraining.",
           "source": "https://arxiv.org/abs/2106.08254",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/beit-base-patch16-224"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/beit-base-patch16-224"
         },
         {
           "id": "trocr",
@@ -721,7 +1292,27 @@
           "open_weights": true,
           "notes": "Transformer-based optical character recognition.",
           "source": "https://arxiv.org/abs/2109.10282",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/trocr-base-handwritten"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/trocr-base-handwritten"
         },
         {
           "id": "florence",
@@ -745,7 +1336,24 @@
           ],
           "notes": "Prompt-based unified vision model for captioning, detection and segmentation.",
           "source": "https://arxiv.org/abs/2311.06242",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "0.77B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Florence-2-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Florence-2-large"
         },
         {
           "id": "omniparser",
@@ -758,7 +1366,23 @@
           ],
           "notes": "Screen-parsing model that turns UI screenshots into structured elements for agents.",
           "source": "https://arxiv.org/abs/2408.00203",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/OmniParser-v2.0"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/OmniParser"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/OmniParser-v2.0"
         }
       ]
     },
@@ -775,7 +1399,29 @@
           "open_weights": true,
           "notes": "Unified encoder-decoder pretraining for speech and text tasks.",
           "source": "https://arxiv.org/abs/2110.07205",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/speecht5_tts"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/SpeechT5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/speecht5_tts"
         },
         {
           "id": "wavlm",
@@ -785,7 +1431,26 @@
           "open_weights": true,
           "notes": "Self-supervised speech model for full-stack speech processing.",
           "source": "https://arxiv.org/abs/2110.13900",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/wavlm-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/wavlm-large"
         },
         {
           "id": "naturalspeech",
@@ -865,7 +1530,22 @@
           "open_weights": true,
           "notes": "Long-form multi-speaker conversational TTS generating up to 90 minutes of audio.",
           "source": "https://huggingface.co/microsoft/VibeVoice-1.5B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "2.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
+            }
+          ]
         }
       ]
     },
@@ -882,7 +1562,27 @@
           "open_weights": true,
           "notes": "Weakly supervised contrastive text embedding family.",
           "source": "https://arxiv.org/abs/2212.03533",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/intfloat/e5-large-v2"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/unilm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/intfloat/e5-large-v2"
         }
       ]
     },
@@ -899,7 +1599,30 @@
           "open_weights": true,
           "notes": "Foundation model for multimodal agents acting in digital and physical worlds.",
           "source": "https://arxiv.org/abs/2502.13130",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.9B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Magma-8B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/Magma"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Magma-8B"
         },
         {
           "id": "muse-wham",
@@ -909,7 +1632,25 @@
           "open_weights": true,
           "notes": "World and Human Action Model generating game visuals and controller actions, trained on Bleeding Edge gameplay.",
           "source": "https://www.microsoft.com/en-us/research/blog/introducing-muse-our-first-generative-ai-model-designed-for-gameplay-ideation/",
-          "verified": true
+          "verified": true,
+          "license": "Microsoft Research License",
+          "parameters": "1.6B",
+          "inputs": [
+            "image",
+            "action"
+          ],
+          "outputs": [
+            "image",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/wham"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/wham"
         },
         {
           "id": "fara-7b",
@@ -919,7 +1660,30 @@
           "open_weights": true,
           "notes": "Small computer-use agent model that operates from screenshots.",
           "source": "https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "7B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text",
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/Fara-7B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/fara"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/Fara-7B"
         }
       ]
     },
@@ -936,7 +1700,28 @@
           "open_weights": true,
           "notes": "Structured-latent model for high-quality 3D asset generation.",
           "source": "https://arxiv.org/abs/2412.01506",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/TRELLIS-image-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/TRELLIS"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/TRELLIS-image-large"
         }
       ]
     },
@@ -953,7 +1738,21 @@
           "open_weights": true,
           "notes": "Diffusion model generating novel inorganic materials with target properties, open-sourced in January 2025.",
           "source": "https://arxiv.org/abs/2312.03687",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/mattergen"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/mattergen"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/mattergen"
         },
         {
           "id": "mattersim",
@@ -963,7 +1762,16 @@
           "open_weights": true,
           "notes": "Deep-learning atomistic simulator across elements, temperatures and pressures.",
           "source": "https://arxiv.org/abs/2405.04967",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/mattersim"
+            }
+          ],
+          "facts_source": "https://github.com/microsoft/mattersim"
         },
         {
           "id": "aurora",
@@ -973,7 +1781,20 @@
           "open_weights": true,
           "notes": "Foundation model of the atmosphere for weather, air-quality and ocean-wave forecasting.",
           "source": "https://arxiv.org/abs/2405.13063",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/aurora"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/aurora"
+            }
+          ],
+          "facts_source": "https://huggingface.co/microsoft/aurora"
         },
         {
           "id": "bioemu",
@@ -983,7 +1804,20 @@
           "open_weights": true,
           "notes": "Generative model emulating protein equilibrium ensembles.",
           "source": "https://github.com/microsoft/bioemu",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/microsoft/bioemu"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/microsoft/bioemu"
+            }
+          ]
         }
       ]
     }

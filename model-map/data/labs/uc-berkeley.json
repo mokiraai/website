@@ -20,7 +20,26 @@
           "open_weights": true,
           "notes": "Conditional GAN for paired image-to-image translation.",
           "source": "https://arxiv.org/abs/1611.07004",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/phillipi/pix2pix"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix"
+            }
+          ],
+          "facts_source": "https://github.com/phillipi/pix2pix"
         },
         {
           "id": "cyclegan",
@@ -30,7 +49,26 @@
           "open_weights": true,
           "notes": "Unpaired image-to-image translation with cycle-consistent adversarial networks.",
           "source": "https://arxiv.org/abs/1703.10593",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/junyanz/CycleGAN"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix"
+            }
+          ],
+          "facts_source": "https://github.com/junyanz/CycleGAN"
         }
       ]
     },
@@ -93,6 +131,19 @@
               "relation": "fine-tune",
               "source": "https://bair.berkeley.edu/blog/2023/04/03/koala/"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/young-geng/koala"
+            }
           ]
         }
       ]
@@ -118,7 +169,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2305.15334"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ShishirPatil/gorilla"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/gorilla-llm/gorilla-openfunctions-v2"
+            }
+          ],
+          "facts_source": "https://github.com/ShishirPatil/gorilla"
         },
         {
           "id": "gorilla-openfunctions-v2",
@@ -135,6 +206,20 @@
               "name": "deepseek-coder-7b-instruct-v1.5",
               "relation": "fine-tune",
               "source": "https://huggingface.co/gorilla-llm/gorilla-openfunctions-v2"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/gorilla-llm/gorilla-openfunctions-v2"
             }
           ]
         }
@@ -164,6 +249,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/berkeley-nest/Starling-LM-7B-alpha"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/berkeley-nest/Starling-LM-7B-alpha"
+            }
           ]
         }
       ]
@@ -185,7 +285,28 @@
           ],
           "notes": "Open generalist robot policy trained on Open X-Embodiment data.",
           "source": "https://arxiv.org/abs/2405.12213",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/rail-berkeley/octo-base-1.5"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/octo-models/octo"
+            }
+          ],
+          "facts_source": "https://github.com/octo-models/octo"
         }
       ]
     },
@@ -212,6 +333,21 @@
               "name": "Qwen2.5-32B-Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Preview"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Preview"
             }
           ]
         }

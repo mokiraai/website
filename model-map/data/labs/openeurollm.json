@@ -20,7 +20,28 @@
           "open_weights": true,
           "notes": "First official consortium model, a 9B text-only base model for 35 languages with data, code and logs released.",
           "source": "https://www.techzine.eu/news/analytics/146305/openeurollm-launches-fully-open-prelude-9b-model/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.09B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openeurollm/prelude-base"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face (instruct)",
+              "url": "https://huggingface.co/openeurollm/prelude-instruct-v0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openeurollm/prelude-base"
         }
       ]
     }

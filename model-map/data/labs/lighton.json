@@ -20,7 +20,15 @@
           "open_weights": true,
           "notes": "Early family of French GPT models, up to 1.5B parameters, made with LINCS and Inria.",
           "source": "https://github.com/lightonai/lairgpt",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/lightonai/pagnol-xl"
         },
         {
           "id": "alfred-40b",
@@ -41,6 +49,20 @@
               "name": "Falcon-40B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/lightonai/alfred-40b-0723"
+            }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/alfred-40b-0723"
             }
           ]
         }
@@ -67,6 +89,14 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/lightonai/MonoQwen2-VL-v0.1"
             }
+          ],
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/MonoQwen2-VL-v0.1"
+            }
           ]
         },
         {
@@ -85,6 +115,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/lightonai/GTE-ModernColBERT-v1"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/GTE-ModernColBERT-v1"
+            }
           ]
         },
         {
@@ -95,7 +140,22 @@
           "open_weights": true,
           "notes": "150M late-interaction model for reasoning-intensive retrieval.",
           "source": "https://huggingface.co/lightonai/Reason-ModernColBERT",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/Reason-ModernColBERT"
+            }
+          ]
         },
         {
           "id": "colbert-zero",
@@ -105,7 +165,22 @@
           "open_weights": true,
           "notes": "ColBERT model pre-trained entirely in the late-interaction setting on public data; exact date not confirmed.",
           "source": "https://huggingface.co/lightonai/ColBERT-Zero",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/ColBERT-Zero"
+            }
+          ]
         }
       ]
     },
@@ -122,7 +197,22 @@
           "open_weights": true,
           "notes": "Compact end-to-end vision-language OCR model.",
           "source": "https://huggingface.co/lightonai/LightOnOCR-1B-1025",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.16B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/LightOnOCR-1B-1025"
+            }
+          ]
         },
         {
           "id": "lightonocr-2-1b",
@@ -132,7 +222,23 @@
           "open_weights": true,
           "notes": "1B multilingual OCR model under Apache 2.0 that leads OlmOCR-Bench while being far smaller than rivals.",
           "source": "https://arxiv.org/abs/2601.14251",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.01B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lightonai/LightOnOCR-2-1B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lightonai/LightOnOCR-2-1B"
         }
       ]
     }

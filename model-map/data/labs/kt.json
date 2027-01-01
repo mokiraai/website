@@ -24,7 +24,22 @@
           ],
           "notes": "MIT-licensed Korean models in 11.5B Base and 2.3B Mini sizes.",
           "source": "https://huggingface.co/K-intelligence/Midm-2.0-Base-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "11.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/K-intelligence/Midm-2.0-Base-Instruct"
+            }
+          ]
         },
         {
           "id": "mi-dm-k-2-5-pro",

@@ -54,7 +54,15 @@
           "open_weights": true,
           "notes": "Prior-data fitted transformer that classifies small tabular datasets in one forward pass.",
           "source": "https://arxiv.org/abs/2207.01848",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/PriorLabs/TabPFN"
+            }
+          ],
+          "facts_source": "https://github.com/PriorLabs/TabPFN"
         },
         {
           "id": "tabpfn-v2",
@@ -64,7 +72,14 @@
           "open_weights": true,
           "notes": "Tabular foundation model for classification and regression, published in Nature and commercialised by spin-off Prior Labs.",
           "source": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf"
+            }
+          ]
         }
       ]
     }

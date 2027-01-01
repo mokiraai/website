@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "13B Japanese-English model released openly.",
           "source": "https://huggingface.co/pfnet/plamo-13b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "13.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-13b"
+            }
+          ]
         },
         {
           "id": "plamo-100b",
@@ -34,7 +49,15 @@
           ],
           "notes": "100B from-scratch model that became the basis of the commercial PLaMo Prime and Lite services.",
           "source": "https://arxiv.org/abs/2410.07563",
-          "verified": false
+          "verified": false,
+          "parameters": "102B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/pfnet/plamo-100b"
         },
         {
           "id": "plamo-2",
@@ -50,7 +73,22 @@
           ],
           "notes": "Second generation trained with synthetic data, with open 1B and 8B models and hosted 2.0/2.1 Prime.",
           "source": "https://huggingface.co/pfnet/plamo-2-1b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.29B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-2-1b"
+            }
+          ]
         },
         {
           "id": "plamo-translate",
@@ -60,7 +98,21 @@
           "open_weights": true,
           "notes": "Translation-specialised open model later adopted by Japan's government AI project.",
           "source": "https://huggingface.co/pfnet/plamo-2-translate",
-          "verified": true
+          "verified": true,
+          "parameters": "9.53B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-2-translate"
+            }
+          ]
         },
         {
           "id": "plamo-3-nict",
@@ -75,7 +127,21 @@
           ],
           "notes": "Open base models pre-trained with NICT as the foundation of PLaMo 3.",
           "source": "https://huggingface.co/pfnet/plamo-3-nict-31b-base",
-          "verified": false
+          "verified": false,
+          "license": "plamo-community-license",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-3-nict-31b-base"
+            }
+          ]
         },
         {
           "id": "plamo-3-0-prime",
@@ -95,7 +161,22 @@
           "open_weights": true,
           "notes": "Open-weight local translation model in 0.8B, 2B, 8B and 31B sizes.",
           "source": "https://www.gizmodo.jp/article/2611-plamo-3-translate-local-llm/",
-          "verified": true
+          "verified": true,
+          "license": "plamo-community-license",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-3-translate-8b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/pfnet/plamo-3-translate-8b"
         }
       ]
     }

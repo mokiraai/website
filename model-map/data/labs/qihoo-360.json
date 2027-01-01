@@ -38,7 +38,22 @@
           ],
           "notes": "First open-weight Zhinao models, with context up to 360K.",
           "source": "https://huggingface.co/qihoo360/360Zhinao-7B-Chat-4K",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/360Zhinao-7B-Chat-4K"
+            }
+          ]
         },
         {
           "id": "360vl",
@@ -52,7 +67,23 @@
           ],
           "notes": "Open vision-language models built on Llama 3.",
           "source": "https://huggingface.co/qihoo360/360VL-70B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "71B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/360VL-70B"
+            }
+          ]
         },
         {
           "id": "360zhinao2-7b",
@@ -62,7 +93,22 @@
           "open_weights": true,
           "notes": "Second open generation.",
           "source": "https://huggingface.co/qihoo360/360Zhinao2-7B-Chat-4K",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/360Zhinao2-7B-Chat-4K"
+            }
+          ]
         },
         {
           "id": "tinyr1-32b-preview",
@@ -72,7 +118,22 @@
           "open_weights": true,
           "notes": "Reasoning model distilled with domain specialists, developed with Peking University.",
           "source": "https://huggingface.co/qihoo360/TinyR1-32B-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/TinyR1-32B-Preview"
+            }
+          ]
         },
         {
           "id": "light-r1",
@@ -95,7 +156,28 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/qihoo360/Light-R1-32B"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/Light-R1-32B"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Qihoo360/Light-R1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/qihoo360/Light-R1-32B"
         },
         {
           "id": "360zhinao3-7b",
@@ -109,7 +191,22 @@
           ],
           "notes": "Third open generation with a reasoning variant.",
           "source": "https://huggingface.co/qihoo360/360Zhinao3-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/360Zhinao3-7B"
+            }
+          ]
         },
         {
           "id": "light-if",
@@ -125,7 +222,22 @@
           ],
           "notes": "Models specialised in following complex instructions.",
           "source": "https://huggingface.co/qihoo360/Light-IF-32B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/Light-IF-32B"
+            }
+          ]
         },
         {
           "id": "tinyr1-32b",
@@ -142,6 +254,15 @@
               "name": "DeepSeek-R1-Distill-Qwen-32B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/qihoo360/TinyR1-32B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/TinyR1-32B"
             }
           ]
         }
@@ -160,7 +281,14 @@
           "open_weights": true,
           "notes": "Bilingual text-to-image diffusion model.",
           "source": "https://huggingface.co/qihoo360/BDM1.0",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/BDM1.0"
+            }
+          ]
         },
         {
           "id": "fancyvideo",
@@ -170,7 +298,28 @@
           "open_weights": true,
           "notes": "Text-to-video model with cross-frame textual guidance.",
           "source": "https://arxiv.org/abs/2408.08189",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/FancyVideo"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Qihoo360/FancyVideo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/qihoo360/FancyVideo"
         },
         {
           "id": "qihoo-t2x",
@@ -180,7 +329,21 @@
           "open_weights": true,
           "notes": "Efficient proxy-token diffusion transformer for text to image and video.",
           "source": "https://huggingface.co/qihoo360/Qihoo-T2X",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/Qihoo-T2X"
+            }
+          ]
         }
       ]
     },
@@ -197,7 +360,28 @@
           "open_weights": true,
           "notes": "Fine-grained contrastive vision-language model.",
           "source": "https://arxiv.org/abs/2505.05071",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/fg-clip-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/360CVGroup/FG-CLIP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/qihoo360/fg-clip-large"
         },
         {
           "id": "fg-clip-2",
@@ -207,7 +391,28 @@
           "open_weights": true,
           "notes": "Bilingual fine-grained alignment model.",
           "source": "https://arxiv.org/abs/2510.10921",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/fg-clip2-base"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/360CVGroup/FG-CLIP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/qihoo360/fg-clip2-base"
         }
       ]
     },
@@ -227,7 +432,15 @@
           ],
           "notes": "Retrieval embedding model that topped C-MTEB retrieval at release.",
           "source": "https://huggingface.co/qihoo360/360Zhinao-search",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/360Zhinao-search"
+            }
+          ]
         },
         {
           "id": "rzenembed",
@@ -237,7 +450,15 @@
           "open_weights": true,
           "notes": "Multimodal embedding model.",
           "source": "https://huggingface.co/qihoo360/RzenEmbed",
-          "verified": true
+          "verified": true,
+          "parameters": "8.29B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/qihoo360/RzenEmbed"
+            }
+          ]
         }
       ]
     }

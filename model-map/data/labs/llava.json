@@ -34,7 +34,23 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2304.08485"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/haotian-liu/LLaVA"
+            }
+          ],
+          "facts_source": "https://github.com/haotian-liu/LLaVA"
         },
         {
           "id": "llava-1-5",
@@ -56,7 +72,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2310.03744"
             }
-          ]
+          ],
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/liuhaotian/llava-v1.5-13b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/haotian-liu/LLaVA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/liuhaotian/llava-v1.5-13b"
         },
         {
           "id": "llava-next",
@@ -73,7 +109,27 @@
           ],
           "notes": "Adds dynamic high resolution and stronger LLM backbones.",
           "source": "https://llava-vl.github.io/blog/2024-01-30-llava-next/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/liuhaotian/llava-v1.6-34b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/haotian-liu/LLaVA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/liuhaotian/llava-v1.6-34b"
         },
         {
           "id": "llava-next-video",
@@ -88,7 +144,23 @@
           ],
           "notes": "Extends LLaVA-NeXT to zero-shot and fine-tuned video understanding.",
           "source": "https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B",
-          "verified": true
+          "verified": true,
+          "license": "llama2",
+          "parameters": "7.06B",
+          "inputs": [
+            "text",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B"
+            }
+          ]
         },
         {
           "id": "llava-next-interleave",
@@ -98,7 +170,28 @@
           "open_weights": true,
           "notes": "Handles multi-image, video and 3D inputs through an interleaved format.",
           "source": "https://arxiv.org/abs/2407.07895",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab/llava-next-interleave-qwen-7b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/LLaVA-VL/LLaVA-NeXT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lmms-lab/llava-next-interleave-qwen-7b"
         },
         {
           "id": "llava-onevision",
@@ -127,7 +220,29 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2408.03326"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab/llava-onevision-qwen2-7b-ov"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/LLaVA-VL/LLaVA-NeXT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lmms-lab/llava-onevision-qwen2-7b-ov"
         },
         {
           "id": "llava-video",
@@ -141,7 +256,29 @@
           ],
           "notes": "Video model trained on the synthetic LLaVA-Video-178K dataset.",
           "source": "https://arxiv.org/abs/2410.02713",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab/LLaVA-Video-7B-Qwen2"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/LLaVA-VL/LLaVA-NeXT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lmms-lab/LLaVA-Video-7B-Qwen2"
         },
         {
           "id": "llava-onevision-1-5",
@@ -155,7 +292,23 @@
           ],
           "notes": "Fully open training framework and models from the EvolvingLMMs-Lab continuation of the series.",
           "source": "https://arxiv.org/abs/2509.23661",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct"
         },
         {
           "id": "llava-onevision-2",
@@ -165,7 +318,24 @@
           "open_weights": true,
           "notes": "8B model unifying image, long-video and spatial understanding, with some checkpoints still listed as coming soon.",
           "source": "https://arxiv.org/abs/2605.25979",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.53B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct"
         }
       ]
     }

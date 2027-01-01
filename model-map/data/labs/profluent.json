@@ -20,7 +20,14 @@
           "open_weights": true,
           "notes": "AI-designed Cas9-like gene editor whose sequence was released openly for ethical research and commercial use.",
           "source": "https://github.com/Profluent-AI/OpenCRISPR",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Profluent-AI/OpenCRISPR"
+            }
+          ]
         }
       ]
     },
@@ -37,7 +44,21 @@
           "open_weights": true,
           "notes": "Family of sparse generative protein language models scaled up to 46B parameters.",
           "source": "https://profluent.bio/showcase/progen3",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-sa-4.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Profluent-Bio/progen3-3b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Profluent-AI/progen3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Profluent-Bio/progen3-3b"
         }
       ]
     },
@@ -81,7 +102,24 @@
           "open_weights": true,
           "notes": "Retrieval-augmented protein encoder model released under a permissive licence for research and commercial use.",
           "source": "https://www.profluent.bio/showcase/e1",
-          "verified": true
+          "verified": true,
+          "license": "Profluent-E1 Clickthrough License Agreement",
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Profluent-Bio/E1-600m"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Profluent-AI/E1"
+            }
+          ],
+          "facts_source": "https://github.com/Profluent-AI/E1"
         }
       ]
     }

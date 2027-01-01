@@ -28,6 +28,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/upstage/SOLAR-0-70b-16bit"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/upstage/SOLAR-0-70b-16bit"
+            }
           ]
         },
         {
@@ -50,7 +63,23 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2312.15166"
             }
-          ]
+          ],
+          "license": "apache-2.0 (base); cc-by-nc-4.0 (Instruct)",
+          "parameters": "10.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0"
         },
         {
           "id": "solar-pro",
@@ -63,7 +92,22 @@
           ],
           "notes": "22B enterprise model, previewed with open weights and made generally available in December 2024.",
           "source": "https://huggingface.co/upstage/solar-pro-preview-instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "22.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/upstage/solar-pro-preview-instruct"
+            }
+          ]
         },
         {
           "id": "solar-pro-2",
@@ -73,7 +117,9 @@
           "open_weights": false,
           "notes": "31B reasoning-capable flagship; retirement reported for 30 October 2026.",
           "source": "https://www.upstage.ai/blog/en/solar-pro-2-launch",
-          "verified": true
+          "verified": true,
+          "parameters": "31B",
+          "facts_source": "https://console.upstage.ai/docs/models/history"
         },
         {
           "id": "solar-open-100b",
@@ -83,7 +129,21 @@
           "open_weights": true,
           "notes": "102B mixture-of-experts open-weight model trained from scratch under Korea's sovereign AI programme.",
           "source": "https://huggingface.co/upstage/Solar-Open-100B",
-          "verified": true
+          "verified": true,
+          "parameters": "103B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/upstage/Solar-Open-100B"
+            }
+          ]
         },
         {
           "id": "solar-pro-3",
@@ -93,7 +153,9 @@
           "open_weights": false,
           "notes": "Agent-focused flagship, updated in March 2026; retirement reported for 30 October 2026.",
           "source": "https://developer.puter.com/ai/upstage/solar-pro-3/",
-          "verified": true
+          "verified": true,
+          "parameters": "102B",
+          "facts_source": "https://console.upstage.ai/docs/models/history"
         },
         {
           "id": "solar-open-2",
@@ -103,7 +165,21 @@
           "open_weights": true,
           "notes": "Reported 250B mixture-of-experts open-weight successor.",
           "source": "https://huggingface.co/upstage/Solar-Open2-250B",
-          "verified": true
+          "verified": true,
+          "parameters": "250B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/upstage/Solar-Open2-250B"
+            }
+          ]
         },
         {
           "id": "solar-pro-4",
@@ -113,7 +189,22 @@
           "open_weights": false,
           "notes": "Proprietary flagship with a large jump on independent intelligence benchmarks; launch dates reported between 6 and 14 August.",
           "source": "https://artificialanalysis.ai/articles/upstage-solar-pro-4",
-          "verified": true
+          "verified": true,
+          "context_window": 512000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Upstage Console",
+              "url": "https://console.upstage.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://console.upstage.ai/docs/models/history"
         }
       ]
     }

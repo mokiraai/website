@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "LLaMA-based model trained to iteratively revise its own answers with self-feedback.",
           "source": "https://huggingface.co/kaist-ai/selfee-13b-delta",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/kaist-ai/selfee-13b-delta"
+            }
+          ]
         }
       ]
     },
@@ -49,7 +63,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2310.08491"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/prometheus-eval/prometheus-13b-v1.0"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/prometheus-eval/prometheus"
+            }
+          ],
+          "facts_source": "https://huggingface.co/prometheus-eval/prometheus-13b-v1.0"
         },
         {
           "id": "prometheus-2",
@@ -71,7 +105,33 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2405.01535"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B / 46.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/prometheus-eval/prometheus-8x7b-v2.0"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/prometheus-eval/prometheus-eval"
+            }
+          ],
+          "facts_source": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0"
         }
       ]
     }

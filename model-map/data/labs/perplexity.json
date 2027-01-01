@@ -77,7 +77,8 @@
           ],
           "notes": "Sonar models rebuilt on Llama 3 with 32k context.",
           "source": "https://docs.perplexity.ai/changelog/changelog",
-          "verified": false
+          "verified": false,
+          "retired_on": "2024-08-12"
         },
         {
           "id": "llama-3-1-sonar",
@@ -92,7 +93,8 @@
           ],
           "notes": "Sonar online models based on Llama 3.1 in small, large and huge sizes.",
           "source": "https://docs.perplexity.ai/changelog/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-02-22"
         },
         {
           "id": "sonar",
@@ -102,7 +104,15 @@
           "open_weights": false,
           "notes": "Lightweight search-grounded answer model; moved to the Agent API when Sonar chat completions were shut down in September 2026.",
           "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Perplexity Agent API",
+              "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
+            }
+          ],
+          "facts_source": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
         },
         {
           "id": "sonar-pro",
@@ -112,7 +122,9 @@
           "open_weights": false,
           "notes": "Larger search-grounded model with more citations and a bigger context window.",
           "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-09-27",
+          "facts_source": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
         },
         {
           "id": "sonar-reasoning",
@@ -122,7 +134,9 @@
           "open_weights": false,
           "notes": "Search-grounded chain-of-thought model, removed from the API on 15 December 2025.",
           "source": "https://openrouter.ai/perplexity/sonar-reasoning",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-12-15",
+          "facts_source": "https://docs.perplexity.ai/changelog/changelog"
         },
         {
           "id": "sonar-reasoning-pro",
@@ -132,7 +146,9 @@
           "open_weights": false,
           "notes": "Higher-tier reasoning search model.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-09-27",
+          "facts_source": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
         },
         {
           "id": "sonar-deep-research",
@@ -142,7 +158,9 @@
           "open_weights": false,
           "notes": "API model that runs multi-step research and returns long cited reports.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-09-27",
+          "facts_source": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
         },
         {
           "id": "r1-1776",
@@ -181,7 +199,22 @@
           ],
           "notes": "Dense text embedding models for web-scale retrieval that need no instruction prefix.",
           "source": "https://research.perplexity.ai/articles/pplx-embed-state-of-the-art-embedding-models-for-web-scale-retrieval",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b"
         },
         {
           "id": "pplx-embed-context-v1",
@@ -195,7 +228,22 @@
           ],
           "notes": "Contextual embeddings that encode passages with their surrounding document.",
           "source": "https://research.perplexity.ai/articles/pplx-embed-state-of-the-art-embedding-models-for-web-scale-retrieval",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-0.6b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-0.6b"
         },
         {
           "id": "pplx-embed-v1-late",
@@ -208,7 +256,22 @@
           ],
           "notes": "Late-interaction variant of pplx-embed-v1.",
           "source": "https://huggingface.co/perplexity-ai/pplx-embed-v1-late-0.6b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "596M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-embed-v1-late-0.6b"
+            }
+          ]
         },
         {
           "id": "pplx-embed-v2-context",
@@ -222,7 +285,22 @@
           ],
           "notes": "Second-generation contextual embedding models.",
           "source": "https://huggingface.co/perplexity-ai/pplx-embed-v2-context-9b",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-embed-v2-context-9b"
+            }
+          ]
         },
         {
           "id": "pplx-embed-v2-late",
@@ -236,7 +314,16 @@
           ],
           "notes": "Late-interaction multimodal embeddings for text, images and visual documents.",
           "source": "https://cryptobriefing.com/perplexity-pplx-embed-v2-late-multimodal-models/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b"
         }
       ]
     },
@@ -253,7 +340,22 @@
           "open_weights": true,
           "notes": "Open detector of prompt injection in web content for browser agents.",
           "source": "https://huggingface.co/perplexity-ai/browsesafe",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "30.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/browsesafe"
+            }
+          ]
         },
         {
           "id": "pii-tracer",
@@ -263,7 +365,16 @@
           "open_weights": true,
           "notes": "Open model for detecting personal information.",
           "source": "https://huggingface.co/perplexity-ai/PII-Tracer",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "596M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/PII-Tracer"
+            }
+          ]
         }
       ]
     },
@@ -284,7 +395,15 @@
           ],
           "notes": "Open-weight computer-use model checkpoints whose repository names reference Qwen 3.6 and Qwen 3.8 bases.",
           "source": "https://huggingface.co/perplexity-ai/pplx-computer-qwen-3-8-27b-dflash2-20260824",
-          "verified": true
+          "verified": true,
+          "parameters": "18.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-computer-qwen-3-8-27b-dflash2-20260824"
+            }
+          ]
         }
       ]
     },
@@ -305,7 +424,16 @@
           ],
           "notes": "First decision model checkpoint, a 27B open release.",
           "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "26.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b"
+            }
+          ]
         },
         {
           "id": "pplx-decider-v1-2",
@@ -318,7 +446,16 @@
           ],
           "notes": "Decision model update with a smaller flash tier.",
           "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "26.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2"
+            }
+          ]
         },
         {
           "id": "pplx-decider-v1-3",
@@ -331,7 +468,16 @@
           ],
           "notes": "Current decision model served through the Decisions API.",
           "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "26.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3"
+            }
+          ]
         },
         {
           "id": "guardian-1-decider",
@@ -341,7 +487,20 @@
           "open_weights": false,
           "notes": "Cybersecurity decision model on the Decisions API.",
           "source": "https://releases.sh/perplexity/api-changelog.md",
-          "verified": true
+          "verified": true,
+          "context_window": 262144,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Perplexity API",
+              "url": "https://docs.perplexity.ai/docs/decisions/guardian"
+            }
+          ],
+          "facts_source": "https://docs.perplexity.ai/docs/decisions/guardian"
         }
       ]
     },
@@ -358,7 +517,29 @@
           "open_weights": true,
           "notes": "Model with a 1M-token context introduced on the Agent and Orchestrator APIs.",
           "source": "https://releases.sh/perplexity/api-changelog.md",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "321B",
+          "context_window": 1048576,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+            },
+            {
+              "kind": "api",
+              "label": "Perplexity API",
+              "url": "https://docs.perplexity.ai/docs/orchestrator/models"
+            }
+          ],
+          "facts_source": "https://huggingface.co/perplexity-ai/hydra-1-flash"
         }
       ]
     }

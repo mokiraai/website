@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "1.1B code model for Python, Java and JavaScript trained on The Stack.",
           "source": "https://arxiv.org/abs/2301.03988",
-          "verified": true
+          "verified": true,
+          "license": "bigcode-openrail-m",
+          "context_window": 2048,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigcode/santacoder"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigcode/santacoder"
         },
         {
           "id": "starcoder",
@@ -34,7 +50,23 @@
           ],
           "notes": "15.5B code model trained on permissively licensed GitHub code.",
           "source": "https://arxiv.org/abs/2305.06161",
-          "verified": true
+          "verified": true,
+          "license": "bigcode-openrail-m",
+          "parameters": "15.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigcode/starcoder"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigcode/starcoder"
         },
         {
           "id": "octocoder",
@@ -55,7 +87,23 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2308.07124"
             }
-          ]
+          ],
+          "license": "bigcode-openrail-m",
+          "parameters": "15.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigcode/octocoder"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigcode/octocoder"
         },
         {
           "id": "starcoder2",
@@ -70,7 +118,23 @@
           ],
           "notes": "Second-generation code models trained on The Stack v2 with Software Heritage.",
           "source": "https://arxiv.org/abs/2402.19173",
-          "verified": true
+          "verified": true,
+          "license": "bigcode-openrail-m",
+          "context_window": 16384,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bigcode/starcoder2-15b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bigcode/starcoder2-15b"
         }
       ]
     }

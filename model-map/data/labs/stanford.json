@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "Global word-vector model trained on co-occurrence statistics.",
           "source": "https://aclanthology.org/D14-1162/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/stanfordnlp/GloVe"
+            }
+          ],
+          "facts_source": "https://github.com/stanfordnlp/GloVe"
         }
       ]
     },
@@ -62,7 +77,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2004.12832"
             }
-          ]
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/stanford-futuredata/ColBERT"
+            }
+          ],
+          "facts_source": "https://github.com/stanford-futuredata/ColBERT"
         },
         {
           "id": "colbertv2",
@@ -72,7 +102,28 @@
           "open_weights": true,
           "notes": "ColBERT with residual compression and denoised supervision.",
           "source": "https://arxiv.org/abs/2112.01488",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "110M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/colbert-ir/colbertv2.0"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/stanford-futuredata/ColBERT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/colbert-ir/colbertv2.0"
         }
       ]
     },
@@ -89,7 +140,21 @@
           "open_weights": true,
           "notes": "2.7B GPT-style model trained on PubMed by Stanford CRFM and MosaicML.",
           "source": "https://huggingface.co/stanford-crfm/BioMedLM",
-          "verified": true
+          "verified": true,
+          "license": "bigscience-bloom-rail-1.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stanford-crfm/BioMedLM"
+            }
+          ]
         }
       ]
     },
@@ -139,7 +204,23 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2302.05543"
             }
-          ]
+          ],
+          "license": "openrail",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/lllyasviel/ControlNet"
+            }
+          ],
+          "facts_source": "https://huggingface.co/lllyasviel/ControlNet"
         }
       ]
     },
@@ -156,7 +237,20 @@
           "open_weights": true,
           "notes": "Long-range genomic foundation model at single-nucleotide resolution.",
           "source": "https://arxiv.org/abs/2306.15794",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LongSafari/hyenadna-large-1m-seqlen-hf"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/HazyResearch/hyena-dna"
+            }
+          ],
+          "facts_source": "https://huggingface.co/LongSafari/hyenadna-large-1m-seqlen-hf"
         }
       ]
     },
@@ -181,7 +275,24 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2406.09246"
             }
-          ]
+          ],
+          "license": "mit",
+          "parameters": "7.54B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openvla/openvla-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openvla/openvla-7b"
         }
       ]
     }

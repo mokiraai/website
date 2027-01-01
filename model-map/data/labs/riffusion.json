@@ -28,6 +28,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/riffusion/riffusion-model-v1"
             }
+          ],
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/riffusion/riffusion-model-v1"
+            }
           ]
         }
       ]

@@ -20,7 +20,24 @@
           "open_weights": true,
           "notes": "Pre-trained BERT for Vietnamese that became the standard baseline.",
           "source": "https://arxiv.org/abs/2003.00744",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/vinai/phobert-base"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VinAIResearch/PhoBERT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/vinai/phobert-base"
         },
         {
           "id": "bartpho",
@@ -30,7 +47,24 @@
           "open_weights": true,
           "notes": "Pre-trained sequence-to-sequence models for Vietnamese.",
           "source": "https://arxiv.org/abs/2109.09701",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/vinai/bartpho-syllable"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VinAIResearch/BARTpho"
+            }
+          ],
+          "facts_source": "https://huggingface.co/vinai/bartpho-syllable"
         },
         {
           "id": "phogpt",
@@ -44,7 +78,27 @@
           ],
           "notes": "Open 4B Vietnamese generative model trained from scratch, with a chat variant.",
           "source": "https://arxiv.org/abs/2311.02945",
-          "verified": true
+          "verified": true,
+          "license": "bsd-3-clause",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/vinai/PhoGPT-4B-Chat"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/VinAIResearch/PhoGPT"
+            }
+          ],
+          "facts_source": "https://huggingface.co/vinai/PhoGPT-4B-Chat"
         }
       ]
     }

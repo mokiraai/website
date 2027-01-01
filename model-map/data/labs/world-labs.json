@@ -23,7 +23,16 @@
           ],
           "notes": "Multimodal world model that generates persistent 3D worlds from text, images and video; generally available from November 2025 after a September preview.",
           "source": "https://worldlabs.ai/blog/marble-world-model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "facts_source": "https://docs.worldlabs.ai/llms.txt"
         },
         {
           "id": "marble-1-1",
@@ -36,7 +45,16 @@
           ],
           "notes": "Quality upgrade to Marble, with a Plus variant that automatically expands the spatial extent of generated worlds.",
           "source": "https://docs.worldlabs.ai/marble/release-notes.md",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "facts_source": "https://docs.worldlabs.ai/llms.txt"
         }
       ]
     },
@@ -70,7 +88,28 @@
           "open_weights": false,
           "notes": "Omni world model that generates, reconstructs and simulates 3D worlds in one model; announced 1 September 2026 and opened to everyone in November.",
           "source": "https://worldlabs.ai/blog/atlas",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image",
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "World Labs API",
+              "url": "https://docs.atlas.worldlabs.ai/quickstart"
+            },
+            {
+              "kind": "app",
+              "label": "Atlas",
+              "url": "https://atlas.worldlabs.ai"
+            }
+          ],
+          "facts_source": "https://docs.atlas.worldlabs.ai/llms.txt"
         }
       ]
     }

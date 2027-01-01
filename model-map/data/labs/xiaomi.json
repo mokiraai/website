@@ -51,7 +51,22 @@
           ],
           "notes": "Many-to-many translation models for 28 languages.",
           "source": "https://huggingface.co/xiaomi-research/GemmaX2-28-9B-v0.1",
-          "verified": true
+          "verified": true,
+          "license": "gemma",
+          "parameters": "10.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xiaomi-research/GemmaX2-28-9B-v0.1"
+            }
+          ]
         },
         {
           "id": "mimo-7b",
@@ -61,7 +76,23 @@
           "open_weights": true,
           "notes": "Reasoning model trained from scratch, released as base, SFT and RL checkpoints.",
           "source": "https://arxiv.org/abs/2505.07608",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "7.83B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL"
+            }
+          ],
+          "facts_source": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL"
         },
         {
           "id": "mimo-vl-7b",
@@ -71,7 +102,23 @@
           "open_weights": true,
           "notes": "Open vision-language models.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.31B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL"
+            }
+          ]
         },
         {
           "id": "mimo-v2-flash",
@@ -81,7 +128,22 @@
           "open_weights": true,
           "notes": "Open MoE model aimed at fast agentic coding.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "310B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash"
+            }
+          ]
         },
         {
           "id": "milmmt-46",
@@ -96,7 +158,22 @@
           ],
           "notes": "Translation models covering 46 languages.",
           "source": "https://huggingface.co/xiaomi-research/MiLMMT-46-12B-v0.1",
-          "verified": true
+          "verified": true,
+          "license": "gemma",
+          "parameters": "12.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xiaomi-research/MiLMMT-46-12B-v0.1"
+            }
+          ]
         },
         {
           "id": "mimo-v2-pro",
@@ -106,7 +183,9 @@
           "open_weights": false,
           "notes": "Flagship agent model with 1M-token context, previously listed anonymously as Hunter Alpha.",
           "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "facts_source": "https://mimo.mi.com/docs/en-US/updates/model"
         },
         {
           "id": "mimo-v2-omni",
@@ -116,7 +195,14 @@
           "open_weights": false,
           "notes": "Multimodal model handling image, video and audio input.",
           "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
-          "verified": true
+          "verified": true,
+          "context_window": 256000,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "facts_source": "https://mimo.mi.com/docs/en-US/updates/model"
         },
         {
           "id": "mimo-v2-5",
@@ -129,7 +215,22 @@
           ],
           "notes": "Sparse-MoE generation with million-token context, released with open weights.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "311B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+            }
+          ]
         },
         {
           "id": "mimo-v2-5-pro",
@@ -139,7 +240,22 @@
           "open_weights": true,
           "notes": "Larger sibling of MiMo-V2.5.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.02e+03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+            }
+          ]
         },
         {
           "id": "mimo-v2-6-pro",
@@ -153,7 +269,32 @@
           ],
           "notes": "Open-weight flagship trained with scaled reinforcement learning, released under MIT.",
           "source": "https://technode.com/2026/09/22/xiaomi-open-sources-mimo-v2-6-models-after-scaling-reinforcement-learning/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "1.02T",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+            },
+            {
+              "kind": "api",
+              "label": "Xiaomi MiMo Open Platform",
+              "url": "https://platform.xiaomimimo.com"
+            }
+          ],
+          "facts_source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
         },
         {
           "id": "mimo-v2-6-flash",
@@ -163,7 +304,22 @@
           "open_weights": true,
           "notes": "Faster member of the V2.6 series.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "311B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+            }
+          ]
         },
         {
           "id": "mimo-v2-6-distill-qwen-9b",
@@ -187,6 +343,22 @@
               "relation": "distillation",
               "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
             }
+          ],
+          "license": "mit",
+          "parameters": "9.41B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
+            }
           ]
         },
         {
@@ -197,7 +369,23 @@
           "open_weights": true,
           "notes": "Open OCR model.",
           "source": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "873M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0"
+            }
+          ]
         }
       ]
     },
@@ -214,7 +402,16 @@
           "open_weights": true,
           "notes": "7B audio language model showing few-shot generalisation.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.02B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct"
+            }
+          ]
         },
         {
           "id": "mimo-v2-5-tts",
@@ -224,7 +421,13 @@
           "open_weights": false,
           "notes": "Speech synthesis series in the V2.5 generation.",
           "source": "https://mimo.mi.com/docs/en-US/updates/model",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "mimo-v2-tts",
@@ -234,7 +437,13 @@
           "open_weights": false,
           "notes": "Speech synthesis model trained on over 100 million hours of audio.",
           "source": "https://the-decoder.com/xiaomi-launches-three-mimo-ai-models-to-power-agents-robots-and-voice/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ]
         },
         {
           "id": "mimo-v2-5-asr",
@@ -244,7 +453,22 @@
           "open_weights": true,
           "notes": "Speech recognition model.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "7.62B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR"
+            }
+          ]
         }
       ]
     },
@@ -261,7 +485,23 @@
           "open_weights": true,
           "notes": "Cross-embodied foundation model for autonomous driving and embodied AI.",
           "source": "https://huggingface.co/XiaomiMiMo/MiMo-Embodied-7B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.31B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/XiaomiMiMo/MiMo-Embodied-7B"
+            }
+          ]
         },
         {
           "id": "onevl",
@@ -271,7 +511,23 @@
           "open_weights": true,
           "notes": "Vision-language model for driving evaluated on NAVSIM.",
           "source": "https://huggingface.co/xiaomi-research/OneVL_NAVSIM",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "13.7B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/xiaomi-research/OneVL_NAVSIM"
+            }
+          ]
         }
       ]
     }

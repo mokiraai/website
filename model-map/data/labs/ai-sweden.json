@@ -28,7 +28,21 @@
           ],
           "notes": "Generative models for the Nordic languages up to 40B parameters, built with RISE and WASP.",
           "source": "https://huggingface.co/AI-Sweden-Models/gpt-sw3-6.7b",
-          "verified": true
+          "verified": true,
+          "parameters": "7.11B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/AI-Sweden-Models/gpt-sw3-6.7b"
+            }
+          ]
         }
       ]
     }

@@ -28,6 +28,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/arcee-ai/Arcee-Spark"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Spark"
+            }
           ]
         },
         {
@@ -45,6 +60,20 @@
               "name": "Qwen2-72B-Instruct",
               "relation": "merge",
               "source": "https://huggingface.co/arcee-ai/Arcee-Nova"
+            }
+          ],
+          "parameters": "72.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Nova"
             }
           ]
         },
@@ -64,6 +93,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/arcee-ai/Arcee-Agent"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.62B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Agent"
+            }
           ]
         },
         {
@@ -81,6 +125,21 @@
               "name": "InternLM-2.5-chat",
               "relation": "merge",
               "source": "https://huggingface.co/arcee-ai/Arcee-Scribe"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Scribe"
             }
           ]
         },
@@ -100,6 +159,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/arcee-ai/Arcee-Blitz"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "23.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Blitz"
+            }
           ]
         },
         {
@@ -117,6 +191,21 @@
               "name": "DeepSeek-R1-Distill-Qwen-7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.61B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview"
             }
           ]
         },
@@ -141,6 +230,21 @@
               "name": "Mistral Nemo",
               "relation": "initialised-from",
               "source": "https://huggingface.co/arcee-ai/Homunculus"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "12.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Homunculus"
             }
           ]
         }
@@ -167,7 +271,14 @@
               "relation": "distillation",
               "source": "https://www.arcee.ai/blog/meet-arcee-supernova-our-flagship-70b-model-alternative-to-openai"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/arcee-ai/Arcee-SuperNova-v1"
         },
         {
           "id": "llama-3-1-supernova-lite",
@@ -190,6 +301,21 @@
               "name": "Llama-3.1-8B-Instruct",
               "relation": "initialised-from",
               "source": "https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Llama-3.1-SuperNova-Lite"
             }
           ]
         },
@@ -221,6 +347,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/arcee-ai/SuperNova-Medius"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "14.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/SuperNova-Medius"
+            }
           ]
         },
         {
@@ -241,6 +382,15 @@
               "name": "Qwen2.5-14B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/arcee-ai/Virtuoso-Small"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "14.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Virtuoso-Small"
             }
           ]
         },
@@ -266,6 +416,21 @@
               "relation": "distillation",
               "source": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2"
+            }
           ]
         },
         {
@@ -290,6 +455,20 @@
               "relation": "distillation",
               "source": "https://huggingface.co/arcee-ai/Virtuoso-Lite"
             }
+          ],
+          "parameters": "10.3B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Virtuoso-Lite"
+            }
           ]
         }
       ]
@@ -310,7 +489,22 @@
           ],
           "notes": "First Arcee model trained from scratch, a 4.5B enterprise-focused model.",
           "source": "https://huggingface.co/arcee-ai/AFM-4.5B",
-          "verified": false
+          "verified": false,
+          "license": "apache-2.0",
+          "parameters": "4.5B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/AFM-4.5B"
+            }
+          ]
         },
         {
           "id": "trinity-mini",
@@ -323,7 +517,21 @@
           ],
           "notes": "26B sparse mixture-of-experts model with 3B active parameters, trained in the US.",
           "source": "https://huggingface.co/arcee-ai/Trinity-Mini",
-          "verified": true
+          "verified": true,
+          "parameters": "26.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Trinity-Mini"
+            }
+          ]
         },
         {
           "id": "trinity-nano-preview",
@@ -333,7 +541,21 @@
           "open_weights": true,
           "notes": "6B mixture-of-experts model with 1B active parameters.",
           "source": "https://huggingface.co/arcee-ai/Trinity-Nano-Preview",
-          "verified": true
+          "verified": true,
+          "parameters": "6.12B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Trinity-Nano-Preview"
+            }
+          ]
         },
         {
           "id": "trinity-large-preview",
@@ -347,7 +569,21 @@
           ],
           "notes": "400B sparse mixture-of-experts model with about 13B active parameters under Apache 2.0.",
           "source": "https://huggingface.co/arcee-ai/Trinity-Large-Preview",
-          "verified": true
+          "verified": true,
+          "parameters": "399B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Trinity-Large-Preview"
+            }
+          ]
         },
         {
           "id": "trinity-large-thinking",
@@ -357,7 +593,21 @@
           "open_weights": true,
           "notes": "Reasoning-tuned, agent-focused version of Trinity Large.",
           "source": "https://huggingface.co/arcee-ai/trinity-large-thinking",
-          "verified": true
+          "verified": true,
+          "parameters": "399B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking"
+            }
+          ]
         }
       ]
     }

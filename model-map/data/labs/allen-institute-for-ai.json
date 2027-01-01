@@ -37,7 +37,21 @@
           "open_weights": true,
           "notes": "BERT-architecture encoder pretrained on 1.14M scientific papers from Semantic Scholar.",
           "source": "https://arxiv.org/abs/1903.10676",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/scibert_scivocab_uncased"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/allenai/scibert"
+            }
+          ],
+          "facts_source": "https://github.com/allenai/scibert"
         }
       ]
     },
@@ -59,7 +73,16 @@
           ],
           "notes": "Generator and detector of neural fake news built on a GPT-2-style architecture.",
           "source": "https://arxiv.org/abs/1905.12616",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/rowanz/grover"
+            }
+          ],
+          "facts_source": "https://github.com/rowanz/grover"
         }
       ]
     },
@@ -76,7 +99,16 @@
           "open_weights": true,
           "notes": "Commonsense transformers that generate knowledge-graph tuples for ATOMIC and ConceptNet.",
           "source": "https://arxiv.org/abs/1906.05317",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/atcbosselut/comet-commonsense"
+            }
+          ],
+          "facts_source": "https://github.com/atcbosselut/comet-commonsense"
         },
         {
           "id": "delphi",
@@ -116,7 +148,17 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2004.05150"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "context_window": 4096,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/longformer-base-4096"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/longformer-base-4096"
         }
       ]
     },
@@ -133,7 +175,22 @@
           "open_weights": true,
           "notes": "Document-level embeddings of scientific papers trained with citation-informed contrastive learning.",
           "source": "https://arxiv.org/abs/2004.07180",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/specter"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/specter"
         },
         {
           "id": "specter2",
@@ -143,7 +200,22 @@
           "open_weights": true,
           "notes": "Multi-task scientific document embeddings with task adapters, introduced with the SciRepEval benchmark.",
           "source": "https://arxiv.org/abs/2211.13308",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/specter2_base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/specter2_base"
         },
         {
           "id": "specter3",
@@ -159,7 +231,22 @@
           ],
           "notes": "Third-generation scientific document embedding family published on Hugging Face in small, base, large and late-interaction variants.",
           "source": "https://huggingface.co/allenai/specter3-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "596M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/specter3-base"
+            }
+          ]
         }
       ]
     },
@@ -184,7 +271,27 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2005.00700"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/unifiedqa-t5-large"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/allenai/unifiedqa"
+            }
+          ],
+          "facts_source": "https://github.com/allenai/unifiedqa"
         },
         {
           "id": "macaw",
@@ -199,7 +306,16 @@
           ],
           "notes": "Versatile generative QA model that handles any permutation of question, answer, context and explanation.",
           "source": "https://arxiv.org/abs/2109.02593",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/macaw-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/macaw-large"
         }
       ]
     },
@@ -216,7 +332,16 @@
           "open_weights": true,
           "notes": "Single sequence-to-sequence model covering vision, language and vision-language tasks with one architecture.",
           "source": "https://arxiv.org/abs/2206.08916",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/allenai/unified-io-inference"
+            }
+          ],
+          "facts_source": "https://github.com/allenai/unified-io-inference"
         },
         {
           "id": "unified-io-2",
@@ -226,7 +351,21 @@
           "open_weights": true,
           "notes": "Autoregressive multimodal model that understands and generates text, image, audio and action.",
           "source": "https://arxiv.org/abs/2312.17172",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/allenai/unified-io-2"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/uio2-xxl"
+            }
+          ],
+          "facts_source": "https://github.com/allenai/unified-io-2"
         }
       ]
     },
@@ -251,7 +390,23 @@
           ],
           "notes": "First fully open Ai2 language model with released weights, Dolma training data, code and checkpoints.",
           "source": "https://arxiv.org/abs/2402.00838",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 2048,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OLMo-7B-hf"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/OLMo-7B-hf"
         },
         {
           "id": "olmoe",
@@ -266,7 +421,22 @@
           ],
           "notes": "Fully open sparse mixture-of-experts model with 7B total and 1B active parameters.",
           "source": "https://huggingface.co/allenai/OLMoE-1B-7B-0924",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.92B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OLMoE-1B-7B-0924"
+            }
+          ]
         },
         {
           "id": "olmo-2",
@@ -283,7 +453,23 @@
           ],
           "notes": "Second-generation fully open models with improved training stability and Tulu 3 post-training.",
           "source": "https://allenai.org/blog/olmo2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 4096,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OLMo-2-1124-13B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/OLMo-2-1124-13B"
         },
         {
           "id": "olmo-3",
@@ -301,7 +487,23 @@
           ],
           "notes": "Fully open 7B and 32B family released with its complete model flow, including the Olmo 3-Think reasoning models.",
           "source": "https://allenai.org/blog/olmo3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 65536,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Olmo-3-1125-32B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Olmo-3-1125-32B"
         },
         {
           "id": "bolmo",
@@ -315,7 +517,22 @@
           ],
           "notes": "Byte-level variants of Olmo created by byteifying subword models.",
           "source": "https://arxiv.org/abs/2512.15586",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Bolmo-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Bolmo-7B"
         },
         {
           "id": "olmo-3-1",
@@ -329,7 +546,23 @@
           ],
           "notes": "Update adding Olmo 3.1 Think 32B from an extended reinforcement-learning run and Olmo 3.1 Instruct 32B.",
           "source": "https://allenai.org/blog/olmo3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Olmo-3.1-32B-Think"
         },
         {
           "id": "olmo-hybrid",
@@ -339,7 +572,24 @@
           "open_weights": true,
           "notes": "Fully open 7B model combining transformer attention with linear RNN layers for better data efficiency.",
           "source": "https://allenai.org/blog/omai-compute-now-live",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7.43B",
+          "context_window": 65536,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Olmo-Hybrid-7B"
         },
         {
           "id": "olmicro",
@@ -356,7 +606,22 @@
           ],
           "notes": "Family of small base models from 275M to 2.7B parameters published on Hugging Face.",
           "source": "https://huggingface.co/allenai/olmicro-2.7b-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.69B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+            }
+          ]
         },
         {
           "id": "olmo-research-preview-72b-a4b",
@@ -366,7 +631,21 @@
           "open_weights": true,
           "notes": "Research-preview base model whose name indicates 72B total and 4B active parameters.",
           "source": "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base",
-          "verified": true
+          "verified": true,
+          "parameters": "72.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base"
+            }
+          ]
         }
       ]
     },
@@ -397,7 +676,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2306.04751"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/tulu-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/tulu-7b"
         },
         {
           "id": "tulu-2",
@@ -421,7 +714,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2311.10702"
             }
-          ]
+          ],
+          "license": "AI2 ImpACT License - Low Risk",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/tulu-2-dpo-70b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/tulu-2-dpo-70b"
         },
         {
           "id": "tulu-2-5",
@@ -431,7 +739,22 @@
           "open_weights": true,
           "notes": "Suite of preference-tuned models and reward models used to study DPO versus PPO.",
           "source": "https://arxiv.org/abs/2406.09279",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/tulu-v2.5-ppo-13b-uf-mean"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/tulu-v2.5-ppo-13b-uf-mean"
         },
         {
           "id": "tulu-3",
@@ -454,7 +777,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2411.15124"
             }
-          ]
+          ],
+          "license": "llama3.1",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Llama-3.1-Tulu-3-70B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Llama-3.1-Tulu-3-70B"
         },
         {
           "id": "dr-tulu",
@@ -467,7 +805,23 @@
           ],
           "notes": "Open model trained for long-form deep research with search tools.",
           "source": "https://arxiv.org/abs/2511.19399",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.19B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/rl-research/DR-Tulu-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/rl-research/DR-Tulu-8B"
         },
         {
           "id": "dr-tulu-2",
@@ -480,7 +834,22 @@
           ],
           "notes": "Second-generation open deep-research model published as a 4B checkpoint.",
           "source": "https://huggingface.co/allenai/DR-Tulu2-4B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/DR-Tulu2-4B"
+            }
+          ]
         }
       ]
     },
@@ -503,7 +872,23 @@
           ],
           "notes": "Open vision-language models trained on PixMo that can point at what they describe.",
           "source": "https://arxiv.org/abs/2409.17146",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Molmo-7B-D-0924"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Molmo-7B-D-0924"
         },
         {
           "id": "molmo-2",
@@ -519,7 +904,16 @@
           ],
           "notes": "Open multimodal family adding video and multi-image understanding and grounding.",
           "source": "https://www.businesswire.com/news/home/20251216910167/en",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Molmo2-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Molmo2-8B"
         },
         {
           "id": "molmopoint",
@@ -529,7 +923,24 @@
           "open_weights": true,
           "notes": "Pointing architecture that grounds with dedicated tokens instead of text coordinates.",
           "source": "https://allenai.org/blog/omai-compute-now-live",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.68B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/MolmoPoint-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/MolmoPoint-8B"
         },
         {
           "id": "molmoweb",
@@ -539,7 +950,23 @@
           "open_weights": true,
           "notes": "Open web-browsing agent model extending Molmo from visual understanding to action.",
           "source": "https://allenai.org/blog/molmoweb",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/MolmoWeb-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/MolmoWeb-8B"
         },
         {
           "id": "molmoweb-2",
@@ -555,7 +982,23 @@
           ],
           "notes": "Second-generation web agent models published in 2B to 27B sizes.",
           "source": "https://huggingface.co/allenai/molmoweb2_9B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.41B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/molmoweb2_9B"
+            }
+          ]
         },
         {
           "id": "molmo-3",
@@ -569,7 +1012,24 @@
           ],
           "notes": "Open vision-language family combining 3D perception, grounding and spatial reasoning.",
           "source": "https://cryptobriefing.com/allen-institute-ai-molmo-3-3d-vision/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/Molmo3-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/Molmo3-8B"
         }
       ]
     },
@@ -586,7 +1046,24 @@
           "open_weights": true,
           "notes": "Action reasoning model for robots that plans in 3D space before acting.",
           "source": "https://arxiv.org/abs/2508.07917",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.12B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/MolmoAct-7B-D-0812"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/MolmoAct-7B-D-0812"
         },
         {
           "id": "molmobot",
@@ -596,7 +1073,15 @@
           "open_weights": true,
           "notes": "Simulation-first open manipulation stack released with the MolmoSpaces environments.",
           "source": "https://huggingface.co/allenai/MolmoBot-DROID",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/MolmoBot-DROID"
+            }
+          ]
         },
         {
           "id": "molmoact-2",
@@ -611,7 +1096,23 @@
           ],
           "notes": "Second-generation robot action model released with a large bimanual demonstration dataset.",
           "source": "https://allenai.org/blog/molmoact2",
-          "verified": true
+          "verified": true,
+          "parameters": "5.44B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/MolmoAct2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/MolmoAct2"
         }
       ]
     },
@@ -641,6 +1142,22 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/allenai/olmOCR-7B-0225-preview"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/olmOCR-7B-0225-preview"
+            }
           ]
         },
         {
@@ -654,7 +1171,23 @@
           ],
           "notes": "Second-generation OCR model trained with synthetic data and unit-test rewards.",
           "source": "https://huggingface.co/allenai/olmOCR-2-7B-1025",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/olmOCR-2-7B-1025"
+            }
+          ]
         }
       ]
     },
@@ -671,7 +1204,22 @@
           "open_weights": true,
           "notes": "Open speech-recognition models trained on a curated large-scale weakly supervised dataset.",
           "source": "https://huggingface.co/allenai/OLMoASR",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OLMoASR"
+            }
+          ]
         }
       ]
     },
@@ -694,7 +1242,14 @@
           ],
           "notes": "Earth-observation foundation model family for multi-sensor satellite data.",
           "source": "https://huggingface.co/allenai/OlmoEarth-v1-Base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OlmoEarth-v1-Base"
+            }
+          ]
         },
         {
           "id": "olmoearth-v1-1",
@@ -709,7 +1264,14 @@
           ],
           "notes": "Updated OlmoEarth checkpoints in Nano, Tiny and Base sizes.",
           "source": "https://huggingface.co/allenai/OlmoEarth-v1_1-Base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OlmoEarth-v1_1-Base"
+            }
+          ]
         },
         {
           "id": "olmoearth-v1-2",
@@ -725,7 +1287,14 @@
           ],
           "notes": "Updated OlmoEarth checkpoints in Nano to Base sizes.",
           "source": "https://huggingface.co/allenai/OlmoEarth-v1_2-Base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OlmoEarth-v1_2-Base"
+            }
+          ]
         },
         {
           "id": "olmoearth-v1-3",
@@ -738,7 +1307,14 @@
           ],
           "notes": "Latest OlmoEarth Base checkpoint.",
           "source": "https://huggingface.co/allenai/OlmoEarth-v1_3-Base",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/OlmoEarth-v1_3-Base"
+            }
+          ]
         }
       ]
     },
@@ -755,7 +1331,21 @@
           "open_weights": true,
           "notes": "Neural emulator of a global atmospheric model that runs stable decade-long climate simulations.",
           "source": "https://arxiv.org/abs/2310.02074",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/ACE-climSST"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ai2cm/ace"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/ACE-climSST"
         },
         {
           "id": "ace2",
@@ -769,7 +1359,16 @@
           ],
           "notes": "Second-generation climate emulator trained on ERA5 and SHiELD for weather-to-climate timescales.",
           "source": "https://arxiv.org/abs/2411.11268",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/ACE2-ERA5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/allenai/ACE2-ERA5"
         },
         {
           "id": "ace2-5",
@@ -782,7 +1381,15 @@
           ],
           "notes": "Updated climate emulator checkpoint trained on ERA5.",
           "source": "https://huggingface.co/allenai/ACE2.5-ERA5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/allenai/ACE2.5-ERA5"
+            }
+          ]
         }
       ]
     }

@@ -20,7 +20,16 @@
           "open_weights": true,
           "notes": "33M-parameter ColBERT model trained with the JaColBERTv2.5 recipe.",
           "source": "https://huggingface.co/answerdotai/answerai-colbert-small-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "33.4M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/answerdotai/answerai-colbert-small-v1"
+            }
+          ]
         },
         {
           "id": "modernbert",
@@ -34,7 +43,24 @@
           ],
           "notes": "Modernised encoder-only model with 8192-token context, built with LightOn.",
           "source": "https://arxiv.org/abs/2412.13663",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/answerdotai/ModernBERT-base"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/answerdotai/ModernBERT-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/answerdotai/ModernBERT-base"
         },
         {
           "id": "modernbert-large-instruct",
@@ -51,6 +77,15 @@
               "name": "ModernBERT-large",
               "relation": "fine-tune",
               "source": "https://huggingface.co/answerdotai/ModernBERT-Large-Instruct"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "396M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/answerdotai/ModernBERT-Large-Instruct"
             }
           ]
         }

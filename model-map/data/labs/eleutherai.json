@@ -25,7 +25,22 @@
           ],
           "notes": "First open replication of the GPT-3 architecture, trained on the Pile.",
           "source": "https://www.infoq.com/news/2021/07/eleutherai-gpt-j",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/gpt-neo-2.7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/gpt-neo-2.7B"
         }
       ]
     },
@@ -42,7 +57,23 @@
           "open_weights": true,
           "notes": "6B-parameter open model trained on the Pile that became the base for many early community fine-tunes.",
           "source": "https://en.wikipedia.org/wiki/GPT-J",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.05B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/gpt-j-6b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/gpt-j-6b"
         }
       ]
     },
@@ -59,7 +90,23 @@
           "open_weights": true,
           "notes": "20B-parameter autoregressive model, the largest open-weight LLM at its release.",
           "source": "https://arxiv.org/abs/2204.06745",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/gpt-neox-20b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/gpt-neox-20b"
         }
       ]
     },
@@ -86,7 +133,22 @@
           ],
           "notes": "Suite of 16 models with 154 checkpoints each, built for interpretability and training-dynamics research.",
           "source": "https://arxiv.org/abs/2304.01373",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/pythia-12b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/pythia-12b"
         }
       ]
     },
@@ -109,7 +171,22 @@
           ],
           "notes": "Korean-language autoregressive models trained with TUNiB.",
           "source": "https://arxiv.org/abs/2306.02254",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/polyglot-ko-12.8b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/polyglot-ko-12.8b"
         }
       ]
     },
@@ -138,7 +215,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2310.10631"
             }
-          ]
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/EleutherAI/llemma_34b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/EleutherAI/llemma_34b"
         }
       ]
     },
@@ -159,7 +251,23 @@
           ],
           "notes": "7B models trained only on the openly licensed Common Pile dataset, released by the Common Pile collaboration that includes EleutherAI.",
           "source": "https://arxiv.org/abs/2506.05209",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/common-pile/comma-v0.1-2t"
+            }
+          ],
+          "facts_source": "https://huggingface.co/common-pile/comma-v0.1-2t"
         }
       ]
     }

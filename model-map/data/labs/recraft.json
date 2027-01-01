@@ -23,7 +23,14 @@
           ],
           "notes": "Also called Recraft 20B, the first Recraft model trained from scratch for raster and vector design output.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         },
         {
           "id": "recraft-v3",
@@ -36,7 +43,21 @@
           ],
           "notes": "Topped the Artificial Analysis arena under the codename red_panda and renders long text and vector art.",
           "source": "https://www.recraft.ai/docs/recraft-models/recraft-v3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Recraft API",
+              "url": "https://www.recraft.ai/docs/api-reference/models/recraft-v3"
+            }
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         },
         {
           "id": "recraft-v4",
@@ -49,7 +70,21 @@
           ],
           "notes": "Ground-up rebuild focused on design taste and prompt accuracy, in raster and native SVG versions.",
           "source": "https://www.recraft.ai/blog/introducing-recraft-v4-design-taste-meets-image-generation",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Recraft API",
+              "url": "https://www.recraft.ai/docs/api-reference/models/recraft-v4"
+            }
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         },
         {
           "id": "recraft-v4-pro",
@@ -62,7 +97,21 @@
           ],
           "notes": "Higher-resolution tier of V4 producing 2048x2048 raster output and more detailed vectors.",
           "source": "https://www.recraft.ai/blog/introducing-recraft-v4-design-taste-meets-image-generation",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Recraft API",
+              "url": "https://www.recraft.ai/docs/api-reference/models/recraft-v4"
+            }
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         },
         {
           "id": "recraft-v4-1",
@@ -78,7 +127,26 @@
           ],
           "notes": "Revision of V4 improving people, backgrounds, gradients and vector and typography precision.",
           "source": "https://www.recraft.ai/docs/recraft-models/recraft-V4-1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Recraft API",
+              "url": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1"
+            },
+            {
+              "kind": "app",
+              "label": "Recraft",
+              "url": "https://www.recraft.ai"
+            }
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         },
         {
           "id": "recraft-v4-1-pro",
@@ -93,7 +161,26 @@
           ],
           "notes": "Higher-resolution, finer-detail tier of V4.1.",
           "source": "https://www.recraft.ai/docs/recraft-models/recraft-V4-1",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Recraft API",
+              "url": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1"
+            },
+            {
+              "kind": "app",
+              "label": "Recraft",
+              "url": "https://www.recraft.ai"
+            }
+          ],
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
         }
       ]
     }

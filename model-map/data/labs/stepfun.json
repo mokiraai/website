@@ -59,7 +59,24 @@
           "open_weights": true,
           "notes": "580M unified end-to-end OCR model.",
           "source": "https://arxiv.org/abs/2409.01704",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "716M",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/GOT-OCR2_0"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/GOT-OCR2_0"
         },
         {
           "id": "step-1o",
@@ -94,7 +111,23 @@
           "open_weights": true,
           "notes": "321B multimodal reasoning MoE designed for efficient decoding on domestic chips.",
           "source": "https://huggingface.co/stepfun-ai/step3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "321B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/step3"
+            }
+          ]
         },
         {
           "id": "gelab-zero",
@@ -104,7 +137,23 @@
           "open_weights": true,
           "notes": "4B GUI agent model for mobile devices, followed by the Step-GUI series.",
           "source": "https://huggingface.co/stepfun-ai/GELab-Zero-4B-preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.44B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/GELab-Zero-4B-preview"
+            }
+          ]
         },
         {
           "id": "step3-vl-10b",
@@ -114,7 +163,23 @@
           "open_weights": true,
           "notes": "10B open vision-language model.",
           "source": "https://huggingface.co/stepfun-ai/Step3-VL-10B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "10.2B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step3-VL-10B"
+            }
+          ]
         },
         {
           "id": "step-3-5-flash",
@@ -124,7 +189,29 @@
           "open_weights": true,
           "notes": "196B sparse MoE (11B active) open model built for agents.",
           "source": "https://arxiv.org/abs/2602.10604",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "196B",
+          "context_window": 256000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash"
+            },
+            {
+              "kind": "api",
+              "label": "StepFun Open Platform",
+              "url": "https://platform.stepfun.ai/docs/en/guides/models/overview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step-3.5-Flash"
         },
         {
           "id": "step-3-7-flash",
@@ -134,7 +221,23 @@
           "open_weights": true,
           "notes": "Adds native image and video understanding to the Flash backbone.",
           "source": "https://huggingface.co/stepfun-ai/Step-3.7-Flash",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "201B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-3.7-Flash"
+            }
+          ]
         },
         {
           "id": "step-5-preview",
@@ -144,7 +247,15 @@
           "open_weights": true,
           "notes": "600B MoE (27B active) with 1M context; API at launch and weights on 15 October 2026.",
           "source": "https://huggingface.co/stepfun-ai/Step-5-Preview",
-          "verified": true
+          "verified": true,
+          "parameters": "604B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-5-Preview"
+            }
+          ]
         }
       ]
     },
@@ -175,7 +286,23 @@
           ],
           "notes": "Open general image-editing model.",
           "source": "https://arxiv.org/abs/2504.17761",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step1X-Edit"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step1X-Edit"
         },
         {
           "id": "nextstep-1",
@@ -185,7 +312,23 @@
           "open_weights": true,
           "notes": "14B autoregressive image model using continuous tokens.",
           "source": "https://arxiv.org/abs/2508.10711",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/NextStep-1-Large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/NextStep-1-Large"
         },
         {
           "id": "nextstep-1-1",
@@ -195,7 +338,22 @@
           "open_weights": true,
           "notes": "Refined autoregressive image generator.",
           "source": "https://huggingface.co/stepfun-ai/NextStep-1.1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "15B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/NextStep-1.1"
+            }
+          ]
         }
       ]
     },
@@ -225,7 +383,23 @@
           ],
           "notes": "30B open text-to-video model.",
           "source": "https://arxiv.org/abs/2502.10248",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "30B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/stepvideo-t2v"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/stepvideo-t2v"
         }
       ]
     },
@@ -246,7 +420,25 @@
           ],
           "notes": "130B unified speech-text model with a 3B open TTS companion.",
           "source": "https://arxiv.org/abs/2502.11946",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "132B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-Chat"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step-Audio-Chat"
         },
         {
           "id": "step-audio-aqaa",
@@ -256,7 +448,24 @@
           "open_weights": true,
           "notes": "Fully end-to-end audio-query, audio-answer model.",
           "source": "https://arxiv.org/abs/2506.08967",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "130B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-AQAA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step-Audio-AQAA"
         },
         {
           "id": "step-audio-2",
@@ -269,7 +478,24 @@
           ],
           "notes": "End-to-end audio LLM with an open mini version.",
           "source": "https://arxiv.org/abs/2507.16632",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
         },
         {
           "id": "step-audio-editx",
@@ -279,7 +505,15 @@
           "open_weights": true,
           "notes": "LLM-based audio model for expressive speech editing.",
           "source": "https://huggingface.co/stepfun-ai/Step-Audio-EditX",
-          "verified": true
+          "verified": true,
+          "parameters": "3.53B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-EditX"
+            }
+          ]
         },
         {
           "id": "step-audio-r1",
@@ -289,7 +523,24 @@
           "open_weights": true,
           "notes": "Audio model that reasons natively over speech.",
           "source": "https://arxiv.org/abs/2511.15848",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "33.5B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-R1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step-Audio-R1"
         },
         {
           "id": "step-audio-r1-1",
@@ -299,7 +550,23 @@
           "open_weights": true,
           "notes": "Update that topped a speech-reasoning leaderboard at release.",
           "source": "https://huggingface.co/stepfun-ai/Step-Audio-R1.1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "33.5B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step-Audio-R1.1"
+            }
+          ]
         }
       ]
     },
@@ -316,7 +583,19 @@
           "open_weights": true,
           "notes": "Open framework for controllable textured 3D asset generation.",
           "source": "https://arxiv.org/abs/2505.07747",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/Step1X-3D"
+            }
+          ],
+          "facts_source": "https://huggingface.co/stepfun-ai/Step1X-3D"
         }
       ]
     },
@@ -338,7 +617,22 @@
           ],
           "notes": "Lean 4 theorem provers with companion formaliser models.",
           "source": "https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-32B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-32B"
+            }
+          ]
         }
       ]
     }

@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "First ChatGPT-style Chinese conversational model opened to the public; 16B weights released in April 2023.",
           "source": "https://huggingface.co/OpenMOSS-Team/moss-moon-003-sft",
-          "verified": false
+          "verified": false,
+          "license": "agpl-3.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenMOSS-Team/moss-moon-003-sft"
+            }
+          ]
         },
         {
           "id": "speechgpt",
@@ -30,7 +44,17 @@
           "open_weights": true,
           "notes": "LLM with intrinsic cross-modal speech conversation ability.",
           "source": "https://arxiv.org/abs/2305.11000",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "facts_source": "https://github.com/0nutation/SpeechGPT"
         }
       ]
     },
@@ -47,7 +71,15 @@
           "open_weights": true,
           "notes": "Cascade machine-learning system for 15-day global weather forecasts.",
           "source": "https://arxiv.org/abs/2306.12873",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/tpys/FuXi"
+            }
+          ],
+          "facts_source": "https://github.com/tpys/FuXi"
         }
       ]
     }

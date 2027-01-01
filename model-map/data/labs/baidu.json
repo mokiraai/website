@@ -20,7 +20,9 @@
           "open_weights": true,
           "notes": "Knowledge-masking pretrained language model that began the ERNIE line.",
           "source": "https://arxiv.org/abs/1904.09223",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-2-0",
@@ -30,7 +32,9 @@
           "open_weights": true,
           "notes": "Continual multi-task pretraining framework that topped GLUE at the time.",
           "source": "https://arxiv.org/abs/1907.12412",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-gen",
@@ -40,7 +44,9 @@
           "open_weights": true,
           "notes": "Multi-flow pretraining framework for language generation.",
           "source": "https://arxiv.org/abs/2001.11314",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-vil",
@@ -50,7 +56,9 @@
           "open_weights": true,
           "notes": "Vision-language pretraining with scene-graph knowledge.",
           "source": "https://arxiv.org/abs/2006.16934",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-m",
@@ -60,7 +68,9 @@
           "open_weights": true,
           "notes": "Multilingual pretraining that aligns languages using monolingual corpora.",
           "source": "https://arxiv.org/abs/2012.15674",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-3-0",
@@ -70,7 +80,9 @@
           "open_weights": true,
           "notes": "Large-scale knowledge-enhanced pretraining unifying understanding and generation.",
           "source": "https://arxiv.org/abs/2107.02137",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/ERNIE"
         },
         {
           "id": "ernie-3-0-titan",
@@ -107,7 +119,9 @@
           "open_weights": true,
           "notes": "Curriculum-trained open-domain chatbot model.",
           "source": "https://arxiv.org/abs/2006.16779",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/PaddlePaddle/Knover"
         },
         {
           "id": "plato-xl",
@@ -117,7 +131,10 @@
           "open_weights": true,
           "notes": "11B-parameter dialogue model.",
           "source": "https://arxiv.org/abs/2109.09519",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "11B",
+          "facts_source": "https://github.com/PaddlePaddle/Knover"
         }
       ]
     },
@@ -191,7 +208,22 @@
           ],
           "notes": "Native multimodal foundation model, open-sourced on 30 June 2025 as a ten-model family under Apache 2.0.",
           "source": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "300B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT"
+            }
+          ]
         },
         {
           "id": "ernie-x1",
@@ -231,7 +263,22 @@
           "open_weights": true,
           "notes": "Open reasoning variant of the small ERNIE 4.5 MoE.",
           "source": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "21.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking"
+            }
+          ]
         },
         {
           "id": "ernie-x1-1",
@@ -251,7 +298,23 @@
           "open_weights": true,
           "notes": "Open multimodal reasoning model.",
           "source": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-Thinking",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "29.7B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-Thinking"
+            }
+          ]
         },
         {
           "id": "ernie-5-0",
@@ -271,7 +334,21 @@
           "open_weights": true,
           "notes": "Open base (pre-trained) checkpoint of the ERNIE 5.5 Flash MoE.",
           "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
-          "verified": true
+          "verified": true,
+          "parameters": "286B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base"
+            }
+          ]
         },
         {
           "id": "ernie-5-5-flash-preview",
@@ -289,6 +366,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "300B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+            }
           ]
         },
         {
@@ -299,7 +391,16 @@
           "open_weights": false,
           "notes": "Application-oriented deep-thinking model launched on Qianfan at Baidu World 2026 (also reported as ERNIE Lightning / ERNIE-Light-DT-1.0).",
           "source": "https://www.hpcwire.com/aiwire/2026/11/12/baidu-expands-ai-portfolio-across-chips-cloud-models-and-agents/",
-          "verified": true
+          "verified": true,
+          "context_window": 1000000,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Baidu Qianfan",
+              "url": "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43"
+            }
+          ],
+          "facts_source": "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43"
         }
       ]
     },
@@ -321,7 +422,22 @@
           ],
           "notes": "Domain-enhanced vision-language models for enterprise document and OCR work.",
           "source": "https://huggingface.co/baidu/Qianfan-VL-8B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.81B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/Qianfan-VL-8B"
+            }
+          ]
         }
       ]
     },
@@ -362,7 +478,22 @@
           ],
           "notes": "8B single-stream DiT text-to-image model with strong text rendering, open under Apache 2.0.",
           "source": "https://huggingface.co/baidu/ERNIE-Image",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/ERNIE-Image"
+            }
+          ]
         },
         {
           "id": "unlimited-svg",
@@ -372,7 +503,23 @@
           "open_weights": true,
           "notes": "Multimodal model that redraws images as structured, editable SVG.",
           "source": "https://huggingface.co/baidu/Unlimited-SVG",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/Unlimited-SVG"
+            }
+          ]
         }
       ]
     },
@@ -407,6 +554,20 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/baidu/NAVA"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/NAVA"
+            }
           ]
         },
         {
@@ -417,7 +578,18 @@
           "open_weights": false,
           "notes": "Micro-expression video model launched on Qianfan at Baidu World 2026.",
           "source": "https://www.hpcwire.com/aiwire/2026/11/12/baidu-expands-ai-portfolio-across-chips-cloud-models-and-agents/",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Baidu Qianfan",
+              "url": "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43"
+            }
+          ],
+          "facts_source": "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43"
         }
       ]
     },
@@ -440,7 +612,22 @@
           ],
           "notes": "Ultra-lightweight OCR system whose successive versions (v2-v5) made PaddleOCR a standard toolkit.",
           "source": "https://arxiv.org/abs/2009.09941",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/PaddlePaddle/PaddleOCR"
+            }
+          ],
+          "facts_source": "https://github.com/PaddlePaddle/PaddleOCR"
         },
         {
           "id": "paddleocr-vl",
@@ -458,6 +645,22 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "959M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL"
+            }
           ]
         },
         {
@@ -468,7 +671,23 @@
           "open_weights": true,
           "notes": "Update to the compact document-parsing VLM.",
           "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "959M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5"
+            }
+          ]
         },
         {
           "id": "qianfan-ocr",
@@ -478,7 +697,23 @@
           "open_weights": true,
           "notes": "End-to-end document intelligence model from the Qianfan team.",
           "source": "https://huggingface.co/baidu/Qianfan-OCR",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4.74B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/Qianfan-OCR"
+            }
+          ]
         },
         {
           "id": "paddleocr-vl-1-6",
@@ -488,7 +723,23 @@
           "open_weights": true,
           "notes": "Incremental PaddleOCR-VL release.",
           "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "959M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6"
+            }
+          ]
         },
         {
           "id": "pp-ocrv6",
@@ -503,7 +754,21 @@
           ],
           "notes": "Sixth-generation PP-OCR detection and recognition models in tiny, small and medium sizes.",
           "source": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec"
+            }
+          ]
         },
         {
           "id": "unlimited-ocr",
@@ -513,7 +778,23 @@
           "open_weights": true,
           "notes": "One-shot long-document parsing model that explicitly builds on DeepSeek-OCR's approach.",
           "source": "https://huggingface.co/baidu/Unlimited-OCR",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/Unlimited-OCR"
+            }
+          ]
         },
         {
           "id": "paddleocr-vl-1-8",
@@ -523,7 +804,23 @@
           "open_weights": true,
           "notes": "Latest PaddleOCR-VL release, paired with PP-DocLayoutV4.",
           "source": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "959M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
+            }
+          ]
         },
         {
           "id": "unlimited-ocr-2",
@@ -533,7 +830,23 @@
           "open_weights": true,
           "notes": "Second version of the long-horizon document parsing model.",
           "source": "https://huggingface.co/baidu/Unlimited-OCR-2",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "3.34B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/baidu/Unlimited-OCR-2"
+            }
+          ]
         }
       ]
     },

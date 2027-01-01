@@ -69,7 +69,23 @@
               "relation": "distillation",
               "source": "https://arxiv.org/abs/2501.16937"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/SakanaAI/TinySwallow-1.5B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B"
         }
       ]
     },
@@ -99,7 +115,9 @@
           "open_weights": true,
           "notes": "Self-adaptive LLM that adjusts singular components of its weights per task.",
           "source": "https://arxiv.org/abs/2501.06252",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/SakanaAI/self-adaptive-llms"
         },
         {
           "id": "continuous-thought-machine",
@@ -109,7 +127,9 @@
           "open_weights": true,
           "notes": "Neural architecture that uses neuron timing and synchronisation as its core representation.",
           "source": "https://arxiv.org/abs/2505.05522",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/SakanaAI/continuous-thought-machines"
         },
         {
           "id": "shinkaevolve",
@@ -119,7 +139,9 @@
           "open_weights": true,
           "notes": "Open framework for sample-efficient LLM-driven program evolution.",
           "source": "https://arxiv.org/abs/2509.19349",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://github.com/SakanaAI/ShinkaEvolve"
         }
       ]
     },
@@ -140,7 +162,14 @@
           ],
           "notes": "Multi-agent orchestration system that conducts several frontier models and is served as a single foundation model.",
           "source": "https://sakana.ai/fugu-release/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Sakana API",
+              "url": "https://console.sakana.ai"
+            }
+          ]
         },
         {
           "id": "fugu-ultra-v1-1",
@@ -167,7 +196,14 @@
           "open_weights": false,
           "notes": "Japanese model line reported by aggregators as post-trained from an open base; details not confirmed against Sakana's own pages.",
           "source": "https://sakana.ai/chat-update/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Sakana Chat",
+              "url": "https://chat.sakana.ai/"
+            }
+          ]
         }
       ]
     },

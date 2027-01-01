@@ -67,7 +67,17 @@
           "open_weights": false,
           "notes": "Reka's largest multimodal model at launch, with image, video and audio understanding.",
           "source": "https://reka.ai/news/reka-core-our-frontier-class-multimodal-language-model",
-          "verified": true
+          "verified": true,
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "reka-flash-3",
@@ -77,7 +87,28 @@
           "open_weights": true,
           "notes": "21B open-weight reasoning model trained from scratch.",
           "source": "https://reka.ai/news/introducing-reka-flash",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.9B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/RekaAI/reka-flash-3"
+            },
+            {
+              "kind": "api",
+              "label": "Reka API",
+              "url": "https://docs.reka.ai/chat/models"
+            }
+          ],
+          "facts_source": "https://huggingface.co/RekaAI/reka-flash-3"
         },
         {
           "id": "reka-flash-3-1",
@@ -87,7 +118,17 @@
           "open_weights": true,
           "notes": "Flash update with reinforcement-learning improvements and a 3.5-bit Reka Quant variant.",
           "source": "https://reka.ai/news/reka-flash-3-1-and-reka-quant",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.9B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/RekaAI/reka-flash-3.1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/RekaAI/reka-flash-3.1"
         },
         {
           "id": "reka-edge",
@@ -97,7 +138,31 @@
           "open_weights": true,
           "notes": "Roughly 7B open vision-language model for physical AI and edge deployment.",
           "source": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "license": "Reka Edge 2603 License",
+          "parameters": "7.13B",
+          "context_window": 16384,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/RekaAI/reka-edge-2603"
+            },
+            {
+              "kind": "api",
+              "label": "Reka API",
+              "url": "https://docs.reka.ai/chat/models"
+            }
+          ],
+          "facts_source": "https://huggingface.co/RekaAI/reka-edge-2603"
         },
         {
           "id": "reka-edgeq",

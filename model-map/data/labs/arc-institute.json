@@ -23,7 +23,16 @@
           ],
           "notes": "Genomic foundation model for prediction and design from molecular to genome scale, published in Science in November 2024.",
           "source": "https://arcinstitute.org/news/evo",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/evo-design/evo"
+            }
+          ],
+          "facts_source": "https://github.com/evo-design/evo"
         },
         {
           "id": "evo-2",
@@ -39,7 +48,21 @@
           ],
           "notes": "DNA foundation model trained across all domains of life, published in Nature in March 2026.",
           "source": "https://arcinstitute.org/news/evo2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ArcInstitute/evo2"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcinstitute/evo2_7b"
+            }
+          ],
+          "facts_source": "https://github.com/ArcInstitute/evo2"
         }
       ]
     },
@@ -56,7 +79,20 @@
           "open_weights": true,
           "notes": "Arc's first virtual cell model, predicting cellular responses to drug, cytokine and genetic perturbations; available for non-commercial use.",
           "source": "https://arcinstitute.org/news/virtual-cell-model-state",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/ArcInstitute/state"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcinstitute/SE-600M"
+            }
+          ],
+          "facts_source": "https://github.com/ArcInstitute/state"
         },
         {
           "id": "stack",

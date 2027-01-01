@@ -95,7 +95,9 @@
           ],
           "notes": "First Granite decoder models on watsonx.ai in chat and instruct versions.",
           "source": "https://newsroom.ibm.com/2023-09-07-IBM-Advances-watsonx-AI-and-Data-Platform-with-Tech-Preview-for-watsonx-governance-and-Planned-Release-of-New-Models-and-Generative-AI-in-watsonx-data",
-          "verified": true
+          "verified": true,
+          "retired_on": "2025-10-15",
+          "facts_source": "https://www.ibm.com/docs/en/watsonx/saas?topic=model-foundation-lifecycle"
         },
         {
           "id": "granite-7b",
@@ -109,7 +111,22 @@
           ],
           "notes": "First open-weight Granite language models, used as the base for InstructLab.",
           "source": "https://huggingface.co/ibm-granite/granite-7b-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "6.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-7b-base"
+            }
+          ]
         },
         {
           "id": "granite-3-0",
@@ -125,7 +142,22 @@
           ],
           "notes": "Apache 2.0 enterprise model generation with 2B and 8B dense models and small mixture-of-experts variants.",
           "source": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct"
+            }
+          ]
         },
         {
           "id": "granite-3-1",
@@ -141,7 +173,23 @@
           ],
           "notes": "Update adding 128K context across the 3.x language models.",
           "source": "https://www.ibm.com/new/announcements/ibm-granite-3-1-powerful-performance-long-context-and-more",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-3.1-8b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-3.1-8b-instruct"
         },
         {
           "id": "granite-3-2",
@@ -155,7 +203,22 @@
           ],
           "notes": "Adds toggleable chain-of-thought reasoning to the 2B and 8B instruct models.",
           "source": "https://newsroom.ibm.com/2025-02-26-ibm-expands-granite-model-family-with-new-multi-modal-and-reasoning-ai-built-for-the-enterprise",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-3.2-8b-instruct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-3.2-8b-instruct"
         },
         {
           "id": "granite-3-3",
@@ -169,7 +232,22 @@
           ],
           "notes": "Final 3.x language release with improved reasoning and fill-in-the-middle support.",
           "source": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct"
+            }
+          ]
         },
         {
           "id": "granite-4-0",
@@ -186,7 +264,22 @@
           ],
           "notes": "Hybrid Mamba-2/transformer generation built for low memory use, alongside conventional transformer variants.",
           "source": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.0-h-small"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-4.0-h-small"
         },
         {
           "id": "granite-4-0-nano",
@@ -202,7 +295,22 @@
           ],
           "notes": "350M and 1B models in hybrid and transformer versions for edge and on-device use.",
           "source": "https://huggingface.co/ibm-granite/granite-4.0-350m",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "352M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.0-350m"
+            }
+          ]
         },
         {
           "id": "granite-4-1",
@@ -217,7 +325,22 @@
           ],
           "notes": "Dense 3B, 8B and 30B Apache 2.0 models with improved tool calling, coding and instruction following.",
           "source": "https://research.ibm.com/blog/granite-4-1-ai-foundation-models",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.1-8b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-4.1-8b"
         },
         {
           "id": "granite-switch-4-1",
@@ -232,7 +355,22 @@
           ],
           "notes": "Granite 4.1 variants published as previews in May 2026 and as full 8B and 30B releases in October 2026.",
           "source": "https://huggingface.co/ibm-granite/granite-switch-4.1-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-switch-4.1-8b"
+            }
+          ]
         },
         {
           "id": "granite-swash",
@@ -246,7 +384,22 @@
           ],
           "notes": "Models published on IBM Granite's Hugging Face organisation in 2B and 3B-A600M sizes.",
           "source": "https://huggingface.co/ibm-granite/granite-swash-2b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.14B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-swash-2b"
+            }
+          ]
         },
         {
           "id": "granite-4-2",
@@ -261,7 +414,22 @@
           ],
           "notes": "Dense 3B, 8B and 30B reasoning models with built-in thinking modes and up to 512K context.",
           "source": "https://research.ibm.com/blog/introducing-granite-4-2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.2-8b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-4.2-8b"
         },
         {
           "id": "granite-4-1-llmon",
@@ -275,7 +443,22 @@
           ],
           "notes": "Preview Granite 4.1 variants in 3B and 8B sizes published on Hugging Face.",
           "source": "https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.79B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview"
+            }
+          ]
         },
         {
           "id": "granite-switch-4-2",
@@ -285,7 +468,22 @@
           "open_weights": true,
           "notes": "Preview of the Granite Switch line on the 4.2 generation.",
           "source": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview"
+            }
+          ]
         }
       ]
     },
@@ -309,7 +507,22 @@
           ],
           "notes": "Open decoder-only code models from 3B to 34B trained on 116 programming languages.",
           "source": "https://arxiv.org/abs/2405.04324",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-8b-code-instruct-4k"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-8b-code-instruct-4k"
         },
         {
           "id": "granite-20b-function-calling",
@@ -319,7 +532,22 @@
           "open_weights": true,
           "notes": "Granite code model fine-tuned for function calling.",
           "source": "https://huggingface.co/ibm-granite/granite-20b-functioncalling",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "20.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-20b-functioncalling"
+            }
+          ]
         }
       ]
     },
@@ -340,7 +568,16 @@
           ],
           "notes": "Small encoder classifiers for hate, abuse and profanity detection.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "38.5M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m"
+            }
+          ]
         },
         {
           "id": "granite-guardian-3-0",
@@ -354,7 +591,22 @@
           ],
           "notes": "Risk-detection models for prompts and responses covering harm, jailbreaks and RAG groundedness.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-3.0-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-3.0-8b"
+            }
+          ]
         },
         {
           "id": "granite-guardian-3-1",
@@ -368,7 +620,22 @@
           ],
           "notes": "Guardian update adding hallucination detection for function calls.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-3.1-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-3.1-8b"
+            }
+          ]
         },
         {
           "id": "granite-guardian-3-2",
@@ -382,7 +649,22 @@
           ],
           "notes": "Slimmer guardrail models including a 5B pruned model and a 3B-A800M mixture-of-experts.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-3.2-5b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "5.78B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-3.2-5b"
+            }
+          ]
         },
         {
           "id": "granite-guardian-3-3",
@@ -392,7 +674,22 @@
           "open_weights": true,
           "notes": "8B guardrail model with optional reasoning traces for its judgements.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-3.3-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-3.3-8b"
+            }
+          ]
         },
         {
           "id": "granite-guardian-4-1",
@@ -402,7 +699,22 @@
           "open_weights": true,
           "notes": "Safety-assessment model of the Granite 4.1 generation, replacing Guardian 3.3 8B.",
           "source": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.38B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+            }
+          ]
         }
       ]
     },
@@ -426,7 +738,22 @@
           ],
           "notes": "First Granite retrieval embedding models in English and multilingual sizes, later joined by a sparse model.",
           "source": "https://huggingface.co/ibm-granite/granite-embedding-125m-english",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "125M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-embedding-125m-english"
+            }
+          ]
         },
         {
           "id": "granite-embedding-english-r2",
@@ -440,7 +767,22 @@
           ],
           "notes": "ModernBERT-based English embedding models with a companion reranker.",
           "source": "https://huggingface.co/ibm-granite/granite-embedding-english-r2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "149M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-embedding-english-r2"
+            }
+          ]
         },
         {
           "id": "granite-embedding-multilingual-r2",
@@ -454,7 +796,22 @@
           ],
           "notes": "Second-release multilingual embedding models in 97M and 311M sizes.",
           "source": "https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "312M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2"
+            }
+          ]
         },
         {
           "id": "granite-embedding-748m-vision-r2",
@@ -464,7 +821,16 @@
           "open_weights": true,
           "notes": "Embedding model that retrieves document pages directly from their images without OCR or chunking.",
           "source": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "748M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
+            }
+          ]
         }
       ]
     },
@@ -481,7 +847,23 @@
           "open_weights": true,
           "notes": "Preview 2B vision-language model for document understanding.",
           "source": "https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.98B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview"
+            }
+          ]
         },
         {
           "id": "granite-vision-3-2",
@@ -491,7 +873,23 @@
           "open_weights": true,
           "notes": "2B vision-language model for charts, tables and documents.",
           "source": "https://huggingface.co/ibm-granite/granite-vision-3.2-2b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.98B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-vision-3.2-2b"
+            }
+          ]
         },
         {
           "id": "granite-vision-3-3",
@@ -504,7 +902,22 @@
           ],
           "notes": "Updated 2B document vision-language model with a page-embedding variant.",
           "source": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.98B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b"
+            }
+          ]
         },
         {
           "id": "granite-4-0-3b-vision",
@@ -514,7 +927,23 @@
           "open_weights": true,
           "notes": "Vision-language model of the Granite 4.0 generation.",
           "source": "https://huggingface.co/ibm-granite/granite-4.0-3b-vision",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.0-3b-vision"
+            }
+          ]
         },
         {
           "id": "granite-vision-4-1",
@@ -524,7 +953,23 @@
           "open_weights": true,
           "notes": "4B vision model for tables and charts released with Granite 4.1.",
           "source": "https://huggingface.co/ibm-granite/granite-vision-4.1-4b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-vision-4.1-4b"
+            }
+          ]
         },
         {
           "id": "granite-vision-5-0",
@@ -534,7 +979,23 @@
           "open_weights": true,
           "notes": "4B vision-language model for working directly from document pages.",
           "source": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b"
+            }
+          ]
         }
       ]
     },
@@ -551,7 +1012,24 @@
           "open_weights": true,
           "notes": "256M document-conversion vision-language model developed by IBM Research with Hugging Face.",
           "source": "https://arxiv.org/abs/2503.11576",
-          "verified": true
+          "verified": true,
+          "license": "cdla-permissive-2.0",
+          "parameters": "256M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/docling-project/SmolDocling-256M-preview"
+            }
+          ],
+          "facts_source": "https://huggingface.co/docling-project/SmolDocling-256M-preview"
         },
         {
           "id": "granite-docling-258m",
@@ -561,7 +1039,24 @@
           "open_weights": true,
           "notes": "Compact end-to-end document-conversion model that outputs DocTags.",
           "source": "https://ibm.com/new/announcements/granite-docling-end-to-end-document-conversion",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "258M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-docling-258M"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-granite/granite-docling-258M"
         },
         {
           "id": "granite-docling-v2",
@@ -575,7 +1070,23 @@
           ],
           "notes": "Second-generation document-conversion models in 500M and 2B sizes.",
           "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "577M",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+            }
+          ]
         }
       ]
     },
@@ -592,7 +1103,22 @@
           "open_weights": true,
           "notes": "8B speech-language model for English speech recognition and translation.",
           "source": "https://huggingface.co/ibm-granite/granite-speech-3.2-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.48B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-speech-3.2-8b"
+            }
+          ]
         },
         {
           "id": "granite-speech-3-3",
@@ -606,7 +1132,22 @@
           ],
           "notes": "Speech recognition and translation models in 2B and 8B sizes.",
           "source": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.65B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b"
+            }
+          ]
         },
         {
           "id": "granite-4-0-1b-speech",
@@ -616,7 +1157,22 @@
           "open_weights": true,
           "notes": "Compact speech model of the Granite 4.0 generation.",
           "source": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.31B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
+            }
+          ]
         },
         {
           "id": "granite-speech-4-1",
@@ -631,7 +1187,22 @@
           ],
           "notes": "2B speech recognition models released in three versions with Granite 4.1.",
           "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.31B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+            }
+          ]
         },
         {
           "id": "granite-speech-5-0-turbo-ctc",
@@ -645,7 +1216,22 @@
           ],
           "notes": "470M CTC speech models optimised for high-throughput transcription.",
           "source": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "473M",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc"
+            }
+          ]
         },
         {
           "id": "granite-speech-5-0",
@@ -655,7 +1241,22 @@
           "open_weights": true,
           "notes": "2B speech model of the Granite 5.0 speech generation.",
           "source": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.31B",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b"
+            }
+          ]
         }
       ]
     },
@@ -672,7 +1273,16 @@
           "open_weights": true,
           "notes": "Lightweight MLP-Mixer architecture for multivariate time-series forecasting.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtsmixer",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "196K",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtsmixer"
+            }
+          ]
         },
         {
           "id": "patchtst",
@@ -682,7 +1292,16 @@
           "open_weights": true,
           "notes": "Patch-based transformer for long-horizon time-series forecasting, published under the Granite name.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "616K",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst"
+            }
+          ]
         },
         {
           "id": "ttm-r1",
@@ -692,7 +1311,16 @@
           "open_weights": true,
           "notes": "Pretrained forecasting models under 1M parameters for zero- and few-shot use.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "805K",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r1"
+            }
+          ]
         },
         {
           "id": "ttm-r2",
@@ -702,7 +1330,16 @@
           "open_weights": true,
           "notes": "Second TTM release trained on more data with more context and horizon options.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "805K",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2"
+            }
+          ]
         },
         {
           "id": "tspulse",
@@ -712,7 +1349,16 @@
           "open_weights": true,
           "notes": "Tiny pretrained models for time-series classification, anomaly detection, imputation and search.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.08M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1"
+            }
+          ]
         },
         {
           "id": "flowstate",
@@ -722,7 +1368,16 @@
           "open_weights": true,
           "notes": "Sampling-rate-invariant time-series foundation model for zero-shot forecasting.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "9.07M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1"
+            }
+          ]
         },
         {
           "id": "patchtst-fm-r1",
@@ -732,7 +1387,16 @@
           "open_weights": true,
           "notes": "Foundation-model version of PatchTST for zero-shot forecasting.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "258M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r1"
+            }
+          ]
         },
         {
           "id": "ttm-r3",
@@ -742,7 +1406,16 @@
           "open_weights": true,
           "notes": "Third release of the TinyTimeMixer forecasting models.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.41M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3"
+            }
+          ]
         },
         {
           "id": "patchtst-fm-r2",
@@ -752,7 +1425,16 @@
           "open_weights": true,
           "notes": "Roughly 385M-parameter zero-shot forecasting model that succeeds PatchTST-FM R1.",
           "source": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2",
-          "verified": true
+          "verified": true,
+          "license": "openmdw-1.0",
+          "parameters": "385M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2"
+            }
+          ]
         }
       ]
     },
@@ -769,7 +1451,15 @@
           "open_weights": true,
           "notes": "100M geospatial foundation model built with NASA on Harmonized Landsat Sentinel-2 data.",
           "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M"
+            }
+          ]
         },
         {
           "id": "granite-geospatial",
@@ -787,7 +1477,15 @@
           ],
           "notes": "Fine-tuned geospatial models for biomass, canopy height, land-surface temperature, floods and ocean tasks.",
           "source": "https://huggingface.co/ibm-granite/granite-geospatial-biomass",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-granite/granite-geospatial-biomass"
+            }
+          ]
         },
         {
           "id": "prithvi-wxc",
@@ -797,7 +1495,15 @@
           "open_weights": true,
           "notes": "2.3B weather and climate foundation model built with NASA on MERRA-2 reanalysis data.",
           "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
-          "verified": true
+          "verified": true,
+          "license": "cdla-permissive-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M"
+            }
+          ]
         },
         {
           "id": "prithvi-eo-2-0",
@@ -813,7 +1519,15 @@
           ],
           "notes": "Second-generation Earth-observation foundation model in sizes from tiny to 600M.",
           "source": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M"
+            }
+          ]
         },
         {
           "id": "terramind-1-0",
@@ -829,7 +1543,15 @@
           ],
           "notes": "Any-to-any generative multimodal Earth-observation model built with the European Space Agency.",
           "source": "https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base"
+            }
+          ]
         },
         {
           "id": "surya",
@@ -839,7 +1561,15 @@
           "open_weights": true,
           "notes": "Heliophysics foundation model built with NASA on Solar Dynamics Observatory data.",
           "source": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0"
+            }
+          ]
         },
         {
           "id": "nasa-ibm-lunar-foundation-model",
@@ -849,7 +1579,16 @@
           "open_weights": true,
           "notes": "Open foundation model for lunar science tasks such as crater detection and ice prospectivity.",
           "source": "https://finviz.com/news/390693/ibm-and-nasa-release-open-source-ai-model-to-support-lunar-exploration",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/nasa-ibm-ai4science/NASA-IBM-Lunar-Foundation-Model"
+            }
+          ],
+          "facts_source": "https://huggingface.co/nasa-ibm-ai4science/NASA-IBM-Lunar-Foundation-Model"
         }
       ]
     },
@@ -866,7 +1605,17 @@
           "open_weights": true,
           "notes": "Chemical language model trained on over a billion SMILES strings for molecular property prediction.",
           "source": "https://arxiv.org/abs/2106.09553",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "46.8M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-research/MoLFormer-XL-both-10pct"
+            }
+          ],
+          "facts_source": "https://huggingface.co/ibm-research/MoLFormer-XL-both-10pct"
         },
         {
           "id": "granite-chem",
@@ -876,7 +1625,22 @@
           "open_weights": true,
           "notes": "Chemistry model published on IBM Research's Hugging Face organisation.",
           "source": "https://huggingface.co/ibm-research/granite-chem",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ibm-research/granite-chem"
+            }
+          ]
         }
       ]
     }

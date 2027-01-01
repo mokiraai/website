@@ -25,7 +25,27 @@
           ],
           "notes": "17B-parameter open-source text-to-image model released under MIT.",
           "source": "https://github.com/HiDream-ai/HiDream-I1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "17B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HiDream-ai/HiDream-I1-Full"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/HiDream-ai/HiDream-I1"
+            }
+          ]
         }
       ]
     },
@@ -53,6 +73,15 @@
               "relation": "initialised-from",
               "source": "https://huggingface.co/HiDream-ai/HiDream-E1-Full"
             }
+          ],
+          "license": "mit",
+          "parameters": "17.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HiDream-ai/HiDream-E1-Full"
+            }
           ]
         },
         {
@@ -63,7 +92,16 @@
           "open_weights": true,
           "notes": "Updated editing model supporting dynamic resolutions up to one megapixel.",
           "source": "https://huggingface.co/HiDream-ai/HiDream-E1-Full",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "17.1B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HiDream-ai/HiDream-E1-Full"
+            }
+          ]
         }
       ]
     },
@@ -84,7 +122,16 @@
           ],
           "notes": "8B native omni-modal image model open-sourced in undistilled and distilled Dev variants.",
           "source": "https://huggingface.co/HiDream-ai/HiDream-O1-Image",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image"
+            }
+          ]
         },
         {
           "id": "hidream-o1-image-pro",

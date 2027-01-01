@@ -28,6 +28,10 @@
               "relation": "fine-tune",
               "source": "https://waymo.com/blog/2024/10/introducing-emma/"
             }
+          ],
+          "inputs": [
+            "image",
+            "text"
           ]
         }
       ]

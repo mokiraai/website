@@ -24,7 +24,20 @@
           ],
           "notes": "First InternLM model, with 7B weights opened in July 2023.",
           "source": "https://huggingface.co/internlm/internlm-chat-7b",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm-chat-7b"
+            }
+          ]
         },
         {
           "id": "internlm-xcomposer",
@@ -34,7 +47,23 @@
           "open_weights": true,
           "notes": "Vision-language model for interleaved text-image composition.",
           "source": "https://arxiv.org/abs/2309.15112",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm-xcomposer-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/internlm-xcomposer-7b"
         },
         {
           "id": "internlm2",
@@ -50,7 +79,22 @@
           ],
           "notes": "Second generation with 200K context.",
           "source": "https://github.com/InternLM/InternLM",
-          "verified": true
+          "verified": true,
+          "context_window": 200000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm2-chat-20b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/internlm2-chat-20b"
         },
         {
           "id": "internlm-xcomposer2",
@@ -63,7 +107,22 @@
           ],
           "notes": "Free-form text-image composition and comprehension.",
           "source": "https://arxiv.org/abs/2401.16420",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm-xcomposer2-vl-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/internlm-xcomposer2-vl-7b"
         },
         {
           "id": "internlm2-5",
@@ -78,7 +137,21 @@
           ],
           "notes": "Stronger reasoning and a 1M-token context version.",
           "source": "https://huggingface.co/internlm/internlm2_5-7b-chat",
-          "verified": true
+          "verified": true,
+          "parameters": "7.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm2_5-7b-chat"
+            }
+          ]
         },
         {
           "id": "internlm-xcomposer-2-5",
@@ -91,7 +164,22 @@
           ],
           "notes": "Long-context vision-language model, later extended to streaming audio-video interaction.",
           "source": "https://arxiv.org/abs/2407.03320",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b"
         },
         {
           "id": "internlm3",
@@ -101,7 +189,22 @@
           "open_weights": true,
           "notes": "8B instruct model trained on 4T high-quality tokens with a deep-thinking mode.",
           "source": "https://huggingface.co/internlm/internlm3-8b-instruct",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/internlm3-8b-instruct"
+            }
+          ]
         }
       ]
     },
@@ -118,7 +221,20 @@
           "open_weights": true,
           "notes": "Scales a 6B vision encoder and aligns it with LLMs.",
           "source": "https://arxiv.org/abs/2312.14238",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL-14B-224px"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVL-14B-224px"
         },
         {
           "id": "internvl-1-5",
@@ -131,7 +247,24 @@
           ],
           "notes": "Dynamic high-resolution open multimodal model.",
           "source": "https://arxiv.org/abs/2404.16821",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "25.5B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL-Chat-V1-5"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVL-Chat-V1-5"
         },
         {
           "id": "internvl2",
@@ -150,7 +283,23 @@
           ],
           "notes": "Family from 1B to 108B supporting multiple modalities and tasks.",
           "source": "https://huggingface.co/OpenGVLab/InternVL2-8B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "8.08B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL2-8B"
+            }
+          ]
         },
         {
           "id": "mono-internvl",
@@ -160,7 +309,16 @@
           "open_weights": true,
           "notes": "Monolithic multimodal model with visual experts inside the LLM.",
           "source": "https://arxiv.org/abs/2410.08202",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/Mono-InternVL-2B"
         },
         {
           "id": "internvl-2-5",
@@ -170,7 +328,22 @@
           "open_weights": true,
           "notes": "Model, data and test-time scaling of open multimodal models.",
           "source": "https://arxiv.org/abs/2412.05271",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL2_5-78B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVL2_5-78B"
         },
         {
           "id": "internvl3",
@@ -180,7 +353,22 @@
           "open_weights": true,
           "notes": "Native multimodal pre-training with variable visual position encoding.",
           "source": "https://arxiv.org/abs/2504.10479",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL3-78B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVL3-78B"
         },
         {
           "id": "internvl3-5",
@@ -190,7 +378,23 @@
           "open_weights": true,
           "notes": "Adds cascade reinforcement learning and sizes up to a 241B MoE.",
           "source": "https://arxiv.org/abs/2508.18265",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVL3_5-241B-A28B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVL3_5-241B-A28B"
         }
       ]
     },
@@ -220,7 +424,24 @@
           ],
           "notes": "Scientific multimodal foundation model launched at WAIC 2025.",
           "source": "https://arxiv.org/abs/2508.15763",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "241B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Intern-S1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/Intern-S1"
         },
         {
           "id": "intern-s1-pro",
@@ -230,7 +451,24 @@
           "open_weights": true,
           "notes": "Trillion-parameter open science model.",
           "source": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260210/c0b7088cba75440da012c91f6d3178ad.html",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "917B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Intern-S1-Pro"
+            }
+          ],
+          "facts_source": "https://huggingface.co/internlm/Intern-S1-Pro"
         },
         {
           "id": "intern-s2-preview",
@@ -240,7 +478,23 @@
           "open_weights": true,
           "notes": "Preview of a scientific agentic foundation model.",
           "source": "https://huggingface.co/internlm/Intern-S2-Preview",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "36.1B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Intern-S2-Preview"
+            }
+          ]
         },
         {
           "id": "atria-dawn-preview",
@@ -250,7 +504,16 @@
           "open_weights": true,
           "notes": "Research model aimed at taking questions through to verifiable results.",
           "source": "https://huggingface.co/internlm/Atria-Dawn-Preview",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "753B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Atria-Dawn-Preview"
+            }
+          ]
         },
         {
           "id": "intern-s2",
@@ -260,7 +523,23 @@
           "open_weights": true,
           "notes": "397B multimodal scientific model.",
           "source": "https://huggingface.co/internlm/Intern-S2-397B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "403B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Intern-S2-397B"
+            }
+          ]
         },
         {
           "id": "sage-s2-1",
@@ -273,7 +552,15 @@
           ],
           "notes": "Follow-up scientific model released under the Sage name, with a Flash variant.",
           "source": "https://huggingface.co/internlm/Sage-S2.1",
-          "verified": true
+          "verified": true,
+          "parameters": "753B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/Sage-S2.1"
+            }
+          ]
         }
       ]
     },
@@ -290,7 +577,19 @@
           "open_weights": true,
           "notes": "Large-scale CNN foundation model using deformable convolutions.",
           "source": "https://arxiv.org/abs/2211.05778",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenGVLab/InternImage"
+            }
+          ],
+          "facts_source": "https://github.com/OpenGVLab/InternImage"
         },
         {
           "id": "internvideo",
@@ -300,7 +599,16 @@
           "open_weights": true,
           "notes": "General video foundation model combining masked and contrastive learning.",
           "source": "https://arxiv.org/abs/2212.03191",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenGVLab/InternVideo"
+            }
+          ],
+          "facts_source": "https://github.com/OpenGVLab/InternVideo"
         },
         {
           "id": "videomae-v2",
@@ -310,7 +618,23 @@
           "open_weights": true,
           "notes": "Scaled video masked autoencoders with dual masking.",
           "source": "https://arxiv.org/abs/2303.16727",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenGVLab/VideoMAEv2"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/VideoMAEv2-giant"
+            }
+          ],
+          "facts_source": "https://github.com/OpenGVLab/VideoMAEv2"
         },
         {
           "id": "videochat",
@@ -323,7 +647,16 @@
           ],
           "notes": "Chat-centric video understanding system.",
           "source": "https://arxiv.org/abs/2305.06355",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenGVLab/Ask-Anything"
+            }
+          ],
+          "facts_source": "https://github.com/OpenGVLab/Ask-Anything"
         },
         {
           "id": "internvideo2",
@@ -333,7 +666,16 @@
           "open_weights": true,
           "notes": "6B video encoder trained progressively for multimodal understanding.",
           "source": "https://arxiv.org/abs/2403.15377",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4"
         },
         {
           "id": "videochat-flash",
@@ -343,7 +685,16 @@
           "open_weights": true,
           "notes": "Hierarchical compression for long-video understanding.",
           "source": "https://arxiv.org/abs/2501.00574",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/VideoChat-Flash-Qwen2-7B_res448"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/VideoChat-Flash-Qwen2-7B_res448"
         },
         {
           "id": "internvideo2-5",
@@ -353,7 +704,17 @@
           "open_weights": true,
           "notes": "Long and rich context modelling for video MLLMs.",
           "source": "https://arxiv.org/abs/2501.12386",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/InternVideo2_5_Chat_8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/OpenGVLab/InternVideo2_5_Chat_8B"
         }
       ]
     },
@@ -370,7 +731,26 @@
           "open_weights": true,
           "notes": "Flow-based large diffusion transformers for text to any modality.",
           "source": "https://arxiv.org/abs/2405.05945",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Alpha-VLLM/Lumina-T2X"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alpha-VLLM/Lumina-T2I"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Alpha-VLLM/Lumina-T2I"
         },
         {
           "id": "lumina-image-2-0",
@@ -380,7 +760,22 @@
           "open_weights": true,
           "notes": "Unified and efficient image generation framework.",
           "source": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "2.61B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0"
+            }
+          ]
         },
         {
           "id": "internlumina-u2",
@@ -390,7 +785,15 @@
           "open_weights": true,
           "notes": "Multi-codebook diffusion LLM for visual understanding, image generation and editing.",
           "source": "https://huggingface.co/internlm/InternLumina-U2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/internlm/InternLumina-U2"
+            }
+          ]
         }
       ]
     },
@@ -407,7 +810,16 @@
           "open_weights": true,
           "notes": "Planning-oriented end-to-end autonomous driving model, CVPR 2023 best paper.",
           "source": "https://arxiv.org/abs/2212.10156",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/OpenDriveLab/UniAD"
+            }
+          ],
+          "facts_source": "https://github.com/OpenDriveLab/UniAD"
         },
         {
           "id": "vista",
@@ -417,7 +829,21 @@
           "open_weights": true,
           "notes": "Generalisable driving world model.",
           "source": "https://huggingface.co/OpenDriveLab/Vista",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenDriveLab/Vista"
+            }
+          ]
         },
         {
           "id": "scalecua",
@@ -427,7 +853,23 @@
           "open_weights": true,
           "notes": "Open computer-use agents trained on cross-platform data.",
           "source": "https://huggingface.co/OpenGVLab/ScaleCUA-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "8.29B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/ScaleCUA-7B"
+            }
+          ]
         },
         {
           "id": "vlaser",
@@ -437,7 +879,15 @@
           "open_weights": true,
           "notes": "Vision-language-action model with embodied reasoning.",
           "source": "https://huggingface.co/OpenGVLab/Vlaser-8B",
-          "verified": true
+          "verified": true,
+          "parameters": "7.94B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenGVLab/Vlaser-8B"
+            }
+          ]
         }
       ]
     }

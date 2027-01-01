@@ -28,6 +28,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-13b"
             }
+          ],
+          "license": "gpl",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-13b"
+            }
           ]
         },
         {
@@ -51,6 +65,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b"
             }
+          ],
+          "license": "mit",
+          "parameters": "13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b"
+            }
           ]
         },
         {
@@ -69,6 +98,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "34.4B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B"
+            }
           ]
         },
         {
@@ -86,6 +130,21 @@
               "name": "SOLAR-10.7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "10.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B"
             }
           ]
         },
@@ -109,6 +168,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "46.7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+            }
           ]
         },
         {
@@ -126,6 +200,21 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO"
             }
           ]
         },
@@ -148,6 +237,21 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B"
             }
           ]
         },
@@ -177,6 +281,21 @@
               "relation": "merge",
               "source": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B"
+            }
           ]
         },
         {
@@ -201,7 +320,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2408.11857"
             }
-          ]
+          ],
+          "license": "llama3",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B"
         },
         {
           "id": "deephermes-3",
@@ -223,6 +357,21 @@
               "name": "Llama 3.1 8B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview"
+            }
+          ],
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview"
             }
           ]
         },
@@ -247,7 +396,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Hermes-4-405B"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Hermes-4-405B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/NousResearch/Hermes-4-405B"
         },
         {
           "id": "hermes-4-3-36b",
@@ -264,6 +427,21 @@
               "name": "Seed-OSS-36B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Hermes-4.3-36B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "36.2B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Hermes-4.3-36B"
             }
           ]
         },
@@ -300,7 +478,17 @@
               "relation": "fine-tune",
               "source": "https://nousresearch.com/releases"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "parameters": "27.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Arete-27B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/NousResearch/Arete-27B"
         }
       ]
     },
@@ -325,6 +513,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Redmond-Puffin-13B"
             }
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Redmond-Puffin-13B"
+            }
           ]
         },
         {
@@ -348,6 +550,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Nous-Capybara-34B"
             }
+          ],
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Nous-Capybara-34B"
+            }
           ]
         },
         {
@@ -358,7 +574,21 @@
           "open_weights": true,
           "notes": "Small multimodal vision-language model built on a StableLM-based Capybara 3B.",
           "source": "https://huggingface.co/NousResearch/Obsidian-3B-V0.5",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-sa-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Obsidian-3B-V0.5"
+            }
+          ]
         },
         {
           "id": "yarn-mistral",
@@ -380,6 +610,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k"
+            }
           ]
         },
         {
@@ -397,6 +641,21 @@
               "name": "Mistral 7B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/Genstruct-7B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "7.24B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/Genstruct-7B"
             }
           ]
         }
@@ -422,6 +681,21 @@
               "name": "Qwen3-14B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/NousResearch/NousCoder-14B"
+            }
+          ],
+          "license": "apache-2.0",
+          "parameters": "14.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/NousResearch/NousCoder-14B"
             }
           ]
         }

@@ -177,7 +177,22 @@
           "open_weights": true,
           "notes": "Chemistry-specialised LLM built on the Spark X1 base.",
           "source": "https://gitee.com/iflytekopensource/Spark-Chemistry-X1-13B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "13B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Gitee",
+              "url": "https://gitee.com/iflytekopensource/Spark-Chemistry-X1-13B"
+            }
+          ]
         }
       ]
     }

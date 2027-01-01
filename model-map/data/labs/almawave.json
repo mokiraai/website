@@ -24,7 +24,22 @@
           ],
           "notes": "Italian-built multilingual models in 2B and 14B sizes trained on the Leonardo supercomputer.",
           "source": "https://huggingface.co/AlmawaveLabs/Velvet-14B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "14.1B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/AlmawaveLabs/Velvet-14B"
+            }
+          ]
         }
       ]
     }

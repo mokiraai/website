@@ -28,6 +28,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/bosonai/Higgs-Llama-3-70B"
             }
+          ],
+          "parameters": "70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bosonai/Higgs-Llama-3-70B"
+            }
           ]
         }
       ]
@@ -45,7 +59,21 @@
           "open_weights": true,
           "notes": "Open audio foundation model for expressive speech and multi-speaker dialogue.",
           "source": "https://huggingface.co/bosonai/higgs-audio-v2-generation-3B-base",
-          "verified": true
+          "verified": true,
+          "parameters": "5.77B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base"
+            }
+          ]
         },
         {
           "id": "higgs-audio-v3-tts",
@@ -58,7 +86,23 @@
           ],
           "notes": "4B-parameter controllable TTS covering 100 languages, released under a research and non-commercial licence.",
           "source": "https://www.lmsys.org/blog/2026-06-04-higgs-audio-v3-tts",
-          "verified": true
+          "verified": true,
+          "license": "Boson Higgs TTS 3 Research and Non-Commercial License",
+          "parameters": "4.65B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bosonai/higgs-tts-3-4b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/bosonai/higgs-tts-3-4b"
         },
         {
           "id": "higgs-audio-v3-stt",
@@ -68,7 +112,14 @@
           "open_weights": false,
           "notes": "Speech-to-text model supporting more than 60 languages.",
           "source": "https://ai.azure.com/catalog/models/bosonai-higgs-audio-v3-stt",
-          "verified": false
+          "verified": false,
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/bosonai/higgs-audio-v3-stt"
         },
         {
           "id": "higgs-audio-3-instruct",

@@ -30,7 +30,23 @@
           "open_weights": true,
           "notes": "Apache-2.0 one-billion-parameter base model that generates Mimi audio codes from text and audio context.",
           "source": "https://techcrunch.com/2025/03/13/sesame-the-startup-behind-the-viral-virtual-assistant-maya-releases-its-base-ai-model",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.55B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sesame/csm-1b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/sesame/csm-1b"
         }
       ]
     }

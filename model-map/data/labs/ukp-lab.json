@@ -28,7 +28,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/1908.10084"
             }
-          ]
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/UKPLab/sentence-transformers"
+            }
+          ],
+          "facts_source": "https://github.com/UKPLab/sentence-transformers"
         },
         {
           "id": "paraphrase-multilingual-minilm-l12-v2",
@@ -42,7 +57,23 @@
           ],
           "notes": "Multilingual sentence embeddings made by distilling a monolingual teacher into a multilingual student.",
           "source": "https://arxiv.org/abs/2004.09813",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "118M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+            }
+          ],
+          "facts_source": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
         },
         {
           "id": "ms-marco-minilm-cross-encoders",
@@ -59,7 +90,16 @@
           ],
           "notes": "Widely used passage rerankers trained on MS MARCO.",
           "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "22.7M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2"
+            }
+          ]
         },
         {
           "id": "all-minilm-l6-v2",
@@ -80,6 +120,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "22.7M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+            }
           ]
         },
         {
@@ -98,6 +153,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "109M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2"
+            }
           ]
         },
         {
@@ -112,7 +182,21 @@
           ],
           "notes": "Semantic-search models trained on 215M question-answer pairs.",
           "source": "https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1",
-          "verified": true
+          "verified": true,
+          "parameters": "109M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1"
+            }
+          ]
         },
         {
           "id": "static-retrieval-mrl-en-v1",

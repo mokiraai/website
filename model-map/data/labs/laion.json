@@ -33,6 +33,15 @@
               "relation": "architecture",
               "source": "https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K"
             }
+          ],
+          "license": "mit",
+          "parameters": "986M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K"
+            }
           ]
         },
         {
@@ -51,6 +60,14 @@
               "relation": "architecture",
               "source": "https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k"
             }
+          ],
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k"
+            }
           ]
         },
         {
@@ -66,7 +83,15 @@
           ],
           "notes": "CLIP models with ConvNeXt image towers trained on LAION-2B.",
           "source": "https://huggingface.co/laion/CLIP-convnext_large_d.laion2B-s26B-b102K-augreg",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/laion/CLIP-convnext_large_d.laion2B-s26B-b102K-augreg"
+            }
+          ]
         },
         {
           "id": "openclip-coca",
@@ -80,7 +105,15 @@
           ],
           "notes": "Open reproduction of Contrastive Captioners trained on LAION-2B.",
           "source": "https://huggingface.co/laion/CoCa-ViT-L-14-laion2B-s13B-b90k",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/laion/CoCa-ViT-L-14-laion2B-s13B-b90k"
+            }
+          ]
         }
       ]
     },
@@ -97,7 +130,20 @@
           "open_weights": true,
           "notes": "Contrastive language-audio pretraining model trained on LAION-Audio-630K.",
           "source": "https://arxiv.org/abs/2211.06687",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/laion/clap-htsat-unfused"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/LAION-AI/CLAP"
+            }
+          ],
+          "facts_source": "https://huggingface.co/laion/clap-htsat-unfused"
         }
       ]
     },
@@ -126,7 +172,20 @@
               "relation": "architecture",
               "source": "https://laion.ai/blog/open-flamingo/"
             }
-          ]
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/openflamingo/OpenFlamingo-9B-vitl-mpt7b"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/mlfoundations/open_flamingo"
+            }
+          ],
+          "facts_source": "https://huggingface.co/openflamingo/OpenFlamingo-9B-vitl-mpt7b"
         }
       ]
     },
@@ -151,6 +210,20 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/OpenAssistant/oasst-sft-1-pythia-12b"
             }
+          ],
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenAssistant/oasst-sft-1-pythia-12b"
+            }
           ]
         },
         {
@@ -169,6 +242,13 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/OpenAssistant/oasst-sft-6-llama-30b-xor"
             }
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenAssistant/oasst-sft-6-llama-30b-xor"
+            }
           ]
         },
         {
@@ -186,6 +266,20 @@
               "name": "Llama 2 70B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/OpenAssistant/llama2-70b-oasst-sft-v10"
+            }
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/OpenAssistant/llama2-70b-oasst-sft-v10"
             }
           ]
         }
@@ -217,6 +311,19 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/LeoLM/leo-hessianai-13b"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/LeoLM/leo-hessianai-13b"
+            }
           ]
         }
       ]
@@ -240,7 +347,8 @@
           ],
           "notes": "Fully open dense transformer reference baselines for reproducible research.",
           "source": "https://github.com/LAION-AI/open-sci-ref-0.01",
-          "verified": false
+          "verified": false,
+          "license": "apache-2.0"
         }
       ]
     }

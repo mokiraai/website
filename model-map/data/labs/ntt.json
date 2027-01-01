@@ -24,7 +24,14 @@
           ],
           "notes": "Lightweight Japanese-strong LLM (ultra-light 0.6B and light 7B) announced in November 2023 and sold commercially from March 2024.",
           "source": "https://group.ntt/jp/newsrelease/2023/11/01/231101a.html",
-          "verified": true
+          "verified": true,
+          "parameters": "0.6B / 7B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "tsuzumi-2",

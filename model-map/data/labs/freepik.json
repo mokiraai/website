@@ -20,7 +20,15 @@
           "open_weights": false,
           "notes": "Freepik and Magnific's photorealism model, described as fine-tunes of Stable Diffusion, Flux and Magnific-built models.",
           "source": "https://www.neowin.net/news/freepik-mystic-claims-to-be-the-most-advanced-ai-image-generator-to-date/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "facts_source": "https://docs.magnific.com/api-reference/mystic/post-mystic"
         },
         {
           "id": "mystic-2-5",
@@ -51,7 +59,21 @@
           ],
           "notes": "10B-parameter open model trained only on licensed, safe-for-work Freepik data, built with fal.",
           "source": "https://huggingface.co/Freepik/F-Lite",
-          "verified": true
+          "verified": true,
+          "license": "creativeml-openrail-m",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Freepik/F-Lite"
+            }
+          ]
         }
       ]
     }

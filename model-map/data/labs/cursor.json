@@ -102,7 +102,13 @@
           ],
           "notes": "First in-house agentic coding model, an RL-trained MoE launched with Cursor 2.0.",
           "source": "https://cursor.com/blog/composer",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "composer-1-5",
@@ -112,7 +118,13 @@
           "open_weights": false,
           "notes": "Thinking model made by scaling reinforcement learning 20x further on the same pretrained model as Composer 1.",
           "source": "https://cursor.com/blog/composer-1-5",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ]
         },
         {
           "id": "composer-2",
@@ -130,6 +142,12 @@
               "relation": "fine-tune",
               "source": "https://cursor.com/blog/composer-2-5"
             }
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
           ]
         },
         {
@@ -148,7 +166,23 @@
               "relation": "fine-tune",
               "source": "https://cursor.com/blog/composer-2-5"
             }
-          ]
+          ],
+          "context_window": 200000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Grok Build (formerly Cursor)",
+              "url": "https://docs.grok.com/build/agents-window/models/cursor-composer-2-5"
+            }
+          ],
+          "facts_source": "https://docs.grok.com/build/agents-window/models/cursor-composer-2-5"
         },
         {
           "id": "composer-3",

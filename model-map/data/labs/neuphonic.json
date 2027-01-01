@@ -20,7 +20,29 @@
           "open_weights": true,
           "notes": "Apache-2.0 on-device TTS with instant voice cloning that runs in real time on a CPU.",
           "source": "https://habr.com/en/articles/953916",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "748M",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/neuphonic/neutts-air"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/neuphonic/neutts"
+            }
+          ],
+          "facts_source": "https://huggingface.co/neuphonic/neutts-air"
         },
         {
           "id": "neutts-nano",
@@ -30,7 +52,29 @@
           "open_weights": true,
           "notes": "Model three times smaller than NeuTTS Air, with English, Spanish, French and German versions.",
           "source": "https://github.com/neuphonic/neutts",
-          "verified": true
+          "verified": true,
+          "license": "NeuTTS Open License 1.1",
+          "parameters": "229M",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/neuphonic/neutts-nano"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/neuphonic/neutts"
+            }
+          ],
+          "facts_source": "https://huggingface.co/neuphonic/neutts-nano"
         },
         {
           "id": "neutts-mini-1",
@@ -40,7 +84,28 @@
           "open_weights": true,
           "notes": "37M-parameter nine-language on-device TTS that runs without PyTorch or a GPU.",
           "source": "https://github.com/neuphonic/neutts/releases/tag/v2.0.0",
-          "verified": true
+          "verified": true,
+          "license": "NeuTTS Open License 1.1",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/neuphonic/neutts"
+            }
+          ],
+          "facts_source": "https://huggingface.co/neuphonic/neutts-mini-1"
         }
       ]
     }

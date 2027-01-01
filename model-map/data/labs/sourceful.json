@@ -20,7 +20,10 @@
           "open_weights": false,
           "notes": "Sourceful's first image generation and editing model for design and packaging work.",
           "source": "https://www.riverflow.ai/research/introducing-sourceful-riverflow-1",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "image"
+          ]
         },
         {
           "id": "riverflow-2",
@@ -46,7 +49,15 @@
           "open_weights": false,
           "notes": "Later revision of the Riverflow 2 family.",
           "source": "https://openrouter.ai/sourceful/riverflow-v2.6-pro-20261029",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image",
+            "text"
+          ]
         }
       ]
     }

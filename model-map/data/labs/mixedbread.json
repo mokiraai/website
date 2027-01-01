@@ -20,7 +20,22 @@
           "open_weights": true,
           "notes": "English embedding model that topped MTEB for its size class at release.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "335M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1"
+            }
+          ]
         },
         {
           "id": "mxbai-embed-2d-large-v1",
@@ -30,7 +45,22 @@
           "open_weights": true,
           "notes": "First 2D-Matryoshka embedding model, allowing both layer and dimension truncation.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-2d-large-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "335M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-2d-large-v1"
+            }
+          ]
         },
         {
           "id": "mxbai-colbert-large-v1",
@@ -40,7 +70,22 @@
           "open_weights": true,
           "notes": "ColBERT late-interaction model built on mxbai-embed-large-v1.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-colbert-large-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "335M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-colbert-large-v1"
+            }
+          ]
         },
         {
           "id": "deepset-mxbai-embed-de-large-v1",
@@ -50,7 +95,22 @@
           "open_weights": true,
           "notes": "German and English embedding model made with deepset.",
           "source": "https://huggingface.co/mixedbread-ai/deepset-mxbai-embed-de-large-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "487M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/deepset-mxbai-embed-de-large-v1"
+            }
+          ]
         },
         {
           "id": "mxbai-embed-xsmall-v1",
@@ -68,6 +128,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "24.1M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1"
+            }
           ]
         },
         {
@@ -82,7 +157,22 @@
           ],
           "notes": "Tiny late-interaction retrievers for on-device search.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "31.9M",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m"
+            }
+          ]
         },
         {
           "id": "wholembed-v3",
@@ -92,7 +182,24 @@
           "open_weights": false,
           "notes": "Unified omnimodal multilingual late-interaction retrieval model behind Mixedbread Search.",
           "source": "https://www.mixedbread.com/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mixedbread API",
+              "url": "https://www.mixedbread.com/docs/production/model-lifecycle"
+            }
+          ],
+          "facts_source": "https://www.mixedbread.com/docs/production/model-lifecycle"
         }
       ]
     },
@@ -114,7 +221,16 @@
           ],
           "notes": "First open Mixedbread rerankers, withdrawn from the API on 1 January 2027 with weights still downloadable.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "435M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v1"
+            }
+          ]
         },
         {
           "id": "mxbai-rerank-v2",
@@ -128,7 +244,16 @@
           ],
           "notes": "Multilingual rerankers trained with a reinforcement-learning stage.",
           "source": "https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v2",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "1.54B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v2"
+            }
+          ]
         },
         {
           "id": "mxbai-rerank-v3-listwise",
@@ -148,7 +273,15 @@
           "open_weights": false,
           "notes": "Listwise reranker that replaced the v2 listwise preview.",
           "source": "https://www.mixedbread.com/changelog",
-          "verified": false
+          "verified": false,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Mixedbread API",
+              "url": "https://www.mixedbread.com/docs/production/model-lifecycle"
+            }
+          ],
+          "facts_source": "https://www.mixedbread.com/docs/production/model-lifecycle"
         }
       ]
     }

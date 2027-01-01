@@ -20,7 +20,16 @@
           "open_weights": true,
           "notes": "First real-time, fully playable AI-generated world model, demoed as a Minecraft-like game; a 500M version was released with weights.",
           "source": "https://decart.ai/publications/oasis-interactive-ai-video-game-model",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Etched/oasis-500m"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Etched/oasis-500m"
         },
         {
           "id": "oasis-2",
@@ -40,7 +49,22 @@
           "open_weights": false,
           "notes": "Interactive world model for physical AI that simulates long photorealistic driving scenarios, available via API.",
           "source": "https://decart.ai/publications/introducing-oasis-3-first-interactive-world-model-for-physical-ai",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "action"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Decart API",
+              "url": "https://docs.platform.decart.ai/models/realtime/oasis-3"
+            }
+          ],
+          "facts_source": "https://docs.platform.decart.ai/models/realtime/overview"
         }
       ]
     },
@@ -90,7 +114,15 @@
           "open_weights": false,
           "notes": "Adds physically aware VFX, lower latency and live 30 FPS generation.",
           "source": "https://decart.ai/publications/lucy-2-5-raising-the-bar-for-live-ai",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Decart API",
+              "url": "https://docs.platform.decart.ai/models/realtime/lucy-2.5"
+            }
+          ],
+          "facts_source": "https://docs.platform.decart.ai/models/realtime/overview"
         },
         {
           "id": "lucy-2-6",
@@ -100,7 +132,15 @@
           "open_weights": false,
           "notes": "Sharper fidelity for live characters, clothing and products, aimed at live commerce.",
           "source": "https://decart.ai/publications/introducing-lucy-2-6",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "api",
+              "label": "Decart API",
+              "url": "https://docs.platform.decart.ai/models/realtime/lucy-2.6"
+            }
+          ],
+          "facts_source": "https://docs.platform.decart.ai/models/realtime/overview"
         }
       ]
     }

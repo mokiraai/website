@@ -25,7 +25,21 @@
           ],
           "notes": "First open LLM from a Chinese state-owned carrier.",
           "source": "https://huggingface.co/Tele-AI/telechat-7B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/telechat-7B"
+            }
+          ]
         },
         {
           "id": "telechat2",
@@ -41,7 +55,16 @@
           ],
           "notes": "Second generation trained on domestic hardware.",
           "source": "https://huggingface.co/Tele-AI/TeleChat2-115B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "113B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/TeleChat2-115B"
+            }
+          ]
         },
         {
           "id": "t1",
@@ -55,7 +78,15 @@
           ],
           "notes": "Reasoning models.",
           "source": "https://huggingface.co/Tele-AI/T1-115B",
-          "verified": true
+          "verified": true,
+          "parameters": "113B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/T1-115B"
+            }
+          ]
         },
         {
           "id": "telechat2-5",
@@ -65,7 +96,15 @@
           "open_weights": true,
           "notes": "Incremental update in 35B and 115B sizes.",
           "source": "https://huggingface.co/Tele-AI/TeleChat2.5-115B",
-          "verified": true
+          "verified": true,
+          "parameters": "113B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/TeleChat2.5-115B"
+            }
+          ]
         },
         {
           "id": "telechat3",
@@ -80,7 +119,15 @@
           ],
           "notes": "Third generation with thinking models and a coder variant.",
           "source": "https://huggingface.co/Tele-AI/TeleChat3-36B-Thinking",
-          "verified": true
+          "verified": true,
+          "parameters": "36.2B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/TeleChat3-36B-Thinking"
+            }
+          ]
         }
       ]
     },
@@ -97,7 +144,15 @@
           "open_weights": true,
           "notes": "Speech recognition model covering 30 Chinese dialects.",
           "source": "https://huggingface.co/Tele-AI/TeleSpeech-ASR1.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Tele-AI/TeleSpeech-ASR1.0"
+            }
+          ]
         }
       ]
     }

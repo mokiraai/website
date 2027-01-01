@@ -25,7 +25,22 @@
           ],
           "notes": "First Jina English sentence-embedding set, built on T5 encoders.",
           "source": "https://arxiv.org/abs/2307.11224",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embedding-b-en-v1"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v2",
@@ -43,7 +58,27 @@
           ],
           "notes": "First open embedding model with an 8192-token context.",
           "source": "https://arxiv.org/abs/2310.19923",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v2-base-en"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v3",
@@ -61,7 +96,27 @@
               "relation": "initialised-from",
               "source": "https://arxiv.org/abs/2409.10173"
             }
-          ]
+          ],
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v3"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v4",
@@ -79,7 +134,28 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2506.18902"
             }
-          ]
+          ],
+          "license": "Qwen Research License",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v4"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-code-embeddings",
@@ -101,7 +177,32 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2508.21290"
             }
-          ]
+          ],
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-code-embeddings-0.5b"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-code-embeddings-1.5b"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v5-text",
@@ -129,7 +230,32 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano"
             }
-          ]
+          ],
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-small"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v5-omni",
@@ -143,7 +269,35 @@
           ],
           "notes": "Embeddings for text, image, audio and video in one model.",
           "source": "https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-nano"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-embeddings-v5-1-omni",
@@ -157,7 +311,35 @@
           ],
           "notes": "Stronger image, audio and video embeddings at the same size with unchanged text embeddings.",
           "source": "https://jina.ai/ru/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-nano"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         }
       ]
     },
@@ -174,7 +356,28 @@
           "open_weights": true,
           "notes": "CLIP model that is also a strong text-only retriever.",
           "source": "https://arxiv.org/abs/2405.20204",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-clip-v1"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-clip-v2",
@@ -184,7 +387,28 @@
           "open_weights": true,
           "notes": "Multilingual multimodal embeddings for text and images.",
           "source": "https://arxiv.org/abs/2412.08802",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-clip-v2"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         }
       ]
     },
@@ -201,7 +425,16 @@
           "open_weights": true,
           "notes": "ColBERT-style late-interaction retriever with 8192-token context.",
           "source": "https://huggingface.co/jinaai/jina-colbert-v1-en",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "137M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-colbert-v1-en"
+            }
+          ]
         },
         {
           "id": "jina-colbert-v2",
@@ -211,7 +444,27 @@
           "open_weights": true,
           "notes": "Multilingual late-interaction retriever.",
           "source": "https://arxiv.org/abs/2408.16672",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-colbert-v2"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         }
       ]
     },
@@ -233,7 +486,29 @@
           ],
           "notes": "First Jina cross-encoder rerankers.",
           "source": "https://jina.ai/news/maximizing-search-relevancy-and-rag-accuracy-with-jina-reranker/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-v1-turbo-en"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-v1-tiny-en"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-reranker-v2-base-multilingual",
@@ -243,7 +518,16 @@
           "open_weights": true,
           "notes": "Multilingual reranker with function-calling and code-search support.",
           "source": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "278M",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual"
+            }
+          ]
         },
         {
           "id": "jina-reranker-m0",
@@ -260,6 +544,15 @@
               "name": "Qwen2-VL-2B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/jinaai/jina-reranker-m0"
+            }
+          ],
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.44B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-m0"
             }
           ]
         },
@@ -279,7 +572,24 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2509.25085"
             }
-          ]
+          ],
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-v3"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         },
         {
           "id": "jina-reranker-v3-5",
@@ -289,7 +599,18 @@
           "open_weights": null,
           "notes": "0.6B listwise reranker with hybrid attention and self-distillation.",
           "source": "https://arxiv.org/abs/2607.18152",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Jina AI API",
+              "url": "https://jina.ai/models/"
+            }
+          ],
+          "facts_source": "https://jina.ai/models/"
         }
       ]
     },
@@ -310,7 +631,22 @@
           ],
           "notes": "Small language models that convert raw HTML to Markdown.",
           "source": "https://huggingface.co/jinaai/reader-lm-1.5b",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/reader-lm-1.5b"
+            }
+          ]
         },
         {
           "id": "readerlm-v2",
@@ -327,6 +663,21 @@
               "name": "Qwen2.5-1.5B-Instruct",
               "relation": "fine-tune",
               "source": "https://huggingface.co/jinaai/ReaderLM-v2"
+            }
+          ],
+          "license": "cc-by-nc-4.0",
+          "parameters": "1.54B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/ReaderLM-v2"
             }
           ]
         }
@@ -352,6 +703,22 @@
               "name": "Qwen3-1.7B-Base",
               "relation": "fine-tune",
               "source": "https://huggingface.co/jinaai/jina-vlm"
+            }
+          ],
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.48B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-vlm"
             }
           ]
         }

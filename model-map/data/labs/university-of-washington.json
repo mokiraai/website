@@ -30,7 +30,21 @@
           "open_weights": true,
           "notes": "Adds anchor boxes and joint training to detect over 9000 categories.",
           "source": "https://arxiv.org/abs/1612.08242",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "pjreddie.com",
+              "url": "https://pjreddie.com/darknet/yolo/"
+            }
+          ],
+          "facts_source": "https://pjreddie.com/darknet/yolo/"
         },
         {
           "id": "yolov3",
@@ -40,7 +54,21 @@
           "open_weights": true,
           "notes": "Multi-scale predictions with the Darknet-53 backbone, Joseph Redmon's last YOLO.",
           "source": "https://arxiv.org/abs/1804.02767",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "pjreddie.com",
+              "url": "https://pjreddie.com/darknet/yolo/"
+            }
+          ],
+          "facts_source": "https://pjreddie.com/darknet/yolo/"
         }
       ]
     }

@@ -20,7 +20,23 @@
           "open_weights": true,
           "notes": "First generalist vision-language-action flow model for dexterous robot control; weights later released via openpi.",
           "source": "https://pi.website/blog/pi0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Physical-Intelligence/openpi"
+            }
+          ],
+          "facts_source": "https://github.com/Physical-Intelligence/openpi"
         },
         {
           "id": "pi0-fast",
@@ -30,7 +46,23 @@
           "open_weights": true,
           "notes": "Autoregressive π0 variant using the FAST action tokenizer; weights released via openpi.",
           "source": "https://www.pi.website/research/fast",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Physical-Intelligence/openpi"
+            }
+          ],
+          "facts_source": "https://github.com/Physical-Intelligence/openpi"
         },
         {
           "id": "hi-robot",
@@ -50,7 +82,23 @@
           "open_weights": true,
           "notes": "VLA with open-world generalisation to unseen homes; weights were added to openpi in September 2025.",
           "source": "https://www.pi.website/blog/pi05",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "action"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/Physical-Intelligence/openpi"
+            }
+          ],
+          "facts_source": "https://github.com/Physical-Intelligence/openpi"
         },
         {
           "id": "pi0-6",

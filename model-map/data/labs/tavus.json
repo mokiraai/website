@@ -60,7 +60,22 @@
           "open_weights": false,
           "notes": "Newest face model with better emotions and fewer micro-twitches.",
           "source": "https://docs.tavus.io/sections/changelog/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "video",
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tavus API",
+              "url": "https://docs.tavus.io/sections/models"
+            }
+          ]
         }
       ]
     },
@@ -87,7 +102,19 @@
           "open_weights": false,
           "notes": "Multimodal perception model for real-time conversation.",
           "source": "https://www.businesswire.com/news/home/20260211633777/en/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tavus API",
+              "url": "https://docs.tavus.io/sections/models"
+            }
+          ],
+          "facts_source": "https://docs.tavus.io/sections/models"
         },
         {
           "id": "raven-2",
@@ -97,7 +124,19 @@
           "open_weights": false,
           "notes": "Faster perception model for camera and screen content, offered as an option alongside Raven-1.",
           "source": "https://docs.tavus.io/sections/changelog/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "video",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tavus API",
+              "url": "https://docs.tavus.io/sections/models"
+            }
+          ],
+          "facts_source": "https://docs.tavus.io/sections/models"
         }
       ]
     },
@@ -134,7 +173,18 @@
           "open_weights": false,
           "notes": "Turn-detection model that became the default on 2026-09-08.",
           "source": "https://docs.tavus.io/sections/changelog/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Tavus API",
+              "url": "https://docs.tavus.io/sections/models"
+            }
+          ],
+          "facts_source": "https://docs.tavus.io/sections/models"
         }
       ]
     },

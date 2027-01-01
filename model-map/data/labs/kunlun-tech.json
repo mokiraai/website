@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Bilingual 13B open models trained on 3.2T tokens.",
           "source": "https://arxiv.org/abs/2310.19341",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-13B-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Skywork/Skywork-13B-base"
         },
         {
           "id": "skywork-moe",
@@ -30,7 +44,20 @@
           "open_weights": true,
           "notes": "Open 146B MoE extended from Skywork-13B.",
           "source": "https://huggingface.co/Skywork/Skywork-MoE-Base",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-MoE-Base"
+            }
+          ]
         },
         {
           "id": "skywork-o1-open",
@@ -40,7 +67,21 @@
           "open_weights": true,
           "notes": "Open reasoning models with step-wise process rewards.",
           "source": "https://huggingface.co/Skywork/Skywork-o1-Open-Llama-3.1-8B",
-          "verified": true
+          "verified": true,
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-o1-Open-Llama-3.1-8B"
+            }
+          ]
         },
         {
           "id": "skywork-r1v",
@@ -55,7 +96,23 @@
           ],
           "notes": "Multimodal reasoning model with chain-of-thought.",
           "source": "https://huggingface.co/Skywork/Skywork-R1V-38B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "38.4B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-R1V-38B"
+            }
+          ]
         },
         {
           "id": "skywork-or1",
@@ -70,7 +127,15 @@
           ],
           "notes": "Open reasoner series for maths and code.",
           "source": "https://huggingface.co/Skywork/Skywork-OR1-32B",
-          "verified": true
+          "verified": true,
+          "parameters": "32.8B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-OR1-32B"
+            }
+          ]
         },
         {
           "id": "skywork-swe-32b",
@@ -80,7 +145,22 @@
           "open_weights": true,
           "notes": "Software-engineering agent model.",
           "source": "https://huggingface.co/Skywork/Skywork-SWE-32B",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "32.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-SWE-32B"
+            }
+          ]
         }
       ]
     },
@@ -105,6 +185,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-T2V"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "12.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-T2V"
+            }
           ]
         },
         {
@@ -118,7 +213,22 @@
           ],
           "notes": "Expressive portrait animation.",
           "source": "https://huggingface.co/Skywork/SkyReels-A1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "5.64B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/SkyReels-A1"
+            }
+          ]
         },
         {
           "id": "skyreels-v2",
@@ -128,7 +238,23 @@
           "open_weights": true,
           "notes": "Infinite-length film generation using diffusion forcing.",
           "source": "https://arxiv.org/abs/2504.13074",
-          "verified": true
+          "verified": true,
+          "license": "skywork-license",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P"
+            }
+          ],
+          "facts_source": "https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P"
         },
         {
           "id": "skyreels-v3",
@@ -138,7 +264,21 @@
           "open_weights": true,
           "notes": "Reference-, video- and audio-conditioned video generation models.",
           "source": "https://huggingface.co/Skywork/SkyReels-V3-R2V-14B",
-          "verified": true
+          "verified": true,
+          "parameters": "14.3B",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/SkyReels-V3-R2V-14B"
+            }
+          ]
         }
       ]
     },
@@ -155,7 +295,15 @@
           "open_weights": true,
           "notes": "1.5B unified autoregressive model for understanding, generation and editing.",
           "source": "https://huggingface.co/Skywork/Skywork-UniPic-1.5B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Skywork-UniPic-1.5B"
+            }
+          ]
         },
         {
           "id": "unipic-2-0",
@@ -165,7 +313,15 @@
           "open_weights": true,
           "notes": "Kontext-style and MetaQuery variants.",
           "source": "https://huggingface.co/Skywork/UniPic2-Metaquery-9B",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/UniPic2-Metaquery-9B"
+            }
+          ]
         },
         {
           "id": "unipic-3-0",
@@ -175,7 +331,15 @@
           "open_weights": true,
           "notes": "Multi-image composition model.",
           "source": "https://huggingface.co/Skywork/Unipic3",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Unipic3"
+            }
+          ]
         }
       ]
     },
@@ -192,7 +356,21 @@
           "open_weights": true,
           "notes": "Interactive world foundation model for game worlds.",
           "source": "https://huggingface.co/Skywork/Matrix-Game",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Matrix-Game"
+            }
+          ]
         },
         {
           "id": "matrix-3d",
@@ -202,7 +380,21 @@
           "open_weights": true,
           "notes": "Omnidirectional explorable 3D world generation.",
           "source": "https://huggingface.co/Skywork/Matrix-3D",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Matrix-3D"
+            }
+          ]
         },
         {
           "id": "matrix-game-2-0",
@@ -212,7 +404,21 @@
           "open_weights": true,
           "notes": "Real-time streaming interactive world model.",
           "source": "https://huggingface.co/Skywork/Matrix-Game-2.0",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Matrix-Game-2.0"
+            }
+          ]
         },
         {
           "id": "matrix-game-3-0",
@@ -222,7 +428,15 @@
           "open_weights": true,
           "notes": "Third-generation interactive world model.",
           "source": "https://huggingface.co/Skywork/Matrix-Game-3.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Matrix-Game-3.0"
+            }
+          ]
         },
         {
           "id": "matrix-game-4-0",
@@ -232,7 +446,15 @@
           "open_weights": true,
           "notes": "Scene-specialised causal video renderers driven by an executable game.",
           "source": "https://huggingface.co/Skywork/Matrix-Game-4.0",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/Skywork/Matrix-Game-4.0"
+            }
+          ]
         }
       ]
     }

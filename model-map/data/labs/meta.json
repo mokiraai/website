@@ -30,7 +30,25 @@
           "open_weights": false,
           "notes": "Agentic-task upgrade to Muse Spark launched alongside the public preview of the Meta Model API.",
           "source": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://dev.meta.ai/docs/models"
         },
         {
           "id": "muse-spark-1-2",
@@ -40,7 +58,25 @@
           "open_weights": false,
           "notes": "Muse Spark update for which Meta promised open weights when it released Muse Glimmer; exact release date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-news/meta-returns-to-open-weights-with-muse-spark-12-muse-glimmer",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://dev.meta.ai/docs/models"
         },
         {
           "id": "muse-glimmer",
@@ -50,7 +86,25 @@
           "open_weights": true,
           "notes": "30B-parameter Apache 2.0 agent model, Meta's first open-weight release since Llama 4.",
           "source": "https://venturebeat.com/technology/meta-returns-to-open-source-with-muse-glimmer-an-apache-2-0-licensed-30b-parameter-ai-model-optimized-for-agents-available-now",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "29.6B",
+          "context_window": 131072,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
         },
         {
           "id": "muse-spark-1-3",
@@ -60,7 +114,25 @@
           "open_weights": false,
           "notes": "Low-cost proprietary Muse Spark version that was Meta's flagship before Muse Wonder; exact release date not confirmed.",
           "source": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://dev.meta.ai/docs/models"
         },
         {
           "id": "muse-wonder",
@@ -70,7 +142,30 @@
           "open_weights": false,
           "notes": "Proprietary multimodal model offered through the Meta Model API, successor to the Muse Spark line.",
           "source": "https://research.meta.ai/blog/muse-wonder",
-          "verified": true
+          "verified": true,
+          "context_window": 1048576,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            },
+            {
+              "kind": "app",
+              "label": "Muse Code",
+              "url": "https://dev.meta.ai/code"
+            }
+          ],
+          "facts_source": "https://dev.meta.ai/docs/models"
         },
         {
           "id": "muse-wonder-full",
@@ -80,7 +175,14 @@
           "open_weights": false,
           "notes": "Meta's top proprietary model, available only to Muse Code subscribers.",
           "source": "https://research.meta.ai/blog/muse-wonder",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "app",
+              "label": "Muse Code",
+              "url": "https://dev.meta.ai/code"
+            }
+          ]
         },
         {
           "id": "muse-spark-open",
@@ -93,7 +195,26 @@
           ],
           "notes": "Open-weight 816B-parameter (42B active) mixture-of-experts model under the Muse Model License, sharing a base model with Muse Spark 1.3.",
           "source": "https://research.meta.ai/blog/muse-spark-open",
-          "verified": true
+          "verified": true,
+          "license": "Muse Model License",
+          "parameters": "816B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+            }
+          ]
         }
       ]
     },
@@ -110,7 +231,26 @@
           "open_weights": false,
           "notes": "Agentic image generator from Meta Superintelligence Labs that uses search and code tools and refines its own outputs.",
           "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "app",
+              "label": "Meta AI",
+              "url": "https://meta.ai"
+            },
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            }
+          ]
         },
         {
           "id": "muse-video",
@@ -120,7 +260,11 @@
           "open_weights": false,
           "notes": "Video generation model with native audio previewed alongside Muse Image; general release not confirmed.",
           "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
-          "verified": true
+          "verified": true,
+          "outputs": [
+            "video",
+            "audio"
+          ]
         }
       ]
     },
@@ -158,7 +302,23 @@
           ],
           "notes": "First Llama with a commercial-use licence, including chat-tuned variants.",
           "source": "https://arxiv.org/abs/2307.09288",
-          "verified": true
+          "verified": true,
+          "license": "llama2",
+          "context_window": 4096,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md"
         },
         {
           "id": "llama-3",
@@ -172,7 +332,23 @@
           ],
           "notes": "Third-generation Llama in 8B and 70B sizes.",
           "source": "https://ai.meta.com/blog/meta-llama-3/",
-          "verified": true
+          "verified": true,
+          "license": "llama3",
+          "context_window": 8192,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md"
         },
         {
           "id": "llama-3-1",
@@ -187,7 +363,23 @@
           ],
           "notes": "Added a 405B flagship, 128K context and multilingual support.",
           "source": "https://ai.meta.com/blog/meta-llama-3-1/",
-          "verified": true
+          "verified": true,
+          "license": "llama3.1",
+          "context_window": 128000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"
         },
         {
           "id": "llama-3-2",
@@ -203,7 +395,24 @@
           ],
           "notes": "Added small 1B/3B text models and the first Llama vision models (11B, 90B).",
           "source": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
-          "verified": true
+          "verified": true,
+          "license": "llama3.2",
+          "context_window": 128000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md"
         },
         {
           "id": "llama-3-3",
@@ -216,7 +425,22 @@
           ],
           "notes": "70B text model matching Llama 3.1 405B quality at lower cost.",
           "source": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
-          "verified": true
+          "verified": true,
+          "license": "llama3.3",
+          "parameters": "70.6B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+            }
+          ]
         },
         {
           "id": "llama-4-scout",
@@ -226,7 +450,25 @@
           "open_weights": true,
           "notes": "Natively multimodal mixture-of-experts model with 17B active parameters and a 10M-token context window.",
           "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "verified": true
+          "verified": true,
+          "license": "llama4",
+          "parameters": "109B",
+          "context_window": 10000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
         },
         {
           "id": "llama-4-maverick",
@@ -236,7 +478,25 @@
           "open_weights": true,
           "notes": "Larger Llama 4 multimodal mixture-of-experts model (17B active, 400B total parameters).",
           "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "verified": true
+          "verified": true,
+          "license": "llama4",
+          "parameters": "400B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+            }
+          ],
+          "facts_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
         },
         {
           "id": "llama-4-behemoth",
@@ -263,7 +523,23 @@
           "open_weights": true,
           "notes": "Llama 2-based input/output safety classifier for LLM conversations.",
           "source": "https://arxiv.org/abs/2312.06674",
-          "verified": true
+          "verified": true,
+          "license": "llama2",
+          "parameters": "6.74B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/LlamaGuard-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-llama/LlamaGuard-7b"
         },
         {
           "id": "llama-guard-2",
@@ -273,7 +549,23 @@
           "open_weights": true,
           "notes": "Safety classifier rebuilt on Llama 3 8B with the MLCommons hazard taxonomy.",
           "source": "https://ai.meta.com/blog/meta-llama-3/",
-          "verified": true
+          "verified": true,
+          "license": "llama3",
+          "parameters": "8.03B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B"
         },
         {
           "id": "llama-guard-3",
@@ -288,7 +580,22 @@
           ],
           "notes": "Llama 3.1-based multilingual safety classifier, later joined by 1B and vision variants.",
           "source": "https://ai.meta.com/blog/meta-llama-3-1/",
-          "verified": true
+          "verified": true,
+          "license": "llama3.1",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
         },
         {
           "id": "llama-guard-4",
@@ -298,7 +605,24 @@
           "open_weights": true,
           "notes": "12B multimodal safety classifier released alongside Llama 4.",
           "source": "https://ai.meta.com/blog/llamacon-llama-news/",
-          "verified": true
+          "verified": true,
+          "license": "llama4",
+          "parameters": "12B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
         }
       ]
     },
@@ -315,7 +639,15 @@
           "open_weights": true,
           "notes": "Generative code model able to infill as well as complete left-to-right.",
           "source": "https://arxiv.org/abs/2204.05999",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "facts_source": "https://huggingface.co/facebook/incoder-6B"
         },
         {
           "id": "code-llama",
@@ -341,7 +673,22 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2308.12950"
             }
-          ]
+          ],
+          "license": "llama2",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-llama/CodeLlama-7b-hf"
+            }
+          ],
+          "facts_source": "https://huggingface.co/meta-llama/CodeLlama-7b-hf"
         },
         {
           "id": "llm-compiler",
@@ -359,7 +706,21 @@
               "relation": "fine-tune",
               "source": "https://arxiv.org/abs/2407.02524"
             }
-          ]
+          ],
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/llm-compiler-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/llm-compiler-7b"
         },
         {
           "id": "cwm",
@@ -369,7 +730,17 @@
           "open_weights": true,
           "notes": "32B research model trained on code execution traces to reason about what code does.",
           "source": "https://ai.meta.com/research/publications/cwm-an-open-weights-llm-for-research-on-code-generation-with-world-models/",
-          "verified": true
+          "verified": true,
+          "license": "fair-noncommercial-research-license",
+          "parameters": "32.6B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/cwm"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/cwm"
         }
       ]
     },
@@ -386,7 +757,19 @@
           "open_weights": true,
           "notes": "Cross-lingual language model pretraining across many languages.",
           "source": "https://arxiv.org/abs/1901.07291",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FacebookAI/xlm-mlm-en-2048"
+            }
+          ],
+          "facts_source": "https://huggingface.co/FacebookAI/xlm-mlm-en-2048"
         },
         {
           "id": "roberta",
@@ -396,7 +779,19 @@
           "open_weights": true,
           "notes": "Robustly optimised BERT pretraining that became a standard encoder baseline.",
           "source": "https://arxiv.org/abs/1907.11692",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FacebookAI/roberta-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/FacebookAI/roberta-base"
         },
         {
           "id": "bart",
@@ -406,7 +801,22 @@
           "open_weights": true,
           "notes": "Denoising sequence-to-sequence pretraining model widely used for summarisation.",
           "source": "https://arxiv.org/abs/1910.13461",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/bart-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/bart-large"
         },
         {
           "id": "xlm-r",
@@ -416,7 +826,19 @@
           "open_weights": true,
           "notes": "Multilingual RoBERTa trained on 100 languages.",
           "source": "https://arxiv.org/abs/1911.02116",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FacebookAI/xlm-roberta-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/FacebookAI/xlm-roberta-base"
         },
         {
           "id": "blenderbot",
@@ -426,7 +848,22 @@
           "open_weights": true,
           "notes": "Open-domain chatbot blending personality, knowledge and empathy skills.",
           "source": "https://ai.meta.com/blog/state-of-the-art-open-source-chatbot/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/blenderbot-3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/blenderbot-3B"
         },
         {
           "id": "blenderbot-2-0",
@@ -457,7 +894,21 @@
           ],
           "notes": "Open reproduction of GPT-3-class decoder models from 125M to 175B parameters.",
           "source": "https://arxiv.org/abs/2205.01068",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/opt-1.3b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/opt-1.3b"
         },
         {
           "id": "blenderbot-3",
@@ -477,7 +928,22 @@
           "open_weights": true,
           "notes": "Scientific-knowledge LLM whose public demo was withdrawn within days, though weights remain available.",
           "source": "https://www.technologyreview.com/2022/11/18/1063487/meta-large-language-model-ai-only-survived-three-days-gpt-3-science/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/galactica-6.7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/galactica-6.7b"
         },
         {
           "id": "mobilellm",
@@ -487,7 +953,22 @@
           "open_weights": true,
           "notes": "Sub-billion-parameter LLM architecture optimised for on-device use.",
           "source": "https://arxiv.org/abs/2402.14905",
-          "verified": true
+          "verified": true,
+          "license": "fair-noncommercial-research",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/MobileLLM-125M"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/MobileLLM-125M"
         },
         {
           "id": "chameleon",
@@ -501,7 +982,23 @@
           ],
           "notes": "Early-fusion token-based model that reads and generates interleaved text and images.",
           "source": "https://arxiv.org/abs/2405.09818",
-          "verified": true
+          "verified": true,
+          "license": "chameleon-research-license",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/chameleon-7b"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/chameleon-7b"
         }
       ]
     },
@@ -518,7 +1015,22 @@
           "open_weights": true,
           "notes": "First single model translating directly between any pair of 100 languages.",
           "source": "https://ai.meta.com/blog/introducing-many-to-many-multilingual-machine-translation/",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/m2m100_418M"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/m2m100_418M"
         },
         {
           "id": "nllb-200",
@@ -528,7 +1040,22 @@
           "open_weights": true,
           "notes": "No Language Left Behind translation model covering 200 languages.",
           "source": "https://about.fb.com/news/2022/07/new-meta-ai-model-translates-200-languages-making-technology-more-accessible/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/nllb-200-3.3B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/nllb-200-3.3B"
         }
       ]
     },
@@ -545,7 +1072,19 @@
           "open_weights": true,
           "notes": "Unsupervised pretraining for speech recognition from raw audio.",
           "source": "https://arxiv.org/abs/1904.05862",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/fairseq"
+            }
+          ],
+          "facts_source": "https://github.com/facebookresearch/fairseq"
         },
         {
           "id": "wav2vec-2-0",
@@ -555,7 +1094,22 @@
           "open_weights": true,
           "notes": "Self-supervised speech representation model that enabled ASR with minutes of labelled data.",
           "source": "https://arxiv.org/abs/2006.11477",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/wav2vec2-base-960h"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/wav2vec2-base-960h"
         },
         {
           "id": "hubert",
@@ -565,7 +1119,22 @@
           "open_weights": true,
           "notes": "Self-supervised speech model trained by predicting masked hidden units.",
           "source": "https://arxiv.org/abs/2106.07447",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/hubert-large-ls960-ft"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/hubert-large-ls960-ft"
         },
         {
           "id": "data2vec",
@@ -575,7 +1144,20 @@
           "open_weights": true,
           "notes": "Single self-supervised objective applied to speech, vision and text.",
           "source": "https://ai.meta.com/blog/the-first-high-performance-self-supervised-algorithm-that-works-for-speech-vision-and-text/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/data2vec-audio-base-960h"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/data2vec-audio-base-960h"
         },
         {
           "id": "mms",
@@ -585,7 +1167,24 @@
           "open_weights": true,
           "notes": "Massively Multilingual Speech models for ASR and TTS in over 1,100 languages.",
           "source": "https://arxiv.org/abs/2305.13516",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "audio",
+            "text"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/mms-1b-all"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/mms-1b-all"
         },
         {
           "id": "seamlessm4t",
@@ -595,7 +1194,24 @@
           "open_weights": true,
           "notes": "Unified speech and text translation and transcription model for about 100 languages.",
           "source": "https://arxiv.org/abs/2308.11596",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/seamless-m4t-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/seamless-m4t-large"
         },
         {
           "id": "seamlessm4t-v2",
@@ -609,7 +1225,25 @@
           ],
           "notes": "Updated Seamless model released with SeamlessExpressive and SeamlessStreaming.",
           "source": "https://ai.meta.com/blog/seamless-communication/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "parameters": "2.31B",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "text",
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/seamless-m4t-v2-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/seamless-m4t-v2-large"
         },
         {
           "id": "spirit-lm",
@@ -629,7 +1263,22 @@
           "open_weights": true,
           "notes": "Open speech recognition system covering more than 1,600 languages.",
           "source": "https://ai.meta.com/blog/omnilingual-asr-advancing-automatic-speech-recognition/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/omniASR-LLM-7B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/omniASR-LLM-7B"
         }
       ]
     },
@@ -646,7 +1295,22 @@
           "open_weights": true,
           "notes": "Text-to-sound-effects generation model later bundled in AudioCraft.",
           "source": "https://arxiv.org/abs/2209.15352",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/audiogen-medium"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/audiogen-medium"
         },
         {
           "id": "encodec",
@@ -656,7 +1320,27 @@
           "open_weights": true,
           "notes": "Neural audio codec used as the tokenizer for MusicGen and many later audio models.",
           "source": "https://arxiv.org/abs/2210.13438",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/encodec_24khz"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/encodec"
+            }
+          ],
+          "facts_source": "https://github.com/facebookresearch/encodec"
         },
         {
           "id": "musicgen",
@@ -666,7 +1350,23 @@
           "open_weights": true,
           "notes": "Text- and melody-conditioned music generation model, core of the AudioCraft library.",
           "source": "https://arxiv.org/abs/2306.05284",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text",
+            "audio"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/musicgen-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/musicgen-large"
         },
         {
           "id": "voicebox",
@@ -696,7 +1396,19 @@
           "open_weights": true,
           "notes": "Promptable model that separates any sound from an audio mixture using text, visual or time-span prompts.",
           "source": "https://ai.meta.com/blog/sam-audio/",
-          "verified": true
+          "verified": true,
+          "license": "sam-license",
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam-audio-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sam-audio-large"
         }
       ]
     },
@@ -801,7 +1513,22 @@
           "open_weights": true,
           "notes": "Promptable image segmentation foundation model trained on the SA-1B dataset.",
           "source": "https://arxiv.org/abs/2304.02643",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam-vit-huge"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sam-vit-huge"
         },
         {
           "id": "sam-2",
@@ -814,7 +1541,23 @@
           ],
           "notes": "Extended promptable segmentation to video with streaming memory.",
           "source": "https://ai.meta.com/blog/segment-anything-2/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam2-hiera-large"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sam2-hiera-large"
         },
         {
           "id": "sam-3",
@@ -824,7 +1567,24 @@
           "open_weights": true,
           "notes": "Unified detection, segmentation and tracking of concepts from text or exemplar prompts.",
           "source": "https://ai.meta.com/blog/sam-3d/",
-          "verified": true
+          "verified": true,
+          "parameters": "860M",
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sam3"
         },
         {
           "id": "sam-3-1",
@@ -834,7 +1594,28 @@
           "open_weights": true,
           "notes": "Efficiency update to SAM 3 that tracks all objects in one pass for real-time video.",
           "source": "https://github.com/facebookresearch/sam3",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image",
+            "video"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam3.1"
+            },
+            {
+              "kind": "api",
+              "label": "Meta Model API",
+              "url": "https://dev.meta.ai/docs/models"
+            }
+          ],
+          "facts_source": "https://dev.meta.ai/docs/models"
         }
       ]
     },
@@ -855,7 +1636,21 @@
           ],
           "notes": "Single-image 3D reconstruction of objects and human bodies.",
           "source": "https://ai.meta.com/blog/sam-3d/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sam-3d-objects"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sam-3d-objects"
         }
       ]
     },
@@ -882,7 +1677,22 @@
           "open_weights": true,
           "notes": "First end-to-end transformer object detector.",
           "source": "https://arxiv.org/abs/2005.12872",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "other"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/detr-resnet-50"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/detr-resnet-50"
         },
         {
           "id": "deit",
@@ -892,7 +1702,19 @@
           "open_weights": true,
           "notes": "Data-efficient vision transformer trained on ImageNet alone via distillation.",
           "source": "https://arxiv.org/abs/2012.12877",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/deit-base-distilled-patch16-224"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/deit-base-distilled-patch16-224"
         },
         {
           "id": "dino",
@@ -902,7 +1724,22 @@
           "open_weights": true,
           "notes": "Self-distillation method showing emergent segmentation in vision transformers.",
           "source": "https://arxiv.org/abs/2104.14294",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/dino-vitb16"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/dino-vitb16"
         },
         {
           "id": "mae",
@@ -912,7 +1749,19 @@
           "open_weights": true,
           "notes": "Masked autoencoder pretraining for vision transformers.",
           "source": "https://arxiv.org/abs/2111.06377",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/vit-mae-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/vit-mae-base"
         },
         {
           "id": "convnext",
@@ -922,7 +1771,19 @@
           "open_weights": true,
           "notes": "Modernised convolutional network competitive with vision transformers.",
           "source": "https://arxiv.org/abs/2201.03545",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/convnext-base-224"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/convnext-base-224"
         },
         {
           "id": "dinov2",
@@ -932,7 +1793,22 @@
           "open_weights": true,
           "notes": "General-purpose self-supervised visual features that work without fine-tuning.",
           "source": "https://arxiv.org/abs/2304.07193",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/dinov2-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/dinov2-base"
         },
         {
           "id": "imagebind",
@@ -952,7 +1828,19 @@
           "open_weights": true,
           "notes": "Transformer that jointly tracks dense points through video.",
           "source": "https://arxiv.org/abs/2307.07635",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/cotracker3"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/cotracker3"
         },
         {
           "id": "sapiens",
@@ -962,7 +1850,19 @@
           "open_weights": true,
           "notes": "Human-centric vision foundation models for pose, segmentation, depth and normals.",
           "source": "https://arxiv.org/abs/2408.12569",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/sapiens"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/sapiens"
         },
         {
           "id": "perception-encoder",
@@ -972,7 +1872,23 @@
           "open_weights": true,
           "notes": "Vision-language encoder family for image and video understanding.",
           "source": "https://arxiv.org/abs/2504.13181",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/PE-Core-L14-336"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/PE-Core-L14-336"
         },
         {
           "id": "dinov3",
@@ -982,7 +1898,22 @@
           "open_weights": true,
           "notes": "Self-supervised vision foundation model scaled to 1.7B images with strong dense features.",
           "source": "https://ai.meta.com/blog/dinov3-self-supervised-vision-model/",
-          "verified": true
+          "verified": true,
+          "license": "dinov3-license",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m"
         }
       ]
     },
@@ -999,7 +1930,22 @@
           "open_weights": true,
           "notes": "Image joint-embedding predictive architecture that learns by predicting representations rather than pixels.",
           "source": "https://arxiv.org/abs/2301.08243",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/ijepa_vith14_1k"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/ijepa_vith14_1k"
         },
         {
           "id": "v-jepa",
@@ -1019,7 +1965,24 @@
           "open_weights": true,
           "notes": "Video world model enabling understanding, prediction and zero-shot robot planning.",
           "source": "https://arxiv.org/abs/2506.09985",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/vjepa2-vitl-fpc64-256"
+            },
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/vjepa2"
+            }
+          ],
+          "facts_source": "https://github.com/facebookresearch/vjepa2"
         },
         {
           "id": "v-jepa-2-1",
@@ -1029,7 +1992,19 @@
           "open_weights": true,
           "notes": "Update giving dense visual features for both images and video, with distilled smaller variants.",
           "source": "https://arxiv.org/abs/2603.14482",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "video"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/vjepa2"
+            }
+          ],
+          "facts_source": "https://github.com/facebookresearch/vjepa2"
         }
       ]
     },
@@ -1056,7 +2031,9 @@
           "open_weights": true,
           "notes": "Behavioural foundation model for controlling a virtual humanoid across whole-body tasks.",
           "source": "https://ai.meta.com/blog/meta-fair-updates-agents-robustness-safety-architecture/",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "facts_source": "https://huggingface.co/facebook/metamotivo-M-1"
         }
       ]
     },
@@ -1073,7 +2050,27 @@
           "open_weights": true,
           "notes": "Subword-enriched word vectors and a fast text classification library.",
           "source": "https://arxiv.org/abs/1607.04606",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/facebookresearch/fastText"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/fasttext-en-vectors"
+            }
+          ],
+          "facts_source": "https://github.com/facebookresearch/fastText"
         },
         {
           "id": "laser",
@@ -1093,7 +2090,22 @@
           "open_weights": true,
           "notes": "Dense Passage Retrieval, a dual-encoder retriever that popularised dense retrieval for QA.",
           "source": "https://arxiv.org/abs/2004.04906",
-          "verified": true
+          "verified": true,
+          "license": "cc-by-nc-4.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/dpr-question_encoder-single-nq-base"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/dpr-question_encoder-single-nq-base"
         },
         {
           "id": "contriever",
@@ -1103,7 +2115,21 @@
           "open_weights": true,
           "notes": "Unsupervised dense retriever trained with contrastive learning.",
           "source": "https://arxiv.org/abs/2112.09118",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/contriever"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/contriever"
         }
       ]
     },
@@ -1120,7 +2146,16 @@
           "open_weights": true,
           "notes": "Protein language model trained on 250M sequences.",
           "source": "https://github.com/facebookresearch/esm",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/esm1b_t33_650M_UR50S"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/esm1b_t33_650M_UR50S"
         },
         {
           "id": "esm-2-esmfold",
@@ -1130,7 +2165,21 @@
           "open_weights": true,
           "notes": "Protein language model and fast single-sequence structure predictor used to build the ESM Metagenomic Atlas; the team later spun out as EvolutionaryScale.",
           "source": "https://www.biorxiv.org/content/10.1101/2022.07.20.500902v1",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/esm2_t33_650M_UR50D"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/esmfold_v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/esm2_t33_650M_UR50D"
         },
         {
           "id": "uma",
@@ -1140,7 +2189,15 @@
           "open_weights": true,
           "notes": "Universal Models for Atoms, machine-learned interatomic potentials trained on the OMol25 and related datasets.",
           "source": "https://ai.meta.com/blog/meta-fair-science-new-open-source-releases/",
-          "verified": true
+          "verified": true,
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/facebook/UMA"
+            }
+          ],
+          "facts_source": "https://huggingface.co/facebook/UMA"
         }
       ]
     }

@@ -20,7 +20,8 @@
           "open_weights": false,
           "notes": "Research preview of the lab's first in-house model, a 276B-total / 12B-active MoE built for real-time multimodal interaction.",
           "source": "https://thinkingmachines.ai/blog/interaction-models/",
-          "verified": true
+          "verified": true,
+          "parameters": "276B"
         },
         {
           "id": "inkling-interaction",
@@ -47,7 +48,26 @@
           "open_weights": true,
           "notes": "First open-weight foundation model, a 975B-total / 41B-active multimodal MoE with a 1M-token context, positioned for fine-tuning on Tinker.",
           "source": "https://thinkingmachines.ai/news/introducing-inkling/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "975B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thinkingmachines/Inkling"
+            }
+          ]
         },
         {
           "id": "inkling-small",
@@ -57,7 +77,24 @@
           "open_weights": true,
           "notes": "Open-weight 276B-total / 12B-active multimodal MoE sibling of Inkling.",
           "source": "https://the-decoder.com/thinking-machines-bets-on-efficiency-over-size-with-its-second-model-inkling-small/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "266B",
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thinkingmachines/Inkling-Small"
+            }
+          ],
+          "facts_source": "https://huggingface.co/thinkingmachines/Inkling-Small"
         },
         {
           "id": "inkling-2-small",
@@ -67,7 +104,25 @@
           "open_weights": true,
           "notes": "594B-total / 17B-active MoE with image input, launched on Tinker with weights released on Hugging Face on 2026-11-12.",
           "source": "https://thinkingmachines.ai/news/inkling-2-small/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "594B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+            }
+          ],
+          "facts_source": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
         },
         {
           "id": "inkling-2-mini",
@@ -80,7 +135,25 @@
           ],
           "notes": "26.4B-total / 3.4B-active open-weight MoE made by pruning experts from a larger model and healing with distillation.",
           "source": "https://thinkingmachines.ai/news/inkling-2-mini/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "26.4B",
+          "context_window": 1000000,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            }
+          ],
+          "facts_source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         }
       ]
     }

@@ -25,7 +25,20 @@
           ],
           "notes": "vivo's in-house model matrix, with a 7B model opened on Hugging Face.",
           "source": "https://huggingface.co/vivo-ai/BlueLM-7B-Chat",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/vivo-ai/BlueLM-7B-Chat"
+            }
+          ]
         },
         {
           "id": "bluelm-v-3b",

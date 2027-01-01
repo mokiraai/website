@@ -20,7 +20,24 @@
           "open_weights": true,
           "notes": "First open-weight model, a reported 501B-total / 23B-active MoE for coding, reasoning and agents, with Apache 2.0 weights following on 2026-10-16.",
           "source": "https://techcrunch.com/2026/10/05/reflection-debuts-beam-a-open-weight-ai-model-to-rival-chinese-models-at-lower-compute-cost/",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "parameters": "501B",
+          "context_window": 1000000,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+            }
+          ],
+          "facts_source": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
         },
         {
           "id": "beam-2-0-base",

@@ -20,7 +20,21 @@
           "open_weights": true,
           "notes": "Playground's first in-house fine-tuned text-to-image model.",
           "source": "https://blog.playgroundai.com/introducing-playground-v3/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/playgroundai/playground-v1"
+            }
+          ],
+          "facts_source": "https://huggingface.co/playgroundai/playground-v1"
         },
         {
           "id": "playground-v2",
@@ -35,7 +49,21 @@
           ],
           "notes": "SDXL-architecture model trained from scratch and released with open weights.",
           "source": "https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic",
-          "verified": true
+          "verified": true,
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic"
+            }
+          ]
         },
         {
           "id": "playground-v2-5",
@@ -45,7 +73,23 @@
           "open_weights": true,
           "notes": "Improved colour, contrast and multi-aspect-ratio generation over v2.",
           "source": "https://arxiv.org/abs/2402.17245",
-          "verified": true
+          "verified": true,
+          "license": "playground-v2dot5-community",
+          "parameters": "2.57B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic"
+            }
+          ],
+          "facts_source": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic"
         },
         {
           "id": "playground-v3",

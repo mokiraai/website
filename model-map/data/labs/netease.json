@@ -48,6 +48,21 @@
               "relation": "fine-tune",
               "source": "https://huggingface.co/netease-youdao/Confucius-o1-14B"
             }
+          ],
+          "license": "apache-2.0",
+          "parameters": "14.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/netease-youdao/Confucius-o1-14B"
+            }
           ]
         },
         {
@@ -58,7 +73,22 @@
           "open_weights": true,
           "notes": "Open reasoning model for K-12 mathematics.",
           "source": "https://huggingface.co/netease-youdao/Confucius3-Math",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "parameters": "14.8B",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/netease-youdao/Confucius3-Math"
+            }
+          ]
         },
         {
           "id": "confucius4",
@@ -75,6 +105,14 @@
               "name": "Qwen3.5-27B",
               "relation": "fine-tune",
               "source": "https://huggingface.co/netease-youdao/Confucius4"
+            }
+          ],
+          "parameters": "27.4B",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/netease-youdao/Confucius4"
             }
           ]
         }
@@ -93,7 +131,21 @@
           "open_weights": true,
           "notes": "Open multi-voice, prompt-controlled TTS engine.",
           "source": "https://github.com/netease-youdao/EmotiVoice",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "GitHub",
+              "url": "https://github.com/netease-youdao/EmotiVoice"
+            }
+          ]
         },
         {
           "id": "confucius4-tts",
@@ -103,7 +155,21 @@
           "open_weights": true,
           "notes": "Speech synthesis model released with Confucius4.",
           "source": "https://huggingface.co/netease-youdao/Confucius4-TTS",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/netease-youdao/Confucius4-TTS"
+            }
+          ]
         }
       ]
     },
@@ -120,7 +186,21 @@
           "open_weights": true,
           "notes": "Bilingual and cross-lingual embedding and reranker models for RAG.",
           "source": "https://huggingface.co/maidalun1020/bce-embedding-base_v1",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "embedding"
+          ],
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/maidalun1020/bce-embedding-base_v1"
+            }
+          ]
         }
       ]
     }

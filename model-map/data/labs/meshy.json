@@ -43,7 +43,8 @@
           ],
           "notes": "Third-generation model; its API was deprecated in January 2025 and retired in July 2025.",
           "source": "https://docs.meshy.ai/en/api/deprecations",
-          "verified": false
+          "verified": false,
+          "retired_on": "2025-07"
         },
         {
           "id": "meshy-4",
@@ -66,7 +67,9 @@
           ],
           "notes": "Released as a preview in July 2025 and in full in August 2025; API requests for it return errors since October 2026.",
           "source": "https://www.prnewswire.com/news-releases/meshy-launches-meshy-5-preview-with-enhanced-ai-3d-generation-tools-and-animation-library-302514902.html",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-10-10",
+          "facts_source": "https://docs.meshy.ai/en/api/deprecations"
         },
         {
           "id": "meshy-6",
@@ -80,7 +83,22 @@
           ],
           "notes": "Sculpting-level geometry model launched as Meshy 6 Preview in October 2025 with the full release in January 2026.",
           "source": "https://barchart.com/story/news/35500572/meshy-launches-meshy-6-preview-a-sculpting-level-ai-3d-modeling-platform",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         },
         {
           "id": "meshy-7",
@@ -93,7 +111,22 @@
           ],
           "notes": "Foundation model focused on image-to-3D alignment of geometry and texture, announced 12 August 2026.",
           "source": "https://tools.prnewswire.com/en-us/live/20813/release/20260812EN24698",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         },
         {
           "id": "meshy-7-1",
@@ -103,7 +136,22 @@
           "open_weights": false,
           "notes": "Adds Ultra 2K and Ultra 4K high-detail generation modes to the flagship image-to-3D model.",
           "source": "https://technode.global/prnasia/meshy-details-mora-a-research-architecture-for-ai-generated-interactive-worlds-and-launches-meshy-7-1/",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         },
         {
           "id": "meshy-7-5",
@@ -113,7 +161,22 @@
           "open_weights": false,
           "notes": "Latest image-to-3D model listed in Meshy's web-app changelog.",
           "source": "https://docs.meshy.ai/en/webapp/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         }
       ]
     },
@@ -133,7 +196,22 @@
           ],
           "notes": "Image-to-3D model that generates low-poly meshes directly, succeeding the Smart Topology model (T2) added in July 2026.",
           "source": "https://docs.meshy.ai/en/webapp/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "text",
+            "image"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         },
         {
           "id": "meshy-n1",
@@ -143,7 +221,22 @@
           "open_weights": false,
           "notes": "Dedicated texture-generation model.",
           "source": "https://docs.meshy.ai/en/webapp/changelog",
-          "verified": true
+          "verified": true,
+          "inputs": [
+            "image",
+            "3d"
+          ],
+          "outputs": [
+            "3d"
+          ],
+          "access": [
+            {
+              "kind": "api",
+              "label": "Meshy API",
+              "url": "https://docs.meshy.ai/en/api/models"
+            }
+          ],
+          "facts_source": "https://docs.meshy.ai/en/api/models"
         }
       ]
     },
