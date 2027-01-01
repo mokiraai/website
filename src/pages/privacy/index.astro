@@ -1,13 +1,13 @@
 ---
 // /privacy/: what this website and the apps handle. It has to match what the
 // code does: the sign-up route (src/pages/api/early-access.ts), the fonts in
-// the layouts, the trackers in src/consent.ts, and where /desktop/ and /yc/ say each app's data goes. The Google sections
+// the layouts, the trackers in src/consent.ts, Google Tag Manager (integrations/google-tag.mjs), and where /desktop/ and /yc/ say each app's data goes. The Google sections
 // have to match the permissions Desktop asks Google for and what its settings
 // are called. Change this page when any of those change.
 import Legal from '../../layouts/Legal.astro';
 import { COOKIE_BANNER } from '../../consent';
 ---
-<Legal path="/privacy/" title="Privacy policy" updated="December 31, 2026"
+<Legal path="/privacy/" title="Privacy policy" updated="January 1, 2027"
   description="What Mokira collects on this website, how it uses cookies, where your data goes when you use the apps, how Mokira Desktop uses your Google data, and how to ask us to delete what we have.">
   <p>Mokira is a product of DYI AI Systems Inc., a Delaware corporation (“we”). This policy covers this website and the Mokira apps. We’ve tried to say exactly what happens and where.</p>
 
@@ -16,6 +16,7 @@ import { COOKIE_BANNER } from '../../consent';
     <li><b>Your email address, if you sign up.</b> We store the address, the list you joined and the date, plus the chat app you picked if the form asked for one. We use it to write to you about Mokira.</li>
     <li><b>Ordinary request records.</b> Like any website, ours receives your IP address, browser type and the page you asked for. Our host uses them to deliver the site and keep it working.</li>
     <li><b>Fonts.</b> The pages load their typefaces from Google Fonts, so Google receives your IP address and browser type.</li>
+    <li><b>Google Tag Manager.</b> The pages also load this tool from Google, so Google receives the same details. We’ll use it to add and manage trackers. There are none in it today.</li>
     <li><b>Cookies and trackers.</b> {COOKIE_BANNER ? 'We use them on this website, as described below.' : 'We don’t use any yet. We plan to, as described below.'}</li>
   </ul>
 

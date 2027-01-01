@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import agentMarkdown from './integrations/agent-markdown.mjs';
+import googleTag from './integrations/google-tag.mjs';
 import noindex from './integrations/noindex.mjs';
 
 // Every page is still prerendered to static HTML. The adapter only exists so the
@@ -18,5 +19,6 @@ export default defineConfig({
   redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/', '/next': '/', '/fml/teaser': '/fml/', '/studio': { status: 302, destination: '/apps/' } },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
   // Every page is kept out of search engines for now (integrations/noindex.mjs).
-  integrations: [agentMarkdown(), noindex()],
+  // Google Tag Manager goes last, so its snippet is the first thing in <head>.
+  integrations: [agentMarkdown(), noindex(), googleTag()],
 });
