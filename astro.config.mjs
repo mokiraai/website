@@ -14,8 +14,9 @@ export default defineConfig({
   // /assistant/ was Mokira Desktop's page under its first name.
   // /home2/ and /company2/ were the new site's homepage and about page before it
   // became the public one. /next/ was an earlier homepage and /fml/teaser/ the
-  // page before FML's launch. /studio/ is hidden for now (src/pages/studio/_index.astro).
-  redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/', '/next': '/', '/fml/teaser': '/fml/', '/studio': { status: 302, destination: '/apps/' } },
+  // page before FML's launch. /studio/ is hidden for now (src/pages/studio/_index.astro),
+  // and so is /yc/ (src/pages/yc/_index.astro).
+  redirects: { '/downloads': '/download/', '/assistant': '/desktop/', '/home2': '/', '/company2': '/company/', '/next': '/', '/fml/teaser': '/fml/', '/composability': '/stack/', '/yc': { status: 302, destination: '/startups/' }, '/studio': { status: 302, destination: '/apps/' } },
   // Markdown copies of the public pages, and llms.txt (integrations/agent-markdown.mjs).
   // Every page is kept out of search engines for now (integrations/noindex.mjs).
   integrations: [agentMarkdown(), noindex()],

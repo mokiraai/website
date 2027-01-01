@@ -1,0 +1,53 @@
+---
+// /use-cases/confidential-work/: Mokira Desktop for people who hold other
+// people's files. Every privacy claim names the place it covers and matches
+// /desktop/ and /privacy/. The page makes no compliance claim, and doesn't say
+// which file formats Desktop reads. The example is made up, and its caption says so.
+import UseCase from '../../../layouts/UseCase.astro';
+---
+<UseCase
+  path="/use-cases/confidential-work/"
+  title="Confidential work · Mokira"
+  description="For lawyers, doctors, therapists and accountants. Mokira Desktop answers questions about a client’s files with open models on your own Mac, or on a private hub of machines your practice runs."
+  kicker="Confidential work"
+  lede="For lawyers, doctors, therapists and accountants. Mokira Desktop answers with open models on your own Mac, or on a private hub of machines your practice runs, so your clients’ files can stay on hardware you control."
+  status="Early access · Apple silicon Macs"
+  act={{ href: '/desktop/#join', label: 'Get early access' }}
+  more={{ href: '#how', label: 'See how it works' }}
+  problem={{ kicker: 'Where it breaks today', cards: [
+    ['The file was given to you in confidence.', 'A contract, a session note or a tax return belongs to your client or patient. Paste it into a cloud chatbot and another company has a copy.'],
+    ['Every cloud tool needs vetting.', 'Before one can touch a client’s file, someone has to read its terms and find out who can see the file and how long it’s kept.'],
+    ['So you do the reading by hand.', 'The files that take the longest to get through are the ones you can’t ask for help with.'],
+  ] }}
+  steps={{ kicker: 'How it works', items: [
+    ['Open a folder.', 'Point Mokira Desktop at a folder you already keep. It indexes the folder on your Mac.'],
+    ['Choose what can answer.', 'In a private project, automatic model choice stays on your Mac. For a harder question, pick a bigger model on your practice’s hub.'],
+    ['Ask, then check the line.', 'Ask in your own words. Under every answer, a line says whether it ran on your Mac or your hub.'],
+  ] }}
+  places={{ kicker: 'Where your files go', sub: 'A hub is as private as the machines on it, so keep this work to one your practice runs. The rules of your profession still apply, including how you protect your Mac and its backups.', items: [
+    ['On your Mac', 'An open model', 'Your files, the index and the model stay on your Mac. It works offline, and we don’t receive your questions or the answers.', false],
+    ['On your private hub', 'A bigger open model', 'Mokira Mesh connects your Mac to your practice’s other machines over an encrypted tunnel. The question, and the passages it needs, go to the one that answers.', false],
+    ['In the apps you connect', 'Google, Slack and others', 'A service you connect receives the requests Mokira makes to it, and has its own terms. For confidential files, leave it disconnected.', true],
+  ] }}
+  link={{ href: '/privacy/', text: 'What stays on your Mac, what goes to a hub, and what we receive, in full.', go: 'Read the privacy policy' }}
+  also={{ href: '/mesh/', text: 'How Mokira Mesh connects your practice’s machines into a hub.', go: 'See Mokira Mesh' }}
+>
+  <Fragment slot="h1">Ask about a client’s file <em>on machines you control.</em></Fragment>
+  <figure slot="example" class="as-app" aria-label="An example: asking Mokira Desktop about a lease, answered on the Mac and then on the practice’s hub">
+    <div class="as-bar"><span class="as-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>clients / harlow / lease</span><span class="as-net">Private project</span></div>
+    <div class="as-ask">
+      <p class="as-lab">Ask</p>
+      <p class="as-q">Can Harlow end this lease early?</p>
+      <p class="as-a">Yes, after month 18. Section 12 of <code>lease</code> asks for 90 days’ written notice and a fee of two months’ rent.</p>
+      <p class="receipt">Answered on this Mac · open model · nothing sent</p>
+      <p class="as-q">Check two years of emails. Does anything change that?</p>
+      <p class="as-a">One does. In <code>emails/march</code>, the landlord offers to waive the fee if a new tenant is found.</p>
+      <p class="receipt">Answered on your hub · open model</p>
+    </div>
+    <figcaption>An example. The client and the files are made up.</figcaption>
+  </figure>
+  <Fragment slot="problem">The work that needs help most <em>can’t go in the cloud.</em></Fragment>
+  <Fragment slot="steps">Your Mac first, <em>your hub when you need it.</em></Fragment>
+  <Fragment slot="places">Know where <em>each answer ran.</em></Fragment>
+  <Fragment slot="end">Keep your clients’ files <em>on your own machines.</em></Fragment>
+</UseCase>

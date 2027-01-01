@@ -2,13 +2,13 @@
 // /learn/local-llm/: a plain guide to running a language model on your own
 // machine, in FML's look. Modeled on the shape of long-form "local LLM"
 // guides (summary, definition, comparison, why, hardware, models, runtimes,
-// FAQ) but written for Mokira's readers and the Mac. The memory picker
+// open and closed models, trade-offs, FAQ) but written for Mokira's readers and the Mac. The memory picker
 // uses the same arithmetic as the decoder ring: parameters × bits ÷ 8.
 import Stealth from '../../../layouts/Stealth.astro';
 import '../../../styles/stack-pages.css';
 
 const TOC: [string, string][] = [
-  ['what', 'What it is'], ['where', 'Where models run'], ['why', 'Why run one'],
+  ['what', 'What it is'], ['open', 'What open means'], ['where', 'Where models run'], ['why', 'Why run one'], ['tradeoffs', 'The trade-offs'],
   ['memory', 'How much memory'], ['models', 'Which models'], ['runtimes', 'What runs them'], ['faq', 'Questions'],
 ];
 const TLDR = [
@@ -26,11 +26,30 @@ const WHERE: [string, string, string, string][] = [
   ['Biggest models', 'Up to your memory', 'Up to the hub\'s memory', 'The largest there are'],
   ['Good for', 'Private work, daily use', 'Shared models, bigger jobs', 'The hardest problems'],
 ];
+// What each kind of release gives you. The open source column follows the Open
+// Source Initiative's definition (opensource.org/ai/open-source-ai-definition).
+const OPEN: [string, string, string, string][] = [
+  ['', 'Open source', 'Open weight', 'Closed'],
+  ['What you get', 'The weights, the code, and enough detail about the training data to build something equivalent', 'The weights, and often little about the training data or code', 'An app or an API'],
+  ['Run it yourself?', 'Yes', 'Yes', 'No'],
+  ['Change it?', 'Any way you like', 'Usually, within its license', 'Only in the ways the provider offers'],
+  ['Look inside?', 'All of it', 'The weights', 'No'],
+  ['If the maker moves on', 'Your copy keeps working', 'Your copy keeps working', 'The provider can change or retire it'],
+  ['License', 'Lets anyone use, study, change and share it', 'From Apache 2.0 and MIT to custom terms', 'The provider\'s terms of service'],
+  ['For example', 'Olmo, from Ai2', 'Qwen, Gemma, DeepSeek', 'The models behind ChatGPT and Claude'],
+];
+const TRADEOFFS: [string, string, string][] = [
+  ['01', 'Big models need big hardware', 'Compressed small models run well on a modern laptop, but they\'re less capable than the giants. The largest open models need hundreds of gigabytes of memory.'],
+  ['02', 'The upkeep is yours', 'A hosted provider handles updates, uptime and safety filters. When you run the model, you or your team decide when to update it and what it\'s allowed to do.'],
+  ['03', 'Guardrails can come off', 'Once weights are published they can\'t be recalled, and fine-tuning can strip out the safety training. Get models from the lab that made them or a publisher you trust.'],
+];
 const WHY: [string, string, string][] = [
   ['01', 'It stays yours', 'Your prompts, files and answers never leave the machine. There is no log on someone else\'s server and nothing to train on.'],
   ['02', 'No meter running', 'A cloud model charges for every token. A local one costs nothing more per answer once the hardware is on your desk, so you can run the extra attempt.'],
   ['03', 'It works anywhere', 'On a plane, at a client site, behind a firewall that blocks everything. No network round trip either, so the first word comes back fast.'],
   ['04', 'No one lab', 'Open models keep improving and you can switch between them freely. Nothing you build has to be tied to one provider\'s model or price list.'],
+  ['05', 'You can shape it', 'Start from a model someone else has trained and fine-tune it on your own examples, for your field, your codebase or your language. That takes far less than training one from scratch.'],
+  ['06', 'People can look inside', 'Anyone can download an open model and test it for bias and weak spots. You can read what independent researchers found, or check for yourself.'],
 ];
 // Typical model sizes, in billions of parameters, with a familiar example of each.
 const SIZES: [number, string][] = [
@@ -41,9 +60,9 @@ const SIZES: [number, string][] = [
 const MEMS = [16, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512];
 const FAMILIES: [string, string, string][] = [
   ['Qwen', 'Alibaba', 'A wide range of sizes, from under 2B to several hundred billion, including mixture-of-experts models. Strong at reasoning, code and many languages.'],
-  ['Llama', 'Meta', 'One of the most widely used open families, with a huge number of fine-tunes built on it.'],
+  ['Llama and Muse', 'Meta', 'Llama is one of the most widely used open families, with a huge number of fine-tunes built on it. Muse is the newer line: Muse Glimmer 30B is built to run on a single GPU.'],
   ['Gemma', 'Google', 'Efficient models meant to run well on laptops, with builds trained to hold up at 4 bits.'],
-  ['Mistral', 'Mistral AI', 'Fast models under permissive licenses, including mixture-of-experts designs.'],
+  ['Mistral', 'Mistral AI', 'Fast models, many under permissive licenses, including mixture-of-experts designs.'],
   ['DeepSeek', 'DeepSeek', 'Very large reasoning models, plus smaller distilled versions that fit on a desk.'],
   ['gpt-oss', 'OpenAI', 'Open-weight mixture-of-experts models released in a 4-bit format.'],
 ];
@@ -56,10 +75,11 @@ const RUNTIMES: [string, string][] = [
   ['vLLM', 'A server for NVIDIA and AMD GPUs, built to answer many people at once.'],
 ];
 const FAQ: [string, string][] = [
+  ['Is an open-weight model the same as open source?', 'People use the terms interchangeably, but they differ. Open weight means you can download the trained model and run it. Open source, as the Open Source Initiative defines it, also asks for the code and enough information about the training data to build something equivalent. Most models people run locally are open weight.'],
   ['Is a local model as good as ChatGPT or Claude?', 'Not at the very top end. The largest hosted models are still ahead on the hardest problems. But open models some months behind the frontier are very good, and for drafting, summarizing, coding help and questions about your own files, a model that fits on a well-equipped Mac does the job.'],
   ['How much memory do I need?', 'For a useful everyday model, 16 GB is a start and 32 GB is comfortable. 64 GB and up runs the large models people compare to the hosted ones. Use the picker above to see what fits.'],
   ['Does it need the internet?', 'Only to download the model. After that it runs with the network switched off.'],
-  ['Is it free?', 'Open models are free to download, and most runtimes are free. What you pay for is the hardware, which for many people is the computer they already have.'],
+  ['Is it free?', 'Open models are free to download, and most runtimes are free. Many use licenses like Apache 2.0 or MIT that allow commercial work, but some add conditions, so read the license before you build a product on one. What you pay for is the hardware, which for many people is the computer they already have.'],
   ['What does 4-bit mean?', 'Models are usually released with 16 bits per weight. Quantizing stores each weight in fewer bits, usually 4, which cuts the memory needed to about a quarter with a small loss in quality. The decoder ring explains the names these versions get.'],
   ['Can apps use a local model?', 'Yes. Most runtimes serve a standard model endpoint on your machine, the same kind of interface the hosted providers offer, so an app can talk to a local model the way it would talk to a cloud one.'],
 ];
@@ -69,7 +89,7 @@ const FAQ: [string, string][] = [
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Learn · A plain guide</p>
     <h1 class="hh1">Local LLMs, <em>explained.</em></h1>
     <p class="hlede">What it means to run a language model on your own computer, what you need to do it, and which models are worth your memory.</p>
-    <p class="lmeta"><span>The Mokira team</span><span>December 2026</span><span>8 minute read</span></p>
+    <p class="lmeta"><span>The Mokira team</span><span>January 2027</span><span>8 minute read</span></p>
   </section>
 
   <aside class="ltldr" aria-label="Summary">
@@ -93,6 +113,18 @@ const FAQ: [string, string][] = [
     </div>
   </section>
 
+  <section class="hsec in" id="open">
+    <p class="kicker">What open means</p>
+    <h2 class="h2x">Open source, open weight <em>and closed.</em></h2>
+    <p class="hlede">Running a model yourself starts with being allowed to download it. People call any model you can download "open source", but most are open weight: you get the trained model, and the lab may keep its data and code to itself or attach rules to the license. The <a href="https://opensource.org/ai/open-source-ai-definition">Open Source Initiative's definition</a> asks for more.</p>
+    <div class="ltable" role="region" aria-label="Open source, open weight and closed models compared" tabindex="0">
+      <table>
+        <thead><tr>{OPEN[0].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{OPEN.slice(1).map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="hsec in" id="where">
     <p class="kicker">Where models run</p>
     <h2 class="h2x">Three places a model can answer from.</h2>
@@ -107,8 +139,15 @@ const FAQ: [string, string][] = [
 
   <section class="hsec in" id="why">
     <p class="kicker">Why run one</p>
-    <h2 class="h2x">Four reasons <em>to bring it home.</em></h2>
+    <h2 class="h2x">Six reasons <em>to bring it home.</em></h2>
     <div class="tease two">{WHY.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
+    <p class="hlede lafter">The gap is closing, too. In a 2025 study, open models scored about 90% as well as closed ones on release and usually caught up within 13 weeks. <a href="https://mitsloan.mit.edu/ideas-made-to-matter/ai-open-models-have-benefits-so-why-arent-they-more-widely-used">Read about it at MIT Sloan →</a></p>
+  </section>
+
+  <section class="hsec in" id="tradeoffs">
+    <p class="kicker">The trade-offs</p>
+    <h2 class="h2x">What it asks <em>of you.</em></h2>
+    <div class="tease">{TRADEOFFS.map(([n, h, p]) => <div><span>{n}</span><h2>{h}</h2><p>{p}</p></div>)}</div>
   </section>
 
   <section class="hsec in" id="memory">
@@ -146,6 +185,7 @@ const FAQ: [string, string][] = [
     <p class="hlede">Each family comes in several sizes, and new versions arrive every few months. Pick the largest size that fits your memory comfortably, then try two families on your own work: the best model is the one that's best at what you do.</p>
     <div class="tease">{FAMILIES.map(([n, by, p]) => <div><span>{by}</span><h2>{n}</h2><p>{p}</p></div>)}</div>
     <p class="hlede lafter">Model names pack in the family, size, tuning and compression. <a href="/learn/model-names/">The decoder ring reads them for you →</a></p>
+    <p class="hlede lafter">There are more families worth a look, NVIDIA's Nemotron among them. <a href="/learn/models/">The model browser lists sizes, release dates and licenses →</a></p>
   </section>
 
   <section class="hsec in ssplit" id="runtimes">
@@ -247,7 +287,7 @@ const FAQ: [string, string][] = [
   .lfits li.no .lbar i{background:var(--mid)}
   .lfits li.no .lverdict{color:var(--ink)}
   .lnote{margin:14px 0 0;color:var(--muted);font-size:13px}
-  .lnote a,.lafter a{color:var(--ink);text-decoration:none}
+  .lnote a,.lafter a,#open .hlede a{color:var(--ink);text-decoration:none}
   .lafter{margin-top:30px}
 
   .lfaq{margin-top:40px;border-top:1px solid var(--line);max-width:860px}

@@ -6,6 +6,8 @@
     { "source": "/company2/", "destination": "/company/", "statusCode": 301 },
     { "source": "/next/", "destination": "/", "statusCode": 301 },
     { "source": "/fml/teaser/", "destination": "/fml/", "statusCode": 301 },
+    { "source": "/composability/", "destination": "/stack/", "statusCode": 301 },
+    { "source": "/yc/", "destination": "/startups/", "statusCode": 302 },
     { "source": "/studio/", "destination": "/apps/", "statusCode": 302 }
   ],
   "headers": [
