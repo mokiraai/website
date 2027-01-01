@@ -1,22 +1,22 @@
 ---
 // Asks before any tracker runs. Accept and Reject are the same size, and
-// "Choose" opens the two kinds with both off. The answer is kept in this
+// "Choose", there only when we ask about ads too, opens the two kinds with both off. The answer is kept in this
 // browser. Any [data-cookie-settings] link (the footers) opens it again.
 // What gets loaded is listed in src/consent.ts.
-import { COOKIE_BANNER } from '../consent';
+import { ASK_ADS, COOKIE_BANNER } from '../consent';
 ---
 {COOKIE_BANNER && (
   <section class="ck" id="cookie-banner" aria-labelledby="ck-h" tabindex="-1" hidden>
     <h2 id="ck-h">Cookies on this site</h2>
-    <p>We’d like to use cookies and trackers to see how the site is used and to measure our ads. They stay off unless you say yes. <a href="/privacy/#cookies">Privacy policy</a></p>
+    <p>We’d like to use cookies and trackers to see how the site is used{ASK_ADS && ' and to measure our ads'}. They stay off unless you say yes. <a href="/privacy/#cookies">Privacy policy</a></p>
     <form class="ck-kinds" id="ck-kinds" hidden>
       <label><input type="checkbox" name="analytics"><span><b>Analytics</b> Which pages people read and how they found us.</span></label>
       <label><input type="checkbox" name="ads"><span><b>Advertising</b> Which ads bring people here, and showing ours to past visitors.</span></label>
     </form>
     <div class="ck-acts">
-      <button type="button" data-ck="yes">Accept all</button>
-      <button type="button" data-ck="no">Reject all</button>
-      <button type="button" class="ck-more" data-ck="choose" aria-expanded="false" aria-controls="ck-kinds">Choose</button>
+      <button type="button" data-ck="yes">{ASK_ADS ? 'Accept all' : 'Accept'}</button>
+      <button type="button" data-ck="no">{ASK_ADS ? 'Reject all' : 'Reject'}</button>
+      {ASK_ADS && <button type="button" class="ck-more" data-ck="choose" aria-expanded="false" aria-controls="ck-kinds">Choose</button>}
     </div>
   </section>
 )}
@@ -35,6 +35,7 @@ import { COOKIE_BANNER } from '../consent';
   .ck-kinds input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
   .ck-kinds b{display:block;color:var(--ink);font-weight:500}
   .ck-acts{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:20px}
+  .ck-acts:not(:has(.ck-more)){grid-template-columns:1fr 1fr}
   .ck-acts button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:400 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
   .ck-acts button:hover{background:var(--paper);color:var(--ink)}
   .ck-acts .ck-more{border-color:transparent;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -49,7 +50,7 @@ import { COOKIE_BANNER } from '../consent';
 </style>
 
 <script>
-  import { ASK, KEEP_DAYS, TRACKERS, type Kind } from '../consent';
+  import { ASK, ASK_ADS, KEEP_DAYS, TRACKERS, type Kind } from '../consent';
   type Answer = Record<Kind, boolean>;
   const KEY = 'mokira-cookies';
   const box = document.getElementById('cookie-banner');
@@ -76,6 +77,22 @@ import { COOKIE_BANNER } from '../consent';
       loaded.add(t.kind);
     }
   };
+  // Removes what Google Analytics and Grain saved, which would otherwise outlive a no.
+  const forget = () => {
+    try {
+      for (const store of [localStorage, sessionStorage]) {
+        for (const k of Object.keys(store)) if (k.startsWith('_grain')) store.removeItem(k);
+      }
+    } catch { /* storage is blocked, so there's nothing saved */ }
+    for (const c of document.cookie.split('; ')) {
+      const name = c.split('=')[0];
+      if (!/^_ga(_|$)/.test(name)) continue;
+      const host = location.hostname.split('.');
+      const off = `${name}=; path=/; max-age=0`;
+      document.cookie = off;
+      for (let i = 0; i < host.length - 1; i++) document.cookie = `${off}; domain=.${host.slice(i).join('.')}`;
+    }
+  };
   const choosing = (on: boolean) => {
     if (!kinds || !more) return;
     kinds.hidden = !on;
@@ -87,6 +104,7 @@ import { COOKIE_BANNER } from '../consent';
   const save = (a: Answer) => {
     try { localStorage.setItem(KEY, JSON.stringify({ ...a, ask: ASK, at: Date.now() })); } catch { /* asked again next time */ }
     if (box) box.hidden = true;
+    if (!a.analytics) forget();
     opener?.focus();
     opener = null;
     // A script that's already running can't be unloaded, so a no starts the page over.
@@ -96,10 +114,11 @@ import { COOKIE_BANNER } from '../consent';
 
   if (box && kinds) {
     const now = read();
+    if (!now?.analytics) forget();
     if (now) load(now); else box.hidden = false;
     box.addEventListener('click', (e) => {
       const what = (e.target as Element).closest<HTMLElement>('[data-ck]')?.dataset.ck;
-      if (what === 'yes') save({ analytics: true, ads: true });
+      if (what === 'yes') save({ analytics: true, ads: ASK_ADS });
       if (what === 'no') save({ analytics: false, ads: false });
       if (what === 'choose') { choosing(true); kinds.querySelector('input')?.focus(); }
       if (what === 'save') save({ analytics: kinds.analytics.checked, ads: kinds.ads.checked });

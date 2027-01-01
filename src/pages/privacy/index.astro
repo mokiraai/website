@@ -1,7 +1,7 @@
 ---
 // /privacy/: what this website and the apps handle. It has to match what the
 // code does: the sign-up route (src/pages/api/early-access.ts), the fonts in
-// the layouts, the trackers in src/consent.ts, Google Tag Manager (integrations/google-tag.mjs), and where /desktop/ and /yc/ say each app's data goes. The Google sections
+// the layouts, the trackers in src/consent.ts and the tags in its Google Tag Manager container, and where /desktop/ and /yc/ say each app's data goes. The Google sections
 // have to match the permissions Desktop asks Google for and what its settings
 // are called. Change this page when any of those change.
 import Legal from '../../layouts/Legal.astro';
@@ -16,19 +16,17 @@ import { COOKIE_BANNER } from '../../consent';
     <li><b>Your email address, if you sign up.</b> We store the address, the list you joined and the date, plus the chat app you picked if the form asked for one. We use it to write to you about Mokira.</li>
     <li><b>Ordinary request records.</b> Like any website, ours receives your IP address, browser type and the page you asked for. Our host uses them to deliver the site and keep it working.</li>
     <li><b>Fonts.</b> The pages load their typefaces from Google Fonts, so Google receives your IP address and browser type.</li>
-    <li><b>Google Tag Manager.</b> The pages also load this tool from Google, so Google receives the same details. We’ll use it to add and manage trackers. There are none in it today.</li>
-    <li><b>Cookies and trackers.</b> {COOKIE_BANNER ? 'We use them on this website, as described below.' : 'We don’t use any yet. We plan to, as described below.'}</li>
+    <li><b>Cookies and trackers.</b> {COOKIE_BANNER ? 'We use them on this website only if you say yes, as described below.' : 'We don’t use any yet. We plan to, as described below.'}</li>
   </ul>
 
   <h2 id="cookies" style="scroll-margin-top:120px">Cookies and trackers</h2>
   {COOKIE_BANNER ? <Fragment>
-  <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job. Some are ours, and some belong to companies we work with. The banner on this site asks which you’ll allow:</p>
+  <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job. Some are ours, and some belong to companies we work with. The banner on this site asks before any of them run:</p>
   <ul>
     <li><b>Needed to run the site.</b> We save your answer to the cookie banner in your browser for a year. This one is always on.</li>
-    <li><b>Analytics.</b> Count visits, and learn which pages people read and how they found us.</li>
-    <li><b>Advertising.</b> See which posts, emails and ads bring people here, and show our ads to people who have visited.</li>
+    <li><b>Analytics.</b> Count visits, and learn which pages people read, what they click and how they found us. We use Google Analytics and Grain for this, and load them with Google Tag Manager.</li>
   </ul>
-  <p>Analytics and advertising trackers stay off unless you say yes. If you allow them, they can collect your IP address, an identifier for your browser or device, the pages you view, what you click, and the site you came from. The companies that provide them receive that information too, and may combine it with what they already know about you.</p>
+  <p>Analytics stays off unless you say yes. If you allow it, Google and Grain can receive your IP address, an identifier for your browser, the pages you view, how far you scroll, what you click, and the site you came from. Grain also keeps copies of how our pages looked, so we can see where people click. We don’t use advertising trackers.</p>
   <p>To change your answer, choose <a href="#cookies" data-cookie-settings>Cookie settings</a> here or at the bottom of a page. You can also block or delete cookies in your browser. The site works either way.</p>
   <p>These cookies and trackers are on this website only. They don’t read the files, questions or answers in the apps on your Mac.</p>
   </Fragment> : <Fragment>
@@ -87,13 +85,11 @@ import { COOKIE_BANNER } from '../../consent';
     <li><b>Backblaze</b> stores copies of our downloads.</li>
     <li><b>Neon</b> hosts the database of sign-ups.</li>
     <li><b>utobo</b> sends our emails.</li>
-    {COOKIE_BANNER && <li><b>Analytics and advertising companies</b> provide the trackers described above.</li>}
+    {COOKIE_BANNER && <li><b>Google and Grain</b> provide the analytics described above, if you allow it.</li>}
   </ul>
   <p>They work in the United States and elsewhere. We may also disclose information if the law requires it, to protect people or our services, or to a company that takes over Mokira, which would have to honor this policy. The limits on Google data above still apply.</p>
   <p>A hub run by someone else, and any service you connect, has its own privacy policy and decides how long it keeps things.</p>
-  {COOKIE_BANNER
-  ? <p>We don’t sell your information for money. Some state laws, including California’s, count letting advertising companies collect it through trackers as “selling” or “sharing”. To opt out of that, turn off advertising in <a href="#cookies" data-cookie-settings>Cookie settings</a>, or write to <a href="mailto:support@mokira.ai?subject=Privacy%20opt-out">support@mokira.ai</a>.</p>
-  : <p>We don’t sell your information.</p>}
+  <p>We don’t sell your information.</p>
 
   <h2>What’s stored on your Mac</h2>
   <p>The apps save your work on your Mac so you can pick it up again. That can include chats, an agent’s memory, schedules, settings, logs, files, and results from connected apps, such as text quoted from an email. Desktop encrypts the access tokens for your connected accounts, with a key kept in your Mac’s keychain. That encryption doesn’t cover your chats, settings and files, so protect your Mac and its backups. No system is perfectly secure.</p>
