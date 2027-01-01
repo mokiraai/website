@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "JD's industry-oriented LLM, later rebranded as JoyAI.",
-          "source": null,
-          "verified": false
+          "source": "https://jdcorporateblog.com/jd-com-introduces-chatrhino-empowering-industry-innovations-with-an-advanced-large-language-model/",
+          "verified": true
         },
         {
           "id": "joyai-llm-flash",

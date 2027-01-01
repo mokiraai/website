@@ -30,7 +30,7 @@
           "open_weights": false,
           "notes": "Sovereign Vietnamese LLM produced by frontier-scale post-training.",
           "source": "https://phongvu.vn/cong-nghe/viettel-ra-mat-mo-hinh-ai-vai-1-3/",
-          "verified": false
+          "verified": true
         }
       ]
     }

@@ -159,7 +159,7 @@
           "open_weights": false,
           "notes": "Closed 70B flagship distilled from Llama 3.1 405B.",
           "source": "https://www.arcee.ai/blog/meet-arcee-supernova-our-flagship-70b-model-alternative-to-openai",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",

@@ -53,7 +53,7 @@
           "open_weights": false,
           "notes": "Research-preview real-time generative world model that renders frames interactively on a single GPU.",
           "source": "https://www.worldlabs.ai/blog/rtfm",
-          "verified": false
+          "verified": true
         }
       ]
     },

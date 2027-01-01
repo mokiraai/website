@@ -15,15 +15,15 @@
         {
           "id": "fish-speech-1-0",
           "name": "Fish Speech 1.0",
-          "released": "2024",
+          "released": "2024-04-30",
           "status": "legacy",
           "open_weights": true,
           "variants": [
             "1.1"
           ],
           "notes": "First open-source release of the Fish Speech TTS system.",
-          "source": "https://github.com/fishaudio/fish-speech/releases",
-          "verified": false
+          "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.0.0",
+          "verified": true
         },
         {
           "id": "fish-speech-1-2",
@@ -32,8 +32,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Trained on about 300,000 hours of English, Chinese and Japanese audio.",
-          "source": "https://github.com/fishaudio/fish-speech/releases",
-          "verified": false
+          "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.2",
+          "verified": true
         },
         {
           "id": "fish-speech-1-4",
@@ -42,8 +42,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Extended training data to 700,000 hours and eight languages.",
-          "source": "https://github.com/fishaudio/fish-speech/releases",
-          "verified": false
+          "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.4.0",
+          "verified": true
         },
         {
           "id": "fish-speech-1-5",
@@ -52,8 +52,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Trained on over a million hours across 13 languages.",
-          "source": "https://huggingface.co/fishaudio/fish-speech-1.5",
-          "verified": false
+          "source": "https://github.com/fishaudio/fish-speech/releases/tag/v1.5.0",
+          "verified": true
         }
       ]
     },
@@ -72,8 +72,8 @@
             "S1-mini (open weights)"
           ],
           "notes": "4B-parameter expressive TTS with emotion markers; the hosted s1 model was scheduled to retire on 31 December 2026.",
-          "source": "https://releasebot.io/updates/fish-audio",
-          "verified": false
+          "source": "https://www.businesswire.com/news/home/20250603787428/en",
+          "verified": true
         },
         {
           "id": "s2",
@@ -133,7 +133,7 @@
           "open_weights": false,
           "notes": "Speech-to-text model for recordings, launched alongside S3 Pro.",
           "source": "https://www.voiceaispace.com/articles/fish-audio-s3-pro-transcribe-stream-2",
-          "verified": false
+          "verified": true
         }
       ]
     }

@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Speech-text LLM for Singapore's accents and languages, combining a Whisper-derived encoder with SEA-LION v3.",
-          "source": "https://huggingface.co/MERaLiON/MERaLiON-AudioLLM-Whisper-SEA-LION",
-          "verified": false,
+          "source": "https://arxiv.org/abs/2412.09818",
+          "verified": true,
           "derived_from": [
             {
               "lab": "AI Singapore",
@@ -42,7 +42,7 @@
           ],
           "notes": "Second-generation audio LLM in 10B and 3B sizes.",
           "source": "https://huggingface.co/MERaLiON/MERaLiON-2-10B",
-          "verified": false
+          "verified": true
         }
       ]
     }

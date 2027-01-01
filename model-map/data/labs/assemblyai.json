@@ -19,18 +19,18 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Conformer speech recognition model trained on 650,000 hours of audio.",
-          "source": null,
-          "verified": false
+          "source": "https://www.assemblyai.com/blog/conformer-1",
+          "verified": true
         },
         {
           "id": "conformer-2",
           "name": "Conformer-2",
-          "released": "2023-08",
+          "released": "2023-07-19",
           "status": "retired",
           "open_weights": false,
           "notes": "Follow-up trained on 1.1 million hours with better proper-noun and number handling.",
-          "source": null,
-          "verified": false
+          "source": "https://www.assemblyai.com/blog/conformer-2",
+          "verified": true
         }
       ]
     },
@@ -50,38 +50,38 @@
             "Nano"
           ],
           "notes": "Multilingual model trained on 12.5 million hours of audio.",
-          "source": null,
-          "verified": false
+          "source": "https://www.assemblyai.com/blog/universal-1/",
+          "verified": true
         },
         {
           "id": "universal-2",
           "name": "Universal-2",
-          "released": "2024",
+          "released": "2024-10-30",
           "status": "legacy",
           "open_weights": false,
           "notes": "Improved formatting, proper nouns and alphanumerics over Universal-1.",
-          "source": null,
-          "verified": false
+          "source": "https://www.assemblyai.com/research/universal-2",
+          "verified": true
         },
         {
           "id": "slam-1",
           "name": "Slam-1",
-          "released": "2025-04",
+          "released": "2025-03-05",
           "status": "legacy",
           "open_weights": false,
           "notes": "Promptable speech language model that pairs an audio encoder with an LLM decoder.",
-          "source": null,
-          "verified": false
+          "source": "https://assemblyai.com/blog/speech-language-model-and-improved-streaming-model",
+          "verified": true
         },
         {
           "id": "universal-streaming",
           "name": "Universal-Streaming",
-          "released": "2025-06",
+          "released": "2025-06-02",
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-latency streaming model with immutable transcripts for voice agents.",
-          "source": null,
-          "verified": false
+          "source": "https://assemblyai.com/blog/introducing-universal-streaming",
+          "verified": true
         },
         {
           "id": "universal-3-pro",
@@ -96,12 +96,12 @@
         {
           "id": "universal-3-pro-streaming",
           "name": "Universal-3 Pro Streaming",
-          "released": "2026-03",
+          "released": "2026-03-03",
           "status": "retired",
           "open_weights": false,
           "notes": "Real-time version of Universal-3 Pro, since retired with requests routed to Universal-3.6 Pro Realtime.",
           "source": "https://assemblyai.com/blog/universal-3-pro-streaming",
-          "verified": false
+          "verified": true
         },
         {
           "id": "universal-3-5-pro",
@@ -116,12 +116,12 @@
         {
           "id": "universal-3-5-pro-realtime",
           "name": "Universal-3.5 Pro Realtime",
-          "released": "2026-07",
+          "released": "2026-06-23",
           "status": "legacy",
           "open_weights": false,
           "notes": "Real-time flagship covering 18 languages.",
           "source": "https://www.assemblyai.com/blog/universal-3-5-pro-realtime",
-          "verified": false
+          "verified": true
         },
         {
           "id": "universal-3-6-pro",
@@ -167,12 +167,12 @@
         {
           "id": "assemblyai-tts-1",
           "name": "AssemblyAI-TTS-1",
-          "released": "2026",
+          "released": "2026-10-28",
           "status": "active",
           "open_weights": false,
           "notes": "AssemblyAI's first text-to-speech model.",
-          "source": "https://assemblyai.com/blog/introducing-assemblyai-stt-3-7",
-          "verified": false
+          "source": "https://www.assemblyai.com/changelog",
+          "verified": true
         }
       ]
     }

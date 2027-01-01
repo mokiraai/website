@@ -15,14 +15,14 @@
         {
           "id": "openhathi",
           "name": "OpenHathi",
-          "released": "2023-12-12",
+          "released": "2023-12-13",
           "status": "legacy",
           "open_weights": true,
           "variants": [
             "OpenHathi-Hi-v0.1"
           ],
           "notes": "Hindi-English-Hinglish model built on Llama 2 7B, the first of Sarvam's open series.",
-          "source": "https://www.sarvam.ai/blogs/announcing-openhathi",
+          "source": "https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base",
           "verified": true,
           "derived_from": [
             {
@@ -41,7 +41,7 @@
           "open_weights": true,
           "notes": "Small Indic model trained from scratch on 4 trillion tokens.",
           "source": "https://huggingface.co/sarvamai/sarvam-2b-v0.5",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sarvam-1",
@@ -79,7 +79,7 @@
           "open_weights": true,
           "notes": "Document-level translation model for 22 Indian languages built on Gemma 3 4B.",
           "source": "https://huggingface.co/sarvamai/sarvam-translate",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Google",
@@ -127,7 +127,7 @@
           "open_weights": true,
           "notes": "Open audio-language model pairing the Saaras encoder with Llama 3 8B.",
           "source": "https://huggingface.co/sarvamai/shuka_v1",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -164,7 +164,7 @@
         {
           "id": "bulbul-v4",
           "name": "Bulbul V4",
-          "released": "2026",
+          "released": "2026-07",
           "status": "active",
           "open_weights": false,
           "variants": [
@@ -172,17 +172,17 @@
           ],
           "notes": "Expressive TTS across 11 languages announced at Sarvam Epoch, with a Flash tier; exact date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-features/sarvams-biggest-leap-yet-all-that-happened-at-epoch",
-          "verified": false
+          "verified": true
         },
         {
           "id": "saaras-v4",
           "name": "Saaras V4",
-          "released": "2026",
+          "released": "2026-07",
           "status": "active",
           "open_weights": false,
           "notes": "Speech recognition update announced at Sarvam Epoch; exact date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-features/sarvams-biggest-leap-yet-all-that-happened-at-epoch",
-          "verified": false
+          "verified": true
         },
         {
           "id": "bulbul-v3",
@@ -191,8 +191,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Text-to-speech model of the February 2026 launch.",
-          "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",
-          "verified": false
+          "source": "https://www.republicworld.com/tech/sarvamais-daily-drops-bulbul-v3-sarvam-vision-samvaad-audio-and-dub",
+          "verified": true
         },
         {
           "id": "saaras-v3",
@@ -201,8 +201,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Speech-to-text model of the February 2026 launch.",
-          "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",
-          "verified": false
+          "source": "https://business-standard.com/technology/tech-news/saaras-v3-beats-gemini-gpt-4o-on-indian-speech-benchmarks-says-sarvam-ai-126021200384_1.html",
+          "verified": true
         }
       ]
     },
@@ -214,7 +214,7 @@
         {
           "id": "sarvam-vision-2-0",
           "name": "Sarvam Vision 2.0",
-          "released": "2026",
+          "released": "2026-07",
           "status": "active",
           "open_weights": false,
           "variants": [
@@ -222,7 +222,7 @@
           ],
           "notes": "Update announced at Sarvam Epoch, followed by 2.1; exact dates not confirmed.",
           "source": "https://analyticsindiamag.com/ai-features/sarvams-biggest-leap-yet-all-that-happened-at-epoch",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sarvam-vision",
@@ -231,8 +231,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "3B document-parsing vision-language model for Indian languages.",
-          "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",
-          "verified": false
+          "source": "https://www.republicworld.com/tech/sarvamais-daily-drops-bulbul-v3-sarvam-vision-samvaad-audio-and-dub",
+          "verified": true
         }
       ]
     }

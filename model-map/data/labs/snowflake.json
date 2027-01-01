@@ -130,15 +130,15 @@
         {
           "id": "arctic-tilt",
           "name": "Arctic-TILT",
-          "released": "2024-05",
+          "released": "2024-08-08",
           "status": "legacy",
           "open_weights": true,
           "variants": [
             "snowflake-arctic-tilt-v1.3"
           ],
           "notes": "Compact document-understanding model behind Snowflake Document AI.",
-          "source": "https://arxiv.org/abs/2405.04093",
-          "verified": false
+          "source": "https://arxiv.org/abs/2408.04632",
+          "verified": true
         },
         {
           "id": "arctic-extract",

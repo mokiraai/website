@@ -26,8 +26,8 @@
             "x"
           ],
           "notes": "PyTorch-native YOLO that became the most widely deployed detector.",
-          "source": "https://github.com/ultralytics/yolov5",
-          "verified": false
+          "source": "https://github.com/ultralytics/yolov5/releases/tag/v1.0",
+          "verified": true
         },
         {
           "id": "yolov8",
@@ -43,8 +43,8 @@
             "x"
           ],
           "notes": "Anchor-free detector with unified detect, segment, pose and classify tasks.",
-          "source": "https://github.com/ultralytics/ultralytics",
-          "verified": false
+          "source": "https://docs.ultralytics.com/models/yolov8/",
+          "verified": true
         },
         {
           "id": "yolo11",
@@ -61,7 +61,7 @@
           ],
           "notes": "Refined architecture with fewer parameters than YOLOv8 at higher accuracy.",
           "source": "https://docs.ultralytics.com/models/yolo11/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "yolo26",

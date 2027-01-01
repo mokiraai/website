@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "API-only flagship of the launch trio from the original Stable Diffusion authors.",
-          "source": null,
-          "verified": false
+          "source": "https://bfl.ai/announcing-black-forest-labs/",
+          "verified": true
         },
         {
           "id": "flux-1-dev",
@@ -49,8 +49,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Faster, higher-quality successor to FLUX.1 [pro], launched with the BFL API.",
-          "source": null,
-          "verified": false
+          "source": "https://bfl.ai/announcing-flux-1-1-pro-and-the-bfl-api/",
+          "verified": true
         },
         {
           "id": "flux-1-1-pro-ultra",
@@ -62,8 +62,8 @@
             "Raw"
           ],
           "notes": "4-megapixel generation mode with an optional Raw photographic look.",
-          "source": null,
-          "verified": false
+          "source": "https://bfl.ai/flux-1-1-ultra/",
+          "verified": true
         },
         {
           "id": "flux-1-tools",
@@ -91,8 +91,8 @@
             "Kontext [max]"
           ],
           "notes": "In-context image generation and editing model taking text and image prompts.",
-          "source": null,
-          "verified": false
+          "source": "https://bfl.ai/announcements/flux-1-kontext",
+          "verified": true
         },
         {
           "id": "flux-1-kontext-dev",
@@ -319,7 +319,7 @@
           ],
           "notes": "Gated open-weights robot action models based on FLUX 3.",
           "source": "https://huggingface.co/black-forest-labs/flux-3-action-base",
-          "verified": false
+          "verified": true
         }
       ]
     },

@@ -29,7 +29,7 @@
           "status": "active",
           "open_weights": false,
           "notes": "Avatar model generating voice, movement, expressions and lip sync as one performance; date from secondary coverage only.",
-          "source": null,
+          "source": "https://captions.ai/blog/mirage-avatar-x",
           "verified": false
         }
       ]

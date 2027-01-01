@@ -23,7 +23,7 @@
             "Apertus 70B"
           ],
           "notes": "Fully open and transparent multilingual LLM in 8B and 70B sizes, trained on compliant data covering 1,000+ languages.",
-          "source": "https://betanews.com/2025/09/02/new-fully-open-and-transparent-large-language-model-launches-its-swiss-of-course/",
+          "source": "https://huggingface.co/swiss-ai/Apertus-70B-2509",
           "verified": true
         },
         {

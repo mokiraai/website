@@ -24,8 +24,8 @@
             "Yi-34B-Chat"
           ],
           "notes": "Bilingual open base models in 6B and 34B sizes, with 200K-context versions.",
-          "source": "https://arxiv.org/abs/2403.04652",
-          "verified": false
+          "source": "https://techcrunch.com/2023/11/05/valued-at-1b-kai-fu-lees-llm-startup-unveils-open-source-model/",
+          "verified": true
         },
         {
           "id": "yi-vl",
@@ -98,8 +98,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Fast MoE flagship that ranked among the top models on LMArena at launch.",
-          "source": null,
-          "verified": false
+          "source": "https://pandaily.com/01-ai-releases-new-flagship-model-yi-lightning",
+          "verified": true
         }
       ]
     },

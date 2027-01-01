@@ -24,8 +24,8 @@
             "World"
           ],
           "notes": "RNN language model with transformer-level quality and linear-time inference.",
-          "source": "https://arxiv.org/abs/2305.13048",
-          "verified": false
+          "source": "https://huggingface.co/BlinkDL/rwkv-4-pile-169m",
+          "verified": true
         },
         {
           "id": "rwkv-5-eagle",
@@ -69,7 +69,7 @@
           ],
           "notes": "Reasoning-capable RWKV-7 line with rolling checkpoints up to 13.3B parameters.",
           "source": "https://huggingface.co/BlinkDL/rwkv7-g1",
-          "verified": false
+          "verified": true
         },
         {
           "id": "rwkv-7-goose",

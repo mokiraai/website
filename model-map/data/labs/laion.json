@@ -118,7 +118,7 @@
           ],
           "notes": "Open-source reproduction of DeepMind's Flamingo vision-language model.",
           "source": "https://laion.ai/blog/open-flamingo/",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "DeepMind",

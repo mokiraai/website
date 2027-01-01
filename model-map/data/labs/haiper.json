@@ -25,12 +25,12 @@
         {
           "id": "haiper-1-5",
           "name": "Haiper 1.5",
-          "released": "2024-08",
+          "released": "2024-07",
           "status": "retired",
           "open_weights": false,
           "notes": "Extended clips to 8 seconds and added an upscaler.",
           "source": "https://venturebeat.com/ai/exclusive-meet-haiper-1-5-the-new-ai-video-generation-model-challenging-sora-runway",
-          "verified": false
+          "verified": true
         },
         {
           "id": "haiper-2-0",

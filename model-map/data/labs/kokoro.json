@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "First public release of the 82M-parameter Apache-2.0 TTS model.",
           "source": "https://huggingface.co/hexgrad/Kokoro-82M",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Columbia University (Yinghao Aaron Li et al.)",

@@ -19,8 +19,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Action Transformer demo of a model operating software through the browser.",
-          "source": "https://www.adept.ai/blog/act-1",
-          "verified": false
+          "source": "https://adept.ai/act",
+          "verified": true
         }
       ]
     },
@@ -36,8 +36,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open-weights 8B LLM released under Apache 2.0.",
-          "source": "https://www.adept.ai/blog/persimmon-8b",
-          "verified": false
+          "source": "https://huggingface.co/adept/persimmon-8b-base",
+          "verified": true
         }
       ]
     },
@@ -53,8 +53,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Multimodal decoder-only model that feeds image patches directly to the transformer.",
-          "source": "https://www.adept.ai/blog/fuyu-8b",
-          "verified": false
+          "source": "https://huggingface.co/adept/fuyu-8b",
+          "verified": true
         },
         {
           "id": "fuyu-heavy",

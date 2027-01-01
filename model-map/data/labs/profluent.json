@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "AI-designed Cas9-like gene editor whose sequence was released openly for ethical research and commercial use.",
           "source": "https://github.com/Profluent-AI/OpenCRISPR",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -48,13 +48,13 @@
       "models": [
         {
           "id": "proselm",
-          "name": "ProseLM",
+          "name": "proseLM",
           "released": "2024",
           "status": "research",
           "open_weights": false,
           "notes": "Structure-conditioned protein language model adapted for functional protein design.",
-          "source": null,
-          "verified": false
+          "source": "https://www.biorxiv.org/content/10.1101/2024.08.03.606485v1",
+          "verified": true
         },
         {
           "id": "protein2pam",
@@ -64,7 +64,7 @@
           "open_weights": false,
           "notes": "Model that predicts and engineers the PAM specificity of CRISPR-Cas proteins without iterative lab screening.",
           "source": "https://silicon.co.uk/press-release/profluent-demonstrates-ai-can-engineer-protein-dna-interactions-without-iterative-laboratory-screening",
-          "verified": false
+          "verified": true
         }
       ]
     },

@@ -76,8 +76,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Chinese BERT-style models that topped FewCLUE and ZeroCLUE.",
-          "source": "https://arxiv.org/abs/2209.02970",
-          "verified": false
+          "source": "https://huggingface.co/IDEA-CCNL/Erlangshen-MegatronBert-1.3B",
+          "verified": true
         },
         {
           "id": "ziya-llama-13b",

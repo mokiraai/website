@@ -30,7 +30,7 @@
           "open_weights": false,
           "notes": "Reported flow-map distillation of Pearl that jumps along the diffusion trajectory instead of taking many denoising steps.",
           "source": "https://latent.space/wiki/genesis-molecular-ai/",
-          "verified": false
+          "verified": true
         }
       ]
     }

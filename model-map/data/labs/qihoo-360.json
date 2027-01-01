@@ -22,8 +22,8 @@
             "360 Zhinao 4.0"
           ],
           "notes": "360's LLM, first demonstrated in March 2023 and opened to the public with version 4.0 in June.",
-          "source": null,
-          "verified": false
+          "source": "https://www.cls.cn/detail/1343762",
+          "verified": true
         },
         {
           "id": "360zhinao-7b",

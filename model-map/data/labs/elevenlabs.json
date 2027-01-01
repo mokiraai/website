@@ -29,8 +29,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First multilingual speech model, released experimentally with a handful of European languages.",
-          "source": "https://blockchain.news/news/elevenlabs-multilingual-v1-launch-11b-valuation",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/eleven-multilingual-v1",
+          "verified": true
         },
         {
           "id": "eleven-multilingual-v2",
@@ -39,8 +39,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "28-language model that marked the platform's exit from beta and was the default until Eleven v3 replaced it in 2026.",
-          "source": "https://blockchain.news/news/elevenlabs-exits-beta-multilingual-v2-28-languages",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/eleven-multilingual-v2",
+          "verified": true
         },
         {
           "id": "eleven-turbo-v2",
@@ -49,8 +49,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-latency English model, now deprecated in favour of Flash v2.",
-          "source": "https://elevenlabs.io/docs/overview/models",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/turbo-v2-is-here",
+          "verified": true
         },
         {
           "id": "eleven-turbo-v2-5",
@@ -59,8 +59,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-latency 32-language model, now deprecated in favour of Flash v2.5.",
-          "source": "https://elevenlabs.io/docs/overview/models",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/introducing-turbo-v25",
+          "verified": true
         },
         {
           "id": "eleven-flash-v2",
@@ -69,8 +69,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "English-only ultra-low-latency (~75 ms) model for real-time agents.",
-          "source": "https://elevenlabs.io/docs/overview/models",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/meet-flash",
+          "verified": true
         },
         {
           "id": "eleven-flash-v2-5",
@@ -79,18 +79,18 @@
           "status": "active",
           "open_weights": false,
           "notes": "Multilingual ultra-low-latency model for real-time and bulk use.",
-          "source": "https://elevenlabs.io/docs/overview/models",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/meet-flash",
+          "verified": true
         },
         {
           "id": "eleven-v3",
           "name": "Eleven v3",
-          "released": "2025-06-05",
+          "released": "2025-06",
           "status": "legacy",
           "open_weights": false,
           "notes": "Expressive model steered with inline audio tags; launched as alpha, reached the API in August 2025 and became the default voice model in March 2026.",
-          "source": "https://elevenlabs.io/docs/changelog/2025/8/20",
-          "verified": false
+          "source": "https://elevenlabs.io/docs/changelog/2025/6/8",
+          "verified": true
         },
         {
           "id": "eleven-v3-conversational",
@@ -146,8 +146,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-latency streaming speech-to-text model built for agents.",
-          "source": "https://elevenlabs.io/es/blog/scribe-v2-realtime-in-elevenlabs-agents",
-          "verified": false
+          "source": "https://elevenlabs.io/blog/introducing-scribe-v2-realtime",
+          "verified": true
         },
         {
           "id": "scribe-v2",
@@ -156,8 +156,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Batch transcription successor to Scribe v1.",
-          "source": null,
-          "verified": false
+          "source": "https://elevenlabs.io/blog/introducing-scribe-v2",
+          "verified": true
         },
         {
           "id": "scribe-v3",
@@ -182,12 +182,12 @@
         {
           "id": "eleven-music-v1",
           "name": "Eleven Music",
-          "released": "2025-08-05",
+          "released": "2025-08",
           "status": "legacy",
           "open_weights": false,
           "notes": "First ElevenLabs music generation model (music_v1), deprecated with removal set for January 2027.",
-          "source": "https://elevenlabs.io/docs/overview/models",
-          "verified": false
+          "source": "https://elevenlabs.io/docs/changelog/2025/8/11",
+          "verified": true
         },
         {
           "id": "music-v2",
@@ -219,12 +219,12 @@
         {
           "id": "sfx-v1",
           "name": "Sound Effects v1",
-          "released": "2024-06",
+          "released": "2024-05-31",
           "status": "retired",
           "open_weights": false,
           "notes": "First text-to-sound-effects model.",
-          "source": null,
-          "verified": false
+          "source": "https://elevenlabs.io/blog/sound-effects-are-here",
+          "verified": true
         },
         {
           "id": "sfx-v2",
@@ -267,7 +267,7 @@
           "id": "eleven-multilingual-sts-v2",
           "name": "Eleven Multilingual STS v2",
           "released": "2024",
-          "status": "active",
+          "status": "legacy",
           "open_weights": false,
           "notes": "Multilingual voice-changer model.",
           "source": null,
@@ -293,12 +293,12 @@
         {
           "id": "eleven-ttv-v3",
           "name": "Eleven TTV v3",
-          "released": "2025",
+          "released": "2025-06-25",
           "status": "active",
           "open_weights": false,
           "notes": "Voice design model built on the Eleven v3 generation.",
-          "source": null,
-          "verified": false
+          "source": "https://elevenlabs.io/blog/voice-design-v3",
+          "verified": true
         }
       ]
     }

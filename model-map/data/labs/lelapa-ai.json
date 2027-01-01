@@ -36,8 +36,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "API suite for transcription, translation and analysis in South African languages.",
-          "source": null,
-          "verified": false
+          "source": "https://www.technologyreview.com/2023/11/17/1083637/lelapa-ai-african-languages-vulavula/",
+          "verified": true
         }
       ]
     }

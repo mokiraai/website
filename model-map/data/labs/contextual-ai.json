@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Jointly trained retriever-generator models introduced with the company's RAG 2.0 approach.",
-          "source": null,
-          "verified": false
+          "source": "https://www.marktechpost.com/2024/03/20/contextual-ai-announces-rag-2-0-pioneering-advanced-contextual-understanding-in-artificial-intelligence/",
+          "verified": true
         }
       ]
     },
@@ -70,12 +70,12 @@
         {
           "id": "reranker-v1",
           "name": "Instruction-following Reranker",
-          "released": "2025-03",
+          "released": "2025-03-11",
           "status": "legacy",
           "open_weights": false,
           "notes": "First reranker to accept natural-language instructions for ranking priorities.",
-          "source": null,
-          "verified": false
+          "source": "https://www.prnewswire.com/news-releases/contextual-ai-launches-worlds-first-instruction-following-reranker-302397946.html",
+          "verified": true
         },
         {
           "id": "reranker-v2",

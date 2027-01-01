@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Original convolutional then transformer neural machine translation system behind DeepL Translator.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/DeepL_Translator",
+          "verified": true
         },
         {
           "id": "deepl-next-gen-llm",

@@ -24,8 +24,8 @@
             "Furry (Beta V1.3)"
           ],
           "notes": "Original anime image model launched with NovelAI image generation.",
-          "source": "https://docs.novelai.net/en/image/models",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/NovelAI",
+          "verified": true
         },
         {
           "id": "novelai-diffusion-anime-v2",

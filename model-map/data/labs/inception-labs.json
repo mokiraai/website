@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "General-purpose chat version of Inception's diffusion LLM.",
-          "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-our-general-chat-model",
-          "verified": false
+          "source": "https://analyticsindiamag.com/ai-news-updates/the-fastest-commercial-grade-diffusion-llm-is-available-now",
+          "verified": true
         },
         {
           "id": "mercury-decide",
@@ -59,8 +59,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Low-latency diffusion LLM for voice applications.",
-          "source": "https://www.inceptionlabs.ai/models",
-          "verified": false
+          "source": "https://runtimewire.com/article/inception-mercury-voice-enterprise-launch",
+          "verified": true
         },
         {
           "id": "mercury-3",
@@ -90,8 +90,8 @@
             "Mercury Coder Mini"
           ],
           "notes": "First commercial-scale diffusion LLM, aimed at code generation.",
-          "source": "https://arxiv.org/abs/2506.17298",
-          "verified": false
+          "source": "https://www.gigazine.net/gsc_news/en/20250228-mercury-coder",
+          "verified": true
         },
         {
           "id": "mercury-edit-2",

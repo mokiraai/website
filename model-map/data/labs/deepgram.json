@@ -49,8 +49,8 @@
             "Nova-1"
           ],
           "notes": "Transformer speech-to-text model that set Deepgram's price and accuracy position against Whisper.",
-          "source": null,
-          "verified": false
+          "source": "https://developers.deepgram.com/changelog/2023/4/13",
+          "verified": true
         },
         {
           "id": "nova-2",
@@ -59,18 +59,18 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Second-generation model with lower word error rate and wider language coverage.",
-          "source": null,
-          "verified": false
+          "source": "https://developers.deepgram.com/changelog/2023/9/19",
+          "verified": true
         },
         {
           "id": "nova-3",
           "name": "Nova-3",
-          "released": "2025-02-11",
+          "released": "2025-02-12",
           "status": "active",
           "open_weights": false,
           "notes": "Added real-time multilingual code-switching and self-serve keyterm prompting; a single 55-language multilingual model followed in November 2026.",
-          "source": "https://developers.deepgram.com/changelog",
-          "verified": false
+          "source": "https://developers.deepgram.com/changelog/2025/2/12",
+          "verified": true
         },
         {
           "id": "nova-3-medical",
@@ -82,8 +82,8 @@
             "nova-3-pharma"
           ],
           "notes": "Nova-3 tuned for clinical vocabulary.",
-          "source": "https://developers.deepgram.com/changelog",
-          "verified": false
+          "source": "https://developers.deepgram.com/changelog/2025/3/3",
+          "verified": true
         }
       ]
     },
@@ -161,7 +161,7 @@
           ],
           "notes": "Added cross-turn context and 55 languages in new English and Multilingual models.",
           "source": "https://developers.deepgram.com/changelog/speech-to-text-changelog",
-          "verified": false
+          "verified": true
         }
       ]
     }

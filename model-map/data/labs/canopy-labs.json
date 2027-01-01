@@ -23,8 +23,8 @@
             "orpheus-3b-0.1-ft"
           ],
           "notes": "Apache-2.0 LLM-based text-to-speech model with emotive tags.",
-          "source": "https://www.hackster.io/news/canopy-labs-releases-orpheus-a-permissive-licensed-llm-for-convincing-text-to-speech-afc64416767d",
-          "verified": false
+          "source": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft",
+          "verified": true
         },
         {
           "id": "orpheus-v1",

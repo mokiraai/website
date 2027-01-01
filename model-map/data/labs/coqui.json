@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Zero-shot multi-speaker and multilingual TTS built on VITS, distributed through Coqui TTS.",
           "source": "https://arxiv.org/abs/2112.02418",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -36,8 +36,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Voice-cloning multilingual TTS model from a few seconds of reference audio.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/coqui/XTTS-v1",
+          "verified": true
         },
         {
           "id": "xtts-v2",

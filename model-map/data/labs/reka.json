@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Reka's first multimodal assistant handling text, images, video and audio.",
-          "source": null,
-          "verified": false
+          "source": "https://the-decoder.com/yasa-1-is-a-multimodal-ai-assistant-that-aims-to-compete-with-chatgpt/",
+          "verified": true
         }
       ]
     },

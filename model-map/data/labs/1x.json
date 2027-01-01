@@ -36,8 +36,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Early action-conditioned video world model used to evaluate robot policies.",
-          "source": null,
-          "verified": false
+          "source": "https://1x.tech/discover/1x-world-model",
+          "verified": true
         },
         {
           "id": "1xwm",

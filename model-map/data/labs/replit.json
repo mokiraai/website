@@ -15,12 +15,12 @@
         {
           "id": "replit-code-v1-3b",
           "name": "replit-code-v1-3b",
-          "released": "2023-05",
+          "released": "2023-04",
           "status": "legacy",
           "open_weights": true,
           "notes": "2.7B-parameter open code-completion model trained on 20 languages.",
           "source": "https://huggingface.co/replit/replit-code-v1-3b",
-          "verified": false
+          "verified": true
         },
         {
           "id": "replit-code-v1-5-3b",
@@ -30,7 +30,7 @@
           "open_weights": true,
           "notes": "3.3B-parameter successor trained on 30 languages with a larger context.",
           "source": "https://huggingface.co/replit/replit-code-v1_5-3b",
-          "verified": false
+          "verified": true
         },
         {
           "id": "replit-code-repair",
@@ -39,8 +39,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "7B model fine-tuned to fix code from LSP diagnostics inside the Replit workspace.",
-          "source": "https://blog.replit.com/code-repair",
-          "verified": false
+          "source": "https://replit.com/blog/code-repair",
+          "verified": true
         }
       ]
     }

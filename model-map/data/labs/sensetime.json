@@ -49,8 +49,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "600B-parameter generation with cloud-edge deployment.",
-          "source": null,
-          "verified": false
+          "source": "https://www.cnbc.com/2024/04/24/sensetime-shares-soar-after-announcing-sensenova-5point0-generative-ai-model.html",
+          "verified": true
         },
         {
           "id": "sensenova-5-5",

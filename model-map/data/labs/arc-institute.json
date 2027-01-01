@@ -22,8 +22,8 @@
             "Evo 1.5"
           ],
           "notes": "Genomic foundation model for prediction and design from molecular to genome scale, published in Science in November 2024.",
-          "source": "https://www.science.org/doi/10.1126/science.ado9336",
-          "verified": false
+          "source": "https://arcinstitute.org/news/evo",
+          "verified": true
         },
         {
           "id": "evo-2",
@@ -102,8 +102,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Generative pipeline for de novo antibody design.",
-          "source": null,
-          "verified": false
+          "source": "https://arcinstitute.org/news/building-germinal-for-ai-designed-antibody-molecules",
+          "verified": true
         },
         {
           "id": "antigen",

@@ -36,8 +36,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First-generation model launched inside the Alice assistant.",
-          "source": null,
-          "verified": false
+          "source": "https://yandex.com/company/press_center/press_releases/2023/17-05-23",
+          "verified": true
         },
         {
           "id": "yandexgpt-2",
@@ -46,8 +46,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Second generation with better long-form answers, opened to businesses via Yandex Cloud.",
-          "source": null,
-          "verified": false
+          "source": "https://yandex.com/company/press_center/press_releases/2023/07-09-2023",
+          "verified": true
         },
         {
           "id": "yandexgpt-3",
@@ -60,8 +60,8 @@
             "YandexGPT 3 Lite"
           ],
           "notes": "Third generation, starting with Pro and followed by a Lite tier.",
-          "source": "https://www.akm.ru/eng/press/yandex-has-introduced-yandexgpt-lite-of-the-third-generation/",
-          "verified": false
+          "source": "https://yandex.cloud/ru-kz/blog/posts/2024/03/yandexgpt-3g",
+          "verified": true
         },
         {
           "id": "yandexgpt-4",
@@ -85,7 +85,7 @@
           "open_weights": false,
           "notes": "Fifth-generation flagship available in Yandex Cloud and Alice Pro.",
           "source": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0",
-          "verified": false
+          "verified": true
         },
         {
           "id": "yandexgpt-5-lite",
@@ -98,8 +98,8 @@
             "YandexGPT-5-Lite-8B-instruct"
           ],
           "notes": "8B model whose pretrain and later instruct weights were published, Yandex's first open LLM since YaLM.",
-          "source": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-pretrain",
-          "verified": false
+          "source": "https://yandex.cloud/ru-kz/blog/posts/2025/02/yandex-gpt-5-0",
+          "verified": true
         },
         {
           "id": "yandexgpt-5-1-pro",
@@ -157,7 +157,7 @@
           ],
           "notes": "Cascaded diffusion image generator (YaART) behind Shedevrum.",
           "source": "https://arxiv.org/abs/2404.05666",
-          "verified": false
+          "verified": true
         },
         {
           "id": "alice-ai-art",

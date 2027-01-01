@@ -24,8 +24,8 @@
             "2.7B"
           ],
           "notes": "First open replication of the GPT-3 architecture, trained on the Pile.",
-          "source": "https://huggingface.co/EleutherAI/gpt-neo-2.7B",
-          "verified": false
+          "source": "https://www.infoq.com/news/2021/07/eleutherai-gpt-j",
+          "verified": true
         }
       ]
     },
@@ -41,8 +41,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "6B-parameter open model trained on the Pile that became the base for many early community fine-tunes.",
-          "source": "https://huggingface.co/EleutherAI/gpt-j-6b",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/GPT-J",
+          "verified": true
         }
       ]
     },

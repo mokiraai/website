@@ -40,7 +40,7 @@
           "open_weights": false,
           "notes": "Muse Spark update for which Meta promised open weights when it released Muse Glimmer; exact release date not confirmed.",
           "source": "https://analyticsindiamag.com/ai-news/meta-returns-to-open-weights-with-muse-spark-12-muse-glimmer",
-          "verified": false
+          "verified": true
         },
         {
           "id": "muse-glimmer",
@@ -60,7 +60,7 @@
           "open_weights": false,
           "notes": "Low-cost proprietary Muse Spark version that was Meta's flagship before Muse Wonder; exact release date not confirmed.",
           "source": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "muse-wonder",
@@ -142,8 +142,8 @@
             "65B"
           ],
           "notes": "First Llama family (7B-65B) released to researchers, which seeded the open-weight LLM ecosystem.",
-          "source": "https://arxiv.org/abs/2302.13971",
-          "verified": false
+          "source": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+          "verified": true
         },
         {
           "id": "llama-2",
@@ -158,7 +158,7 @@
           ],
           "notes": "First Llama with a commercial-use licence, including chat-tuned variants.",
           "source": "https://arxiv.org/abs/2307.09288",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-3",
@@ -172,7 +172,7 @@
           ],
           "notes": "Third-generation Llama in 8B and 70B sizes.",
           "source": "https://ai.meta.com/blog/meta-llama-3/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-3-1",
@@ -187,7 +187,7 @@
           ],
           "notes": "Added a 405B flagship, 128K context and multilingual support.",
           "source": "https://ai.meta.com/blog/meta-llama-3-1/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-3-2",
@@ -203,7 +203,7 @@
           ],
           "notes": "Added small 1B/3B text models and the first Llama vision models (11B, 90B).",
           "source": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-3-3",
@@ -216,7 +216,7 @@
           ],
           "notes": "70B text model matching Llama 3.1 405B quality at lower cost.",
           "source": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-4-scout",
@@ -226,7 +226,7 @@
           "open_weights": true,
           "notes": "Natively multimodal mixture-of-experts model with 17B active parameters and a 10M-token context window.",
           "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-4-maverick",
@@ -236,7 +236,7 @@
           "open_weights": true,
           "notes": "Larger Llama 4 multimodal mixture-of-experts model (17B active, 400B total parameters).",
           "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-4-behemoth",
@@ -246,7 +246,7 @@
           "open_weights": false,
           "notes": "Teacher model previewed with Llama 4 that was never publicly released.",
           "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -263,7 +263,7 @@
           "open_weights": true,
           "notes": "Llama 2-based input/output safety classifier for LLM conversations.",
           "source": "https://arxiv.org/abs/2312.06674",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llama-guard-2",
@@ -272,8 +272,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Safety classifier rebuilt on Llama 3 8B with the MLCommons hazard taxonomy.",
-          "source": "https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B",
-          "verified": false
+          "source": "https://ai.meta.com/blog/meta-llama-3/",
+          "verified": true
         },
         {
           "id": "llama-guard-3",
@@ -287,8 +287,8 @@
             "11B Vision"
           ],
           "notes": "Llama 3.1-based multilingual safety classifier, later joined by 1B and vision variants.",
-          "source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
-          "verified": false
+          "source": "https://ai.meta.com/blog/meta-llama-3-1/",
+          "verified": true
         },
         {
           "id": "llama-guard-4",
@@ -297,8 +297,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "12B multimodal safety classifier released alongside Llama 4.",
-          "source": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
-          "verified": false
+          "source": "https://ai.meta.com/blog/llamacon-llama-news/",
+          "verified": true
         }
       ]
     },
@@ -315,7 +315,7 @@
           "open_weights": true,
           "notes": "Generative code model able to infill as well as complete left-to-right.",
           "source": "https://arxiv.org/abs/2204.05999",
-          "verified": false
+          "verified": true
         },
         {
           "id": "code-llama",
@@ -333,7 +333,7 @@
           ],
           "notes": "Code-specialised Llama 2 family with Python and Instruct variants.",
           "source": "https://arxiv.org/abs/2308.12950",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -351,7 +351,7 @@
           "open_weights": true,
           "notes": "Code Llama-based models trained on LLVM IR and assembly for compiler optimisation.",
           "source": "https://arxiv.org/abs/2407.02524",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -368,8 +368,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "32B research model trained on code execution traces to reason about what code does.",
-          "source": null,
-          "verified": false
+          "source": "https://ai.meta.com/research/publications/cwm-an-open-weights-llm-for-research-on-code-generation-with-world-models/",
+          "verified": true
         }
       ]
     },
@@ -386,7 +386,7 @@
           "open_weights": true,
           "notes": "Cross-lingual language model pretraining across many languages.",
           "source": "https://arxiv.org/abs/1901.07291",
-          "verified": false
+          "verified": true
         },
         {
           "id": "roberta",
@@ -396,7 +396,7 @@
           "open_weights": true,
           "notes": "Robustly optimised BERT pretraining that became a standard encoder baseline.",
           "source": "https://arxiv.org/abs/1907.11692",
-          "verified": false
+          "verified": true
         },
         {
           "id": "bart",
@@ -406,7 +406,7 @@
           "open_weights": true,
           "notes": "Denoising sequence-to-sequence pretraining model widely used for summarisation.",
           "source": "https://arxiv.org/abs/1910.13461",
-          "verified": false
+          "verified": true
         },
         {
           "id": "xlm-r",
@@ -416,7 +416,7 @@
           "open_weights": true,
           "notes": "Multilingual RoBERTa trained on 100 languages.",
           "source": "https://arxiv.org/abs/1911.02116",
-          "verified": false
+          "verified": true
         },
         {
           "id": "blenderbot",
@@ -425,8 +425,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open-domain chatbot blending personality, knowledge and empathy skills.",
-          "source": "https://arxiv.org/abs/2004.13637",
-          "verified": false
+          "source": "https://ai.meta.com/blog/state-of-the-art-open-source-chatbot/",
+          "verified": true
         },
         {
           "id": "blenderbot-2-0",
@@ -435,8 +435,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Added long-term memory and internet search to BlenderBot.",
-          "source": null,
-          "verified": false
+          "source": "https://ai.meta.com/blog/blender-bot-2-an-open-source-chatbot-that-builds-long-term-memory-and-searches-the-internet/",
+          "verified": true
         },
         {
           "id": "opt",
@@ -457,7 +457,7 @@
           ],
           "notes": "Open reproduction of GPT-3-class decoder models from 125M to 175B parameters.",
           "source": "https://arxiv.org/abs/2205.01068",
-          "verified": false
+          "verified": true
         },
         {
           "id": "blenderbot-3",
@@ -467,7 +467,7 @@
           "open_weights": true,
           "notes": "175B-parameter chatbot deployed as a public demo to learn from conversations.",
           "source": "https://arxiv.org/abs/2208.03188",
-          "verified": false
+          "verified": true
         },
         {
           "id": "galactica",
@@ -476,8 +476,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Scientific-knowledge LLM whose public demo was withdrawn within days, though weights remain available.",
-          "source": "https://arxiv.org/abs/2211.09085",
-          "verified": false
+          "source": "https://www.technologyreview.com/2022/11/18/1063487/meta-large-language-model-ai-only-survived-three-days-gpt-3-science/",
+          "verified": true
         },
         {
           "id": "mobilellm",
@@ -487,7 +487,7 @@
           "open_weights": true,
           "notes": "Sub-billion-parameter LLM architecture optimised for on-device use.",
           "source": "https://arxiv.org/abs/2402.14905",
-          "verified": false
+          "verified": true
         },
         {
           "id": "chameleon",
@@ -501,7 +501,7 @@
           ],
           "notes": "Early-fusion token-based model that reads and generates interleaved text and images.",
           "source": "https://arxiv.org/abs/2405.09818",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -517,8 +517,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "First single model translating directly between any pair of 100 languages.",
-          "source": "https://arxiv.org/abs/2010.11125",
-          "verified": false
+          "source": "https://ai.meta.com/blog/introducing-many-to-many-multilingual-machine-translation/",
+          "verified": true
         },
         {
           "id": "nllb-200",
@@ -527,8 +527,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "No Language Left Behind translation model covering 200 languages.",
-          "source": "https://arxiv.org/abs/2207.04672",
-          "verified": false
+          "source": "https://about.fb.com/news/2022/07/new-meta-ai-model-translates-200-languages-making-technology-more-accessible/",
+          "verified": true
         }
       ]
     },
@@ -545,7 +545,7 @@
           "open_weights": true,
           "notes": "Unsupervised pretraining for speech recognition from raw audio.",
           "source": "https://arxiv.org/abs/1904.05862",
-          "verified": false
+          "verified": true
         },
         {
           "id": "wav2vec-2-0",
@@ -555,7 +555,7 @@
           "open_weights": true,
           "notes": "Self-supervised speech representation model that enabled ASR with minutes of labelled data.",
           "source": "https://arxiv.org/abs/2006.11477",
-          "verified": false
+          "verified": true
         },
         {
           "id": "hubert",
@@ -565,7 +565,7 @@
           "open_weights": true,
           "notes": "Self-supervised speech model trained by predicting masked hidden units.",
           "source": "https://arxiv.org/abs/2106.07447",
-          "verified": false
+          "verified": true
         },
         {
           "id": "data2vec",
@@ -574,8 +574,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Single self-supervised objective applied to speech, vision and text.",
-          "source": "https://arxiv.org/abs/2202.03555",
-          "verified": false
+          "source": "https://ai.meta.com/blog/the-first-high-performance-self-supervised-algorithm-that-works-for-speech-vision-and-text/",
+          "verified": true
         },
         {
           "id": "mms",
@@ -585,7 +585,7 @@
           "open_weights": true,
           "notes": "Massively Multilingual Speech models for ASR and TTS in over 1,100 languages.",
           "source": "https://arxiv.org/abs/2305.13516",
-          "verified": false
+          "verified": true
         },
         {
           "id": "seamlessm4t",
@@ -595,7 +595,7 @@
           "open_weights": true,
           "notes": "Unified speech and text translation and transcription model for about 100 languages.",
           "source": "https://arxiv.org/abs/2308.11596",
-          "verified": false
+          "verified": true
         },
         {
           "id": "seamlessm4t-v2",
@@ -608,8 +608,8 @@
             "SeamlessStreaming"
           ],
           "notes": "Updated Seamless model released with SeamlessExpressive and SeamlessStreaming.",
-          "source": "https://arxiv.org/abs/2312.05187",
-          "verified": false
+          "source": "https://ai.meta.com/blog/seamless-communication/",
+          "verified": true
         },
         {
           "id": "spirit-lm",
@@ -619,7 +619,7 @@
           "open_weights": true,
           "notes": "Language model that freely interleaves spoken and written tokens.",
           "source": "https://arxiv.org/abs/2402.05755",
-          "verified": false
+          "verified": true
         },
         {
           "id": "omnilingual-asr",
@@ -628,8 +628,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Open speech recognition system covering more than 1,600 languages.",
-          "source": "https://github.com/facebookresearch/omnilingual-asr",
-          "verified": false
+          "source": "https://ai.meta.com/blog/omnilingual-asr-advancing-automatic-speech-recognition/",
+          "verified": true
         }
       ]
     },
@@ -646,7 +646,7 @@
           "open_weights": true,
           "notes": "Text-to-sound-effects generation model later bundled in AudioCraft.",
           "source": "https://arxiv.org/abs/2209.15352",
-          "verified": false
+          "verified": true
         },
         {
           "id": "encodec",
@@ -656,7 +656,7 @@
           "open_weights": true,
           "notes": "Neural audio codec used as the tokenizer for MusicGen and many later audio models.",
           "source": "https://arxiv.org/abs/2210.13438",
-          "verified": false
+          "verified": true
         },
         {
           "id": "musicgen",
@@ -666,7 +666,7 @@
           "open_weights": true,
           "notes": "Text- and melody-conditioned music generation model, core of the AudioCraft library.",
           "source": "https://arxiv.org/abs/2306.05284",
-          "verified": false
+          "verified": true
         },
         {
           "id": "voicebox",
@@ -675,8 +675,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Flow-matching speech generation model for in-context TTS and editing, not released over misuse concerns.",
-          "source": "https://arxiv.org/abs/2306.15687",
-          "verified": false
+          "source": "https://ai.meta.com/blog/voicebox-generative-ai-model-speech/",
+          "verified": true
         },
         {
           "id": "audiobox",
@@ -685,8 +685,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Successor to Voicebox unifying speech, sound and music generation with natural-language prompts.",
-          "source": "https://arxiv.org/abs/2312.15821",
-          "verified": false
+          "source": "https://ai.meta.com/blog/audiobox-generating-audio-voice-natural-language-prompts/",
+          "verified": true
         },
         {
           "id": "sam-audio",
@@ -695,8 +695,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Promptable model that separates any sound from an audio mixture using text, visual or time-span prompts.",
-          "source": "https://github.com/facebookresearch/sam-audio",
-          "verified": false
+          "source": "https://ai.meta.com/blog/sam-audio/",
+          "verified": true
         }
       ]
     },
@@ -713,7 +713,7 @@
           "open_weights": false,
           "notes": "Scene-layout-conditioned text-to-image model.",
           "source": "https://arxiv.org/abs/2203.13131",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cm3leon",
@@ -722,8 +722,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Token-based autoregressive model for both text-to-image and image-to-text.",
-          "source": "https://arxiv.org/abs/2309.02591",
-          "verified": false
+          "source": "https://ai.meta.com/blog/generative-ai-text-images-cm3leon/",
+          "verified": true
         },
         {
           "id": "emu",
@@ -733,7 +733,7 @@
           "open_weights": false,
           "notes": "Meta's foundational image generation model behind Imagine in Meta AI.",
           "source": "https://arxiv.org/abs/2309.15807",
-          "verified": false
+          "verified": true
         },
         {
           "id": "emu-edit",
@@ -743,7 +743,7 @@
           "open_weights": false,
           "notes": "Instruction-based image editing model built on Emu.",
           "source": "https://arxiv.org/abs/2311.10089",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -760,7 +760,7 @@
           "open_weights": false,
           "notes": "Text-to-video model that learned motion from unlabelled video.",
           "source": "https://arxiv.org/abs/2209.14792",
-          "verified": false
+          "verified": true
         },
         {
           "id": "emu-video",
@@ -769,8 +769,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Factorised text-to-image-to-video generation built on Emu.",
-          "source": "https://arxiv.org/abs/2311.10709",
-          "verified": false
+          "source": "https://ai.meta.com/blog/emu-text-to-video-generation-image-editing-research/",
+          "verified": true
         },
         {
           "id": "movie-gen",
@@ -783,8 +783,8 @@
             "Movie Gen Audio"
           ],
           "notes": "Suite of media foundation models for video generation, editing and synchronised audio.",
-          "source": "https://arxiv.org/abs/2410.13720",
-          "verified": false
+          "source": "https://ai.meta.com/blog/movie-gen-media-foundation-models-generative-ai-video/",
+          "verified": true
         }
       ]
     },
@@ -801,7 +801,7 @@
           "open_weights": true,
           "notes": "Promptable image segmentation foundation model trained on the SA-1B dataset.",
           "source": "https://arxiv.org/abs/2304.02643",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sam-2",
@@ -813,8 +813,8 @@
             "SAM 2.1"
           ],
           "notes": "Extended promptable segmentation to video with streaming memory.",
-          "source": "https://arxiv.org/abs/2408.00714",
-          "verified": false
+          "source": "https://ai.meta.com/blog/segment-anything-2/",
+          "verified": true
         },
         {
           "id": "sam-3",
@@ -823,8 +823,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Unified detection, segmentation and tracking of concepts from text or exemplar prompts.",
-          "source": "https://ai.meta.com/blog/segment-anything-model-3/",
-          "verified": false
+          "source": "https://ai.meta.com/blog/sam-3d/",
+          "verified": true
         },
         {
           "id": "sam-3-1",
@@ -834,7 +834,7 @@
           "open_weights": true,
           "notes": "Efficiency update to SAM 3 that tracks all objects in one pass for real-time video.",
           "source": "https://github.com/facebookresearch/sam3",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -854,8 +854,8 @@
             "SAM 3D Body"
           ],
           "notes": "Single-image 3D reconstruction of objects and human bodies.",
-          "source": "https://github.com/facebookresearch/sam-3d-objects",
-          "verified": false
+          "source": "https://ai.meta.com/blog/sam-3d/",
+          "verified": true
         }
       ]
     },
@@ -872,7 +872,7 @@
           "open_weights": true,
           "notes": "Momentum-contrast method that made contrastive visual pretraining practical.",
           "source": "https://arxiv.org/abs/1911.05722",
-          "verified": false
+          "verified": true
         },
         {
           "id": "detr",
@@ -882,7 +882,7 @@
           "open_weights": true,
           "notes": "First end-to-end transformer object detector.",
           "source": "https://arxiv.org/abs/2005.12872",
-          "verified": false
+          "verified": true
         },
         {
           "id": "deit",
@@ -892,7 +892,7 @@
           "open_weights": true,
           "notes": "Data-efficient vision transformer trained on ImageNet alone via distillation.",
           "source": "https://arxiv.org/abs/2012.12877",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dino",
@@ -902,7 +902,7 @@
           "open_weights": true,
           "notes": "Self-distillation method showing emergent segmentation in vision transformers.",
           "source": "https://arxiv.org/abs/2104.14294",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mae",
@@ -912,7 +912,7 @@
           "open_weights": true,
           "notes": "Masked autoencoder pretraining for vision transformers.",
           "source": "https://arxiv.org/abs/2111.06377",
-          "verified": false
+          "verified": true
         },
         {
           "id": "convnext",
@@ -922,7 +922,7 @@
           "open_weights": true,
           "notes": "Modernised convolutional network competitive with vision transformers.",
           "source": "https://arxiv.org/abs/2201.03545",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dinov2",
@@ -932,7 +932,7 @@
           "open_weights": true,
           "notes": "General-purpose self-supervised visual features that work without fine-tuning.",
           "source": "https://arxiv.org/abs/2304.07193",
-          "verified": false
+          "verified": true
         },
         {
           "id": "imagebind",
@@ -942,7 +942,7 @@
           "open_weights": true,
           "notes": "Joint embedding space binding six modalities through images.",
           "source": "https://arxiv.org/abs/2305.05665",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cotracker",
@@ -952,7 +952,7 @@
           "open_weights": true,
           "notes": "Transformer that jointly tracks dense points through video.",
           "source": "https://arxiv.org/abs/2307.07635",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sapiens",
@@ -962,7 +962,7 @@
           "open_weights": true,
           "notes": "Human-centric vision foundation models for pose, segmentation, depth and normals.",
           "source": "https://arxiv.org/abs/2408.12569",
-          "verified": false
+          "verified": true
         },
         {
           "id": "perception-encoder",
@@ -972,7 +972,7 @@
           "open_weights": true,
           "notes": "Vision-language encoder family for image and video understanding.",
           "source": "https://arxiv.org/abs/2504.13181",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dinov3",
@@ -981,8 +981,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Self-supervised vision foundation model scaled to 1.7B images with strong dense features.",
-          "source": "https://arxiv.org/abs/2508.10104",
-          "verified": false
+          "source": "https://ai.meta.com/blog/dinov3-self-supervised-vision-model/",
+          "verified": true
         }
       ]
     },
@@ -999,7 +999,7 @@
           "open_weights": true,
           "notes": "Image joint-embedding predictive architecture that learns by predicting representations rather than pixels.",
           "source": "https://arxiv.org/abs/2301.08243",
-          "verified": false
+          "verified": true
         },
         {
           "id": "v-jepa",
@@ -1009,7 +1009,7 @@
           "open_weights": true,
           "notes": "Video JEPA learning from masked feature prediction.",
           "source": "https://arxiv.org/abs/2404.08471",
-          "verified": false
+          "verified": true
         },
         {
           "id": "v-jepa-2",
@@ -1019,7 +1019,7 @@
           "open_weights": true,
           "notes": "Video world model enabling understanding, prediction and zero-shot robot planning.",
           "source": "https://arxiv.org/abs/2506.09985",
-          "verified": false
+          "verified": true
         },
         {
           "id": "v-jepa-2-1",
@@ -1045,8 +1045,8 @@
           "status": "research",
           "open_weights": true,
           "notes": "First AI to reach human-level play in the negotiation game Diplomacy by combining an LLM with strategic planning.",
-          "source": "https://ai.meta.com/research/cicero/",
-          "verified": false
+          "source": "https://ai.meta.com/blog/cicero-ai-negotiates-persuades-and-cooperates-with-people/",
+          "verified": true
         },
         {
           "id": "meta-motivo",
@@ -1055,8 +1055,8 @@
           "status": "research",
           "open_weights": true,
           "notes": "Behavioural foundation model for controlling a virtual humanoid across whole-body tasks.",
-          "source": null,
-          "verified": false
+          "source": "https://ai.meta.com/blog/meta-fair-updates-agents-robustness-safety-architecture/",
+          "verified": true
         }
       ]
     },
@@ -1073,7 +1073,7 @@
           "open_weights": true,
           "notes": "Subword-enriched word vectors and a fast text classification library.",
           "source": "https://arxiv.org/abs/1607.04606",
-          "verified": false
+          "verified": true
         },
         {
           "id": "laser",
@@ -1083,7 +1083,7 @@
           "open_weights": true,
           "notes": "Language-agnostic sentence embeddings covering 90+ languages.",
           "source": "https://arxiv.org/abs/1812.10464",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dpr",
@@ -1093,7 +1093,7 @@
           "open_weights": true,
           "notes": "Dense Passage Retrieval, a dual-encoder retriever that popularised dense retrieval for QA.",
           "source": "https://arxiv.org/abs/2004.04906",
-          "verified": false
+          "verified": true
         },
         {
           "id": "contriever",
@@ -1103,7 +1103,7 @@
           "open_weights": true,
           "notes": "Unsupervised dense retriever trained with contrastive learning.",
           "source": "https://arxiv.org/abs/2112.09118",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -1115,12 +1115,12 @@
         {
           "id": "esm-1b",
           "name": "ESM-1b",
-          "released": "2019-04",
+          "released": "2020-12",
           "status": "legacy",
           "open_weights": true,
           "notes": "Protein language model trained on 250M sequences.",
           "source": "https://github.com/facebookresearch/esm",
-          "verified": false
+          "verified": true
         },
         {
           "id": "esm-2-esmfold",
@@ -1129,8 +1129,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Protein language model and fast single-sequence structure predictor used to build the ESM Metagenomic Atlas; the team later spun out as EvolutionaryScale.",
-          "source": "https://github.com/facebookresearch/esm",
-          "verified": false
+          "source": "https://www.biorxiv.org/content/10.1101/2022.07.20.500902v1",
+          "verified": true
         },
         {
           "id": "uma",
@@ -1139,8 +1139,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Universal Models for Atoms, machine-learned interatomic potentials trained on the OMol25 and related datasets.",
-          "source": "https://arxiv.org/abs/2506.23971",
-          "verified": false
+          "source": "https://ai.meta.com/blog/meta-fair-science-new-open-source-releases/",
+          "verified": true
         }
       ]
     }

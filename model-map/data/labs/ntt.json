@@ -23,8 +23,8 @@
             "tsuzumi light"
           ],
           "notes": "Lightweight Japanese-strong LLM (ultra-light 0.6B and light 7B) announced in November 2023 and sold commercially from March 2024.",
-          "source": null,
-          "verified": false
+          "source": "https://group.ntt/jp/newsrelease/2023/11/01/231101a.html",
+          "verified": true
         },
         {
           "id": "tsuzumi-2",

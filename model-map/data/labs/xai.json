@@ -254,12 +254,12 @@
         {
           "id": "grok-imagine-image-2-0",
           "name": "Grok Imagine Image 2.0",
-          "released": "2026",
+          "released": "2026-08",
           "status": "active",
           "open_weights": false,
           "notes": "Current Grok Imagine image model.",
-          "source": "https://docs.grok.com/docs/models",
-          "verified": false
+          "source": "https://x.ai/news",
+          "verified": true
         },
         {
           "id": "grok-imagine-image",
@@ -295,15 +295,15 @@
         {
           "id": "grok-imagine-video-1-5",
           "name": "Grok Imagine Video 1.5",
-          "released": "2026",
+          "released": "2026-06",
           "status": "active",
           "open_weights": false,
           "variants": [
             "grok-imagine-video-1.5-lite"
           ],
           "notes": "Current Grok Imagine video model.",
-          "source": "https://docs.grok.com/docs/models",
-          "verified": false
+          "source": "https://x.ai/news/grok-imagine-video-1-5",
+          "verified": true
         }
       ]
     },

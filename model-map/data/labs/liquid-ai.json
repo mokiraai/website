@@ -25,7 +25,7 @@
           ],
           "notes": "First Liquid Foundation Models, built on a non-transformer architecture.",
           "source": "https://www.liquid.ai/liquid-foundation-models",
-          "verified": false
+          "verified": true
         },
         {
           "id": "lfm-7b",
@@ -34,8 +34,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Mid-sized multilingual model for private enterprise chat and code.",
-          "source": null,
-          "verified": false
+          "source": "https://www.liquid.ai/blog/introducing-lfm-7b-setting-new-standards-for-efficient-language-models",
+          "verified": true
         }
       ]
     },
@@ -315,8 +315,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Largest and final model of the LFM2.5 generation.",
-          "source": "https://www.unite.ai/liquid-ai-releases-open-weight-lfm2-5-24b-a2b-for-on-device-agents/",
-          "verified": false
+          "source": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+          "verified": true
         }
       ]
     },

@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Launch model from the ex-Google Imagen team, notable for reliable text rendering in images.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Ideogram_(text-to-image_model)",
+          "verified": true
         },
         {
           "id": "ideogram-0-2",

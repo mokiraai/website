@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Alibaba Cloud's first ChatGPT-style model, unveiled at its 2023 cloud summit.",
-          "source": null,
-          "verified": false
+          "source": "https://www.alibabacloud.com/press-room/alibaba-cloud-unveils-new-ai-model-to-support",
+          "verified": true
         },
         {
           "id": "qwen-1",
@@ -45,8 +45,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Hosted upgrade announced at Apsara 2023, later served as qwen-max.",
-          "source": null,
-          "verified": false
+          "source": "https://www.alibabacloud.com/en/press-room/alibaba-cloud-launches-tongyi-qianwen-2",
+          "verified": true
         },
         {
           "id": "qwen1-5",
@@ -71,12 +71,12 @@
         {
           "id": "tongyi-qianwen-2-5",
           "name": "Tongyi Qianwen 2.5",
-          "released": "2024-05-09",
+          "released": "2024-05",
           "status": "retired",
           "open_weights": false,
           "notes": "Hosted flagship (qwen-max) that accompanied a steep API price cut.",
-          "source": null,
-          "verified": false
+          "source": "https://www.chinadaily.com.cn/a/202405/10/WS663e1f79a31082fc043c6756.html",
+          "verified": true
         },
         {
           "id": "qwen2",
@@ -155,8 +155,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Closed large-scale MoE flagship released during the DeepSeek R1 surge.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Qwen",
+          "verified": true
         },
         {
           "id": "qwq-32b",
@@ -200,8 +200,8 @@
             "Qwen3-Max-Thinking"
           ],
           "notes": "Closed flagship with over 1T parameters, later extended with Qwen3-Max-Thinking.",
-          "source": "https://www.alibabacloud.com/help/model-studio/newly-released-models",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Qwen",
+          "verified": true
         },
         {
           "id": "qwen3-next-80b-a3b",
@@ -734,7 +734,7 @@
           "open_weights": true,
           "notes": "Non-autoregressive speech recognition model at the core of the FunASR toolkit.",
           "source": "https://arxiv.org/abs/2206.08317",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cosyvoice",
@@ -749,7 +749,7 @@
           ],
           "notes": "Zero-shot multilingual TTS based on supervised semantic tokens.",
           "source": "https://arxiv.org/abs/2407.05407",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sensevoice",
@@ -769,7 +769,7 @@
           "open_weights": true,
           "notes": "Streaming-capable successor with lower latency.",
           "source": "https://arxiv.org/abs/2412.10117",
-          "verified": false
+          "verified": true
         },
         {
           "id": "thinksound",
@@ -1151,8 +1151,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Alibaba's first image-generation service, the origin of the Wan name.",
-          "source": null,
-          "verified": false
+          "source": "https://www.alibabacloud.com/en/press-room/alibaba-cloud-unveils-ai-image-generation-model",
+          "verified": true
         },
         {
           "id": "wan2-1",
@@ -1196,8 +1196,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Hosted preview adding native audio-synchronised video generation.",
-          "source": null,
-          "verified": false
+          "source": "https://the-decoder.com/alibabas-wan2-5-preview-lets-users-turn-photos-and-text-prompts-into-videos-with-matching-audio/",
+          "verified": true
         },
         {
           "id": "wan2-6",
@@ -1345,7 +1345,7 @@
           "open_weights": false,
           "notes": "Character animation from a single image and a pose sequence.",
           "source": "https://arxiv.org/abs/2311.17117",
-          "verified": false
+          "verified": true
         },
         {
           "id": "emo",
@@ -1355,7 +1355,7 @@
           "open_weights": false,
           "notes": "Audio-driven expressive portrait video generation.",
           "source": "https://arxiv.org/abs/2402.17485",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -1372,7 +1372,7 @@
           "open_weights": true,
           "notes": "Pretrained language model incorporating word and sentence structure, core of the AliceMind suite.",
           "source": "https://arxiv.org/abs/1908.04577",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mplug-owl",
@@ -1386,7 +1386,7 @@
           ],
           "notes": "Modular multimodal LLM from DAMO Academy.",
           "source": "https://arxiv.org/abs/2304.14178",
-          "verified": false
+          "verified": true
         },
         {
           "id": "video-llama",
@@ -1396,7 +1396,7 @@
           "open_weights": true,
           "notes": "Audio-visual language model for video understanding.",
           "source": "https://arxiv.org/abs/2306.02858",
-          "verified": false
+          "verified": true
         },
         {
           "id": "videollama-3",

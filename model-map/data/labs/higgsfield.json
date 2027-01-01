@@ -42,8 +42,8 @@
             "Soul ID"
           ],
           "notes": "Photorealistic, fashion-oriented image model, later extended with Soul ID for character consistency.",
-          "source": "https://higgsfield.ai/soul-intro",
-          "verified": false
+          "source": "https://higgsfield.ai/posts/50ogWiu9kVYbWw3spQjWIR",
+          "verified": true
         },
         {
           "id": "soul-cinema",
@@ -58,12 +58,12 @@
         {
           "id": "soul-2-0",
           "name": "Soul 2.0",
-          "released": "2026-03",
+          "released": "2026-02",
           "status": "active",
           "open_weights": false,
           "notes": "Second-generation Soul image model for fashion and editorial imagery; sources disagree on the release date.",
-          "source": "https://higgsfield.ai/blog/SOUL-2.0-Realistic-AI-Image-Generator-for-Creative-Direction",
-          "verified": false
+          "source": "https://design-offset.com/20260220-higgsfield-soul-v2-0/",
+          "verified": true
         }
       ]
     }

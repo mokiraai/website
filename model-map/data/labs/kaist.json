@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "LLaMA-based model trained to iteratively revise its own answers with self-feedback.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/kaist-ai/selfee-13b-delta",
+          "verified": true
         }
       ]
     },

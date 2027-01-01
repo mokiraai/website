@@ -67,8 +67,8 @@
             "text-ada-001"
           ],
           "notes": "GPT-3 fine-tuned with human feedback to follow instructions, served as text-davinci-001.",
-          "source": "https://arxiv.org/abs/2203.02155",
-          "verified": false,
+          "source": "https://openai.com/index/instruction-following/",
+          "verified": true,
           "derived_from": [
             {
               "lab": "OpenAI",
@@ -89,8 +89,8 @@
             "text-davinci-003"
           ],
           "notes": "Completion models later labelled GPT-3.5; text-davinci-003 followed in November 2022 and both were shut down on 2024-01-04.",
-          "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/GPT-3",
+          "verified": true
         },
         {
           "id": "gpt-3-5-turbo",
@@ -103,8 +103,8 @@
             "gpt-3.5-turbo-instruct"
           ],
           "notes": "The chat model behind the original ChatGPT (launched 2022-11-30), released in the API in March 2023 and shut down on 2026-10-23.",
-          "source": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
-          "verified": false
+          "source": "https://techcrunch.com/2023/03/01/openai-launches-an-api-for-chatgpt-plus-dedicated-capacity-for-enterprise-customers",
+          "verified": true
         },
         {
           "id": "gpt-4",
@@ -123,15 +123,15 @@
         {
           "id": "davinci-002",
           "name": "davinci-002",
-          "released": "2023-08",
+          "released": "2023-08-22",
           "status": "retired",
           "open_weights": false,
           "variants": [
             "babbage-002"
           ],
           "notes": "Replacement GPT base completion models for the original GPT-3 engines, shut down on 2026-09-28.",
-          "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": false
+          "source": "https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/",
+          "verified": true
         },
         {
           "id": "gpt-4-turbo",
@@ -284,8 +284,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Extended-reasoning tier of GPT-5.2.",
-          "source": "https://developers.openai.com/api/docs/models/all",
-          "verified": false
+          "source": "https://openai.com/index/introducing-gpt-5-2/",
+          "verified": true
         },
         {
           "id": "gpt-5-3-instant",
@@ -543,7 +543,7 @@
           "open_weights": false,
           "notes": "o1 with more compute, launched with ChatGPT Pro and added to the API on 2025-03-19.",
           "source": "https://openai.com/index/introducing-chatgpt-pro/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "o3-mini",
@@ -623,8 +623,8 @@
             "code-cushman-001"
           ],
           "notes": "GPT-3 descendant fine-tuned on code that powered GitHub Copilot; API models shut down in March 2023 and January 2024.",
-          "source": "https://arxiv.org/abs/2107.03374",
-          "verified": false,
+          "source": "https://openai.com/index/openai-codex/",
+          "verified": true,
           "derived_from": [
             {
               "lab": "OpenAI",
@@ -652,7 +652,7 @@
           "open_weights": false,
           "notes": "Version of o3 optimised for software engineering that powered the Codex cloud agent at launch.",
           "source": "https://openai.com/index/introducing-codex/",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "OpenAI",
@@ -703,7 +703,7 @@
           "open_weights": false,
           "notes": "Long-running agentic coding model with compaction (API on 2025-12-04), shut down on 2026-07-23.",
           "source": "https://openai.com/index/gpt-5-1-codex-max/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "gpt-5-2-codex",
@@ -713,7 +713,7 @@
           "open_weights": false,
           "notes": "Coding-optimised GPT-5.2 (API on 2026-01-14), shut down on 2026-07-23.",
           "source": "https://openai.com/index/introducing-gpt-5-2-codex/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "gpt-5-3-codex",
@@ -723,7 +723,7 @@
           "open_weights": false,
           "notes": "Agentic coding model (API on 2026-02-24); deprecated with shutdown set for 2027-04-01.",
           "source": "https://openai.com/index/introducing-gpt-5-3-codex/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "gpt-5-3-codex-spark",
@@ -743,24 +743,24 @@
       "modality": "language",
       "models": [
         {
-          "id": "gpt-5-5-cyber",
-          "name": "GPT-5.5-Cyber",
-          "released": "2026",
-          "status": "legacy",
-          "open_weights": false,
-          "notes": "Preview cyber model (gpt-5.5-cyber-preview); shutdown set for 2027-02-01.",
-          "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": false
-        },
-        {
           "id": "gpt-5-4-cyber",
           "name": "GPT-5.4-Cyber",
           "released": "2026-04",
           "status": "retired",
           "open_weights": false,
           "notes": "Cyber-permissive GPT-5.4 variant for vetted defenders, shut down on 2026-10-01.",
-          "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": false
+          "source": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/",
+          "verified": true
+        },
+        {
+          "id": "gpt-5-5-cyber",
+          "name": "GPT-5.5-Cyber",
+          "released": "2026-05-07",
+          "status": "legacy",
+          "open_weights": false,
+          "notes": "Preview cyber model (gpt-5.5-cyber-preview); shutdown set for 2027-02-01.",
+          "source": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
+          "verified": true
         },
         {
           "id": "gpt-5-6-cyber",
@@ -830,8 +830,8 @@
             "gpt-oss-20b"
           ],
           "notes": "OpenAI's first open-weight language models since GPT-2, released under Apache 2.0.",
-          "source": "https://developers.openai.com/api/docs/models/all",
-          "verified": false
+          "source": "https://openai.com/index/introducing-gpt-oss/",
+          "verified": true
         },
         {
           "id": "gpt-oss-safeguard",
@@ -858,12 +858,12 @@
         {
           "id": "openai-privacy-filter",
           "name": "OpenAI Privacy Filter",
-          "released": "2026",
+          "released": "2026-04-22",
           "status": "active",
           "open_weights": true,
           "notes": "Open-weight model that detects and redacts personally identifiable information in text.",
-          "source": null,
-          "verified": false
+          "source": "https://openai.com/index/introducing-openai-privacy-filter/",
+          "verified": true
         }
       ]
     },
@@ -907,7 +907,7 @@
           "open_weights": true,
           "notes": "GPT-2-style transformer trained on pixel sequences, showing generative pre-training works for images.",
           "source": "https://openai.com/index/image-gpt/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dall-e",
@@ -916,8 +916,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "First text-to-image transformer from OpenAI; never released as a product.",
-          "source": "https://arxiv.org/abs/2102.12092",
-          "verified": false
+          "source": "https://openai.com/index/dall-e/",
+          "verified": true
         },
         {
           "id": "glide",
@@ -927,7 +927,7 @@
           "open_weights": true,
           "notes": "Text-guided diffusion model; only a small filtered checkpoint was released.",
           "source": "https://arxiv.org/abs/2112.10741",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dall-e-2",
@@ -936,8 +936,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Diffusion image generator built on CLIP latents, shut down on 2026-05-12.",
-          "source": "https://arxiv.org/abs/2204.06125",
-          "verified": false
+          "source": "https://fortune.com/2022/04/06/openai-dall-e-2-photorealistic-images-from-text-descriptions/",
+          "verified": true
         },
         {
           "id": "consistency-models",
@@ -947,7 +947,7 @@
           "open_weights": true,
           "notes": "One-step generative image models released with open checkpoints.",
           "source": "https://arxiv.org/abs/2303.01469",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dall-e-3",
@@ -956,8 +956,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Image generator integrated with ChatGPT (API on 2023-11-06), shut down on 2026-05-12.",
-          "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/DALL-E",
+          "verified": true
         },
         {
           "id": "gpt-image-1",
@@ -1059,8 +1059,8 @@
             "Sora Turbo"
           ],
           "notes": "Text-to-video model previewed in February 2024 and released to ChatGPT subscribers on 2024-12-09.",
-          "source": "https://openai.com/index/sora/",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Sora_(text-to-video_model)",
+          "verified": true
         },
         {
           "id": "sora-2",
@@ -1070,7 +1070,7 @@
           "open_weights": false,
           "notes": "Video model with synchronised audio launched with the Sora app; app discontinued 2026-03-24 and API shut down 2026-09-24.",
           "source": "https://openai.com/index/sora-2/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sora-2-pro",
@@ -1097,7 +1097,7 @@
           "open_weights": false,
           "notes": "Transformer that generates multi-instrument MIDI music.",
           "source": "https://openai.com/index/musenet/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "jukebox",
@@ -1107,7 +1107,7 @@
           "open_weights": true,
           "notes": "Raw-audio music generation model with singing, released with code and weights.",
           "source": "https://arxiv.org/abs/2005.00341",
-          "verified": false
+          "verified": true
         },
         {
           "id": "whisper",
@@ -1122,8 +1122,8 @@
             "whisper-1"
           ],
           "notes": "Open-source multilingual speech recognition model; the hosted whisper-1 is deprecated with shutdown set for 2027-02-26.",
-          "source": "https://arxiv.org/abs/2212.04356",
-          "verified": false
+          "source": "https://openai.com/index/whisper/",
+          "verified": true
         },
         {
           "id": "tts-1",
@@ -1146,7 +1146,7 @@
           "open_weights": false,
           "notes": "Voice-cloning model from a 15-second sample, shared only with a small group of partners.",
           "source": "https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "gpt-4o-realtime",
@@ -1377,8 +1377,8 @@
             "code-search-*-001"
           ],
           "notes": "text-similarity, text-search and code-search embedding models built on GPT-3 engines, shut down on 2024-01-04.",
-          "source": "https://developers.openai.com/api/docs/deprecations",
-          "verified": false
+          "source": "https://openai.com/index/introducing-text-and-code-embeddings/",
+          "verified": true
         },
         {
           "id": "text-embedding-ada-002",
@@ -1387,8 +1387,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Single unified embedding model that replaced the five first-generation families.",
-          "source": "https://developers.openai.com/api/docs/models/all",
-          "verified": false
+          "source": "https://openai.com/index/new-and-improved-embedding-model/",
+          "verified": true
         },
         {
           "id": "text-embedding-3-small",
@@ -1429,8 +1429,8 @@
             "ViT-L/14"
           ],
           "notes": "Contrastive image-text model enabling zero-shot classification, released with open weights.",
-          "source": "https://arxiv.org/abs/2103.00020",
-          "verified": false
+          "source": "https://openai.com/index/clip/",
+          "verified": true
         }
       ]
     },
@@ -1447,7 +1447,7 @@
           "open_weights": true,
           "notes": "Text-to-3D point cloud diffusion model with open weights.",
           "source": "https://arxiv.org/abs/2212.08751",
-          "verified": false
+          "verified": true
         },
         {
           "id": "shap-e",
@@ -1457,7 +1457,7 @@
           "open_weights": true,
           "notes": "Text-to-3D model generating implicit functions, with open weights.",
           "source": "https://arxiv.org/abs/2305.02463",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -1473,8 +1473,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Reinforcement-learning system that defeated the Dota 2 world champions in 2019.",
-          "source": "https://arxiv.org/abs/1912.06680",
-          "verified": false
+          "source": "https://openai.com/index/openai-five/",
+          "verified": true
         },
         {
           "id": "vpt",
@@ -1484,7 +1484,7 @@
           "open_weights": true,
           "notes": "Minecraft agent trained on unlabeled video, released with open weights.",
           "source": "https://arxiv.org/abs/2206.11795",
-          "verified": false
+          "verified": true
         },
         {
           "id": "computer-using-agent",
@@ -1496,8 +1496,8 @@
             "computer-use-preview"
           ],
           "notes": "Model behind Operator, exposed in the API as computer-use-preview on 2025-03-11 and shut down on 2026-07-23.",
-          "source": "https://developers.openai.com/api/docs/changelog",
-          "verified": false
+          "source": "https://openai.com/index/computer-using-agent/",
+          "verified": true
         }
       ]
     },

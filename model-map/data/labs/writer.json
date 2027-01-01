@@ -126,8 +126,8 @@
             "palmyra-x-004"
           ],
           "notes": "Flagship with tool calling and 128k context, also known as Palmyra X 004.",
-          "source": "https://writer.com/llms/palmyra-x-004/",
-          "verified": false
+          "source": "https://www.businesswire.com/news/home/20241009659164/en",
+          "verified": true
         },
         {
           "id": "palmyra-x5",
@@ -136,8 +136,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Flagship with a 1M-token context window for agents, launched alongside Amazon Bedrock availability.",
-          "source": null,
-          "verified": false
+          "source": "https://writer.com/blog/long-context-palmyra-x5/",
+          "verified": true
         },
         {
           "id": "palmyra-x6",
@@ -185,8 +185,8 @@
             "Palmyra-Med-70B-32K"
           ],
           "notes": "70B medical model; API access ended July 2026 while weights remain on Hugging Face.",
-          "source": "https://huggingface.co/Writer/Palmyra-Med-70B",
-          "verified": false
+          "source": "https://writer.com/blog/palmyra-med-fin-models/",
+          "verified": true
         },
         {
           "id": "palmyra-fin",
@@ -208,8 +208,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Model tuned for creative ideation and writing.",
-          "source": "https://huggingface.co/Writer/Palmyra-Creative",
-          "verified": false
+          "source": "https://siliconangle.com/2024/12/17/writer-launches-palmyra-creative-address-creativity-gaps-existing-ai-models/",
+          "verified": true
         },
         {
           "id": "palmyra-vision",

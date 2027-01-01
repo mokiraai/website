@@ -23,7 +23,7 @@
           ],
           "notes": "LoRA assistant model trained on GPT-3.5-Turbo generations that launched the GPT4All local-LLM project.",
           "source": "https://github.com/nomic-ai/gpt4all",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -183,8 +183,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Vision encoder aligned to the Nomic Embed Text latent space.",
-          "source": "https://huggingface.co/nomic-ai/nomic-embed-vision-v1",
-          "verified": false
+          "source": "https://nomic.ai/news/nomic-embed-vision",
+          "verified": true
         },
         {
           "id": "nomic-embed-vision-v1-5",
@@ -207,8 +207,8 @@
             "7b"
           ],
           "notes": "Dense embeddings for interleaved text and document images.",
-          "source": "https://huggingface.co/nomic-ai/nomic-embed-multimodal-7b",
-          "verified": false
+          "source": "https://nomic.ai/news/nomic-embed-multimodal",
+          "verified": true
         },
         {
           "id": "colnomic-embed-multimodal",
@@ -221,8 +221,8 @@
             "7b"
           ],
           "notes": "Multi-vector late-interaction embeddings for visual documents.",
-          "source": "https://huggingface.co/nomic-ai/colnomic-embed-multimodal-7b",
-          "verified": false
+          "source": "https://nomic.ai/news/nomic-embed-multimodal",
+          "verified": true
         }
       ]
     },

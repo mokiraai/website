@@ -37,7 +37,7 @@
           "open_weights": true,
           "notes": "unCLIP-based text-to-image model from Kakao Brain.",
           "source": "https://github.com/kakaobrain/karlo",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "kanana",
           "name": "Kanana",
-          "released": "2024-10-22",
+          "released": "2024-10-23",
           "status": "legacy",
           "open_weights": false,
           "variants": [
@@ -58,8 +58,8 @@
             "Kanana Nano"
           ],
           "notes": "In-house model line-up (Flag, Essence, Nano) unveiled at if(kakaoAI) 2024.",
-          "source": "https://arxiv.org/abs/2502.18934",
-          "verified": false
+          "source": "https://www.asiae.co.kr/en/article/2024102309222600348",
+          "verified": true
         },
         {
           "id": "kanana-nano-2-1b",
@@ -68,8 +68,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "First open-weight Kanana model.",
-          "source": "https://huggingface.co/kakaocorp/kanana-nano-2.1b-instruct",
-          "verified": false
+          "source": "https://www.asiae.co.kr/en/article/2025022712224652216",
+          "verified": true
         },
         {
           "id": "kanana-safeguard",
@@ -79,7 +79,7 @@
           "open_weights": true,
           "notes": "Open guardrail models for Korean harmful-content detection.",
           "source": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
-          "verified": false
+          "verified": true
         },
         {
           "id": "kanana-o",
@@ -92,8 +92,8 @@
             "Kanana-v"
           ],
           "notes": "Integrated omnimodal model handling text, speech and images; its speech generation was upgraded in August 2026.",
-          "source": "https://www.kakaocorp.com/page/detail/12101",
-          "verified": false
+          "source": "https://www.koreatimes.co.kr/amp/business/tech-science/20250501/kakao-offers-glimpse-into-its-ai-models-performance",
+          "verified": true
         },
         {
           "id": "kanana-1-5",
@@ -107,7 +107,7 @@
           ],
           "notes": "Four models released as open source under a commercial-use licence.",
           "source": "https://www.kakaocorp.com/page/detail/11654",
-          "verified": false
+          "verified": true
         },
         {
           "id": "kanana-1-5-v-3b",
@@ -117,7 +117,7 @@
           "open_weights": true,
           "notes": "Open lightweight multimodal model.",
           "source": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct",
-          "verified": false
+          "verified": true
         },
         {
           "id": "kanana-2",

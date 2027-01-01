@@ -110,7 +110,7 @@
           "open_weights": true,
           "notes": "Fast feed-forward single-image 3D reconstruction model released jointly with Stability AI under the MIT licence.",
           "source": "https://arxiv.org/abs/2403.02151",
-          "verified": false
+          "verified": true
         },
         {
           "id": "triposg",

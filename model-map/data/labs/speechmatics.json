@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Self-supervised speech-to-text model that claimed leading accuracy across accents.",
-          "source": null,
-          "verified": false
+          "source": "https://www.speechmatics.com/company/articles-and-news/introducing-ursa-the-worlds-most-accurate-speech-to-text",
+          "verified": true
         },
         {
           "id": "ursa-2",
@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Accuracy update across more than 50 languages.",
-          "source": null,
-          "verified": false
+          "source": "https://speechmatics.com/company/articles-and-news/ursa-2-elevating-speech-recognition-across-52-languages",
+          "verified": true
         }
       ]
     },
@@ -76,12 +76,12 @@
         {
           "id": "linden",
           "name": "Linden",
-          "released": "2026-08",
+          "released": "2026-09-17",
           "status": "active",
           "open_weights": false,
           "notes": "Model behind Agent STT, tuned for semantic accuracy in voice-agent conversations.",
           "source": "https://www.techdogs.com/tech-news/globe-newswire/speechmatics-launches-agent-stt-for-the-speech-errors-that-derail-voice-agents",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -98,7 +98,7 @@
           "open_weights": false,
           "notes": "Medical transcription model.",
           "source": "https://speechmatics.featurebase.app/en/changelog",
-          "verified": false
+          "verified": true
         }
       ]
     }

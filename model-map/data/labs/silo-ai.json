@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open Finnish-English model trained on the LUMI supercomputer with TurkuNLP and HPLT.",
-          "source": "https://huggingface.co/LumiOpen/Poro-34B",
-          "verified": false
+          "source": "https://www.amd.com/en/blogs/2023/poro-a-family-of-open-models-that-bring-european-languages-to-the-frontier.html",
+          "verified": true
         },
         {
           "id": "poro-2",
@@ -34,7 +34,7 @@
           ],
           "notes": "Finnish models made by continued pretraining of Llama 3.1 8B and Llama 3.3 70B.",
           "source": "https://www.amd.com/en/blogs/2025/silo-ai-continued-pretraining-provides-blueprint-for-gla.html",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",

@@ -26,7 +26,7 @@
           ],
           "notes": "First in-house search-grounded LLMs offered through pplx-api.",
           "source": "https://www.perplexity.ai/hub/blog/introducing-pplx-online-llms",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Mistral AI",
@@ -76,7 +76,7 @@
             "llama-3-sonar-large-32k"
           ],
           "notes": "Sonar models rebuilt on Llama 3 with 32k context.",
-          "source": null,
+          "source": "https://docs.perplexity.ai/changelog/changelog",
           "verified": false
         },
         {
@@ -91,8 +91,8 @@
             "llama-3.1-sonar-huge-128k-online"
           ],
           "notes": "Sonar online models based on Llama 3.1 in small, large and huge sizes.",
-          "source": null,
-          "verified": false
+          "source": "https://docs.perplexity.ai/changelog/changelog",
+          "verified": true
         },
         {
           "id": "sonar",
@@ -102,7 +102,7 @@
           "open_weights": false,
           "notes": "Lightweight search-grounded answer model; moved to the Agent API when Sonar chat completions were shut down in September 2026.",
           "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sonar-pro",
@@ -112,7 +112,7 @@
           "open_weights": false,
           "notes": "Larger search-grounded model with more citations and a bigger context window.",
           "source": "https://www.perplexity.ai/hub/blog/introducing-the-sonar-pro-api",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sonar-reasoning",
@@ -121,8 +121,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Search-grounded chain-of-thought model, removed from the API on 15 December 2025.",
-          "source": "https://docs.perplexity.ai/changelog/changelog",
-          "verified": false
+          "source": "https://openrouter.ai/perplexity/sonar-reasoning",
+          "verified": true
         },
         {
           "id": "sonar-reasoning-pro",
@@ -151,14 +151,14 @@
           "status": "retired",
           "open_weights": true,
           "notes": "Post-trained DeepSeek-R1 intended to remove Chinese-government censorship, released with open weights.",
-          "source": "https://www.perplexity.ai/hub/blog/open-sourcing-r1-1776",
-          "verified": false,
+          "source": "https://huggingface.co/perplexity-ai/r1-1776",
+          "verified": true,
           "derived_from": [
             {
               "lab": "DeepSeek",
               "name": "DeepSeek-R1",
               "relation": "fine-tune",
-              "source": "https://www.perplexity.ai/hub/blog/open-sourcing-r1-1776"
+              "source": "https://huggingface.co/perplexity-ai/r1-1776"
             }
           ]
         }

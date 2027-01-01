@@ -23,8 +23,8 @@
             "voyage-lite-01-instruct"
           ],
           "notes": "First Voyage embedding model.",
-          "source": null,
-          "verified": false
+          "source": "https://blog.voyageai.com/2023/10/29/voyage-embeddings/",
+          "verified": true
         },
         {
           "id": "voyage-02",
@@ -59,8 +59,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Multilingual retrieval embedding model.",
-          "source": null,
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/06/10/voyage-multilingual-2-multilingual-embedding-model/",
+          "verified": true
         },
         {
           "id": "voyage-3",
@@ -72,8 +72,8 @@
             "voyage-3-lite"
           ],
           "notes": "Third generation with lower cost and 32k context.",
-          "source": null,
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/09/18/voyage-3/",
+          "verified": true
         },
         {
           "id": "voyage-3-large",
@@ -82,8 +82,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Large third-generation model with Matryoshka and quantisation-aware training.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2025/01/07/voyage-3-large/",
+          "verified": true
         },
         {
           "id": "voyage-3-5",
@@ -145,8 +145,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Code-retrieval embedding model.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/",
+          "verified": true
         },
         {
           "id": "voyage-law-2",
@@ -155,8 +155,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Legal-domain embedding model.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/",
+          "verified": true
         },
         {
           "id": "voyage-finance-2",
@@ -165,8 +165,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Finance-domain embedding model.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/",
+          "verified": true
         },
         {
           "id": "voyage-code-3",
@@ -175,8 +175,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Code-retrieval model with flexible dimensions and quantisation.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/12/04/voyage-code-3/",
+          "verified": true
         },
         {
           "id": "voyage-code-4",
@@ -202,8 +202,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Chunk embeddings that capture full-document context.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2025/07/23/voyage-context-3/",
+          "verified": true
         },
         {
           "id": "voyage-context-4",
@@ -229,8 +229,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Embeds interleaved text and images such as document screenshots.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/11/12/voyage-multimodal-3/",
+          "verified": true
         },
         {
           "id": "voyage-multimodal-3-5",
@@ -256,8 +256,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First Voyage reranker.",
-          "source": null,
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/03/15/boosting-your-search-and-rag-with-voyages-rerankers/",
+          "verified": true
         },
         {
           "id": "rerank-1",
@@ -266,8 +266,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Higher-accuracy first-generation reranker.",
-          "source": null,
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/05/29/voyage-rerank-1-cutting-edge-general-purpose-and-multilingual-reranker/",
+          "verified": true
         },
         {
           "id": "rerank-2",
@@ -279,8 +279,8 @@
             "rerank-2-lite"
           ],
           "notes": "Second-generation multilingual rerankers.",
-          "source": "https://www.mongodb.com/docs/voyageai/models/lifecycle/",
-          "verified": false
+          "source": "https://blog.voyageai.com/2024/09/30/rerank-2/",
+          "verified": true
         },
         {
           "id": "rerank-2-5",

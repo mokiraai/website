@@ -50,7 +50,7 @@
           ],
           "notes": "Second generation trained with synthetic data, with open 1B and 8B models and hosted 2.0/2.1 Prime.",
           "source": "https://huggingface.co/pfnet/plamo-2-1b",
-          "verified": false
+          "verified": true
         },
         {
           "id": "plamo-translate",
@@ -60,7 +60,7 @@
           "open_weights": true,
           "notes": "Translation-specialised open model later adopted by Japan's government AI project.",
           "source": "https://huggingface.co/pfnet/plamo-2-translate",
-          "verified": false
+          "verified": true
         },
         {
           "id": "plamo-3-nict",

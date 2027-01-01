@@ -35,8 +35,8 @@
             "WenSu"
           ],
           "notes": "First WuDao suite with WenYuan, WenLan, WenHui and WenSu models.",
-          "source": null,
-          "verified": false
+          "source": "https://hub.baai.ac.cn/view/7096",
+          "verified": true
         },
         {
           "id": "wudao-2-0",
@@ -45,8 +45,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "1.75-trillion-parameter multimodal model announced at the BAAI Conference.",
-          "source": null,
-          "verified": false
+          "source": "https://hub.baai.ac.cn/view/8375",
+          "verified": true
         },
         {
           "id": "aquila",

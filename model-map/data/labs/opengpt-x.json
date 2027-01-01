@@ -19,8 +19,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Open 7B model trained from scratch on all 24 official EU languages with a multilingual tokenizer.",
-          "source": "https://arxiv.org/abs/2410.03730",
-          "verified": false
+          "source": "https://www.iais.fraunhofer.de/en/press-events/press-releases/press-release-241126.html",
+          "verified": true
         }
       ]
     }

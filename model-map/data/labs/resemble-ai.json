@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open-source speech denoiser and enhancer.",
-          "source": "https://github.com/resemble-ai/resemble-enhance",
-          "verified": false
+          "source": "https://pypi.org/project/resemble-enhance/",
+          "verified": true
         }
       ]
     },
@@ -32,12 +32,12 @@
         {
           "id": "detect-2b",
           "name": "DETECT-2B",
-          "released": "2024",
+          "released": "2024-06-28",
           "status": "legacy",
           "open_weights": false,
           "notes": "Deepfake audio detection model.",
-          "source": null,
-          "verified": false
+          "source": "https://www.resemble.ai/resources/detect-2b-our-new-foundation-model-with-support-for-multilingual-deepfake-detection",
+          "verified": true
         }
       ]
     },
@@ -53,8 +53,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "MIT-licensed zero-shot text-to-speech model with emotion exaggeration control and built-in watermarking.",
-          "source": "https://huggingface.co/ResembleAI/chatterbox",
-          "verified": false
+          "source": "https://github.com/resemble-ai/chatterbox",
+          "verified": true
         },
         {
           "id": "chatterbox-multilingual",
@@ -63,8 +63,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Extended Chatterbox to 23 languages.",
-          "source": "https://huggingface.co/ResembleAI/chatterbox",
-          "verified": false
+          "source": "https://github.com/resemble-ai/chatterbox",
+          "verified": true
         },
         {
           "id": "chatterbox-turbo",
@@ -74,7 +74,7 @@
           "open_weights": true,
           "notes": "350M-parameter English model with one-step decoding and paralinguistic tags.",
           "source": "https://huggingface.co/ResembleAI/chatterbox-turbo",
-          "verified": false
+          "verified": true
         },
         {
           "id": "chatterbox-multilingual-v3",
@@ -121,7 +121,7 @@
           "open_weights": true,
           "notes": "English-only expressive voice model.",
           "source": "https://www.resemble.ai/resources/dramabox-tts-saving-drama-for-the-performance-not-the-security-review",
-          "verified": false
+          "verified": true
         }
       ]
     }

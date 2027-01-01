@@ -35,7 +35,7 @@
         {
           "id": "eurovlm",
           "name": "EuroVLM",
-          "released": "2025",
+          "released": "2025-06",
           "status": "preview",
           "open_weights": true,
           "variants": [
@@ -43,8 +43,8 @@
             "EuroVLM-9B-Preview"
           ],
           "notes": "Preview vision-language versions of EuroLLM.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/utter-project/EuroVLM-9B-Preview",
+          "verified": true
         },
         {
           "id": "eurollm-22b",

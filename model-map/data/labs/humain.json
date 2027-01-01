@@ -32,12 +32,12 @@
         {
           "id": "humain-m3",
           "name": "humain-m3",
-          "released": "2026",
+          "released": "2026-09",
           "status": "preview",
           "open_weights": false,
           "notes": "Roughly 428B mixture-of-experts Arabic frontier model commissioned by Humain and developed by MiniMax, in research preview on Humain Node; sources disagree on the date.",
           "source": "https://www.zawya.com/en/special-coverage/technology-telecom/humain-unveils-frontier-arabic-language-model-developed-by-minimax-478057",
-          "verified": false
+          "verified": true
         }
       ]
     }

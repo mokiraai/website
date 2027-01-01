@@ -59,7 +59,7 @@
           ],
           "notes": "Widely used passage rerankers trained on MS MARCO.",
           "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
-          "verified": false
+          "verified": true
         },
         {
           "id": "all-minilm-l6-v2",
@@ -72,7 +72,7 @@
           ],
           "notes": "Tiny general-purpose embedding model trained on over 1 billion pairs, among the most downloaded models on Hugging Face.",
           "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Microsoft",
@@ -90,7 +90,7 @@
           "open_weights": true,
           "notes": "Higher-quality general-purpose embedding model from the same 1B-pair training effort.",
           "source": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Microsoft",
@@ -112,7 +112,7 @@
           ],
           "notes": "Semantic-search models trained on 215M question-answer pairs.",
           "source": "https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1",
-          "verified": false
+          "verified": true
         },
         {
           "id": "static-retrieval-mrl-en-v1",
@@ -124,8 +124,8 @@
             "static-similarity-mrl-multilingual-v1"
           ],
           "notes": "Static embedding model running hundreds of times faster on CPU than transformer encoders.",
-          "source": "https://huggingface.co/sentence-transformers/static-retrieval-mrl-en-v1",
-          "verified": false
+          "source": "https://huggingface.co/blog/static-embeddings",
+          "verified": true
         }
       ]
     }

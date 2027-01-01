@@ -15,12 +15,12 @@
         {
           "id": "evi-1",
           "name": "EVI 1",
-          "released": "2024-03-27",
+          "released": "2024-03",
           "status": "retired",
           "open_weights": false,
           "notes": "First empathic voice interface, which read vocal expression and answered in an emotionally matched voice.",
-          "source": null,
-          "verified": false
+          "source": "https://www.hume.ai/blog/series-b-evi-announcement",
+          "verified": true
         },
         {
           "id": "evi-2",
@@ -89,7 +89,7 @@
         {
           "id": "tada",
           "name": "TADA",
-          "released": "2026-03-11",
+          "released": "2026-03-10",
           "status": "active",
           "open_weights": true,
           "variants": [
@@ -97,8 +97,8 @@
             "TADA 3B"
           ],
           "notes": "Open-source speech-language model (Text-Acoustic Dual Alignment) that aligns text and audio tokens one-to-one.",
-          "source": "https://www.testingcatalog.com/tag/hume",
-          "verified": false
+          "source": "https://www.hume.ai/blog/opensource-tada",
+          "verified": true
         }
       ]
     },

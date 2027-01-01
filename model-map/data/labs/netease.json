@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Youdao's education-focused LLM.",
-          "source": null,
-          "verified": false
+          "source": "https://www.donews.com/news/detail/1/3617776.html",
+          "verified": true
         },
         {
           "id": "confucius-o1-14b",
@@ -92,8 +92,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open multi-voice, prompt-controlled TTS engine.",
-          "source": null,
-          "verified": false
+          "source": "https://github.com/netease-youdao/EmotiVoice",
+          "verified": true
         },
         {
           "id": "confucius4-tts",

@@ -29,8 +29,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Chat style model on the Character.AI platform, removed on 28 April 2026.",
-          "source": "https://www.roborhythms.com/character-ai-pulled-roar-soft-launch-april-2026/",
-          "verified": false
+          "source": "https://www.roborhythms.com/character-ai-chat-styles/",
+          "verified": true
         },
         {
           "id": "meow",
@@ -40,7 +40,7 @@
           "open_weights": false,
           "notes": "Fast chat style model, retired in May 2026.",
           "source": "https://www.roborhythms.com/character-ai-chat-styles/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "nyan",
@@ -50,7 +50,7 @@
           "open_weights": false,
           "notes": "Chat style model, retired in May 2026.",
           "source": "https://www.roborhythms.com/character-ai-chat-styles/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "soft-launch",
@@ -59,8 +59,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Chat style model moved to the legacy menu in April 2026 and reported as kept for c.ai+ subscribers.",
-          "source": "https://piunikaweb.com/2026/04/29/character-ai-soft-launch-removal-backlash/",
-          "verified": false
+          "source": "https://www.roborhythms.com/character-ai-chat-styles/",
+          "verified": true
         },
         {
           "id": "deepsqueak",
@@ -70,7 +70,7 @@
           "open_weights": false,
           "notes": "Larger flagship chat style model, later restricted to c.ai+ subscribers.",
           "source": "https://www.roborhythms.com/deepsqueak-character-ai/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pipsqueak",
@@ -80,7 +80,7 @@
           "open_weights": false,
           "notes": "Lighter sibling of DeepSqueak introduced in the August 2025 update.",
           "source": "https://www.roborhythms.com/pipsqueak-appears-in-character-ai/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pipsqueak-2",
@@ -105,8 +105,8 @@
             "ShortSqueak"
           ],
           "notes": "Reported default chat style for new chats, rolled out with a ShortSqueak style.",
-          "source": null,
-          "verified": false
+          "source": "https://www.roborhythms.com/character-ai-pipsqueak-3/",
+          "verified": true
         }
       ]
     },
@@ -118,32 +118,32 @@
         {
           "id": "avatarfx",
           "name": "AvatarFX",
-          "released": "2025-04",
+          "released": "2025-04-22",
           "status": "active",
           "open_weights": false,
           "notes": "Video generation model that animates characters from images, rolled out to users in June 2025.",
-          "source": "https://techcrunch.com/2025/06/02/chatbot-platform-character-ai-unveils-video-generation-social-feeds",
-          "verified": false
+          "source": "https://techcrunch.com/2025/04/22/character-ai-unveils-avatarfx-an-ai-video-model-to-create-lifelike-chatbots",
+          "verified": true
         },
         {
           "id": "talkingmachines",
           "name": "TalkingMachines",
-          "released": "2025-06",
+          "released": "2025-06-03",
           "status": "research",
           "open_weights": false,
           "notes": "Research model for real-time audio-driven FaceTime-style video generation.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2506.03099",
+          "verified": true
         },
         {
           "id": "ovi",
           "name": "Ovi",
-          "released": "2025-10",
+          "released": "2025-09-30",
           "status": "active",
           "open_weights": true,
           "notes": "Open-weights twin-backbone model generating synchronised video and audio.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2510.01284",
+          "verified": true
         }
       ]
     }

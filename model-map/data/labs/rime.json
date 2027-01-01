@@ -35,15 +35,15 @@
         {
           "id": "mist-v3",
           "name": "Mist v3",
-          "released": "2026-03",
+          "released": "2026-04-06",
           "status": "active",
           "open_weights": false,
           "variants": [
             "Mist v3 Omni"
           ],
           "notes": "Low-latency model serving English, French, German and Spanish.",
-          "source": "https://www.together.ai/models/rime-mist-v3",
-          "verified": false
+          "source": "https://docs.rime.ai/docs/changelog",
+          "verified": true
         }
       ]
     },
@@ -56,17 +56,17 @@
           "id": "arcana",
           "name": "Arcana",
           "released": "2025-04",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Expressive spoken-language model trained on conversational speech.",
-          "source": "https://venturebeat.com/ai/voice-ai-that-actually-converts-new-tts-model-boosts-sales-15-for-major-brands",
-          "verified": false
+          "source": "https://docs.rime.ai/docs/changelog",
+          "verified": true
         },
         {
           "id": "arcana-v2",
           "name": "Arcana v2",
           "released": "2025",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Multilingual update to Arcana.",
           "source": null,
@@ -75,15 +75,15 @@
         {
           "id": "arcana-v3",
           "name": "Arcana v3",
-          "released": "2026",
-          "status": "legacy",
+          "released": "2026-02-04",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "Arcana v3 Turbo"
           ],
           "notes": "Added native code-switching across ten languages.",
-          "source": "https://telnyx.com/release-notes/rime-arcana-v3-voices",
-          "verified": false
+          "source": "https://docs.rime.ai/docs/changelog",
+          "verified": true
         }
       ]
     },
@@ -99,8 +99,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Flagship model pairing an LLM backbone with a speech engine trained on full-duplex conversation.",
-          "source": "https://telnyx.com/release-notes/rime-coda-tts",
-          "verified": false
+          "source": "https://docs.rime.ai/docs/changelog",
+          "verified": true
         },
         {
           "id": "coda-v2",

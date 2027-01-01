@@ -24,8 +24,8 @@
             "moonshot-v1-128k"
           ],
           "notes": "Moonshot's first chatbot and API model, notable for long 200K-character context handling.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Moonshot_AI",
+          "verified": true
         },
         {
           "id": "kimi-k0-math",
@@ -34,8 +34,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First Kimi reasoning model, focused on mathematics.",
-          "source": null,
-          "verified": false
+          "source": "https://globaltimes.cn/page/202411/1323248.shtml",
+          "verified": true
         },
         {
           "id": "kimi-k1",
@@ -44,8 +44,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Visual reasoning model that extended k0-math to images.",
-          "source": null,
-          "verified": false
+          "source": "https://en.tmtpost.com/news/7383172",
+          "verified": true
         },
         {
           "id": "kimi-k1-5",
@@ -54,8 +54,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Multimodal thinking model described in Moonshot's long-context RL scaling paper.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Moonshot_AI",
+          "verified": true
         }
       ]
     },

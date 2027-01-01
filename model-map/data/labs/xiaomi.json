@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Xiaomi's first in-house LLM, with 6.4B parameters.",
-          "source": null,
-          "verified": false
+          "source": "https://digitimes.com/news/a20230816PD207.html",
+          "verified": true
         },
         {
           "id": "milm2",
@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Second-generation model matrix from 0.3B to 30B for cloud and device.",
-          "source": null,
-          "verified": false
+          "source": "https://tech.ifeng.com/c/8eSHIFTHysE",
+          "verified": true
         }
       ]
     },
@@ -219,12 +219,12 @@
         {
           "id": "mimo-v2-5-tts",
           "name": "MiMo-V2.5-TTS",
-          "released": "2026",
+          "released": "2026-04-23",
           "status": "active",
           "open_weights": false,
           "notes": "Speech synthesis series in the V2.5 generation.",
-          "source": null,
-          "verified": false
+          "source": "https://mimo.mi.com/docs/en-US/updates/model",
+          "verified": true
         },
         {
           "id": "mimo-v2-tts",

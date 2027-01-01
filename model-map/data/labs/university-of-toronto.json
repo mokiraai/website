@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Deep CNN that won ImageNet 2012 and started the deep-learning era in vision.",
           "source": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
-          "verified": false
+          "verified": true
         }
       ]
     }

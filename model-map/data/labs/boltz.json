@@ -49,8 +49,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Proprietary protein design pipeline built on a protein-protein affinity model, offered via Boltz Lab and the Boltz API.",
-          "source": "https://latent.space/wiki/companies/boltz/",
-          "verified": false
+          "source": "https://latent.space/wiki/boltz/",
+          "verified": true
         },
         {
           "id": "boltzmol-1",
@@ -59,8 +59,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Proprietary generative small-molecule hit-finding pipeline.",
-          "source": "https://latent.space/wiki/companies/boltz/",
-          "verified": false
+          "source": "https://latent.space/wiki/boltz/",
+          "verified": true
         }
       ]
     }

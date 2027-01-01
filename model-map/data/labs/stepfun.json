@@ -30,7 +30,7 @@
         {
           "id": "step-2",
           "name": "Step-2",
-          "released": "2024-07-04",
+          "released": "2024-07",
           "status": "legacy",
           "open_weights": false,
           "variants": [
@@ -38,18 +38,18 @@
             "Step-2-mini"
           ],
           "notes": "Trillion-parameter MoE model announced in preview in March 2024 and released at WAIC.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/StepFun",
+          "verified": true
         },
         {
           "id": "step-1-5v",
           "name": "Step-1.5V",
-          "released": "2024-07-04",
+          "released": "2024-07",
           "status": "legacy",
           "open_weights": false,
           "notes": "Multimodal understanding upgrade with video input.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/StepFun",
+          "verified": true
         },
         {
           "id": "got-ocr-2-0",
@@ -79,12 +79,12 @@
         {
           "id": "step-r-mini",
           "name": "Step R-mini",
-          "released": "2025-01-20",
+          "released": "2025-01-16",
           "status": "legacy",
           "open_weights": false,
           "notes": "First StepFun reasoning model.",
-          "source": null,
-          "verified": false
+          "source": "https://news.aibase.com/news/14770",
+          "verified": true
         },
         {
           "id": "step-3",
@@ -156,12 +156,12 @@
         {
           "id": "step-1x",
           "name": "Step-1X",
-          "released": "2024-07-04",
+          "released": "2024-07",
           "status": "legacy",
           "open_weights": false,
           "notes": "Hosted text-to-image model.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/StepFun",
+          "verified": true
         },
         {
           "id": "step1x-edit",

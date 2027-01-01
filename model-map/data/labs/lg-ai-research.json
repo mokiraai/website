@@ -106,12 +106,12 @@
         {
           "id": "k-exaone-2-0",
           "name": "K-EXAONE 2.0",
-          "released": "2026",
+          "released": "2026-07-31",
           "status": "legacy",
           "open_weights": true,
           "notes": "750B second model of the sovereign AI project, described as Korea's largest; exact date not confirmed.",
           "source": "https://lg.co.kr/media/release/30411",
-          "verified": false
+          "verified": true
         },
         {
           "id": "k-exaone",
@@ -153,8 +153,8 @@
             "EXAONE Path 2.0"
           ],
           "notes": "Open pathology foundation model for whole-slide images, followed by 2.0 in 2025.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/LGAI-EXAONE/EXAONEPath",
+          "verified": true
         }
       ]
     }

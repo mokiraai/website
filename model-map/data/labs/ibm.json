@@ -19,8 +19,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Gerald Tesauro's self-play temporal-difference neural network that reached expert-level backgammon.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/TD-Gammon",
+          "verified": true
         },
         {
           "id": "deep-blue",
@@ -29,8 +29,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Chess system that defeated world champion Garry Kasparov in a six-game match.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+          "verified": true
         }
       ]
     },
@@ -46,8 +46,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Question-answering system that won Jeopardy! against human champions and gave its name to IBM's AI business.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/IBM_Watson",
+          "verified": true
         },
         {
           "id": "project-debater",
@@ -56,8 +56,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "System that debated human champions live by composing arguments from a large text corpus.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Project_Debater",
+          "verified": true
         },
         {
           "id": "slate",
@@ -94,8 +94,8 @@
             "granite-8b-japanese"
           ],
           "notes": "First Granite decoder models on watsonx.ai in chat and instruct versions.",
-          "source": null,
-          "verified": false
+          "source": "https://newsroom.ibm.com/2023-09-07-IBM-Advances-watsonx-AI-and-Data-Platform-with-Tech-Preview-for-watsonx-governance-and-Planned-Release-of-New-Models-and-Generative-AI-in-watsonx-data",
+          "verified": true
         },
         {
           "id": "granite-7b",
@@ -309,7 +309,7 @@
           ],
           "notes": "Open decoder-only code models from 3B to 34B trained on 116 programming languages.",
           "source": "https://arxiv.org/abs/2405.04324",
-          "verified": false
+          "verified": true
         },
         {
           "id": "granite-20b-function-calling",
@@ -551,7 +551,7 @@
           "open_weights": true,
           "notes": "256M document-conversion vision-language model developed by IBM Research with Hugging Face.",
           "source": "https://arxiv.org/abs/2503.11576",
-          "verified": false
+          "verified": true
         },
         {
           "id": "granite-docling-258m",
@@ -866,7 +866,7 @@
           "open_weights": true,
           "notes": "Chemical language model trained on over a billion SMILES strings for molecular property prediction.",
           "source": "https://arxiv.org/abs/2106.09553",
-          "verified": false
+          "verified": true
         },
         {
           "id": "granite-chem",

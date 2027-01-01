@@ -68,7 +68,7 @@
           ],
           "notes": "Small 1.5B and 4.5B Polish models.",
           "source": "https://arxiv.org/abs/2505.02550",
-          "verified": false
+          "verified": true
         },
         {
           "id": "bielik-v3",

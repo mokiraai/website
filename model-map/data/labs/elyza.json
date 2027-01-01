@@ -83,12 +83,12 @@
         {
           "id": "elyza-llm-diffusion",
           "name": "ELYZA-LLM-Diffusion",
-          "released": "2026-01",
-          "status": "research",
+          "released": "2026-01-16",
+          "status": "active",
           "open_weights": true,
           "notes": "Japanese text-diffusion language model; reported by a secondary source only.",
-          "source": "https://pdpspectra.com/blog/japan-llms-elyza-sakana-rinna-2026",
-          "verified": false
+          "source": "https://webtan.impress.co.jp/n/2026/01/19/52030",
+          "verified": true
         }
       ]
     }

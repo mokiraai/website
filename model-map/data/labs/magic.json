@@ -20,7 +20,7 @@
           "open_weights": false,
           "notes": "Prototype coding model with a 5M-token context window, shown via a waitlisted alpha.",
           "source": "https://magic.dev/blog/ltm-1",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ltm-2-mini",

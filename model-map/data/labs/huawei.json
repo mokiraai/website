@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Huawei Cloud's first Pangu pre-trained models for NLP and vision.",
-          "source": null,
-          "verified": false
+          "source": "https://www.huaweicloud.com/news/2021/20210425013658.html",
+          "verified": true
         },
         {
           "id": "pangu-alpha",
@@ -94,8 +94,8 @@
             "openPangu-Embedded-1B"
           ],
           "notes": "First open-sourced Pangu models: the 718B Ultra MoE and Embedded 1B and 7B.",
-          "source": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model",
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Huawei_PanGu",
+          "verified": true
         },
         {
           "id": "openpangu-r-72b-2512",

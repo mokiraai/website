@@ -111,7 +111,7 @@
           "open_weights": true,
           "notes": "Uncensored Mistral Small fine-tune made with Venice.ai and served there as Venice Uncensored.",
           "source": "https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Mistral AI",

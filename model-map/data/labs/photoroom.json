@@ -30,7 +30,7 @@
           "open_weights": true,
           "notes": "Apache 2.0 pixel-space text-to-image model that skips VAE compression.",
           "source": "https://www.photoroom.com/blog/prx-pixel-photoroom-s-open-source-pixel-space-image-model",
-          "verified": false
+          "verified": true
         }
       ]
     }

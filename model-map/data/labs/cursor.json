@@ -57,7 +57,7 @@
           "open_weights": false,
           "notes": "Tab model retrained with online reinforcement learning on accept/reject signals.",
           "source": "https://cursor.com/blog/tab-rl",
-          "verified": false
+          "verified": true
         }
       ]
     },

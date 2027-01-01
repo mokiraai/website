@@ -15,12 +15,12 @@
         {
           "id": "trida-7b",
           "name": "Trida-7B",
-          "released": "2025",
-          "status": "research",
+          "released": "2025-11",
+          "status": "active",
           "open_weights": true,
           "notes": "Diffusion-based language model experiment; details not confirmed.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/trillionlabs/Trida-7B-Preview",
+          "verified": true
         },
         {
           "id": "trillion-7b-preview",
@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Korean-centric multilingual model trained with cross-lingual document attention.",
-          "source": "https://arxiv.org/abs/2504.15431",
-          "verified": false
+          "source": "https://huggingface.co/trillionlabs/Trillion-7B-preview",
+          "verified": true
         },
         {
           "id": "tri-21b",
@@ -43,17 +43,17 @@
           ],
           "notes": "21B from-scratch Korean model, alongside a refreshed Tri-7B.",
           "source": "https://huggingface.co/trillionlabs/Tri-21B",
-          "verified": false
+          "verified": true
         },
         {
           "id": "tri-70b-preview-sft",
           "name": "Tri-70B-preview-SFT",
-          "released": "2025-09",
+          "released": "2025-08",
           "status": "preview",
           "open_weights": true,
           "notes": "Preview checkpoint of a 70B model.",
-          "source": "https://huggingface.co/collections/trillionlabs/tri-series",
-          "verified": false
+          "source": "https://huggingface.co/trillionlabs/Tri-70B-preview-SFT",
+          "verified": true
         },
         {
           "id": "tri-21b-think",

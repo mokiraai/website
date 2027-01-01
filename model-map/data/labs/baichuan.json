@@ -39,8 +39,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First closed model, integrating search augmentation.",
-          "source": null,
-          "verified": false
+          "source": "https://pandaily.com/baichuan-unveils-3rd-large-model-wang-xiaochuan-emphasizes-wide-access-potential/",
+          "verified": true
         },
         {
           "id": "baichuan-2",
@@ -63,8 +63,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Long-context closed model with a 192K window.",
-          "source": null,
-          "verified": false
+          "source": "https://pandaily.com/baichuan-launches-the-model-with-the-worlds-longest-context-window-baichuan2-192k",
+          "verified": true
         },
         {
           "id": "baichuan-3",
@@ -73,8 +73,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Closed model emphasising Chinese and medical tasks.",
-          "source": null,
-          "verified": false
+          "source": "https://pandaily.com/?p=163345",
+          "verified": true
         },
         {
           "id": "baichuan-4",
@@ -87,8 +87,8 @@
             "Baichuan4-Air"
           ],
           "notes": "Closed flagship released with the Baixiaoying assistant.",
-          "source": null,
-          "verified": false
+          "source": "https://ca.finance.yahoo.com/news/chinese-start-baichuan-debuts-ai-093000023.html",
+          "verified": true
         },
         {
           "id": "baichuan-omni",

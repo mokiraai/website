@@ -62,12 +62,12 @@
         {
           "id": "pharia-1-embedding-4608-control",
           "name": "Pharia-1-Embedding-4608-control",
-          "released": "2024-12",
+          "released": "2024-11",
           "status": "legacy",
           "open_weights": true,
           "notes": "Instructable embedding model built on Pharia-1-LLM.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/Aleph-Alpha/Pharia-1-Embedding-4608-control",
+          "verified": true
         },
         {
           "id": "t-free-hat",
@@ -76,8 +76,8 @@
           "status": "research",
           "open_weights": true,
           "notes": "Tokenizer-free hierarchical autoregressive transformer architecture announced with AMD and Schwarz Digits.",
-          "source": "https://heise.de/-10252393",
-          "verified": false
+          "source": "https://arxiv.org/abs/2501.10322",
+          "verified": true
         }
       ]
     },
@@ -93,7 +93,7 @@
           "status": "active",
           "open_weights": true,
           "notes": "Open-weight Apache 2.0 reasoning model aimed at government and regulated industries, Aleph Alpha's first LLM release since 2024.",
-          "source": "https://the-decoder.com/aleph-alpha-releases-kolibri-an-open-weight-model-that-makes-the-case-for-european-ai-sovereignty/",
+          "source": "https://www.testingcatalog.com/aleph-alpha-releases-open-weight-kolibri-with-1m-context",
           "verified": true
         }
       ]

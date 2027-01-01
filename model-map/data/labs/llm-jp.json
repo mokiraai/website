@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "First open Japanese model from the cross-institution LLM-jp collaboration.",
           "source": "https://huggingface.co/llm-jp/llm-jp-13b-v1.0",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llm-jp-3",
@@ -36,7 +36,7 @@
           ],
           "notes": "Apache 2.0 Japanese models from 150M up to 172B parameters.",
           "source": "https://huggingface.co/llm-jp/llm-jp-3-13b",
-          "verified": false
+          "verified": true
         },
         {
           "id": "llm-jp-4",

@@ -24,7 +24,7 @@
             "Mimi codec"
           ],
           "notes": "Full-duplex real-time speech-to-speech dialogue model, demoed in July 2024 and open-sourced in September 2024 with the Mimi codec.",
-          "source": "https://arxiv.org/abs/2410.00037",
+          "source": "https://kyutai.org/blog/2024-07-03-meet-moshi",
           "verified": true
         },
         {
@@ -61,7 +61,7 @@
           "status": "active",
           "open_weights": true,
           "notes": "3B simultaneous translation model trained without word-level aligned data using reinforcement learning.",
-          "source": "https://www.marktechpost.com/2026/02/13/kyutai-releases-hibiki-zero-a3b-parameter-simultaneous-speech-to-speech-translation-model-using-grpo-reinforcement-learning-without-any-word-level-aligned-data/",
+          "source": "https://kyutai.org/blog/2026-02-12-hibiki-zero",
           "verified": true
         }
       ]
@@ -81,8 +81,8 @@
             "Helium 1 preview"
           ],
           "notes": "2B multilingual text model for edge devices, previewed in January 2025 and finalised in April 2025.",
-          "source": "https://huggingface.co/kyutai/helium-1-2b",
-          "verified": false
+          "source": "https://kyutai.org/blog/2025-01-13-helium/",
+          "verified": true
         }
       ]
     },
@@ -94,12 +94,12 @@
         {
           "id": "unmute",
           "name": "Unmute",
-          "released": "2025-05",
+          "released": "2025-05-22",
           "status": "active",
           "open_weights": true,
           "notes": "Modular voice system wrapping any text LLM with Kyutai's streaming STT and TTS, open-sourced in July 2025.",
-          "source": "https://unmute.sh",
-          "verified": false
+          "source": "https://kyutai.org/blog/2025-05-22-unmute/",
+          "verified": true
         },
         {
           "id": "kyutai-stt",
@@ -112,7 +112,7 @@
             "stt-2.6b-en"
           ],
           "notes": "Streaming speech-to-text models with semantic voice activity detection.",
-          "source": "https://kyutai.org/2025/06/19/stt-open-source.html",
+          "source": "https://kyutai.org/blog/2025-06-19-stt-open-source",
           "verified": true
         },
         {
@@ -122,8 +122,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Streaming text-to-speech model that starts speaking before the full text is known.",
-          "source": "https://kyutai.org/tts/",
-          "verified": false
+          "source": "https://kyutai.org/blog/2025-07-03-kyutai-tts-1-6b/",
+          "verified": true
         },
         {
           "id": "pocket-tts",
@@ -138,22 +138,22 @@
         {
           "id": "muscriptor",
           "name": "MuScriptor",
-          "released": "2026-07",
+          "released": "2026-07-10",
           "status": "active",
           "open_weights": true,
           "notes": "Open-weight model transcribing multi-instrument music to MIDI, developed with Mirelo.",
-          "source": null,
-          "verified": false
+          "source": "https://kyutai.org/blog/2026-07-10-muscriptor/",
+          "verified": true
         },
         {
           "id": "voice-of-reason",
           "name": "Voice of Reason",
-          "released": "2026-09",
+          "released": "2026-09-16",
           "status": "research",
           "open_weights": true,
           "notes": "Speech-native maths reasoning models that skip the text LLM.",
-          "source": "https://runtimewire.com/article/kyutai-voice-of-reason-speech-native-math-models",
-          "verified": false
+          "source": "https://arxiv.org/abs/2609.18677",
+          "verified": true
         }
       ]
     },
@@ -165,12 +165,12 @@
         {
           "id": "reki",
           "name": "REKI",
-          "released": "2026-10",
+          "released": "2026-10-16",
           "status": "research",
           "open_weights": true,
           "notes": "2.4B vision-language-action model for robotics released under a non-commercial licence.",
-          "source": "https://www.llmreference.com/model-family/reki",
-          "verified": false
+          "source": "https://kyutai.org/reki/",
+          "verified": true
         }
       ]
     },
@@ -182,12 +182,12 @@
         {
           "id": "aura",
           "name": "AURA",
-          "released": "2026-11",
+          "released": "2026-11-20",
           "status": "research",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Streaming audio-driven avatar model in 1.3B and 5B sizes.",
-          "source": null,
-          "verified": false
+          "source": "https://kyutai.org/blog/2026-11-20-aura/",
+          "verified": true
         }
       ]
     }

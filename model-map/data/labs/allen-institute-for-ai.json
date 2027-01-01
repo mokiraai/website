@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Deep contextualised word representations from a bidirectional LSTM language model, a precursor of the pretrain-then-transfer era.",
           "source": "https://arxiv.org/abs/1802.05365",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -37,7 +37,7 @@
           "open_weights": true,
           "notes": "BERT-architecture encoder pretrained on 1.14M scientific papers from Semantic Scholar.",
           "source": "https://arxiv.org/abs/1903.10676",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "notes": "Generator and detector of neural fake news built on a GPT-2-style architecture.",
           "source": "https://arxiv.org/abs/1905.12616",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -76,7 +76,7 @@
           "open_weights": true,
           "notes": "Commonsense transformers that generate knowledge-graph tuples for ATOMIC and ConceptNet.",
           "source": "https://arxiv.org/abs/1906.05317",
-          "verified": false
+          "verified": true
         },
         {
           "id": "delphi",
@@ -86,7 +86,7 @@
           "open_weights": false,
           "notes": "Research prototype trained to output descriptive moral judgements on everyday situations.",
           "source": "https://arxiv.org/abs/2110.07574",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -108,7 +108,7 @@
           ],
           "notes": "Transformer with linear-scaling sparse attention for long documents, with an encoder-decoder LED variant.",
           "source": "https://arxiv.org/abs/2004.05150",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -133,7 +133,7 @@
           "open_weights": true,
           "notes": "Document-level embeddings of scientific papers trained with citation-informed contrastive learning.",
           "source": "https://arxiv.org/abs/2004.07180",
-          "verified": false
+          "verified": true
         },
         {
           "id": "specter2",
@@ -143,7 +143,7 @@
           "open_weights": true,
           "notes": "Multi-task scientific document embeddings with task adapters, introduced with the SciRepEval benchmark.",
           "source": "https://arxiv.org/abs/2211.13308",
-          "verified": false
+          "verified": true
         },
         {
           "id": "specter3",
@@ -176,7 +176,7 @@
           "open_weights": true,
           "notes": "Single T5-based QA model trained across four question-answering formats.",
           "source": "https://arxiv.org/abs/2005.00700",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Google",
@@ -199,7 +199,7 @@
           ],
           "notes": "Versatile generative QA model that handles any permutation of question, answer, context and explanation.",
           "source": "https://arxiv.org/abs/2109.02593",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -216,7 +216,7 @@
           "open_weights": true,
           "notes": "Single sequence-to-sequence model covering vision, language and vision-language tasks with one architecture.",
           "source": "https://arxiv.org/abs/2206.08916",
-          "verified": false
+          "verified": true
         },
         {
           "id": "unified-io-2",
@@ -226,7 +226,7 @@
           "open_weights": true,
           "notes": "Autoregressive multimodal model that understands and generates text, image, audio and action.",
           "source": "https://arxiv.org/abs/2312.17172",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -251,7 +251,7 @@
           ],
           "notes": "First fully open Ai2 language model with released weights, Dolma training data, code and checkpoints.",
           "source": "https://arxiv.org/abs/2402.00838",
-          "verified": false
+          "verified": true
         },
         {
           "id": "olmoe",
@@ -282,8 +282,8 @@
             "Instruct"
           ],
           "notes": "Second-generation fully open models with improved training stability and Tulu 3 post-training.",
-          "source": "https://arxiv.org/abs/2501.00656",
-          "verified": false
+          "source": "https://allenai.org/blog/olmo2",
+          "verified": true
         },
         {
           "id": "olmo-3",
@@ -314,8 +314,8 @@
             "Bolmo-7B"
           ],
           "notes": "Byte-level variants of Olmo created by byteifying subword models.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2512.15586",
+          "verified": true
         },
         {
           "id": "olmo-3-1",
@@ -389,7 +389,7 @@
           ],
           "notes": "LLaMA models instruction-tuned on a mixture of human and GPT-generated datasets.",
           "source": "https://arxiv.org/abs/2306.04751",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -413,7 +413,7 @@
           ],
           "notes": "Llama 2 fine-tunes on an updated instruction mixture, including DPO-trained variants.",
           "source": "https://arxiv.org/abs/2311.10702",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -431,7 +431,7 @@
           "open_weights": true,
           "notes": "Suite of preference-tuned models and reward models used to study DPO versus PPO.",
           "source": "https://arxiv.org/abs/2406.09279",
-          "verified": false
+          "verified": true
         },
         {
           "id": "tulu-3",
@@ -445,8 +445,8 @@
             "Llama-3.1-Tulu-3-405B"
           ],
           "notes": "Open post-training recipe (SFT, DPO, RLVR) applied to Llama 3.1.",
-          "source": "https://arxiv.org/abs/2411.15124",
-          "verified": false,
+          "source": "https://allenai.org/blog/tulu-3",
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -466,8 +466,8 @@
             "DR Tulu-8B"
           ],
           "notes": "Open model trained for long-form deep research with search tools.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2511.19399",
+          "verified": true
         },
         {
           "id": "dr-tulu-2",
@@ -503,7 +503,7 @@
           ],
           "notes": "Open vision-language models trained on PixMo that can point at what they describe.",
           "source": "https://arxiv.org/abs/2409.17146",
-          "verified": false
+          "verified": true
         },
         {
           "id": "molmo-2",
@@ -534,12 +534,12 @@
         {
           "id": "molmoweb",
           "name": "MolmoWeb",
-          "released": "2026-04",
+          "released": "2026-03-24",
           "status": "legacy",
           "open_weights": true,
           "notes": "Open web-browsing agent model extending Molmo from visual understanding to action.",
-          "source": null,
-          "verified": false
+          "source": "https://allenai.org/blog/molmoweb",
+          "verified": true
         },
         {
           "id": "molmoweb-2",
@@ -586,7 +586,7 @@
           "open_weights": true,
           "notes": "Action reasoning model for robots that plans in 3D space before acting.",
           "source": "https://arxiv.org/abs/2508.07917",
-          "verified": false
+          "verified": true
         },
         {
           "id": "molmobot",
@@ -595,8 +595,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Simulation-first open manipulation stack released with the MolmoSpaces environments.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/allenai/MolmoBot-DROID",
+          "verified": true
         },
         {
           "id": "molmoact-2",
@@ -755,7 +755,7 @@
           "open_weights": true,
           "notes": "Neural emulator of a global atmospheric model that runs stable decade-long climate simulations.",
           "source": "https://arxiv.org/abs/2310.02074",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ace2",
@@ -769,7 +769,7 @@
           ],
           "notes": "Second-generation climate emulator trained on ERA5 and SHiELD for weather-to-climate timescales.",
           "source": "https://arxiv.org/abs/2411.11268",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ace2-5",

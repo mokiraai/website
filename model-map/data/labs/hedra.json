@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Hedra's first audio-driven talking-character video model.",
-          "source": null,
-          "verified": false
+          "source": "https://venturebeat.com/ai/hedra-a-new-ai-video-platform-raises-10-million-in-seed-funding",
+          "verified": true
         },
         {
           "id": "character-2",
@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Second-generation talking-character model with improved expressiveness.",
-          "source": null,
-          "verified": false
+          "source": "https://producthunt.com/posts/hedra-character-2",
+          "verified": true
         },
         {
           "id": "character-3",

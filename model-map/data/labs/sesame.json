@@ -19,8 +19,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Model behind the Maya and Miles voice demo; an updated version shipped with the general-availability mobile apps in October 2026.",
-          "source": "https://alphasignal.ai/news/sesame-launches-four-eerily-realistic-ai-voice-agents-ahead-of-smart-glasses",
-          "verified": false
+          "source": "https://www.sesame.com/research/crossing_the_uncanny_valley_of_voice",
+          "verified": true
         },
         {
           "id": "csm-1b",

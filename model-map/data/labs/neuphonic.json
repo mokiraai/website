@@ -19,18 +19,18 @@
           "status": "active",
           "open_weights": true,
           "notes": "Apache-2.0 on-device TTS with instant voice cloning that runs in real time on a CPU.",
-          "source": "https://huggingface.co/neuphonic/neutts-air",
-          "verified": false
+          "source": "https://habr.com/en/articles/953916",
+          "verified": true
         },
         {
           "id": "neutts-nano",
           "name": "NeuTTS Nano",
-          "released": "2026",
+          "released": "2026-01",
           "status": "active",
           "open_weights": true,
           "notes": "Model three times smaller than NeuTTS Air, with English, Spanish, French and German versions.",
-          "source": "https://huggingface.co/neuphonic",
-          "verified": false
+          "source": "https://github.com/neuphonic/neutts",
+          "verified": true
         },
         {
           "id": "neutts-mini-1",
@@ -39,8 +39,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "37M-parameter nine-language on-device TTS that runs without PyTorch or a GPU.",
-          "source": "https://newreleases.io/project/github/neuphonic/neutts/release/v2.0.0",
-          "verified": false
+          "source": "https://github.com/neuphonic/neutts/releases/tag/v2.0.0",
+          "verified": true
         }
       ]
     }

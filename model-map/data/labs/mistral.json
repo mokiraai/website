@@ -188,8 +188,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Prototype model briefly exposed for testing ahead of Mistral Large.",
-          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
-          "verified": false
+          "source": "https://voicebot.ai/2024/02/19/mistral-next-generative-ai-model-quietly-starts-testing-on-discord/",
+          "verified": true
         },
         {
           "id": "mistral-medium-3",
@@ -284,7 +284,7 @@
           "status": "active",
           "open_weights": true,
           "notes": "Roughly 1-trillion-parameter multimodal MoE flagship for agentic coding and cybersecurity; public preview on 6 October 2026, open weights followed on 29 October.",
-          "source": "https://mistral.ai/news/mistral-large-4-oss",
+          "source": "https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview",
           "verified": true
         }
       ]
@@ -703,7 +703,7 @@
           ],
           "notes": "25.05 update adding document annotations; retired 31 May 2026.",
           "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mistral-ocr-3",
@@ -795,12 +795,12 @@
         {
           "id": "shieldstral",
           "name": "Shieldstral",
-          "released": "2026",
+          "released": "2026-08-04",
           "status": "active",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Compact multimodal moderation model for text and image safety; exact release date not confirmed.",
-          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
-          "verified": false
+          "source": "https://mistral.ai/news/shieldstral/",
+          "verified": true
         },
         {
           "id": "mistral-moderation-2",
@@ -840,9 +840,9 @@
         {
           "id": "timestral",
           "name": "Timestral",
-          "released": "2026",
+          "released": "2026-10",
           "status": "active",
-          "open_weights": false,
+          "open_weights": true,
           "variants": [
             "Timestral 1.0 5M",
             "Timestral 1.0 28M",
@@ -850,8 +850,8 @@
             "Timestral 1.0 209M"
           ],
           "notes": "Time-series forecasting foundation models from 5M to 209M parameters; release date and weight availability not confirmed.",
-          "source": "https://docs.mistral.ai/getting-started/models/models_overview/",
-          "verified": false
+          "source": "https://huggingface.co/mistralai/Timestral-209M",
+          "verified": true
         },
         {
           "id": "leanstral",

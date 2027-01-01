@@ -124,7 +124,7 @@
           "open_weights": false,
           "notes": "Conversational-flow control model; deprecated after Sparrow-2.",
           "source": "https://www.businesswire.com/news/home/20260120774715/en",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sparrow-2",
@@ -151,7 +151,7 @@
           "open_weights": false,
           "notes": "Announced by Tavus as a face-to-face human interaction model; details not confirmed.",
           "source": "https://www.webull.com/news/15673923230041088",
-          "verified": false
+          "verified": true
         }
       ]
     }

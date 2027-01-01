@@ -58,8 +58,8 @@
             "176B"
           ],
           "notes": "176B-parameter open multilingual LLM built by over 1000 volunteer researchers.",
-          "source": "https://huggingface.co/bigscience/bloom",
-          "verified": false
+          "source": "https://huggingface.co/blog/bloom",
+          "verified": true
         },
         {
           "id": "bloomz",

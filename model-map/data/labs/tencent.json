@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "WeChat's early Chinese pre-trained language model offered through an API playground.",
-          "source": null,
-          "verified": false
+          "source": "https://news.qq.com/rain/a/20221013A02P8400",
+          "verified": true
         },
         {
           "id": "hunyuan",
@@ -34,8 +34,8 @@
             "Hunyuan-Lite"
           ],
           "notes": "Tencent's first Hunyuan foundation model, launched at its Global Digital Ecosystem Summit and served via Tencent Cloud.",
-          "source": null,
-          "verified": false
+          "source": "https://www.tencent.com/en-us/articles/2201685.html",
+          "verified": true
         },
         {
           "id": "hunyuan-turbo",
@@ -44,8 +44,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "MoE-based flagship that replaced Hunyuan-Pro with faster inference and lower prices.",
-          "source": null,
-          "verified": false
+          "source": "https://tech.huanqiu.com/article/4JJYRu1QFHb",
+          "verified": true
         },
         {
           "id": "hunyuan-large",
@@ -74,8 +74,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Fast-thinking flagship that combines quick responses with deliberate reasoning.",
-          "source": null,
-          "verified": false
+          "source": "https://siliconangle.com/2025/02/27/tencent-releases-new-ai-model-says-faster-deepseek-r1/",
+          "verified": true
         },
         {
           "id": "hunyuan-t1",
@@ -84,8 +84,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Reasoning model built on the TurboS base with a hybrid Mamba-Transformer architecture.",
-          "source": null,
-          "verified": false
+          "source": "https://www.thedailystar.net/tech-startup/news/tencent-launches-hunyuan-t1-reasoning-model-3855281",
+          "verified": true
         },
         {
           "id": "hunyuan-a13b",
@@ -124,8 +124,8 @@
             "HY 2.0 Instruct"
           ],
           "notes": "406B-parameter MoE generation released as HY 2.0 Think and HY 2.0 Instruct with 256K context.",
-          "source": null,
-          "verified": false
+          "source": "https://technode.com/2025/12/08/tencent-releases-hunyuan-2-0-its-next-generation-ai-model/",
+          "verified": true
         },
         {
           "id": "wedlm",
@@ -515,8 +515,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Character-personalisation model built on a diffusion transformer.",
-          "source": "https://huggingface.co/tencent/InstantCharacter",
-          "verified": false
+          "source": "https://arxiv.org/abs/2504.12395",
+          "verified": true
         },
         {
           "id": "hunyuanimage-2-0",
@@ -525,8 +525,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Real-time image generation model with millisecond-level response.",
-          "source": null,
-          "verified": false
+          "source": "https://www.eyeshenzhen.com/content/2025-05/20/content_31573157.htm",
+          "verified": true
         },
         {
           "id": "hunyuanimage-2-1",
@@ -551,12 +551,12 @@
         {
           "id": "hy-image-3-5-preview",
           "name": "Hy Image 3.5 preview",
-          "released": "2026",
+          "released": "2026-09",
           "status": "preview",
           "open_weights": false,
           "notes": "Preview of the next hosted HunyuanImage generation.",
-          "source": null,
-          "verified": false
+          "source": "https://gigazine.net/gsc_news/en/20260925-tencent-hy-image-3-5",
+          "verified": true
         },
         {
           "id": "hunyuanimage-3-0-instruct",
@@ -569,7 +569,7 @@
           ],
           "notes": "Instruction-following variant of HunyuanImage 3.0 for editing and reasoning-driven generation.",
           "source": "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct",
-          "verified": false
+          "verified": true
         },
         {
           "id": "hy-wu",
@@ -781,12 +781,12 @@
         {
           "id": "hunyuan3d-2-5",
           "name": "Hunyuan3D 2.5",
-          "released": "2025-04",
+          "released": "2025-04-23",
           "status": "legacy",
           "open_weights": false,
           "notes": "Hosted upgrade with finer geometry and 4K textures.",
-          "source": null,
-          "verified": false
+          "source": "https://cgworld.jp/flashnews/01-202505-Hunyuan3D-25.html",
+          "verified": true
         },
         {
           "id": "hunyuan3d-2-1",
@@ -806,7 +806,7 @@
           "open_weights": false,
           "notes": "Hosted model with higher modelling precision and ultra-high-resolution geometry.",
           "source": "https://www.notebookcheck.net/Tencent-s-new-Hunyuan-3D-3-0-brings-realistic-AI-model-generation-to-developers-and-creators.1116964.0.html",
-          "verified": false
+          "verified": true
         },
         {
           "id": "hunyuan3d-omni",

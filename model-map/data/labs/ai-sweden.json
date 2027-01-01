@@ -15,7 +15,7 @@
         {
           "id": "gpt-sw3",
           "name": "GPT-SW3",
-          "released": "2023",
+          "released": "2022-12",
           "status": "legacy",
           "open_weights": true,
           "variants": [
@@ -28,7 +28,7 @@
           ],
           "notes": "Generative models for the Nordic languages up to 40B parameters, built with RISE and WASP.",
           "source": "https://huggingface.co/AI-Sweden-Models/gpt-sw3-6.7b",
-          "verified": false
+          "verified": true
         }
       ]
     }

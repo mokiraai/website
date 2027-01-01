@@ -23,7 +23,7 @@
           ],
           "notes": "Instruction-following model made by fine-tuning a two-year-old 6B open model on the Alpaca dataset to show ChatGPT-like behaviour is cheap to reproduce.",
           "source": "https://www.databricks.com/blog/2023/03/24/hello-dolly-democratizing-magic-chatgpt-open-models.html",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "EleutherAI",
@@ -46,7 +46,7 @@
           ],
           "notes": "Commercially licensed instruction-tuned LLM trained on the human-written databricks-dolly-15k dataset.",
           "source": "https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "EleutherAI",
@@ -75,8 +75,8 @@
             "MPT-7B-StoryWriter-65k+"
           ],
           "notes": "MosaicML's commercially usable 6.7B decoder trained from scratch on 1T tokens, with Instruct, Chat and 65k-context StoryWriter fine-tunes.",
-          "source": "https://huggingface.co/mosaicml/mpt-7b",
-          "verified": false
+          "source": "https://www.databricks.com/blog/mpt-7b",
+          "verified": true
         },
         {
           "id": "mpt-30b",
@@ -89,8 +89,8 @@
             "MPT-30B-Chat"
           ],
           "notes": "Larger 30B MPT with 8k context, released shortly before Databricks announced its acquisition of MosaicML.",
-          "source": "https://huggingface.co/mosaicml/mpt-30b",
-          "verified": false
+          "source": "https://www.databricks.com/blog/mpt-30b",
+          "verified": true
         },
         {
           "id": "mpt-7b-8k",
@@ -103,8 +103,8 @@
             "MPT-7B-8K-Chat"
           ],
           "notes": "MPT-7B retrained for an 8k context window.",
-          "source": "https://huggingface.co/mosaicml/mpt-7b-8k",
-          "verified": false
+          "source": "https://www.databricks.com/blog/long-context-mpt-7b-8k",
+          "verified": true
         }
       ]
     },
@@ -125,7 +125,7 @@
           ],
           "notes": "132B fine-grained mixture-of-experts LLM (36B active) trained from scratch; since retired from Databricks serving.",
           "source": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm",
-          "verified": false
+          "verified": true
         }
       ]
     }

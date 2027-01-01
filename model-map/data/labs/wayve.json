@@ -67,7 +67,7 @@
           "open_weights": false,
           "notes": "Vision-language-action driving model, the first of its kind tested on public roads.",
           "source": "https://wayve.ai/thinking/lingo-2-driving-with-language/",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -83,8 +83,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "4D scene-reconstruction model used for closed-loop driving simulation.",
-          "source": null,
-          "verified": false
+          "source": "https://wayve.ai/thinking/prism-1/",
+          "verified": true
         }
       ]
     }

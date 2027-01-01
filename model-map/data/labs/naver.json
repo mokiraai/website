@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Korea's first hyperscale Korean-language GPT-style model.",
-          "source": "https://arxiv.org/abs/2109.04650",
-          "verified": false
+          "source": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=30588",
+          "verified": true
         },
         {
           "id": "hyperclova-x",
@@ -34,8 +34,8 @@
             "HCX-005 (multimodal)"
           ],
           "notes": "Naver's flagship Korean-centric LLM family behind CLOVA X and CLOVA Studio, later given vision and a lighter DASH tier.",
-          "source": "https://arxiv.org/abs/2404.01954",
-          "verified": false
+          "source": "https://techcrunch.com/2023/08/24/koreas-internet-giant-naver-unveils-generative-ai-services/",
+          "verified": true
         },
         {
           "id": "hyperclova-x-seed",
@@ -55,12 +55,12 @@
         {
           "id": "hyperclova-x-think",
           "name": "HyperCLOVA X THINK",
-          "released": "2025-06-30",
+          "released": "2025-06-27",
           "status": "active",
           "open_weights": false,
           "notes": "Naver's first reasoning model.",
           "source": "https://arxiv.org/abs/2506.22403",
-          "verified": false
+          "verified": true
         },
         {
           "id": "hyperclova-x-seed-14b-think",
@@ -69,8 +69,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Open-weight lightweight reasoning model.",
-          "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
-          "verified": false
+          "source": "https://www.asiae.co.kr/en/article/2025072210334575689",
+          "verified": true
         },
         {
           "id": "hyperclova-x-seed-8b-omni",
@@ -89,7 +89,7 @@
           "status": "active",
           "open_weights": true,
           "notes": "Open reasoning model adding vision, voice and tool use.",
-          "source": "https://view.asiae.co.kr/en/article/2025122910004827673",
+          "source": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B",
           "verified": true
         },
         {

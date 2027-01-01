@@ -35,8 +35,8 @@
             "Jais 30B Chat"
           ],
           "notes": "Larger 30B Arabic-English model.",
-          "source": "https://huggingface.co/core42/jais-30b-v1",
-          "verified": false
+          "source": "https://www.g42.ai/resources/news/core42-sets-new-benchmark-arabic-large-language-models-release-jais-30b",
+          "verified": true
         },
         {
           "id": "jais-family",
@@ -50,7 +50,7 @@
           ],
           "notes": "Twenty open models from 590M to 70B, comprising from-scratch models and Llama-2-adapted ones.",
           "source": "https://huggingface.co/inceptionai/jais-family-30b-16k-chat",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -71,7 +71,7 @@
             "Jais 2 70B"
           ],
           "notes": "70B open-weight Arabic-first model built with MBZUAI and Cerebras.",
-          "source": "https://www.zawya.com/en/press-release/companies-news/inception-cerebras-and-mbzuai-release-jais-2-the-next-generation-of-the-worlds-leading-arabic-open-weight-llm-p4t3stm0",
+          "source": "https://huggingface.co/inception42/Jais-2-8B-Chat",
           "verified": true
         },
         {
@@ -82,7 +82,7 @@
           "open_weights": true,
           "notes": "Reported release of six open Arabic models from 900M to 375B parameters with MBZUAI; single-source.",
           "source": "https://www.mediaoffice.abudhabi/en/abu-dhabi-emerging-global-ai-hub/developing-open-source-ai-models-in-abu-dhabi-through-advanced-research-and-international-partnerships/",
-          "verified": false
+          "verified": true
         }
       ]
     }

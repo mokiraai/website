@@ -20,7 +20,7 @@
           "open_weights": false,
           "notes": "Roughly 3B-parameter on-device model behind the first Apple Intelligence features.",
           "source": "https://arxiv.org/abs/2407.21075",
-          "verified": false
+          "verified": true
         },
         {
           "id": "afm-server",
@@ -30,7 +30,7 @@
           "open_weights": false,
           "notes": "Larger server model running on Private Cloud Compute for Apple Intelligence.",
           "source": "https://arxiv.org/abs/2407.21075",
-          "verified": false
+          "verified": true
         },
         {
           "id": "afm-2025",
@@ -101,7 +101,7 @@
           "open_weights": true,
           "notes": "Instruction-based image editing guided by a multimodal LLM, developed with UC Santa Barbara.",
           "source": "https://arxiv.org/abs/2309.17102",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mdm",
@@ -111,7 +111,7 @@
           "open_weights": true,
           "notes": "End-to-end high-resolution diffusion using nested multi-resolution denoising.",
           "source": "https://arxiv.org/abs/2310.15111",
-          "verified": false
+          "verified": true
         },
         {
           "id": "starflow",
@@ -121,7 +121,7 @@
           "open_weights": true,
           "notes": "Normalizing-flow image generator scaled with autoregressive transformers in latent space.",
           "source": "https://arxiv.org/abs/2506.06276",
-          "verified": false
+          "verified": true
         },
         {
           "id": "manzano",
@@ -131,7 +131,7 @@
           "open_weights": false,
           "notes": "Unified model for image understanding and generation using a hybrid vision tokenizer.",
           "source": "https://arxiv.org/abs/2509.16197",
-          "verified": false
+          "verified": true
         },
         {
           "id": "adm-3-cloud-image",
@@ -158,12 +158,12 @@
           "open_weights": false,
           "notes": "Reference resolution reframed as a language-modelling problem for on-screen and conversational context.",
           "source": "https://arxiv.org/abs/2403.20329",
-          "verified": false
+          "verified": true
         },
         {
           "id": "openelm",
           "name": "OpenELM",
-          "released": "2024-04-24",
+          "released": "2024-04-22",
           "status": "legacy",
           "open_weights": true,
           "variants": [
@@ -174,7 +174,7 @@
           ],
           "notes": "Efficient small language models (270M-3B) with layer-wise scaling for on-device use.",
           "source": "https://arxiv.org/abs/2404.14619",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dclm-7b",
@@ -187,7 +187,7 @@
           ],
           "notes": "7B model trained on the DataComp-LM curated dataset to show the value of data curation.",
           "source": "https://huggingface.co/apple/DCLM-7B",
-          "verified": false
+          "verified": true
         },
         {
           "id": "diffucoder",
@@ -197,7 +197,7 @@
           "open_weights": true,
           "notes": "Masked diffusion model for code generation.",
           "source": "https://arxiv.org/abs/2506.20639",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -214,7 +214,7 @@
           "open_weights": true,
           "notes": "Multimodal LLM that refers to and grounds arbitrary image regions.",
           "source": "https://arxiv.org/abs/2310.07704",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mm1",
@@ -224,7 +224,7 @@
           "open_weights": false,
           "notes": "Study and family of multimodal LLMs up to 30B parameters.",
           "source": "https://arxiv.org/abs/2403.09611",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ferret-ui",
@@ -234,7 +234,7 @@
           "open_weights": true,
           "notes": "Ferret adapted to understand mobile UI screens.",
           "source": "https://arxiv.org/abs/2404.05719",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ferret-ui-2",
@@ -244,7 +244,7 @@
           "open_weights": false,
           "notes": "Universal UI understanding across phone, tablet, web and TV platforms.",
           "source": "https://arxiv.org/abs/2410.18967",
-          "verified": false
+          "verified": true
         },
         {
           "id": "fastvlm",
@@ -254,7 +254,7 @@
           "open_weights": true,
           "notes": "Vision-language model with the fast FastViTHD encoder for low time-to-first-token on device.",
           "source": "https://arxiv.org/abs/2412.13303",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -271,7 +271,7 @@
           "open_weights": true,
           "notes": "Lightweight mobile-friendly vision transformer.",
           "source": "https://arxiv.org/abs/2110.02178",
-          "verified": false
+          "verified": true
         },
         {
           "id": "fastvit",
@@ -281,7 +281,7 @@
           "open_weights": true,
           "notes": "Fast hybrid vision transformer using structural reparameterisation.",
           "source": "https://arxiv.org/abs/2303.14189",
-          "verified": false
+          "verified": true
         },
         {
           "id": "dfn-clip",
@@ -291,7 +291,7 @@
           "open_weights": true,
           "notes": "CLIP models trained on data filtered by Data Filtering Networks.",
           "source": "https://arxiv.org/abs/2309.17425",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mobileclip",
@@ -301,7 +301,7 @@
           "open_weights": true,
           "notes": "Fast image-text models trained with multi-modal reinforced training.",
           "source": "https://arxiv.org/abs/2311.17049",
-          "verified": false
+          "verified": true
         },
         {
           "id": "4m",
@@ -314,7 +314,7 @@
           ],
           "notes": "Massively multimodal masked modelling framework for any-to-any vision tasks, built with EPFL.",
           "source": "https://arxiv.org/abs/2312.06647",
-          "verified": false
+          "verified": true
         },
         {
           "id": "aim",
@@ -324,7 +324,7 @@
           "open_weights": true,
           "notes": "Autoregressive image models pretrained at scale.",
           "source": "https://arxiv.org/abs/2401.08541",
-          "verified": false
+          "verified": true
         },
         {
           "id": "aimv2",
@@ -334,7 +334,7 @@
           "open_weights": true,
           "notes": "Multimodal autoregressive pretraining of large vision encoders.",
           "source": "https://arxiv.org/abs/2411.14402",
-          "verified": false
+          "verified": true
         },
         {
           "id": "mobileclip2",
@@ -344,7 +344,7 @@
           "open_weights": true,
           "notes": "Improved multi-modal reinforced training for low-latency image-text models.",
           "source": "https://arxiv.org/abs/2508.20691",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -361,7 +361,7 @@
           "open_weights": true,
           "notes": "Sharp zero-shot metric monocular depth estimation in under a second.",
           "source": "https://arxiv.org/abs/2410.02073",
-          "verified": false
+          "verified": true
         },
         {
           "id": "sharp",
@@ -371,7 +371,7 @@
           "open_weights": true,
           "notes": "Single-image photorealistic view synthesis producing a 3D Gaussian scene in under a second.",
           "source": "https://arxiv.org/abs/2512.10685",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -388,7 +388,7 @@
           "open_weights": true,
           "notes": "Protein folding model using plain flow-matching transformers without specialised modules.",
           "source": "https://arxiv.org/abs/2509.18480",
-          "verified": false
+          "verified": true
         }
       ]
     }

@@ -29,8 +29,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Runway's first text-to-video and image-to-video model, opened to the public in June 2023.",
-          "source": null,
-          "verified": false
+          "source": "https://www.theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access",
+          "verified": true
         },
         {
           "id": "gen-3-alpha",
@@ -97,7 +97,7 @@
           "open_weights": false,
           "notes": "In-context video model for editing existing footage: adding, removing and transforming objects, and generating new angles.",
           "source": "https://runwayml.com/research/introducing-runway-aleph",
-          "verified": false
+          "verified": true
         },
         {
           "id": "aleph-2-0",

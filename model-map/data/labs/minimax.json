@@ -48,8 +48,8 @@
             "abab6.5g"
           ],
           "notes": "Trillion-parameter-class MoE series with 200K context.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/MiniMax_(company)",
+          "verified": true
         },
         {
           "id": "abab7-preview",
@@ -197,8 +197,8 @@
             "S2V-01"
           ],
           "notes": "MiniMax's first text-to-video model, launched with the Hailuo AI app.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/MiniMax_(company)",
+          "verified": true
         },
         {
           "id": "t2v-01-director",

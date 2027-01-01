@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "6B instruction-tuned model trained with decentralised compute.",
           "source": "https://huggingface.co/togethercomputer/GPT-JT-6B-v1",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "EleutherAI",
@@ -45,7 +45,7 @@
           "open_weights": true,
           "notes": "20B chat model at the core of the open-source OpenChatKit.",
           "source": "https://huggingface.co/togethercomputer/GPT-NeoXT-Chat-Base-20B",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "EleutherAI",
@@ -63,7 +63,7 @@
           "open_weights": true,
           "notes": "7B OpenChatKit chat model small enough for a single consumer GPU.",
           "source": "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "EleutherAI",
@@ -94,7 +94,7 @@
           ],
           "notes": "Open base, chat and instruct models trained on the RedPajama dataset.",
           "source": "https://www.together.ai/blog/redpajama-models-v1",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -114,7 +114,7 @@
           ],
           "notes": "Long-context Llama 2 extended to 32K tokens with position interpolation.",
           "source": "https://huggingface.co/togethercomputer/LLaMA-2-7B-32K",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -144,7 +144,7 @@
           ],
           "notes": "Long-context Monarch Mixer retrieval embedding models.",
           "source": "https://huggingface.co/togethercomputer/m2-bert-80M-8k-retrieval",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -165,7 +165,7 @@
           ],
           "notes": "Hybrid signal-processing/attention architecture offered as a non-Transformer alternative.",
           "source": "https://www.together.ai/blog/stripedhyena-7b",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -185,7 +185,7 @@
           ],
           "notes": "Vision-language model using multi-resolution zoom-and-select image encoding.",
           "source": "https://arxiv.org/abs/2406.00977",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -197,12 +197,12 @@
         {
           "id": "mamba-3",
           "name": "Mamba-3",
-          "released": "2026",
+          "released": "2026-03",
           "status": "research",
           "open_weights": true,
           "notes": "Open-source state space model designed for inference efficiency, co-developed with academic collaborators.",
-          "source": "https://www.together.ai/research-blog",
-          "verified": false
+          "source": "https://arxiv.org/abs/2603.15569",
+          "verified": true
         }
       ]
     }

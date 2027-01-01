@@ -62,8 +62,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Tensor-network-compressed version of OpenAI's gpt-oss-120b at about half the size.",
-          "source": "https://multiversecomputing.com/resources/multiverse-computing-opens-full-access-to-hypernova-60b-2602-on-hugging-face",
-          "verified": false,
+          "source": "https://huggingface.co/MultiverseComputingCAI/HyperNova-60B",
+          "verified": true,
           "derived_from": [
             {
               "lab": "OpenAI",

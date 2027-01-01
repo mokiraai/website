@@ -30,7 +30,7 @@
           "open_weights": true,
           "notes": "Autoregressive π0 variant using the FAST action tokenizer; weights released via openpi.",
           "source": "https://www.pi.website/research/fast",
-          "verified": false
+          "verified": true
         },
         {
           "id": "hi-robot",
@@ -40,7 +40,7 @@
           "open_weights": false,
           "notes": "Hierarchical system that puts a high-level vision-language reasoner on top of π0 to follow open-ended instructions.",
           "source": "https://www.pi.website/research/hirobot",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pi0-5",
@@ -50,7 +50,7 @@
           "open_weights": true,
           "notes": "VLA with open-world generalisation to unseen homes; weights were added to openpi in September 2025.",
           "source": "https://www.pi.website/blog/pi05",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pi0-6",
@@ -70,7 +70,7 @@
           "open_weights": false,
           "notes": "π0.6 improved with the Recap reinforcement-learning method to learn from experience on real deployments.",
           "source": "https://www.pi.website/blog/pistar06",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pi0-6-mem",

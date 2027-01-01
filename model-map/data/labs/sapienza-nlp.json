@@ -24,8 +24,8 @@
             "Minerva 3B"
           ],
           "notes": "First family of LLMs pre-trained from scratch on Italian, starting at 350M to 3B.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/sapienzanlp/Minerva-3B-base-v1.0",
+          "verified": true
         },
         {
           "id": "minerva-7b",
@@ -34,8 +34,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "7B Italian-English model trained from scratch with FAIR and CINECA.",
-          "source": "https://huggingface.co/sapienzanlp/Minerva-7B-base-v1.0",
-          "verified": false
+          "source": "https://ansa.it/english/news/2024/11/26/new-version-of-italian-response-to-chatgpt-presented_cd7b715d-5a02-438e-a568-91bd578395fc.html",
+          "verified": true
         }
       ]
     }

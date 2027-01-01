@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Llama 2 70B fine-tune that topped the Hugging Face Open LLM Leaderboard.",
           "source": "https://huggingface.co/upstage/SOLAR-0-70b-16bit",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -72,18 +72,18 @@
           "status": "retired",
           "open_weights": false,
           "notes": "31B reasoning-capable flagship; retirement reported for 30 October 2026.",
-          "source": null,
-          "verified": false
+          "source": "https://www.upstage.ai/blog/en/solar-pro-2-launch",
+          "verified": true
         },
         {
           "id": "solar-open-100b",
           "name": "Solar Open 100B",
-          "released": "2025-12-31",
+          "released": "2025-12",
           "status": "legacy",
           "open_weights": true,
           "notes": "102B mixture-of-experts open-weight model trained from scratch under Korea's sovereign AI programme.",
           "source": "https://huggingface.co/upstage/Solar-Open-100B",
-          "verified": false
+          "verified": true
         },
         {
           "id": "solar-pro-3",
@@ -92,7 +92,7 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Agent-focused flagship, updated in March 2026; retirement reported for 30 October 2026.",
-          "source": "https://openrouter.ai/upstage/solar-pro-3",
+          "source": "https://developer.puter.com/ai/upstage/solar-pro-3/",
           "verified": true
         },
         {
@@ -102,8 +102,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Reported 250B mixture-of-experts open-weight successor.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/upstage/Solar-Open2-250B",
+          "verified": true
         },
         {
           "id": "solar-pro-4",

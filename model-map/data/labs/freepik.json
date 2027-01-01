@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Freepik and Magnific's photorealism model, described as fine-tunes of Stable Diffusion, Flux and Magnific-built models.",
-          "source": "https://www.freepik.com/blog/freepik-mystic",
-          "verified": false
+          "source": "https://www.neowin.net/news/freepik-mystic-claims-to-be-the-most-advanced-ai-image-generator-to-date/",
+          "verified": true
         },
         {
           "id": "mystic-2-5",

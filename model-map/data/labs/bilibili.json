@@ -71,7 +71,7 @@
           "open_weights": true,
           "notes": "Emotionally expressive, duration-controlled autoregressive TTS.",
           "source": "https://huggingface.co/IndexTeam/IndexTTS-2",
-          "verified": false
+          "verified": true
         },
         {
           "id": "indextts-2-5",

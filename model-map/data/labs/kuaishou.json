@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Kuaishou's first video generation model, opened for public testing.",
-          "source": null,
-          "verified": false
+          "source": "https://www.caixinglobal.com/2024-06-07/kuaishou-unveils-a-rival-to-sora-that-produces-video-from-text-102204052.html",
+          "verified": true
         },
         {
           "id": "liveportrait",
@@ -39,8 +39,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Added 1080p output and motion-brush control.",
-          "source": null,
-          "verified": false
+          "source": "https://decrypt.co/250783/kling-1-5-ai-video-generator-arrives-challenge-openai-sora",
+          "verified": true
         },
         {
           "id": "kling-1-6",
@@ -68,15 +68,15 @@
         {
           "id": "kling-2-1",
           "name": "Kling 2.1",
-          "released": "2025-05-29",
+          "released": "2025-05",
           "status": "legacy",
           "open_weights": false,
           "variants": [
             "Kling 2.1 Master"
           ],
           "notes": "Standard, high-quality and Master tiers at lower cost.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Kling_AI",
+          "verified": true
         },
         {
           "id": "kling-2-5-turbo",
@@ -188,12 +188,12 @@
         {
           "id": "kling-image-o1",
           "name": "Kling Image O1",
-          "released": "2025-12",
+          "released": "2025-12-01",
           "status": "legacy",
           "open_weights": false,
           "notes": "Unified image generation and editing model from Omni launch week.",
-          "source": null,
-          "verified": false
+          "source": "https://www.barchart.com/story/news/36401392/kling-ai-launches-o1-the-industry-s-first-unified-multimodal-video-model-revolutionizing-content-creation-and-editing",
+          "verified": true
         },
         {
           "id": "kling-image-3-0",

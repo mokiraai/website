@@ -41,8 +41,8 @@
             "LTXV 13B distilled"
           ],
           "notes": "13B-parameter LTX-Video model (0.9.7) with multiscale rendering, followed by 0.9.8 for long-form generation.",
-          "source": "https://huggingface.co/Lightricks/LTX-Video",
-          "verified": false
+          "source": "https://www.prnewswire.com/news-releases/lightricks-launches-13b-parameters-ltx-video-model-breakthrough-rendering-approach-generates-high-quality-efficient-ai-video-30x-faster-than-comparable-models-302447660.html",
+          "verified": true
         },
         {
           "id": "ltx-2",
@@ -94,7 +94,7 @@
           "open_weights": false,
           "notes": "LTX model listed in Runway's changelog on 2026-11-13; no Lightricks announcement was found.",
           "source": "https://runway.com/changelog",
-          "verified": false
+          "verified": true
         }
       ]
     }

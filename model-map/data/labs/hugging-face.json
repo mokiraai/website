@@ -52,8 +52,8 @@
             "StarChat Beta"
           ],
           "notes": "Coding-assistant fine-tunes of StarCoder from the H4 team.",
-          "source": "https://huggingface.co/HuggingFaceH4/starchat-beta",
-          "verified": false,
+          "source": "https://huggingface.co/HuggingFaceH4/starchat-alpha",
+          "verified": true,
           "derived_from": [
             {
               "lab": "BigCode",
@@ -93,7 +93,7 @@
           "open_weights": true,
           "notes": "Zephyr recipe applied to Google's Gemma 7B.",
           "source": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Google",
@@ -111,7 +111,7 @@
           "open_weights": true,
           "notes": "ORPO fine-tune of Mixtral 8x22B made with Argilla and KAIST.",
           "source": "https://huggingface.co/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Mistral AI",
@@ -171,7 +171,7 @@
           ],
           "notes": "Llama-3-based successor focused on document understanding.",
           "source": "https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -324,7 +324,7 @@
           ],
           "notes": "Open text-to-speech model controllable through natural-language voice descriptions.",
           "source": "https://huggingface.co/parler-tts/parler_tts_mini_v0.1",
-          "verified": false
+          "verified": true
         }
       ]
     }

@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "1.6B conditional transformer language model steered by control codes.",
           "source": "https://arxiv.org/abs/1909.05858",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -272,7 +272,7 @@
           ],
           "notes": "Identifier-aware encoder-decoder model for code understanding and generation.",
           "source": "https://arxiv.org/abs/2109.00859",
-          "verified": false
+          "verified": true
         },
         {
           "id": "codegen",
@@ -288,7 +288,7 @@
           ],
           "notes": "Autoregressive program-synthesis models from 350M to 16B in NL, multi and mono versions.",
           "source": "https://arxiv.org/abs/2203.13474",
-          "verified": false
+          "verified": true
         },
         {
           "id": "codegen2",
@@ -369,7 +369,7 @@
           "open_weights": true,
           "notes": "Vision-language pretraining method that aligns image and text features before fusing them.",
           "source": "https://arxiv.org/abs/2107.07651",
-          "verified": false
+          "verified": true
         },
         {
           "id": "blip",
@@ -379,7 +379,7 @@
           "open_weights": true,
           "notes": "Bootstrapped vision-language pretraining for captioning, VQA and retrieval.",
           "source": "https://arxiv.org/abs/2201.12086",
-          "verified": false
+          "verified": true
         },
         {
           "id": "blip-2",
@@ -395,7 +395,7 @@
           ],
           "notes": "Connects frozen image encoders to frozen language models through a lightweight Q-Former.",
           "source": "https://arxiv.org/abs/2301.12597",
-          "verified": false
+          "verified": true
         },
         {
           "id": "instructblip",
@@ -421,7 +421,7 @@
           "open_weights": true,
           "notes": "Subject-driven text-to-image generation and editing with a pretrained subject representation.",
           "source": "https://arxiv.org/abs/2305.14720",
-          "verified": false
+          "verified": true
         },
         {
           "id": "xgen-mm-blip-3",
@@ -466,8 +466,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Unified multimodal model for both image understanding and image generation.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2505.09568",
+          "verified": true
         },
         {
           "id": "blip3o-next",
@@ -671,7 +671,7 @@
           "open_weights": true,
           "notes": "Conditional protein language model that generates functional protein sequences.",
           "source": "https://arxiv.org/abs/2004.03497",
-          "verified": false
+          "verified": true
         },
         {
           "id": "progen2",
@@ -688,7 +688,7 @@
           ],
           "notes": "Scaled-up protein language models of up to 6.4B parameters.",
           "source": "https://arxiv.org/abs/2206.13517",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -705,7 +705,7 @@
           "open_weights": false,
           "notes": "Two-level reinforcement-learning framework that learns tax policies in simulated economies.",
           "source": "https://arxiv.org/abs/2004.13332",
-          "verified": false
+          "verified": true
         }
       ]
     }

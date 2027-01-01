@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Original flagship chat and code-generation model sold to enterprises and via AWS.",
-          "source": "https://aws.amazon.com/bedrock/poolside",
-          "verified": false
+          "source": "https://press.aboutamazon.com/aws/2024/12/poolside-and-aws-announce-strategic-agreement-to-enable-secure-customized-generative-ai-for-software-engineering-on-amazon-bedrock-and-amazon-elastic-cloud-compute-ec2",
+          "verified": true
         },
         {
           "id": "malibu-2-1",
@@ -62,8 +62,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-latency code completion model paired with Malibu.",
-          "source": "https://aws.amazon.com/bedrock/poolside",
-          "verified": false
+          "source": "https://press.aboutamazon.com/aws/2024/12/poolside-and-aws-announce-strategic-agreement-to-enable-secure-customized-generative-ai-for-software-engineering-on-amazon-bedrock-and-amazon-elastic-cloud-compute-ec2",
+          "verified": true
         }
       ]
     },

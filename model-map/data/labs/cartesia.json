@@ -33,8 +33,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Second-generation model with better voice cloning and about 90 ms latency; shut off in October 2026.",
-          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models",
-          "verified": false
+          "source": "https://docs.cartesia.ai/changelog/2025.md",
+          "verified": true
         },
         {
           "id": "sonic-turbo",
@@ -43,18 +43,18 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Speed-optimised tier with roughly 40 ms latency; shut off in October 2026.",
-          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models",
-          "verified": false
+          "source": "https://docs.cartesia.ai/changelog/2025.md",
+          "verified": true
         },
         {
           "id": "sonic-3",
           "name": "Sonic 3",
-          "released": "2025-10-28",
+          "released": "2025-10-27",
           "status": "legacy",
           "open_weights": false,
           "notes": "Added laughter, emotion tags and 42 languages.",
-          "source": "https://docs.cartesia.ai/build-with-cartesia/tts-models/sonic-3",
-          "verified": false
+          "source": "https://docs.cartesia.ai/changelog/2025.md",
+          "verified": true
         },
         {
           "id": "sonic-3-5",
@@ -96,12 +96,12 @@
         {
           "id": "ink-2",
           "name": "Ink-2",
-          "released": "2026-06",
+          "released": "2026-05",
           "status": "active",
           "open_weights": false,
           "notes": "Second-generation streaming speech-to-text model, later made multilingual.",
           "source": "https://docs.cartesia.ai/changelog/2026.md",
-          "verified": false
+          "verified": true
         },
         {
           "id": "ink-preview",
@@ -111,7 +111,7 @@
           "open_weights": false,
           "notes": "Preview streaming speech-to-text model covering 44 languages with mid-sentence language switching.",
           "source": "https://docs.cartesia.ai/changelog/2026.md",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -127,8 +127,8 @@
           "status": "research",
           "open_weights": true,
           "notes": "Open 1.3B-parameter state-space language model released to show on-device inference.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/cartesia-ai/Rene-v0.1-1.3b-pytorch",
+          "verified": true
         }
       ]
     }

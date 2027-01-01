@@ -19,7 +19,7 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Gladia's reworked Whisper-based transcription system aimed at removing hallucinations.",
-          "source": null,
+          "source": "https://www.gladia.io/blog/introducing-whisper-zero",
           "verified": false
         }
       ]

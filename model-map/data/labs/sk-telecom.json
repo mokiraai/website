@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Korean BERT that became a standard baseline.",
           "source": "https://github.com/SKTBrain/KoBERT",
-          "verified": false
+          "verified": true
         },
         {
           "id": "kogpt2",
@@ -50,7 +50,7 @@
           ],
           "notes": "34B from-scratch Korean model released openly after a 7B Lite version.",
           "source": "https://huggingface.co/skt/A.X-3.1",
-          "verified": false
+          "verified": true
         },
         {
           "id": "a-x-4-0",

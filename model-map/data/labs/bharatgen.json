@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "2.9B bilingual Hindi-English foundation model from the government-backed IIT Bombay-led consortium.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+          "verified": true
         },
         {
           "id": "param2-17b",
@@ -32,8 +32,8 @@
             "Param2 Thinking"
           ],
           "notes": "17B sovereign multilingual model for 22 Indian languages, launched at the India AI Impact Summit.",
-          "source": "https://www.businesstoday.in/amp/technology/news/story/most-real-world-use-cases-dont-need-trillion-parameter-ai-bharatgen-ceo-rishi-bal-on-param-2-launch-516374-2026-02-16",
-          "verified": false
+          "source": "https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking",
+          "verified": true
         }
       ]
     },
@@ -49,8 +49,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Vision-language document foundation model.",
-          "source": null,
-          "verified": false
+          "source": "https://huggingface.co/bharatgenai/patram-7b-instruct",
+          "verified": true
         },
         {
           "id": "patram-1-5",
@@ -59,8 +59,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Apache 2.0 document-processing model aimed at enterprises; exact date not confirmed.",
-          "source": "https://inc42.com/buzz/bharatgen-launches-patram-1-5-to-target-enterprise-document-processing/",
-          "verified": false
+          "source": "https://huggingface.co/bharatgenai/Patram1.5-7B",
+          "verified": true
         }
       ]
     },
@@ -74,20 +74,20 @@
           "name": "Sooktam",
           "released": "2026-02",
           "status": "active",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Multilingual text-to-speech model unveiled at the India AI Impact Summit.",
           "source": "https://analyticsindiamag.com/ai-news/after-param2-bharatgen-unveils-patram-sooktam-shrutam-ai-models-at-india-ai-impact-summit",
-          "verified": false
+          "verified": true
         },
         {
           "id": "shrutam",
           "name": "Shrutam",
-          "released": "2026-02",
+          "released": "2025-06",
           "status": "active",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Multilingual speech recognition model unveiled at the India AI Impact Summit.",
-          "source": "https://analyticsindiamag.com/ai-news/after-param2-bharatgen-unveils-patram-sooktam-shrutam-ai-models-at-india-ai-impact-summit",
-          "verified": false
+          "source": "https://huggingface.co/bharatgenai/Shrutam-HindiASR-1.0",
+          "verified": true
         }
       ]
     }

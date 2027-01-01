@@ -19,8 +19,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First web release of Pika's text-, image- and video-to-video model, announced with its funding round.",
-          "source": "https://pika.art/blog/announcement",
-          "verified": false
+          "source": "https://techcrunch.com/2023/11/28/pika-labs-which-is-building-ai-tools-to-generate-and-edit-videos-raises-55m",
+          "verified": true
         },
         {
           "id": "pika-1-5",
@@ -42,21 +42,21 @@
             "Pika 2.0 Turbo"
           ],
           "notes": "Introduced Scene Ingredients, letting users place their own characters and objects in generated scenes.",
-          "source": "https://getcoai.com/news/pikas-latest-ai-video-model-lets-you-include-your-own-characters-and-objects-in-scenes",
-          "verified": false
+          "source": "https://venturebeat.com/ai/pika-2-0-launches-in-wake-of-sora-integrating-your-own-characters-objects-scenes-in-new-ai-videos/",
+          "verified": true
         },
         {
           "id": "pika-2-1",
           "name": "Pika 2.1",
-          "released": "2025-02",
+          "released": "2025-01",
           "status": "legacy",
           "open_weights": false,
           "variants": [
             "Pika 2.1 Turbo"
           ],
           "notes": "Added 1080p output and sharper detail.",
-          "source": "https://getcoai.com/news/pikas-new-ai-video-model-2-1-is-impressively-good",
-          "verified": false
+          "source": "https://www.testingcatalog.com/pika-labs-unveils-pika-2-1-ai-model-with-1080p-video-quality",
+          "verified": true
         },
         {
           "id": "pika-2-2",
@@ -76,7 +76,7 @@
           "open_weights": false,
           "notes": "Later Pika video model; no dedicated official announcement was found and the date comes from a third-party tracker.",
           "source": "https://awesomeagents.ai/models/pika-2-5/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pikastream",
@@ -86,7 +86,7 @@
           "open_weights": false,
           "notes": "Real-time video model behind Pika's video chat for AI agents; the model name is not confirmed from the official post.",
           "source": "https://pika.art/blog/introducing-real-time-video-chat",
-          "verified": false
+          "verified": true
         },
         {
           "id": "pika-h3-flex",

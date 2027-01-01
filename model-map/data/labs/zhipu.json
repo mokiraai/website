@@ -34,8 +34,8 @@
           "status": "research",
           "open_weights": true,
           "notes": "Open bilingual 130B-parameter model from the Tsinghua KEG group behind Zhipu.",
-          "source": "https://arxiv.org/abs/2210.02414",
-          "verified": false
+          "source": "https://github.com/THUDM/GLM-130B",
+          "verified": true
         },
         {
           "id": "chatglm",
@@ -44,8 +44,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Zhipu's first hosted conversational model, launched in closed beta alongside ChatGLM-6B.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2406.12793",
+          "verified": true
         },
         {
           "id": "chatglm-6b",
@@ -98,8 +98,8 @@
             "GLM-4-Long"
           ],
           "notes": "First GLM-4 flagship, with 128K context, agents and multimodal tools.",
-          "source": null,
-          "verified": false
+          "source": "https://www.news.cn/tech/20240116/19d92dc316544dfba1cdc8bbba6b566f/c.html",
+          "verified": true
         },
         {
           "id": "glm-4-9b",
@@ -117,12 +117,12 @@
         {
           "id": "glm-4-plus",
           "name": "GLM-4-Plus",
-          "released": "2024-08-29",
+          "released": "2024-08",
           "status": "legacy",
           "open_weights": false,
           "notes": "Upgraded closed flagship of the GLM-4 line.",
-          "source": null,
-          "verified": false
+          "source": "https://en.wikipedia.org/wiki/Z.ai",
+          "verified": true
         },
         {
           "id": "glm-edge",
@@ -147,8 +147,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Zhipu's first reasoning model trained with extended RL.",
-          "source": null,
-          "verified": false
+          "source": "https://m.thepaper.cn/detail/29809340",
+          "verified": true
         },
         {
           "id": "glm-4-32b-0414",
@@ -238,12 +238,12 @@
         {
           "id": "glm-5-turbo",
           "name": "GLM-5-Turbo",
-          "released": "2026-03-15",
+          "released": "2026-03",
           "status": "legacy",
           "open_weights": false,
           "notes": "Faster hosted variant of GLM-5.",
-          "source": "https://docs.z.ai/release-notes.md",
-          "verified": false
+          "source": "https://venturebeat.com/technology/z-ai-debuts-faster-cheaper-glm-5-turbo-model-for-agents-and-claws-but-its",
+          "verified": true
         },
         {
           "id": "glm-5-1",
@@ -424,8 +424,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Vision-capable hosted variant of the GLM-5 generation.",
-          "source": "https://docs.z.ai/release-notes.md",
-          "verified": false
+          "source": "https://openrouter.ai/zh-TW/z-ai/glm-5v-turbo-20260401",
+          "verified": true
         }
       ]
     },
@@ -496,7 +496,7 @@
           "open_weights": true,
           "notes": "Early transformer text-to-image model from the Tsinghua group behind Zhipu.",
           "source": "https://arxiv.org/abs/2105.13290",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cogview2",
@@ -638,7 +638,7 @@
           "open_weights": true,
           "notes": "13B multilingual code generation model and IDE assistant.",
           "source": "https://arxiv.org/abs/2303.17568",
-          "verified": false
+          "verified": true
         },
         {
           "id": "codegeex2",
@@ -728,8 +728,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Phone- and browser-operating agent launched as a product.",
-          "source": null,
-          "verified": false
+          "source": "https://eu.36kr.com/en/p/3006924031714052",
+          "verified": true
         },
         {
           "id": "autoglm-phone-9b",

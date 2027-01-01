@@ -23,8 +23,8 @@
             "hybrid"
           ],
           "notes": "Apache-2.0 expressive TTS with voice cloning, released as transformer and SSM-hybrid variants.",
-          "source": "https://openrouter.ai/zyphra/zonos-v0.1-transformer/playground",
-          "verified": false
+          "source": "https://www.zyphra.com/post/beta-release-of-zonos-v0-1",
+          "verified": true
         },
         {
           "id": "zonos2",
@@ -43,8 +43,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Sparse mixture-of-experts TTS with about 80 ms to first audio.",
-          "source": "https://aiweekly.co/alerts/zyphra-open-sources-zonos3-mini-moe-tts-at-80ms-first-audio",
-          "verified": false
+          "source": "https://arxiv.org/abs/2611.16525",
+          "verified": true
         },
         {
           "id": "zonos3-small",
@@ -53,8 +53,8 @@
           "status": "active",
           "open_weights": true,
           "notes": "Audio-language model combining TTS, speech recognition and audio understanding.",
-          "source": null,
-          "verified": false
+          "source": "https://www.zyphra.com/our-work/zonos3-small",
+          "verified": true
         }
       ]
     },
@@ -70,8 +70,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Hybrid Mamba-transformer small language model.",
-          "source": null,
-          "verified": false
+          "source": "https://www.zyphra.com/post/zamba",
+          "verified": true
         },
         {
           "id": "zamba2",
@@ -85,8 +85,8 @@
             "7.4B"
           ],
           "notes": "Second-generation hybrid small language models.",
-          "source": null,
-          "verified": false
+          "source": "https://arxiv.org/abs/2411.15242",
+          "verified": true
         }
       ]
     }

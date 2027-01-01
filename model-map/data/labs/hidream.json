@@ -93,8 +93,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Closed 200B+-parameter sibling listed in the O1-Image evaluation tables.",
-          "source": "https://huggingface.co/HiDream-ai/HiDream-O1-Image",
-          "verified": false
+          "source": "https://www.equalocean.com/news/2026052021908",
+          "verified": true
         }
       ]
     },

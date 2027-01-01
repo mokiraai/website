@@ -244,8 +244,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "First DeepSeek reasoning model, offered as a chat preview with visible chain of thought.",
-          "source": null,
-          "verified": false
+          "source": "https://api-docs.deepseek.com/news/news1120",
+          "verified": true
         },
         {
           "id": "deepseek-r1",

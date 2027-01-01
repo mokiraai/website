@@ -39,8 +39,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Upgrade to Pi's model released shortly before most of the team moved to Microsoft.",
-          "source": null,
-          "verified": false
+          "source": "https://inflection.ai/inflection-2-5",
+          "verified": true
         },
         {
           "id": "inflection-3-pi",
@@ -50,7 +50,7 @@
           "open_weights": false,
           "notes": "Emotionally attuned conversational model offered through the Inflection for Enterprise API.",
           "source": "https://www.maginative.com/article/inflection-ai-unveils-enterprise-offering-with-new-inflection-3-0-models-2/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "inflection-3-productivity",
@@ -60,7 +60,7 @@
           "open_weights": false,
           "notes": "Instruction-following model tuned for structured outputs, launched with Inflection 3.0 Pi.",
           "source": "https://www.maginative.com/article/inflection-ai-unveils-enterprise-offering-with-new-inflection-3-0-models-2/",
-          "verified": false
+          "verified": true
         }
       ]
     }

@@ -48,8 +48,8 @@
             "8x22B"
           ],
           "notes": "Microsoft AI release of 7B, 70B and 8x22B models whose official weights were withdrawn shortly after publication.",
-          "source": null,
-          "verified": false
+          "source": "https://wizardlm.github.io/WizardLM2/",
+          "verified": true
         }
       ]
     },

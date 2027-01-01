@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Role-play tuned language model.",
           "source": "https://huggingface.co/bosonai/Higgs-Llama-3-70B",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "Meta",
@@ -44,8 +44,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Open audio foundation model for expressive speech and multi-speaker dialogue.",
-          "source": "https://raw.githubusercontent.com/boson-ai/higgs-audio/HEAD/README.md",
-          "verified": false
+          "source": "https://huggingface.co/bosonai/higgs-audio-v2-generation-3B-base",
+          "verified": true
         },
         {
           "id": "higgs-audio-v3-tts",

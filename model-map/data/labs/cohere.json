@@ -293,7 +293,7 @@
           "open_weights": false,
           "notes": "Multimodal embedding model for long, visually rich enterprise documents with Matryoshka dimensions.",
           "source": "https://cohere.com/blog/embed-4",
-          "verified": false
+          "verified": true
         },
         {
           "id": "embed-5",
@@ -351,8 +351,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Single multilingual reranker with improved reasoning over complex queries.",
-          "source": "https://cohere.com/blog/rerank-3pt5",
-          "verified": false
+          "source": "https://docs.cohere.com/docs/deprecations",
+          "verified": true
         },
         {
           "id": "rerank-4",
@@ -439,8 +439,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Update to the Parse document-conversion model that replaces Parse 5.0 in the same API.",
-          "source": "https://docs.cohere.com/changelog",
-          "verified": false
+          "source": "https://docs.cohere.com/docs/deprecations",
+          "verified": true
         }
       ]
     }

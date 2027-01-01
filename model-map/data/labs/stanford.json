@@ -19,8 +19,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Global word-vector model trained on co-occurrence statistics.",
-          "source": "https://nlp.stanford.edu/projects/glove/",
-          "verified": false
+          "source": "https://aclanthology.org/D14-1162/",
+          "verified": true
         }
       ]
     },

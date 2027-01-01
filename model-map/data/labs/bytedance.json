@@ -40,8 +40,8 @@
             "Doubao-pro-256k"
           ],
           "notes": "Renamed and upgraded model family launched with aggressive pricing at Volcano Engine's Force event.",
-          "source": null,
-          "verified": false
+          "source": "https://baike.baidu.com/en/item/Doubao%20Large%20Model/1469492",
+          "verified": true
         },
         {
           "id": "doubao-vision-pro",
@@ -90,8 +90,8 @@
             "Doubao-1.5-realtime-voice-pro"
           ],
           "notes": "Sparse-MoE generation with vision and real-time voice siblings.",
-          "source": null,
-          "verified": false
+          "source": "https://baike.baidu.com/en/item/Doubao%20Large%20Model/1469492",
+          "verified": true
         },
         {
           "id": "doubao-1-5-thinking-pro",
@@ -100,8 +100,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Deep-thinking model with a multimodal variant.",
-          "source": null,
-          "verified": false
+          "source": "https://m.tech.china.com/digi/articles/20250423/202504231664002.html",
+          "verified": true
         },
         {
           "id": "seed1-5-vl",
@@ -140,8 +140,8 @@
             "Doubao-Seed-1.6-vision"
           ],
           "notes": "All-in-one multimodal generation with thinking and flash variants and 256K context.",
-          "source": null,
-          "verified": false
+          "source": "https://baike.baidu.com/en/item/Doubao%20Large%20Model/1469492",
+          "verified": true
         },
         {
           "id": "seed-x",
@@ -699,8 +699,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Adds native joint audio-video generation.",
-          "source": null,
-          "verified": false
+          "source": "https://baike.baidu.com/en/item/Seed/943662",
+          "verified": true
         },
         {
           "id": "seedance-2-0",

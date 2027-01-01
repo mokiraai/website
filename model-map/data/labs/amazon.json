@@ -39,8 +39,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Text-only, lowest-latency model of the first Nova generation.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         },
         {
           "id": "nova-lite",
@@ -49,8 +49,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Low-cost multimodal model accepting text, image and video.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         },
         {
           "id": "nova-pro",
@@ -59,8 +59,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Balanced multimodal model of the first Nova generation.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         },
         {
           "id": "nova-premier",
@@ -69,8 +69,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Most capable first-generation Nova, generally available April 2025 and listed for Bedrock end of life on 14 September 2026.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         },
         {
           "id": "nova-2-lite",
@@ -130,11 +130,11 @@
           "id": "nova-sonic",
           "name": "Nova Sonic",
           "released": "2025-04-08",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Unified speech-to-speech model for real-time voice conversations.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-sonic-speech-to-speech-conversations-bedrock",
+          "verified": true
         },
         {
           "id": "nova-2-sonic",
@@ -157,11 +157,11 @@
           "id": "nova-canvas",
           "name": "Nova Canvas",
           "released": "2024-12-03",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Image generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         }
       ]
     },
@@ -174,14 +174,14 @@
           "id": "nova-reel",
           "name": "Nova Reel",
           "released": "2024-12-03",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "Nova Reel 1.1"
           ],
           "notes": "Video generation model, reported to be in maintenance mode with a September 2026 Bedrock deadline.",
-          "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-general-intelligence-bedrock-aws",
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/",
+          "verified": true
         }
       ]
     },
@@ -197,8 +197,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Unified embedding model for text, documents, images, video and audio.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-nova-multimodal-embeddings",
+          "verified": true
         }
       ]
     },
@@ -219,7 +219,7 @@
           ],
           "notes": "First-party Bedrock LLMs announced with Bedrock, shipped as Titan Text Express and Lite in late 2023.",
           "source": "https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "titan-text-premier",
@@ -228,8 +228,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Larger Titan text model optimised for RAG and agents on Bedrock.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/about-aws/whats-new/2024/05/amazon-titan-text-premier-amazon-bedrock",
+          "verified": true
         }
       ]
     },
@@ -246,7 +246,7 @@
           "open_weights": false,
           "notes": "First Titan embedding model, generally available with Bedrock in September 2023.",
           "source": "https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/",
-          "verified": false
+          "verified": true
         },
         {
           "id": "titan-multimodal-embeddings",
@@ -255,8 +255,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Joint text-image embedding model for search and recommendations.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-titan-multimodal-embeddings-model-bedrock",
+          "verified": true
         },
         {
           "id": "titan-text-embeddings-v2",
@@ -265,8 +265,8 @@
           "status": "active",
           "open_weights": false,
           "notes": "Second-generation text embeddings with flexible dimensions, optimised for RAG.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/about-aws/whats-new/2024/04/amazon-titan-text-embeddings-v2-amazon-bedrock",
+          "verified": true
         }
       ]
     },
@@ -282,8 +282,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Text-to-image and editing model with invisible watermarking.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/amazon-titan-image-generator-multimodal-embeddings-and-text-models-are-now-available-in-amazon-bedrock/",
+          "verified": true
         },
         {
           "id": "titan-image-generator-v2",
@@ -292,8 +292,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Added image conditioning, subject consistency and background removal.",
-          "source": null,
-          "verified": false
+          "source": "https://aws.amazon.com/blogs/aws/amazon-titan-image-generator-v2-is-now-available-in-amazon-bedrock/",
+          "verified": true
         }
       ]
     },
@@ -310,7 +310,7 @@
           "open_weights": false,
           "notes": "20B-parameter multilingual sequence-to-sequence model for few-shot learning, offered through SageMaker JumpStart.",
           "source": "https://arxiv.org/abs/2208.01448",
-          "verified": false
+          "verified": true
         },
         {
           "id": "alexa-llm",
@@ -319,8 +319,8 @@
           "status": "research",
           "open_weights": false,
           "notes": "Custom conversational LLM demonstrated for Alexa in 2023; the later Alexa+ product runs on Amazon Nova and Anthropic models.",
-          "source": null,
-          "verified": false
+          "source": "https://www.aboutamazon.com/news/devices/amazon-alexa-generative-ai",
+          "verified": true
         }
       ]
     },
@@ -337,7 +337,7 @@
           "open_weights": false,
           "notes": "Autoregressive recurrent-network probabilistic forecasting method offered in SageMaker.",
           "source": "https://arxiv.org/abs/1704.04110",
-          "verified": false
+          "verified": true
         },
         {
           "id": "chronos",
@@ -354,7 +354,7 @@
           ],
           "notes": "T5-based pretrained time-series forecasting models that tokenise values like language.",
           "source": "https://arxiv.org/abs/2403.07815",
-          "verified": false
+          "verified": true
         },
         {
           "id": "chronos-bolt",
@@ -370,17 +370,17 @@
           ],
           "notes": "Patch-based Chronos models that are much faster and more accurate.",
           "source": "https://huggingface.co/amazon/chronos-bolt-base",
-          "verified": false
+          "verified": true
         },
         {
           "id": "chronos-2",
           "name": "Chronos-2",
-          "released": "2025-10-20",
+          "released": "2025-10-17",
           "status": "active",
           "open_weights": true,
           "notes": "Universal forecasting model handling univariate, multivariate and covariate-informed tasks zero-shot.",
-          "source": "https://huggingface.co/amazon/chronos-2",
-          "verified": false
+          "source": "https://arxiv.org/abs/2510.15821",
+          "verified": true
         }
       ]
     }

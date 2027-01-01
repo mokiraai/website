@@ -20,7 +20,7 @@
           "open_weights": false,
           "notes": "Vietnamese LLM behind the Kiki assistant, launched publicly at the end of 2023.",
           "source": "https://zalo.me/en/post/kilm",
-          "verified": false
+          "verified": true
         }
       ]
     }

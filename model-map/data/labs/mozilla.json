@@ -15,12 +15,12 @@
         {
           "id": "deepspeech",
           "name": "DeepSpeech",
-          "released": "2017-11-29",
+          "released": "2017-11-24",
           "status": "retired",
           "open_weights": true,
           "notes": "Open speech-to-text engine trained on Common Voice, no longer maintained.",
-          "source": "https://github.com/mozilla/DeepSpeech",
-          "verified": false,
+          "source": "https://github.com/mozilla/DeepSpeech/releases/tag/v0.1.0",
+          "verified": true,
           "derived_from": [
             {
               "lab": "Baidu",

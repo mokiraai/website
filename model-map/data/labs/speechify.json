@@ -30,7 +30,7 @@
           "open_weights": false,
           "notes": "Update listed on the Artificial Analysis speech leaderboard.",
           "source": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-          "verified": false
+          "verified": true
         }
       ]
     }

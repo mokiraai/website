@@ -85,13 +85,13 @@
             "Fibo-Edit-RMBG"
           ],
           "notes": "JSON-driven image editing counterpart to FIBO.",
-          "source": "https://huggingface.co/briaai/models",
-          "verified": false
+          "source": "https://huggingface.co/briaai/Fibo-Edit",
+          "verified": true
         },
         {
           "id": "fibo-1-5",
           "name": "FIBO 1.5",
-          "released": "2026",
+          "released": "2026-07",
           "status": "legacy",
           "open_weights": true,
           "variants": [
@@ -99,8 +99,8 @@
             "Fibo-Edit-1.5-turbo"
           ],
           "notes": "Updated FIBO generation model with matching Edit 1.5 base and turbo checkpoints.",
-          "source": "https://huggingface.co/briaai/models",
-          "verified": false
+          "source": "https://huggingface.co/briaai/Fibo-1.5",
+          "verified": true
         },
         {
           "id": "fibo-2-0",
@@ -126,12 +126,12 @@
         {
           "id": "rmbg-1-4",
           "name": "RMBG-1.4",
-          "released": "2024-02",
+          "released": "2023-12",
           "status": "legacy",
           "open_weights": true,
           "notes": "Widely downloaded background-removal model trained on licensed images.",
           "source": "https://huggingface.co/briaai/RMBG-1.4",
-          "verified": false
+          "verified": true
         },
         {
           "id": "rmbg-2-0",
@@ -140,8 +140,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Next-generation background removal that significantly improves on v1.4.",
-          "source": "https://bria.ai/introducing-the-rmbg-v2-0-model-the-next-generation-in-background-removal-from-images",
-          "verified": false,
+          "source": "https://huggingface.co/briaai/RMBG-2.0",
+          "verified": true,
           "derived_from": [
             {
               "lab": "Nankai University",
@@ -168,8 +168,8 @@
           "status": "legacy",
           "open_weights": true,
           "notes": "Video background-removal model.",
-          "source": "https://huggingface.co/briaai/models",
-          "verified": false
+          "source": "https://huggingface.co/briaai/VRMBG-2.0",
+          "verified": true
         },
         {
           "id": "v-rmbg-3-0",

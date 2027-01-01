@@ -65,12 +65,12 @@
         {
           "id": "sabia-4-thinking",
           "name": "Sabiá-4 Thinking",
-          "released": "2026",
+          "released": "2026-06-23",
           "status": "active",
           "open_weights": false,
           "notes": "Reasoning variant available in chat and API; exact date not confirmed.",
-          "source": "https://www.alura.com.br/artigos/maritaca-ai-lanca-sabia-4-thinking-modelo-raciocinio-brasileiro",
-          "verified": false
+          "source": "https://www.maritaca.ai/en/blog/sabia-4-thinking/",
+          "verified": true
         },
         {
           "id": "sabia-4",

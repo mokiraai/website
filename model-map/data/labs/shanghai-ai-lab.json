@@ -49,8 +49,8 @@
             "InternLM2-Math"
           ],
           "notes": "Second generation with 200K context.",
-          "source": "https://arxiv.org/abs/2403.17297",
-          "verified": false
+          "source": "https://github.com/InternLM/InternLM",
+          "verified": true
         },
         {
           "id": "internlm-xcomposer2",

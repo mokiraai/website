@@ -15,12 +15,12 @@
         {
           "id": "riverflow-1",
           "name": "Riverflow 1",
-          "released": "2025",
+          "released": "2025-10-14",
           "status": "legacy",
           "open_weights": false,
           "notes": "Sourceful's first image generation and editing model for design and packaging work.",
-          "source": null,
-          "verified": false
+          "source": "https://www.riverflow.ai/research/introducing-sourceful-riverflow-1",
+          "verified": true
         },
         {
           "id": "riverflow-2",

@@ -24,8 +24,8 @@
             "J1-Large"
           ],
           "notes": "AI21's first large language models, with the 178B-parameter J1-Jumbo launched alongside AI21 Studio.",
-          "source": null,
-          "verified": false
+          "source": "https://www.ai21.com/blog/announcing-ai21-studio-and-jurassic-1",
+          "verified": true
         },
         {
           "id": "jurassic-2",
@@ -39,8 +39,8 @@
             "J2-Light"
           ],
           "notes": "Second-generation Jurassic models with instruction following, offered in Ultra, Mid and Light tiers.",
-          "source": null,
-          "verified": false
+          "source": "https://www.ai21.com/blog/introducing-j2",
+          "verified": true
         }
       ]
     },
@@ -66,8 +66,8 @@
           "status": "retired",
           "open_weights": false,
           "notes": "Instruction-tuned commercial version of Jamba served through AI21 Studio and cloud partners.",
-          "source": "https://aws.amazon.com/blogs/machine-learning/ai21-labs-jamba-instruct-model-is-now-available-in-amazon-bedrock/",
-          "verified": false
+          "source": "https://www.ai21.com/blog/announcing-jamba-instruct",
+          "verified": true
         },
         {
           "id": "jamba-1-5-mini",

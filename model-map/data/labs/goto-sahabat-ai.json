@@ -20,7 +20,7 @@
           "open_weights": true,
           "notes": "Open Indonesian and regional-language models built on SEA-LION's Gemma 2 and Llama 3 checkpoints.",
           "source": "https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct",
-          "verified": false,
+          "verified": true,
           "derived_from": [
             {
               "lab": "AI Singapore",

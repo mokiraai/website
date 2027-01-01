@@ -29,8 +29,8 @@
           "status": "legacy",
           "open_weights": false,
           "notes": "Generates an expressive talking avatar video from a single photo and a voice script.",
-          "source": null,
-          "verified": false
+          "source": "https://www.heygen.com/news",
+          "verified": true
         },
         {
           "id": "avatar-v",
