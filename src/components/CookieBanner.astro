@@ -57,6 +57,8 @@ import { ASK_ADS, COOKIE_BANNER } from '../consent';
   const kinds = document.querySelector<HTMLFormElement>('#ck-kinds');
   const more = box?.querySelector<HTMLButtonElement>('[data-ck="choose"]');
   const loaded = new Set<Kind>();
+  // SiteBehaviour's session, and the visitor ID it keeps under a plain name.
+  const SITE_BEHAVIOUR = ['siteBehaviour_session_id_v1', 'user_id'];
 
   // The saved answer, or null when there is none, it's a year old, or the
   // question has changed. A browser that blocks storage is asked every time.
@@ -77,11 +79,11 @@ import { ASK_ADS, COOKIE_BANNER } from '../consent';
       loaded.add(t.kind);
     }
   };
-  // Removes what Google Analytics and Grain saved, which would otherwise outlive a no.
+  // Removes what Google Analytics, Grain and SiteBehaviour saved, which would otherwise outlive a no.
   const forget = () => {
     try {
       for (const store of [localStorage, sessionStorage]) {
-        for (const k of Object.keys(store)) if (k.startsWith('_grain')) store.removeItem(k);
+        for (const k of Object.keys(store)) if (k.startsWith('_grain') || SITE_BEHAVIOUR.includes(k)) store.removeItem(k);
       }
     } catch { /* storage is blocked, so there's nothing saved */ }
     for (const c of document.cookie.split('; ')) {

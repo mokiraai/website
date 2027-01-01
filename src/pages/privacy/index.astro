@@ -24,9 +24,9 @@ import { COOKIE_BANNER } from '../../consent';
   <p>A cookie is a small file a website saves in your browser. Trackers, such as pixels and scripts, do a similar job. Some are ours, and some belong to companies we work with. The banner on this site asks before any of them run:</p>
   <ul>
     <li><b>Needed to run the site.</b> We save your answer to the cookie banner in your browser for a year. This one is always on.</li>
-    <li><b>Analytics.</b> Count visits, and learn which pages people read, what they click and how they found us. We use Google Analytics and Grain for this, and load them with Google Tag Manager.</li>
+    <li><b>Analytics.</b> Count visits, and learn which pages people read, what they click and how they found us. We use Google Analytics, Grain and SiteBehaviour for this, and load them with Google Tag Manager.</li>
   </ul>
-  <p>Analytics stays off unless you say yes. If you allow it, Google and Grain can receive your IP address, an identifier for your browser, the pages you view, how far you scroll, what you click, and the site you came from. Grain also keeps copies of how our pages looked, so we can see where people click. We don’t use advertising trackers.</p>
+  <p>Analytics stays off unless you say yes. If you allow it, Google, Grain and SiteBehaviour can receive your IP address, an identifier for your browser, the pages you view, how far you scroll, what you click, and the site you came from. Grain also keeps copies of how our pages looked, so we can see where people click. SiteBehaviour can replay a visit, with anything you type masked, and uses details of your device to tell one browser from another. We don’t use advertising trackers.</p>
   <p>To change your answer, choose <a href="#cookies" data-cookie-settings>Cookie settings</a> here or at the bottom of a page. You can also block or delete cookies in your browser. The site works either way.</p>
   <p>These cookies and trackers are on this website only. They don’t read the files, questions or answers in the apps on your Mac.</p>
   </Fragment> : <Fragment>
@@ -85,7 +85,7 @@ import { COOKIE_BANNER } from '../../consent';
     <li><b>Backblaze</b> stores copies of our downloads.</li>
     <li><b>Neon</b> hosts the database of sign-ups.</li>
     <li><b>utobo</b> sends our emails.</li>
-    {COOKIE_BANNER && <li><b>Google and Grain</b> provide the analytics described above, if you allow it.</li>}
+    {COOKIE_BANNER && <li><b>Google, Grain and SiteBehaviour</b> provide the analytics described above, if you allow it.</li>}
   </ul>
   <p>They work in the United States and elsewhere. We may also disclose information if the law requires it, to protect people or our services, or to a company that takes over Mokira, which would have to honor this policy. The limits on Google data above still apply.</p>
   <p>A hub run by someone else, and any service you connect, has its own privacy policy and decides how long it keeps things.</p>

@@ -33,5 +33,5 @@ export const ASK_ADS = false;
 // section of /privacy/. While it's off, no tracker loads, whatever is listed
 // above. A visitor's answer is kept for a year.
 export const COOKIE_BANNER = true;
-export const ASK = 2;
+export const ASK = 3;
 export const KEEP_DAYS = 365;
