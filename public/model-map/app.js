@@ -6,7 +6,7 @@ const { REGIONS, STATUS_LABEL, TREE_CSS, mark, renderRadial } = await import('./
 const MODALITY = { language: 'Language', code: 'Code', image: 'Image', video: 'Video', audio: 'Audio', embedding: 'Embedding', vision: 'Vision', '3d': '3D', world: 'World & robotics', science: 'Science' };
 const KIND = { company: 'Company', academic: 'Academic', nonprofit: 'Non-profit', government: 'Government', community: 'Community' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const VIEWS = ['map', 'catalog', 'lineage', 'method'];
+const VIEWS = ['map', 'timeline', 'catalog', 'lineage', 'method'];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -20,7 +20,7 @@ const statusHTML = (st, rid = 'na') => `<span class="st st-${st}"><svg viewBox="
 
 let labs = [], models = [];
 const byId = new Map();
-const state = { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true };
+const state = { q: '', region: '', modality: '', status: '', open: false, top: 'world', current: true, from: '2022' };
 let selected = null;
 
 /* ---------- data ---------- */
@@ -203,7 +203,7 @@ function drawMap(turned) {
 const TIP_DELAY = 350;
 let tipEl = null, tipTimer = 0, tipFor = null, tipXY = [0, 0];
 function tipHTML(el) {
-  const labId = el.dataset.lab || (mapMode() === 'all' ? el.dataset.id : null);
+  const labId = el.dataset.lab || (!el.closest('#tl') && mapMode() === 'all' ? el.dataset.id : null);
   if (labId) {
     const lab = labs.find((l) => l.id === labId);
     if (!lab) return '';
@@ -254,6 +254,15 @@ function wireMap() {
     if (over) tipTimer = setTimeout(() => showTip(over), TIP_DELAY);
   });
   map.addEventListener('pointerleave', hideTip);
+  $('tl').addEventListener('pointermove', (e) => {
+    tipXY = [e.clientX, e.clientY];
+    const over = e.buttons ? null : e.target.closest('.m, .tl-name');
+    if (over === tipFor) return;
+    hideTip(); tipFor = over;
+    if (over) tipTimer = setTimeout(() => showTip(over), TIP_DELAY);
+  });
+  $('tl').addEventListener('pointerleave', hideTip);
+  $('tl').addEventListener('scroll', hideTip, { passive: true });
   addEventListener('scroll', hideTip, { passive: true });
   map.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId)) return;
@@ -373,6 +382,49 @@ function markSelected() {
   for (const el of svg.querySelectorAll(`.lin[data-from="${CSS.escape(selected)}"], .lin[data-to="${CSS.escape(selected)}"]`)) el.classList.add('sel');
 }
 
+/* ---------- timeline ---------- */
+// One row per lab, time running left to right, one mark per release. Rows follow the same "Labs shown"
+// choice as the map; the filters above narrow which releases appear.
+const TL_MONTH = 26;   // pixels per month
+const TL_ROW = 15;     // pixels between stacked releases in one lab's row
+const monthOf = (d) => { const [y, m, day] = d.split('-').map(Number); return y * 12 + (m ? m - 1 + ((day || 15) - 1) / 31 : 6); };
+function paintTimeline(match) {
+  if ($('v-timeline').hidden) return;
+  const from = Number(state.from), start = from * 12;
+  const ranked = labs.filter((l) => l.families.some((fm) => fm.models.some(match))).sort((x, y) => x.rank - y.rank);
+  const picked = state.top === 'all' ? ranked : state.top === 'world' ? REGIONS.flatMap((r) => ranked.filter((l) => l.region === r.id).slice(0, WORLD[r.id])) : ranked.slice(0, Number(state.top));
+  const regionAt = (l) => REGIONS.findIndex((r) => r.id === l.region);
+  picked.sort((x, y) => regionAt(x) - regionAt(y) || x.rank - y.rank);
+  const dated = models.filter((m) => m.released);
+  const end = Math.ceil(Math.max(...dated.map((m) => monthOf(m.released)))) + 2;
+  const W = Math.round((end - start) * TL_MONTH) + 180;
+  let years = '';
+  for (let y = from; y * 12 < end; y++) years += `<span class="tl-year" style="left:${(y * 12 - start) * TL_MONTH + 10}px">${y}</span>`;
+  let rows = '', shown = 0;
+  for (const lab of picked) {
+    const all = lab.families.flatMap((fm) => fm.models).filter((m) => m.released && match(m));
+    const items = all.filter((m) => monthOf(m.released) >= start).map((m) => ({ m, x: Math.round((monthOf(m.released) - start) * TL_MONTH) + 10 })).sort((a, b) => a.x - b.x);
+    // Releases that land on top of each other stack downwards; a name is printed wherever the next mark leaves room.
+    const ends = [];
+    for (const it of items) { let r = ends.findIndex((x) => x + 11 <= it.x); if (r < 0) r = ends.length; ends[r] = it.x; it.row = r; }
+    const byRow = new Map();
+    for (const it of items) { if (!byRow.has(it.row)) byRow.set(it.row, []); byRow.get(it.row).push(it); }
+    for (const list of byRow.values()) list.forEach((it, i) => { const next = list[i + 1]; it.label = !next || next.x - it.x >= it.m.name.length * 5.9 + 18; });
+    const H = Math.max(1, ends.length) * TL_ROW + 13;
+    const marks = items.map((it) => `<g class="m s-${it.m.status}" data-id="${esc(it.m.gid)}" transform="translate(${it.x},${it.row * TL_ROW + 14})">${mark(it.m.status)}${it.label ? `<text x="8" dy="3.6">${esc(it.m.name)}</text>` : ''}</g>`).join('');
+    const earlier = all.length - items.length;
+    shown += items.length;
+    rows += `<div class="tl-row r-${lab.region}"><a class="tl-name" href="#lab-${esc(lab.id)}" data-lab="${esc(lab.id)}"><b>${esc(lab.name)}</b><small>${items.length}${earlier ? ` · ${earlier} earlier` : ''}</small></a>` +
+      `<svg class="tl-lane mm-tree r-${lab.region}" width="${W}" height="${H}" style="background-size:${12 * TL_MONTH}px 100%;background-position:10px 0" aria-hidden="true">${marks}</svg></div>`;
+  }
+  $('tl-note').textContent = picked.length ? `${num(shown)} releases from ${picked.length} labs${from > 2012 ? `, ${from} onward` : ''}` : '';
+  const tl = $('tl'), key = state.from + '|' + state.top;
+  tl.innerHTML = picked.length
+    ? `<div class="tl-inner"><div class="tl-head"><div class="tl-corner">Lab</div><div class="tl-years" style="width:${W}px">${years}</div></div>${rows}</div>`
+    : '<p class="empty">No releases match these filters. Clear a filter to see more.</p>';
+  if (tl.dataset.key !== key) { tl.dataset.key = key; tl.scrollLeft = tl.scrollWidth; tl.scrollTop = 0; } // open on the most recent releases
+}
+
 /* ---------- catalog ---------- */
 function paintCatalog(match) {
   let nav = '', body = '';
@@ -461,7 +513,7 @@ function paint() {
   const n = models.filter(match).length;
   $('f-count').textContent = filtering() ? `${num(n)} of ${num(models.length)} models` : `${num(models.length)} models`;
   $('f-reset').hidden = !filtering();
-  paintMap(match); paintCatalog(match); paintLineage(match);
+  paintMap(match); paintTimeline(match); paintCatalog(match); paintLineage(match);
 }
 function route() {
   const h = location.hash.slice(1);
@@ -472,9 +524,11 @@ function route() {
   for (const a of document.querySelectorAll('.tabs a')) a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   $('filters').hidden = v === 'method';
   if (v === 'map' && labs.length) { drawMap(); if (!view.touched) fit(); }
+  if (v === 'timeline' && labs.length) paintTimeline(matcher());
 }
 function syncInputs() {
   $('m-top').value = state.top; $('m-region').value = state.region; $('m-current').checked = state.current;
+  $('tl-top').value = state.top; $('tl-from').value = state.from;
   $('f-q').value = state.q; $('f-region').value = state.region; $('f-modality').value = state.modality; $('f-status').value = state.status; $('f-open').checked = state.open;
 }
 
@@ -505,6 +559,9 @@ function start(saved) {
     const KEY_TEXT = { active: 'current and available today', preview: 'announced or in limited preview', legacy: 'superseded but still obtainable', retired: 'shut down or withdrawn', research: 'published as a paper or demo, never released' };
     $('method-key').innerHTML = Object.keys(STATUS_LABEL).map((st) => `<div class="row"><svg viewBox="-6 -6 12 12" class="mm-tree r-na" aria-hidden="true">${mark(st)}</svg><span><strong>${STATUS_LABEL[st]}</strong>: ${KEY_TEXT[st]}</span></div>`).join('');
     const used = new Set(labs.map((l) => l.region));
+    // The timeline's legend: what each mark shape means, then the region colours.
+    $('tl-legend').innerHTML = `<span class="tl-key-h">Status</span>` + Object.keys(STATUS_LABEL).map((st) => `<span class="tl-key"><svg viewBox="-6 -6 12 12" class="mm-tree r-na" aria-hidden="true">${mark(st)}</svg>${STATUS_LABEL[st]}</span>`).join('') +
+      `<span class="tl-key-h">Region</span>` + REGIONS.filter((r) => used.has(r.id)).map((r) => `<span class="tl-key"><i style="background:var(--r-${r.id})"></i>${r.name}</span>`).join('');
     // The legend folds down to its heading; the choice is remembered on this device.
     let legendOpen = true;
     try { legendOpen = localStorage.getItem('mm-legend') !== 'closed'; } catch { /* storage unavailable */ }
@@ -551,12 +608,16 @@ function start(saved) {
     if (location.hash && location.hash !== '#map') location.hash = 'map'; else { mapLab = null; drawMap(); }
     paint();
   };
-  $('m-top').onchange = (e) => { state.top = e.target.value; drawMap(); };
+  $('m-top').onchange = (e) => { state.top = e.target.value; syncInputs(); drawMap(); };
+  $('tl-top').onchange = (e) => { state.top = e.target.value; syncInputs(); paintTimeline(matcher()); };
+  $('tl-from').onchange = (e) => { state.from = e.target.value; paintTimeline(matcher()); };
   $('m-region').onchange = (e) => { state.region = e.target.value; syncInputs(); paint(); };
   $('m-current').onchange = (e) => { state.current = e.target.checked; drawMap(); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button.mname');
     if (b) return openDetail(b.dataset.id);
+    const dot = e.target.closest('#tl .m');
+    if (dot) return openDetail(dot.dataset.id);
     if (e.target.closest('.detail .close')) return closeDetail();
     const j = e.target.closest('[data-jump]');
     if (j) { e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ block: 'start' }); }

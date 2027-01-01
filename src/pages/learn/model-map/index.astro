@@ -20,6 +20,7 @@ const v = Date.now().toString(36);
   </div>
   <nav class="tabs" aria-label="Views">
     <a href="#map" data-view="map">Map</a>
+    <a href="#timeline" data-view="timeline">Timeline</a>
     <a href="#catalog" data-view="catalog">Catalog</a>
     <a href="#lineage" data-view="lineage">Lineage</a>
     <a href="#method" data-view="method">Method</a>
@@ -52,6 +53,16 @@ const v = Date.now().toString(36);
     </div>
     <div class="legend" id="legend"></div>
     <p class="map-hint" id="map-hint">Each dot is a lab. Click a lab to open its tree.</p>
+  </section>
+
+  <section id="v-timeline" class="view" hidden aria-label="Timeline">
+    <div class="tl-tools">
+      <label class="m-select"><span>Labs shown</span><select id="tl-top"><option value="world">World view</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="all">All labs</option></select></label>
+      <label class="m-select"><span>From</span><select id="tl-from"><option value="2012">All time</option><option value="2018">2018</option><option value="2022">2022</option><option value="2024">2024</option><option value="2026">2026</option></select></label>
+      <p class="tl-note" id="tl-note"></p>
+    </div>
+    <div class="tl-legend" id="tl-legend" aria-label="Legend"></div>
+    <div class="tl-scroll" id="tl" tabindex="0" aria-label="Timeline of model releases, one row per lab. Scroll sideways through time."></div>
   </section>
 
   <section id="v-catalog" class="view" hidden aria-label="Catalog">
