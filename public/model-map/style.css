@@ -281,6 +281,23 @@
   .mm-tree .ptr path { fill: var(--ink); transform-origin: 15px 0; }
   .mm-tree .ptr.tick path { animation: mm-tick 0.16s ease-out; }
 
+  /* Collapsible legend */
+  .legend { padding: 0; gap: 0; }
+  .legend-toggle { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; padding: 9px 12px; background: none; border: 0; color: var(--ink); cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .legend-toggle:hover { background: var(--fill); }
+  .legend-toggle svg { width: 10px; height: 6px; transition: transform 0.15s ease; }
+  .legend.collapsed .legend-toggle svg { transform: rotate(180deg); }
+  .legend-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+  .legend.collapsed .legend-body { display: none; }
+  .legend-col { display: flex; flex-direction: column; gap: 3px; }
+  .legend-col[hidden] { display: none; }
+  .legend-col h2 { margin-top: 0; }
+  .legend-body { gap: 10px; }
+  /* Side by side when the window is wide enough to spare the room */
+  @media (min-width: 1100px) {
+    .legend-body { flex-direction: row; gap: 26px; }
+  }
+
   /* Cursor: a plain arrow over the map, the closed hand only while dragging */
   .map, .map:active { cursor: default; }
   .map.dragging, .map.dragging .m, .map.dragging .pill { cursor: grabbing; }

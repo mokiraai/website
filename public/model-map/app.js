@@ -54,7 +54,7 @@ const POINTER = Math.PI / 2;                 // 3 o'clock, where a branch and it
 const wrap = (x) => Math.atan2(Math.sin(x), Math.cos(x));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let gesture = null, lastWheel = 0, against = 0;
-let stops = [], spin = 0, vel = 0, seek = null, lastStop = null, lastSwipe = 0, spinning = false, lastFrame = 0, actx = null;
+let stops = [], spin = 0, vel = 0, seek = null, lastStop = null, lastSwipe = 0, spinning = false, lastFrame = 0;
 function nearestStop() {
   let best = 0, bd = Infinity;
   stops.forEach((a, i) => { const d = Math.abs(wrap(a + spin - POINTER)); if (d < bd) { bd = d; best = i; } });
@@ -74,16 +74,7 @@ function setTransform() {
     if (down !== u.now) { u.now = down; u.el.classList.toggle('flip', down !== u.base); }
   }
 }
-function tick() {
-  ptr.classList.remove('tick'); ptr.getBoundingClientRect(); ptr.classList.add('tick');
-  if (!actx || actx.state !== 'running') return; // browsers only allow sound after a click or key press on the page
-  const t = actx.currentTime, osc = actx.createOscillator(), gain = actx.createGain();
-  osc.type = 'triangle';
-  osc.frequency.setValueAtTime(1500, t); osc.frequency.exponentialRampToValueAtTime(500, t + 0.03);
-  gain.gain.setValueAtTime(0.06, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
-  osc.connect(gain).connect(actx.destination); osc.start(t); osc.stop(t + 0.05);
-}
-function armSound() { try { actx = actx || new AudioContext(); if (actx.state === 'suspended') actx.resume(); } catch { /* no sound available */ } }
+function tick() { ptr.classList.remove('tick'); ptr.getBoundingClientRect(); ptr.classList.add('tick'); } // the pointer flicks; no sound
 function spinBy(d) {
   const now = performance.now();
   spin += d;
@@ -208,8 +199,8 @@ function drawMap(turned) {
   if (turned) apply(true); else fit();
   paintMap(matcher()); markSelected();
 }
-// Hover card: rest the cursor on a model or lab for half a second and a short summary appears beside it.
-const TIP_DELAY = 500;
+// Hover card: rest the cursor on a model or lab for about a third of a second and a short summary appears beside it.
+const TIP_DELAY = 350;
 let tipEl = null, tipTimer = 0, tipFor = null, tipXY = [0, 0];
 function tipHTML(el) {
   const labId = el.dataset.lab || (mapMode() === 'all' ? el.dataset.id : null);
@@ -301,8 +292,6 @@ function wireMap() {
     if (gesture === 'spin') { if (e.deltaX) spinBy(-e.deltaX * 0.0024); }
     else if (e.deltaY) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0022)));
   }, { passive: false });
-  map.addEventListener('pointerdown', armSound);
-  map.addEventListener('keydown', armSound);
   map.addEventListener('click', (e) => {
     if (moved > 4) return;
     const leaf = e.target.closest('.m');
@@ -516,7 +505,13 @@ function start(saved) {
     const KEY_TEXT = { active: 'current and available today', preview: 'announced or in limited preview', legacy: 'superseded but still obtainable', retired: 'shut down or withdrawn', research: 'published as a paper or demo, never released' };
     $('method-key').innerHTML = Object.keys(STATUS_LABEL).map((st) => `<div class="row"><svg viewBox="-6 -6 12 12" class="mm-tree r-na" aria-hidden="true">${mark(st)}</svg><span><strong>${STATUS_LABEL[st]}</strong>: ${KEY_TEXT[st]}</span></div>`).join('');
     const used = new Set(labs.map((l) => l.region));
-    $('legend').innerHTML = '<h2>Region</h2>' + REGIONS.filter((r) => used.has(r.id)).map((r) => `<div class="row"><span class="sw" style="background:var(--r-${r.id})"></span>${r.name}</div>`).join('') + `<div id="legend-status" hidden><h2>Status</h2>${key}</div>`;
+    // The legend folds down to its heading; the choice is remembered on this device.
+    let legendOpen = true;
+    try { legendOpen = localStorage.getItem('mm-legend') !== 'closed'; } catch { /* storage unavailable */ }
+    $('legend').innerHTML = `<button type="button" class="legend-toggle" id="legend-toggle" aria-controls="legend-body">Legend<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="legend-body" id="legend-body">` + '<div class="legend-col"><h2>Region</h2>' + REGIONS.filter((r) => used.has(r.id)).map((r) => `<div class="row"><span class="sw" style="background:var(--r-${r.id})"></span>${r.name}</div>`).join('') + `</div><div id="legend-status" class="legend-col" hidden><h2>Status</h2>${key}</div>` + '</div>';
+    const setLegend = (open) => { $('legend').classList.toggle('collapsed', !open); $('legend-toggle').setAttribute('aria-expanded', String(open)); };
+    setLegend(legendOpen);
+    $('legend-toggle').onclick = () => { legendOpen = !legendOpen; setLegend(legendOpen); try { localStorage.setItem('mm-legend', legendOpen ? 'open' : 'closed'); } catch { /* storage unavailable */ } };
     for (const id of ['f-region', 'm-region']) $(id).insertAdjacentHTML('beforeend', REGIONS.filter((r) => used.has(r.id)).map((r) => `<option value="${r.id}">${r.name}</option>`).join(''));
     $('f-modality').insertAdjacentHTML('beforeend', Object.entries(MODALITY).map(([v, l]) => `<option value="${v}">${l}</option>`).join(''));
     $('f-status').insertAdjacentHTML('beforeend', Object.entries(STATUS_LABEL).map(([v, l]) => `<option value="${v}">${l}</option>`).join(''));
