@@ -1680,7 +1680,7 @@
           "id": "shieldstral",
           "name": "Shieldstral",
           "released": "2026-08-04",
-          "status": "active",
+          "status": "preview",
           "open_weights": true,
           "notes": "Compact multimodal moderation model for text and image safety; exact release date not confirmed.",
           "source": "https://mistral.ai/news/shieldstral/",
@@ -1820,7 +1820,7 @@
           "name": "Leanstral 1.5",
           "released": "2026-06-30",
           "status": "retired",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Updated Lean 4 proof model; retired 30 September 2026.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",
           "verified": true,
@@ -1833,13 +1833,14 @@
             "text"
           ],
           "retired_on": "2026-09-30",
-          "facts_source": "https://docs.mistral.ai/models/leanstral-1-5"
+          "facts_source": "https://docs.mistral.ai/models/leanstral-1-5",
+          "license": "apache-2.0"
         },
         {
           "id": "crashstral",
           "name": "Crashstral",
           "released": "2026-12-03",
-          "status": "preview",
+          "status": "active",
           "open_weights": false,
           "notes": "1.5B physics model predicting frontal crash behaviour, in early preview as Mistral Crash Dynamics.",
           "source": "https://docs.mistral.ai/getting-started/changelog/",

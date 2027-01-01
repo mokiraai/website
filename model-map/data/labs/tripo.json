@@ -36,7 +36,7 @@
           "id": "tripo-2-5",
           "name": "Tripo 2.5",
           "released": "2025-01-27",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Improved geometry accuracy over 2.0, offered via web app and API.",
           "source": "https://cgworld.jp/flashnews/202501-Tripo25.html",
@@ -48,7 +48,8 @@
           "outputs": [
             "3d"
           ],
-          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard"
+          "facts_source": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard",
+          "retired_on": "2026-12-01"
         },
         {
           "id": "tripo-3-0",

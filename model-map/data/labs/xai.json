@@ -364,11 +364,13 @@
           "id": "grok-build-0-1",
           "name": "Grok Build 0.1",
           "released": "2026-05",
-          "status": "preview",
+          "status": "retired",
           "open_weights": false,
           "notes": "Coding model released in early access alongside the Grok Build coding agent.",
           "source": "https://docs.grok.com/docs/release-notes",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-11-19",
+          "facts_source": "https://docs.grok.com/docs/release-notes"
         }
       ]
     },

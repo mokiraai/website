@@ -82,10 +82,11 @@
           "name": "Protein2PAM",
           "released": "2025-01",
           "status": "research",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Model that predicts and engineers the PAM specificity of CRISPR-Cas proteins without iterative lab screening.",
           "source": "https://silicon.co.uk/press-release/profluent-demonstrates-ai-can-engineer-protein-dna-interactions-without-iterative-laboratory-screening",
-          "verified": true
+          "verified": true,
+          "facts_source": "https://huggingface.co/Profluent-Bio/protein2pam-cas9"
         }
       ]
     },

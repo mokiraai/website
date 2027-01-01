@@ -186,10 +186,12 @@
           "name": "Reka Inverse Dynamics Model",
           "released": "2026-10-02",
           "status": "research",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Inverse dynamics model for labelling actions in video for interactive world models.",
           "source": "https://reka.ai/labs/research/reka-inverse-dynamics-model-for-interactive-world-models",
-          "verified": true
+          "verified": true,
+          "license": "apache-2.0",
+          "facts_source": "https://huggingface.co/RekaAI/Reka-Inverse-Dynamics-Model"
         },
         {
           "id": "rho-1",

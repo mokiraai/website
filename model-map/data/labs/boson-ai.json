@@ -109,7 +109,7 @@
           "name": "Higgs Audio v3 STT",
           "released": "2026",
           "status": "active",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Speech-to-text model supporting more than 60 languages.",
           "source": "https://ai.azure.com/catalog/models/bosonai-higgs-audio-v3-stt",
           "verified": false,
@@ -119,7 +119,15 @@
           "outputs": [
             "text"
           ],
-          "facts_source": "https://huggingface.co/bosonai/higgs-audio-v3-stt"
+          "facts_source": "https://huggingface.co/bosonai/higgs-audio-v3-stt",
+          "license": "apache-2.0",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/bosonai/higgs-audio-v3-stt"
+            }
+          ]
         },
         {
           "id": "higgs-audio-3-instruct",

@@ -260,7 +260,7 @@
           "name": "SuperNova",
           "released": "2024-09-10",
           "status": "legacy",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Closed 70B flagship distilled from Llama 3.1 405B.",
           "source": "https://www.arcee.ai/blog/meet-arcee-supernova-our-flagship-70b-model-alternative-to-openai",
           "verified": true,
@@ -278,7 +278,16 @@
           "outputs": [
             "text"
           ],
-          "facts_source": "https://huggingface.co/arcee-ai/Arcee-SuperNova-v1"
+          "facts_source": "https://huggingface.co/arcee-ai/Arcee-SuperNova-v1",
+          "license": "llama3",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/arcee-ai/Arcee-SuperNova-v1"
+            }
+          ],
+          "parameters": "70.6B"
         },
         {
           "id": "llama-3-1-supernova-lite",

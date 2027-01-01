@@ -154,7 +154,7 @@
           "id": "chatterbox-multilingual-v3",
           "name": "Chatterbox Multilingual v3",
           "released": "2026-06-10",
-          "status": "active",
+          "status": "legacy",
           "open_weights": true,
           "notes": "25-language release with embedded watermarking.",
           "source": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
@@ -179,13 +179,14 @@
               "label": "GitHub",
               "url": "https://github.com/resemble-ai/chatterbox"
             }
-          ]
+          ],
+          "facts_source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale"
         },
         {
           "id": "chatterbox-nano",
           "name": "Chatterbox Nano",
           "released": "2026-07-06",
-          "status": "active",
+          "status": "legacy",
           "open_weights": true,
           "notes": "Small Chatterbox model for edge devices.",
           "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
@@ -205,13 +206,14 @@
               "label": "Hugging Face",
               "url": "https://huggingface.co/ResembleAI/chatterbox-nano"
             }
-          ]
+          ],
+          "facts_source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale"
         },
         {
           "id": "chatterbox-flash",
           "name": "Chatterbox Flash",
           "released": "2026-07-06",
-          "status": "active",
+          "status": "legacy",
           "open_weights": true,
           "notes": "Chatterbox model optimised for server throughput.",
           "source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale",
@@ -229,7 +231,8 @@
               "label": "Hugging Face",
               "url": "https://huggingface.co/ResembleAI/chatterbox-flash"
             }
-          ]
+          ],
+          "facts_source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale"
         }
       ]
     },
@@ -242,7 +245,7 @@
           "id": "dramabox",
           "name": "DramaBox",
           "released": "2026",
-          "status": "active",
+          "status": "legacy",
           "open_weights": true,
           "notes": "English-only expressive voice model.",
           "source": "https://www.resemble.ai/resources/dramabox-tts-saving-drama-for-the-performance-not-the-security-review",
@@ -267,7 +270,8 @@
               "label": "GitHub",
               "url": "https://github.com/resemble-ai/DramaBox"
             }
-          ]
+          ],
+          "facts_source": "https://www.resemble.ai/resources/chatterbox-nano-and-flash-speed-at-the-edge-throughput-at-scale"
         }
       ]
     }

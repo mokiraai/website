@@ -236,7 +236,7 @@
           "id": "mai-image-2-5",
           "name": "MAI Image 2.5",
           "released": "2026-06-02",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "High-fidelity image generation and editing model launched at Build 2026.",
           "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
@@ -248,13 +248,14 @@
           "outputs": [
             "image"
           ],
-          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure",
+          "retired_on": "2026-11-24"
         },
         {
           "id": "mai-image-2-5-flash",
           "name": "MAI Image 2.5 Flash",
           "released": "2026-06-02",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Faster, cheaper variant of MAI Image 2.5 for high-volume work.",
           "source": "https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/",
@@ -266,13 +267,14 @@
           "outputs": [
             "image"
           ],
-          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure",
+          "retired_on": "2026-11-24"
         },
         {
           "id": "mai-image-2-5-pro",
           "name": "MAI Image 2.5 Pro",
           "released": "2026-07-23",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Highest-fidelity tier of the MAI Image 2.5 line.",
           "source": "https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/",
@@ -284,7 +286,8 @@
           "outputs": [
             "image"
           ],
-          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure",
+          "retired_on": "2026-11-24"
         },
         {
           "id": "mai-image-2-6",
@@ -365,11 +368,13 @@
           "id": "mai-transcribe-1",
           "name": "MAI-Transcribe-1",
           "released": "2026-04-02",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "First MAI speech-to-text model, launched in Microsoft Foundry.",
           "source": "https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-09-15",
+          "facts_source": "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-lifecycle-retirement"
         },
         {
           "id": "mai-transcribe-1-5",

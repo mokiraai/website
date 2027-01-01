@@ -166,7 +166,7 @@
           "id": "sarvam-30b",
           "name": "Sarvam 30B",
           "released": "2026-02-18",
-          "status": "active",
+          "status": "legacy",
           "open_weights": true,
           "notes": "Apache 2.0 mixture-of-experts model trained from scratch, launched at the India AI Impact Summit.",
           "source": "https://techcrunch.com/2026/02/18/indian-ai-lab-sarvams-new-models-are-a-major-bet-on-the-viability-of-open-source-ai/",

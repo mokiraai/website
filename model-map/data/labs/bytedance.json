@@ -1218,11 +1218,13 @@
           "id": "seedance-1-5-pro",
           "name": "Seedance 1.5 pro",
           "released": "2025-12-16",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Adds native joint audio-video generation.",
           "source": "https://baike.baidu.com/en/item/Seed/943662",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-11-11",
+          "facts_source": "https://docs.byteplus.com/en/docs/ModelArk/1350667"
         },
         {
           "id": "seedance-2-0",

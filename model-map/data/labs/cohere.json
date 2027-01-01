@@ -548,14 +548,7 @@
           ],
           "notes": "Embedding family with content-quality-aware retrieval, later extended with image input.",
           "source": "https://huggingface.co/CohereLabs/Cohere-embed-english-v3.0",
-          "verified": true,
-          "access": [
-            {
-              "kind": "weights",
-              "label": "Hugging Face",
-              "url": "https://huggingface.co/CohereLabs/Cohere-embed-english-v3.0"
-            }
-          ]
+          "verified": true
         },
         {
           "id": "embed-4",
@@ -645,14 +638,7 @@
           ],
           "notes": "Reranker for enterprise search with 4K context and semi-structured data support.",
           "source": "https://huggingface.co/CohereLabs/rerank-english-v3.0",
-          "verified": true,
-          "access": [
-            {
-              "kind": "weights",
-              "label": "Hugging Face",
-              "url": "https://huggingface.co/CohereLabs/rerank-english-v3.0"
-            }
-          ]
+          "verified": true
         },
         {
           "id": "rerank-3-5",

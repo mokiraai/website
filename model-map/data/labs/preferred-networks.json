@@ -42,7 +42,7 @@
           "name": "PLaMo-100B",
           "released": "2024-08",
           "status": "legacy",
-          "open_weights": false,
+          "open_weights": true,
           "variants": [
             "PLaMo Prime",
             "PLaMo Lite"
@@ -57,7 +57,15 @@
           "outputs": [
             "text"
           ],
-          "facts_source": "https://huggingface.co/pfnet/plamo-100b"
+          "facts_source": "https://huggingface.co/pfnet/plamo-100b",
+          "license": "plamo-100b-license",
+          "access": [
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/pfnet/plamo-100b"
+            }
+          ]
         },
         {
           "id": "plamo-2",

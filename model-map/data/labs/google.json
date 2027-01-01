@@ -1049,7 +1049,7 @@
           "id": "gemini-3-5-flash",
           "name": "Gemini 3.5 Flash",
           "released": "2026-05-19",
-          "status": "retired",
+          "status": "legacy",
           "open_weights": false,
           "notes": "First Gemini 3.5 model, launched GA at I/O 2026; deprecated in October 2026 and routed to 3.6 Flash.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
@@ -1146,7 +1146,7 @@
           "id": "gemini-3-7-flash",
           "name": "Gemini 3.7 Flash",
           "released": "2026-08-13",
-          "status": "retired",
+          "status": "legacy",
           "open_weights": false,
           "notes": "Workhorse coding/agent model that lasted eight weeks before being routed to 3.8 Flash.",
           "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
@@ -1205,7 +1205,7 @@
           "id": "gemini-4-argon",
           "name": "Gemini 4 Argon",
           "released": "2026-09-30",
-          "status": "retired",
+          "status": "legacy",
           "open_weights": false,
           "variants": [
             "Gemini 4 Argon for Robotics"
@@ -4599,10 +4599,11 @@
           "name": "AlphaMissense",
           "released": "2023-09-19",
           "status": "legacy",
-          "open_weights": true,
+          "open_weights": false,
           "notes": "Classifies the pathogenicity of 71 million missense variants.",
           "source": "https://deepmind.google/blog/a-catalogue-of-genetic-mutations-to-help-pinpoint-the-cause-of-diseases/",
-          "verified": true
+          "verified": true,
+          "facts_source": "https://github.com/google-deepmind/alphamissense"
         },
         {
           "id": "alphafold-3",

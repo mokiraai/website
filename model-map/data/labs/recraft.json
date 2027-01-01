@@ -16,7 +16,7 @@
           "id": "recraft-v2",
           "name": "Recraft V2",
           "released": "2024-03",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "Recraft 20B"
@@ -30,7 +30,8 @@
           "outputs": [
             "image"
           ],
-          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview"
+          "facts_source": "https://www.recraft.ai/docs/api-reference/models/overview",
+          "retired_on": "2026-12-31"
         },
         {
           "id": "recraft-v3",

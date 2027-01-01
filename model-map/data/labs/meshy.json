@@ -50,11 +50,13 @@
           "id": "meshy-4",
           "name": "Meshy-4",
           "released": "2024-08-22",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Major geometry-quality upgrade for both text-to-3D and image-to-3D.",
           "source": "https://www.meshy.ai/blog/meshy-4-break-grounds",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-03-20",
+          "facts_source": "https://docs.meshy.ai/en/api/deprecations"
         },
         {
           "id": "meshy-5",

@@ -259,11 +259,13 @@
           "id": "mxbai-rerank-v3-listwise",
           "name": "mxbai-rerank-v3-listwise",
           "released": "2026-05",
-          "status": "preview",
+          "status": "retired",
           "open_weights": false,
           "notes": "Instruction-following listwise reranker offered in preview through Mixedbread Search.",
           "source": "https://www.mixedbread.com/changelog",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-09-28",
+          "facts_source": "https://www.mixedbread.com/docs/production/model-lifecycle"
         },
         {
           "id": "mxbai-rerank-v3-1-listwise",

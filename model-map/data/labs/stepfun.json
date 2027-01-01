@@ -16,7 +16,7 @@
           "id": "step-1",
           "name": "Step-1",
           "released": "2024-03-23",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "Step-1V",
@@ -25,13 +25,15 @@
           ],
           "notes": "First 100B-class LLM from StepFun, launched with the multimodal Step-1V.",
           "source": null,
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-07-08",
+          "facts_source": "https://platform.stepfun.ai/docs/en/guides/model-migration"
         },
         {
           "id": "step-2",
           "name": "Step-2",
           "released": "2024-07",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "Step-2-16k",
@@ -39,7 +41,9 @@
           ],
           "notes": "Trillion-parameter MoE model announced in preview in March 2024 and released at WAIC.",
           "source": "https://en.wikipedia.org/wiki/StepFun",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-07-08",
+          "facts_source": "https://platform.stepfun.ai/docs/en/guides/model-migration"
         },
         {
           "id": "step-1-5v",
@@ -268,11 +272,13 @@
           "id": "step-1x",
           "name": "Step-1X",
           "released": "2024-07",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "notes": "Hosted text-to-image model.",
           "source": "https://en.wikipedia.org/wiki/StepFun",
-          "verified": true
+          "verified": true,
+          "retired_on": "2026-07-08",
+          "facts_source": "https://platform.stepfun.ai/docs/en/guides/model-migration"
         },
         {
           "id": "step1x-edit",

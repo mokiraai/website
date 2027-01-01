@@ -99,20 +99,23 @@
           "name": "Stack",
           "released": "2026-01",
           "status": "research",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Second Arc virtual cell model, described in a bioRxiv preprint.",
           "source": "https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1",
-          "verified": true
+          "verified": true,
+          "facts_source": "https://huggingface.co/arcinstitute/Stack-Large"
         },
         {
           "id": "bolero",
           "name": "Bolero",
           "released": "2026-10-20",
           "status": "research",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Cell-state-conditioned sequence model for context-specific gene regulation.",
           "source": "https://arcinstitute.org/news/bolero",
-          "verified": true
+          "verified": true,
+          "license": "mit",
+          "facts_source": "https://huggingface.co/arcinstitute/bolero-models"
         },
         {
           "id": "devo",

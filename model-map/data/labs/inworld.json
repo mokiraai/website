@@ -16,14 +16,16 @@
           "id": "inworld-tts-1",
           "name": "Inworld TTS-1",
           "released": "2025-06",
-          "status": "legacy",
+          "status": "retired",
           "open_weights": false,
           "variants": [
             "TTS-1-Max"
           ],
           "notes": "LLM-based text-to-speech model, now deprecated.",
           "source": "https://docs.inworld.ai/release-notes/tts",
-          "verified": false
+          "verified": false,
+          "retired_on": "2026-06-15",
+          "facts_source": "https://docs.inworld.ai/tts/tts-models"
         },
         {
           "id": "inworld-tts-1-5",

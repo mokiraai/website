@@ -596,7 +596,7 @@
           "name": "jina-reranker-v3.5",
           "released": "2026-07-20",
           "status": "active",
-          "open_weights": null,
+          "open_weights": true,
           "notes": "0.6B listwise reranker with hybrid attention and self-distillation.",
           "source": "https://arxiv.org/abs/2607.18152",
           "verified": true,
@@ -608,9 +608,15 @@
               "kind": "api",
               "label": "Jina AI API",
               "url": "https://jina.ai/models/"
+            },
+            {
+              "kind": "weights",
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/jinaai/jina-reranker-v3.5"
             }
           ],
-          "facts_source": "https://jina.ai/models/"
+          "facts_source": "https://jina.ai/models/",
+          "license": "cc-by-nc-4.0"
         }
       ]
     },

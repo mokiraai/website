@@ -17,7 +17,7 @@
           "name": "NovelAI Diffusion Anime V1",
           "released": "2022-10-03",
           "status": "retired",
-          "open_weights": false,
+          "open_weights": true,
           "variants": [
             "Curated",
             "Full",
@@ -25,17 +25,19 @@
           ],
           "notes": "Original anime image model launched with NovelAI image generation.",
           "source": "https://en.wikipedia.org/wiki/NovelAI",
-          "verified": true
+          "verified": true,
+          "facts_source": "https://docs.novelai.net/en/image/models"
         },
         {
           "id": "novelai-diffusion-anime-v2",
           "name": "NovelAI Diffusion Anime V2",
           "released": "2023-10",
           "status": "retired",
-          "open_weights": false,
+          "open_weights": true,
           "notes": "Second anime model, no longer in the model selection list.",
           "source": "https://docs.novelai.net/en/image/models",
-          "verified": false
+          "verified": false,
+          "facts_source": "https://docs.novelai.net/en/image/models"
         },
         {
           "id": "novelai-diffusion-anime-v3",

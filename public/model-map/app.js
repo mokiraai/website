@@ -648,7 +648,8 @@ function openDetail(gid) {
   selected = gid;
   const lab = m.lab, fam = m.fam;
   const btn = (x, text) => `<button type="button" class="mname" data-id="${esc(x.gid)}">${esc(text || x.name)}</button>`;
-  const link = (x) => `${btn(x)} <span class="rel">${esc(x.lab.name)}</span>`;
+  const link = (x) => `<i class="sw r-${x.lab.region}" aria-hidden="true"></i>${btn(x)} <span class="rel">${esc(x.lab.name)}</span>`;
+  const stat = (st) => `<span class="d-st s-${st}">${STATUS_LABEL[st]}</span>`;
   const srcLink = (u) => `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
   const from = (m.derived_from || []).map((d) => {
     const base = d.ref && byId.get(d.ref);
@@ -670,17 +671,19 @@ function openDetail(gid) {
   const newest = [...sibs].reverse().find(isCurrent);
   const step = sibs.length > 1 ? `<div class="step"><span>${prev ? `← ${btn(prev)}` : ''}</span><small>${at + 1} of ${sibs.length}</small><span>${next ? `${btn(next)} →` : ''}</span></div>` : '';
   const LIMIT = 14, from0 = Math.max(0, Math.min(at - 6, sibs.length - LIMIT));
-  const sibList = sibs.length > 1 ? sibs.slice(from0, from0 + LIMIT).map((x) => `<li class="${x === m ? 'here' : ''}">${x === m ? `<b>${esc(x.name)}</b>` : btn(x)} <span class="rel">${x.released ? x.released.slice(0, 4) : ''} · ${STATUS_LABEL[x.status].toLowerCase()}</span></li>`).join('') : '';
+  const sibList = sibs.length > 1 ? sibs.slice(from0, from0 + LIMIT).map((x) => `<li class="${x === m ? 'here' : ''}"><i class="dot s-${x.status}" title="${STATUS_LABEL[x.status]}"></i>${x === m ? `<b>${esc(x.name)}</b>` : btn(x)} <span class="rel">${x.released ? x.released.slice(0, 4) : ''} · ${STATUS_LABEL[x.status].toLowerCase()}</span></li>`).join('') : '';
   // What other labs released in the same month, leading labs first.
   const ym = m.released && m.released.length >= 7 ? m.released.slice(0, 7) : '';
   const peersAll = ym ? models.filter((x) => x.lab !== lab && x.released && x.released.slice(0, 7) === ym).sort((a, b) => a.lab.rank - b.lab.rank) : [];
   const peers = peersAll.slice(0, 6).map((x) => `<li>${link(x)}</li>`).join('');
+  const mix = Object.keys(STATUS_LABEL).map((st) => [st, sibs.filter((x) => x.status === st).length]).filter(([, n]) => n);
+  const mixBar = `<div class="tip-bar" aria-hidden="true">${mix.map(([st, n]) => `<i class="s-${st}" style="flex:${n}"></i>`).join('')}</div><p class="tip-key">${mix.map(([st, n]) => `<span><i class="s-${st}"></i>${n} ${STATUS_LABEL[st].toLowerCase()}</span>`).join('')}</p>`;
   const age = ageOf(m.released);
   const io = m.inputs && m.outputs ? `${m.inputs.map((x) => IO_LABEL[x]).join(', ')} in → ${m.outputs.map((x) => IO_LABEL[x]).join(', ')} out` : '';
   const [sKind, sHost] = m.source ? sourceKind(m.source, lab) : ['', ''];
   const region = REGIONS.find((r) => r.id === lab.region);
   const labAll = lab.families.reduce((n, f) => n + f.models.length, 0);
-  const access = (m.access || []).map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}</a> <span class="rel">${ACCESS_KIND[a.kind]}</span></li>`).join('');
+  const access = (m.access || []).map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}</a> <span class="tag ${a.kind === 'weights' ? 'open' : ''}">${ACCESS_KIND[a.kind]}</span></li>`).join('');
   const el = $('detail');
   el.className = `detail r-${lab.region}`;
   el.innerHTML = `<button type="button" class="btn close" aria-label="Close details">✕</button>
@@ -690,23 +693,23 @@ function openDetail(gid) {
     ${step}
     <dl>
       <dt>Released</dt><dd>${fmtDate(m.released)}${age ? ` <span class="rel">${age}</span>` : ''}</dd>
-      <dt>Status</dt><dd>${statusHTML(m.status, lab.region)}</dd>
-      ${m.retired_on ? `<dt>Retired</dt><dd>${fmtDate(m.retired_on)}</dd>` : ''}
+      <dt>Status</dt><dd>${stat(m.status)}</dd>
+      ${m.retired_on ? `<dt>Retired</dt><dd><span class="d-st s-retired plain">${fmtDate(m.retired_on)}</span></dd>` : ''}
       ${!isCurrent(m) && newest && newest !== m && sibs.indexOf(newest) > at ? `<dt>Newest in family</dt><dd>${btn(newest)}</dd>` : ''}
       <dt>Type</dt><dd>${MODALITY[fam.modality]}${io ? ` <span class="rel">${io}</span>` : ''}</dd>
-      <dt>Weights</dt><dd>${m.open_weights ? 'Open' : 'Closed'}${m.license ? ` <span class="rel">${esc(m.license)}</span>` : ''}</dd>
+      <dt>Weights</dt><dd><span class="tag ${m.open_weights ? 'open' : ''}">${m.open_weights ? 'Open' : 'Closed'}</span>${m.license ? ` <span class="rel">${esc(m.license)}</span>` : ''}</dd>
       ${m.parameters ? `<dt>Parameters</dt><dd>${esc(m.parameters)}</dd>` : ''}
       ${m.context_window ? `<dt>Context window</dt><dd>${num(m.context_window)} tokens</dd>` : ''}
       ${m.variants?.length ? `<dt>Variants</dt><dd>${m.variants.map(esc).join(', ')}</dd>` : ''}
     </dl>
     ${access ? `<h3>Where to get it</h3><ul>${access}</ul>` : ''}
     <h3>Source</h3>
-    ${m.verified ? `${srcLink(m.source)}<div class="rel">${sKind}${sHost ? ` · ${esc(sHost)}` : ''}</div>` : `<span class="flag">Unconfirmed</span> <span class="rel">No source has been confirmed for this entry yet.</span>${m.source ? `<br>${srcLink(m.source)}` : ''}`}
+    ${m.verified ? `${srcLink(m.source)}<div class="rel"><span class="d-ok">Confirmed</span> · ${sKind}${sHost ? ` · ${esc(sHost)}` : ''}</div>` : `<span class="flag">Unconfirmed</span> <span class="rel">No source has been confirmed for this entry yet.</span>${m.source ? `<br>${srcLink(m.source)}` : ''}`}
     ${m.facts_source ? `<div class="rel more">Further details from ${srcLink(m.facts_source)}</div>` : ''}
     ${from ? `<h3>Declared as derived from</h3><ul>${from}</ul>` : ''}
     ${chain.length > 1 ? `<h3>Declared lineage, back to the root</h3><p class="chain">${esc(m.name)} ← ${chain.join(' ← ')}</p>` : ''}
     ${kids ? `<h3>Models that declare this as their base · ${kidLi.length}</h3><ul>${kids}</ul>` : ''}
-    ${sibList ? `<h3>${esc(fam.name)} family · ${sibs.length} models</h3><ul class="sibs">${sibList}</ul>${sibs.length > LIMIT ? `<p class="rel more">Showing ${LIMIT} of ${sibs.length}. <a href="#lab-${esc(lab.id)}">Open the lab’s tree</a> for all of them.</p>` : ''}` : ''}
+    ${sibList ? `<h3>${esc(fam.name)} family · ${sibs.length} models</h3>${mixBar}<ul class="sibs">${sibList}</ul>${sibs.length > LIMIT ? `<p class="rel more">Showing ${LIMIT} of ${sibs.length}. <a href="#lab-${esc(lab.id)}">Open the lab’s tree</a> for all of them.</p>` : ''}` : ''}
     ${peers ? `<h3>Also released in ${MONTHS[+ym.slice(5) - 1]} ${ym.slice(0, 4)}</h3><ul>${peers}</ul>${peersAll.length > 6 ? `<p class="rel more">and ${num(peersAll.length - 6)} more from other labs.</p>` : ''}` : ''}
     <h3>About ${esc(lab.name)}</h3>
     <p class="labline">${esc([region && region.name, KIND[lab.kind], lab.founded && 'founded ' + lab.founded, lab.parent && 'part of ' + lab.parent].filter(Boolean).join(' · '))}<br>${num(labAll)} ${labAll === 1 ? 'model' : 'models'} in ${lab.families.length} ${lab.families.length === 1 ? 'family' : 'families'} · <a href="#lab-${esc(lab.id)}">Open tree</a>${lab.url ? ` · <a href="${esc(lab.url)}" target="_blank" rel="noopener">Website</a>` : ''}</p>
